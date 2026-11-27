@@ -903,3 +903,11 @@ def test_photo40_letter_grade():
     assert grade_of(site, "Photo40: A-")[0] == "A"
     assert grade_of(site, "Photo40: B+")[0] == "B"
     assert grade_of(site, "Photo40: B")[0] == "C"
+
+
+def test_abccamera():
+    from condition_grade import ABC_PREFIX
+    site = "ABC카메라"
+    assert grade_of(site, ABC_PREFIX + "NEW")[0] == "S"
+    assert grade_of(site, ABC_PREFIX + "SS")[0] == "A"
+    assert grade_of(site, ABC_PREFIX + "AA")[0] == "B"
