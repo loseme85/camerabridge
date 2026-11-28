@@ -103,6 +103,12 @@
    "example": "[중고] M10 (Black)"
   },
   {
+   "a": "leica:body:m11:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 139,
+   "example": "[중고] M11 (Black)"
+  },
+  {
    "a": "leica:body:m2:standard",
    "b": "leica:feature:no-meter",
    "count": 138,
@@ -113,12 +119,6 @@
    "b": "leica:feature:mechanical",
    "count": 138,
    "example": "[위탁] M2 (Silver)"
-  },
-  {
-   "a": "leica:body:m11:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 138,
-   "example": "[중고] M11 (Black)"
   },
   {
    "a": "leica:feature:black-paint",
@@ -319,16 +319,16 @@
    "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
   },
   {
+   "a": "leica:body:m-p240:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 64,
+   "example": "Leica M-P Black"
+  },
+  {
    "a": "leica:body:mp-film:standard",
    "b": "leica:feature:frameline-28",
    "count": 64,
    "example": "Leica MP Silver x0.72"
-  },
-  {
-   "a": "leica:body:m-p240:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 63,
-   "example": "Leica M-P Black"
   },
   {
    "a": "leica:body:m3:single-stroke",
@@ -633,7 +633,7 @@
   {
    "a": "leica:body:q3-monochrom",
    "b": "leica:feature:monochrom",
-   "count": 26,
+   "count": 25,
    "example": "Leica Q3 Monochrom"
   },
   {
@@ -673,12 +673,6 @@
    "example": "Leica CL Black Film Rangefinder Camera"
   },
   {
-   "a": "leica:feature:titanium",
-   "b": "leica:lens:summilux-m:50:titan",
-   "count": 22,
-   "example": "LEICA 50mm F1.4 SUMMILUX-M Titan sn.3661"
-  },
-  {
    "a": "leica:body:mp-film:a-la-carte",
    "b": "leica:feature:meter",
    "count": 21,
@@ -689,6 +683,12 @@
    "b": "leica:feature:mechanical",
    "count": 21,
    "example": "[중고] MP A la carte 0.72 (Silver)"
+  },
+  {
+   "a": "leica:feature:titanium",
+   "b": "leica:lens:summilux-m:50:titan",
+   "count": 21,
+   "example": "LEICA 50mm F1.4 SUMMILUX-M Titan sn.3661"
   },
   {
    "a": "leica:body:m1:standard",
