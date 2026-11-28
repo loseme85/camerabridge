@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1152,
+   "count": 1151,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -15,13 +15,13 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 890,
+   "count": 889,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 844,
+   "count": 843,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -63,13 +63,13 @@
   {
    "a": "leica:body:m3:standard",
    "b": "leica:feature:no-meter",
-   "count": 253,
+   "count": 252,
    "example": "Leica M3 + M 50mm f2 Summicron DR Brass SET"
   },
   {
    "a": "leica:body:m3:standard",
    "b": "leica:feature:mechanical",
-   "count": 253,
+   "count": 252,
    "example": "Leica M3 + M 50mm f2 Summicron DR Brass SET"
   },
   {
@@ -103,12 +103,6 @@
    "example": "[중고] M10 (Black)"
   },
   {
-   "a": "leica:body:m11:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 139,
-   "example": "[중고] M11 (Black)"
-  },
-  {
    "a": "leica:body:m2:standard",
    "b": "leica:feature:no-meter",
    "count": 138,
@@ -119,6 +113,12 @@
    "b": "leica:feature:mechanical",
    "count": 138,
    "example": "[위탁] M2 (Silver)"
+  },
+  {
+   "a": "leica:body:m11:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 138,
+   "example": "[중고] M11 (Black)"
   },
   {
    "a": "leica:feature:black-paint",
@@ -285,13 +285,13 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:titanium",
-   "count": 72,
+   "count": 71,
    "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
   },
   {
    "a": "leica:body:m10-r:standard",
    "b": "leica:feature:frameline-28",
-   "count": 70,
+   "count": 69,
    "example": "[위탁] M10-R (Black)"
   },
   {
@@ -307,16 +307,16 @@
    "example": "Leica MP Silver x0.72"
   },
   {
-   "a": "leica:feature:meter",
-   "b": "leica:feature:titanium",
-   "count": 65,
-   "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
-  },
-  {
    "a": "leica:feature:titanium",
    "b": "leica:lens:summilux-m:35:titan",
    "count": 65,
    "example": "Leica M 35mm f1.4 Summilux ASPH 4th Titan"
+  },
+  {
+   "a": "leica:feature:meter",
+   "b": "leica:feature:titanium",
+   "count": 64,
+   "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
   },
   {
    "a": "leica:body:mp-film:standard",
@@ -331,12 +331,6 @@
    "example": "Leica M-P Black"
   },
   {
-   "a": "leica:body:m9:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 62,
-   "example": "[중고] M9"
-  },
-  {
    "a": "leica:body:m3:single-stroke",
    "b": "leica:feature:no-meter",
    "count": 62,
@@ -349,9 +343,15 @@
    "example": "LEICA M3 Single Stroke sn.1156"
   },
   {
+   "a": "leica:body:m9:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 61,
+   "example": "[중고] M9"
+  },
+  {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:titanium",
-   "count": 60,
+   "count": 59,
    "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
   },
   {
@@ -475,30 +475,6 @@
    "example": "[중고] M6 TTL 0.72 Millennium (Black paint)"
   },
   {
-   "a": "leica:body:m6:titan",
-   "b": "leica:feature:frameline-28",
-   "count": 42,
-   "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
-  },
-  {
-   "a": "leica:body:m6:titan",
-   "b": "leica:feature:meter",
-   "count": 42,
-   "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
-  },
-  {
-   "a": "leica:body:m6:titan",
-   "b": "leica:feature:mechanical",
-   "count": 42,
-   "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
-  },
-  {
-   "a": "leica:body:m6:titan",
-   "b": "leica:feature:titanium",
-   "count": 42,
-   "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
-  },
-  {
    "a": "leica:body:m6:ttl-millennium",
    "b": "leica:feature:meter",
    "count": 42,
@@ -521,6 +497,30 @@
    "b": "leica:feature:mechanical",
    "count": 42,
    "example": "[위탁] Leica M4-2 (Black)"
+  },
+  {
+   "a": "leica:body:m6:titan",
+   "b": "leica:feature:frameline-28",
+   "count": 41,
+   "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
+  },
+  {
+   "a": "leica:body:m6:titan",
+   "b": "leica:feature:meter",
+   "count": 41,
+   "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
+  },
+  {
+   "a": "leica:body:m6:titan",
+   "b": "leica:feature:mechanical",
+   "count": 41,
+   "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
+  },
+  {
+   "a": "leica:body:m6:titan",
+   "b": "leica:feature:titanium",
+   "count": 41,
+   "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
   },
   {
    "a": "leica:body:m6:ttl-millennium",
@@ -661,22 +661,22 @@
    "example": "LEICA M2-R sn.1249"
   },
   {
-   "a": "leica:feature:titanium",
-   "b": "leica:lens:summilux-m:50:titan",
-   "count": 22,
-   "example": "LEICA 50mm F1.4 SUMMILUX-M Titan sn.3661"
-  },
-  {
    "a": "leica:body:cl-film",
    "b": "leica:feature:meter",
-   "count": 22,
+   "count": 23,
    "example": "Leica CL Black Film Rangefinder Camera"
   },
   {
    "a": "leica:body:cl-film",
    "b": "leica:feature:mechanical",
-   "count": 22,
+   "count": 23,
    "example": "Leica CL Black Film Rangefinder Camera"
+  },
+  {
+   "a": "leica:feature:titanium",
+   "b": "leica:lens:summilux-m:50:titan",
+   "count": 22,
+   "example": "LEICA 50mm F1.4 SUMMILUX-M Titan sn.3661"
   },
   {
    "a": "leica:body:mp-film:a-la-carte",
@@ -1709,7 +1709,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "black paint",
-   "count": 238,
+   "count": 237,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
@@ -1733,19 +1733,13 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "titan",
-   "count": 70,
+   "count": 69,
    "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
   },
   {
    "entity": "leica:feature:meter",
    "word": "titan",
-   "count": 64,
-   "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
-  },
-  {
-   "entity": "leica:feature:mechanical",
-   "word": "titan",
-   "count": 58,
+   "count": 63,
    "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
   },
   {
@@ -1753,6 +1747,12 @@
    "word": "anniversary",
    "count": 58,
    "example": "[위탁] MP 광복 70주년 (Black Paint)"
+  },
+  {
+   "entity": "leica:feature:mechanical",
+   "word": "titan",
+   "count": 57,
+   "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
   },
   {
    "entity": "leica:feature:meter",
@@ -1809,16 +1809,16 @@
    "example": "LEICA M4-P \"1913-1983\" 70th Anniversary sn.1619"
   },
   {
-   "entity": "leica:lens:noctilux-m:50:f1.2-asph",
-   "word": "black paint",
-   "count": 13,
-   "example": "신품 Leica M 50mm F1.2 Noctilux ASPH 6bit Glossy Black Paint Finish"
-  },
-  {
    "entity": "leica:feature:mechanical",
    "word": "gold",
    "count": 13,
    "example": "Leica M4-2 Gold Painted Body"
+  },
+  {
+   "entity": "leica:lens:noctilux-m:50:f1.2-asph",
+   "word": "black paint",
+   "count": 12,
+   "example": "신품 Leica M 50mm F1.2 Noctilux ASPH 6bit Glossy Black Paint Finish"
   },
   {
    "entity": "leica:feature:frameline-28",
@@ -1833,16 +1833,16 @@
    "example": "Leica M4-2 Gold Painted Body"
   },
   {
-   "entity": "leica:body:m9:standard",
-   "word": "black paint",
-   "count": 11,
-   "example": "Leica M9 (Black Paint, 10704)"
-  },
-  {
    "entity": "leica:feature:meter",
    "word": "hermes",
    "count": 10,
    "example": "LEICA M7 HERMES EDITION ETOUPE SET 185/200"
+  },
+  {
+   "entity": "leica:body:m9:standard",
+   "word": "black paint",
+   "count": 10,
+   "example": "Leica M9 (Black Paint, 10704)"
   },
   {
    "entity": "leica:feature:mechanical",
