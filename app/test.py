@@ -10565,6 +10565,100 @@ def crawl_delfshaven():
     return results
 
 
+def crawl_lensrentals():
+    """Lensrentals (미국) - 대여 장비 정리 판매('Gear for Sale'). 검색 화면 'catalog_search?for_sale=yes&q=Leica'에 박힌
+    window.Search.Data(JSON, 20개씩)에서 판매가(min_sale_listing_price)가 있는 상품을 고르고, 상품마다 구매 페이지('/buy/<이름>')의
+    saleListings(한 대씩: 가격·외관·렌즈·작동·종합 등급)를 한 줄씩 담는다. 매물별 사진은 없어 대표 사진.
+    재고 있는 상품이 앞에 와서 판매가 없는 상품이 나오면 멈춘다. 라이카 이름으로 시작하는 것만 (타사 'for Leica M' 렌즈 빼기)"""
+    import html as _html
+    import requests
+    results = []
+    base = "https://www.lensrentals.com"
+    headers = {"User-Agent": random.choice(USER_AGENTS)}
+    print(f"\n  📂 Lensrentals 크롤링 시작")
+
+    def search_data(page_num):
+        resp = requests.get(f"{base}/catalog_search", params={"for_sale": "yes", "q": "Leica", "page": page_num},
+                            headers=headers, timeout=40)
+        resp.raise_for_status()
+        best = {}
+        dec = json.JSONDecoder()
+        for m in re.finditer(r"window\.Search\.Data = ", resp.text):
+            try:
+                data, _ = dec.raw_decode(resp.text[m.end():])
+            except ValueError:
+                continue
+            if data.get("items"):
+                best = data
+        return best
+
+    products, page_num, pages = [], 1, 1
+    while page_num <= pages and page_num <= 10:
+        try:
+            data = search_data(page_num)
+        except Exception as e:
+            raise RuntimeError(f"Lensrentals {page_num}페이지 못 읽음: {e}")  # 빠진 쪽이 판매완료로 바뀌지 않게
+        if not data:
+            raise RuntimeError(f"Lensrentals {page_num}페이지 목록 JSON 없음")
+        pages = int(data.get("total_pages") or 1)
+        items = data.get("items") or []
+        print(f"    └─ {page_num}/{pages}페이지 {len(items)}개 상품")
+        selling = [it for it in items if it.get("min_sale_listing_price") and it.get("buy_url")]
+        products += selling
+        if len(selling) < len(items):
+            break  # 판매 재고가 있는 상품이 앞에 모여 있음
+        page_num += 1
+        time.sleep(random.uniform(1.0, 2.0))
+
+    for it in products:
+        name = re.sub(r"\s+", " ", it.get("name") or "").strip()
+        if not re.match(r"(?:leica|leitz)\b", name, re.I) or re.search(r"leitz cine|televid|spotting scope|eyepiece", name, re.I):
+            continue  # 영화용 Leitz Cine 렌즈·망원경(Televid)은 카메라 매물이 아님
+        url = base + it["buy_url"]
+        try:
+            resp = requests.get(url, headers=headers, timeout=40)
+            resp.raise_for_status()
+        except Exception as e:
+            raise RuntimeError(f"Lensrentals {name} 구매 페이지 못 읽음: {e}")
+        page = _html.unescape(resp.text)
+        listings = []
+        m = re.search(r'"saleListings":(\[.*?\])\}', page)
+        if m:
+            try:
+                listings = json.loads(m.group(1))
+            except ValueError:
+                listings = []
+        img = base + it["baseball_card_image_url"] if it.get("baseball_card_image_url") else ""
+        for lst in listings:
+            if not lst.get("price"):
+                continue
+            ratings = {(r.get("ratingScale") or {}).get("name"): r.get("name") for r in lst.get("ratings") or []}
+            overall = ratings.get("Overall") or ""
+            cond = f"Lensrentals: {overall}" if overall else "정보없음"
+            price = f"${float(lst['price']):,.0f}"
+            cat = detect_category(name, price)
+            results.append({
+                "site": "Lensrentals (미국)",
+                "label": auto_label(name),
+                "상품명": name,
+                "세대": detect_generation(name),
+                "컨디션": cond,
+                "가격": price,
+                "통화": "USD",
+                "이미지": img,
+                "링크": f"{url}#{str(lst.get('id') or '')[-16:]}",
+                "품절": False,
+                "예약중": False,
+                "mount": 'Accessory' if cat == 'Accessory' else detect_mount(name),
+                "category": cat,
+                "brand": "Leica",
+                "매장정보": {"desc": ", ".join(f"{k}: {v}" for k, v in ratings.items() if k and v)},
+            })
+        time.sleep(random.uniform(1.0, 2.0))
+    print(f"  ✅ Lensrentals 완료: {len(results)}개")
+    return results
+
+
 def crawl_cameratweedehands():
     """Camera Tweedehands (네덜란드) - 중고 전문점(Lightspeed)의 브랜드 Leica 목록 JSON('/brands/leica/pageN.html?format=json',
     24개씩 5쪽쯤, 110개쯤). 가게 전체가 중고라 새 상품 거르기는 없음. 가격은 EUR. 등급 표기 없음.
@@ -16005,6 +16099,7 @@ def crawl_all():
         ("SHphoto (독일)", lambda: ce.wrap_full_run("SHphoto (독일)", crawl_shphoto)),
         ("Fotohandel Delfshaven (네덜란드)", lambda: ce.wrap_full_run("Fotohandel Delfshaven (네덜란드)", crawl_delfshaven)),
         ("Camera Tweedehands (네덜란드)", lambda: ce.wrap_full_run("Camera Tweedehands (네덜란드)", crawl_cameratweedehands)),
+        ("Lensrentals (미국)", lambda: ce.wrap_full_run("Lensrentals (미국)", crawl_lensrentals)),
         ("Focus Filme (브라질)", lambda: ce.wrap_full_run("Focus Filme (브라질)", crawl_focusfilme)),
         ("PROCAM (미국)", lambda: ce.wrap_full_run("PROCAM (미국)", crawl_procam)),
         ("District Camera (미국)", lambda: ce.wrap_full_run("District Camera (미국)", crawl_districtcamera)),

@@ -875,3 +875,12 @@ def test_agf_camera_grades():
     assert grade_of(site, AGF_PREFIX + "MINT-", "Leica M6 Body")[0] == "A"
     assert grade_of(site, AGF_PREFIX + "EX+", "Leica M6 Body")[0] == "B"
     assert grade_of(site, AGF_PREFIX + "EX", "Leica M6 Body")[0] == "C"
+
+
+def test_lensrentals_overall_rating():
+    site = "Lensrentals (미국)"
+    assert grade_of(site, "Lensrentals: Like new")[0] == "A"
+    assert grade_of(site, "Lensrentals: Very good")[0] == "B"
+    assert grade_of(site, "Lensrentals: Good")[0] == "C"
+    assert grade_of(site, "Lensrentals: Meh")[0] == "D"
+    assert grade_of(site, "Lensrentals: Parts only")[0] == "X"
