@@ -137,3 +137,20 @@ def test_enriched_condition_survives_next_crawl():
     merged, events, _ = ce.merge_source(prev, _run(cur), T1)
     assert all(r["컨디션"] == "95%" and r["condition_checked"] == "2026-10-04" for r in merged)
     assert events == []
+
+
+def test_health_ignores_listings_that_moved_to_new_urls() -> None:
+    """쇼핑몰을 옮겨 같은 상품이 새 주소로 다시 나오면(Classic Connection 2026-11-20) 의심으로 막지 않는다."""
+    titles = [f"Leica item {i}" for i in range(40)]
+    prev = [{"링크": f"https://shop.test/product/{i}/", "상품명": t} for i, t in enumerate(titles)]
+    prev += [{"링크": f"https://shop.test/products/{i}", "상품명": t} for i, t in enumerate(titles[:20])]
+    cur = [{"링크": f"https://shop.test/products/{i}", "상품명": t} for i, t in enumerate(titles)]
+    assert ce.check_health(prev, {"rows": cur, "coverage": "full"}) is None
+
+
+def test_health_still_blocks_partial_crawl_after_url_change_rule() -> None:
+    prev = [{"링크": f"https://shop.test/p/{i}", "상품명": f"Leica item {i}"} for i in range(40)]
+    assert ce.check_health(prev, {"rows": prev[:12], "coverage": "full"})
+    # 같은 이름이 여럿인 매장(일본 'Leica M6' 여러 대)은 이름이 겹쳐도 빼지 않는다
+    same = [{"링크": f"https://shop.test/p/{i}", "상품명": "Leica M6"} for i in range(40)]
+    assert ce.check_health(same, {"rows": same[:12], "coverage": "full"})
