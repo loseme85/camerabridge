@@ -273,13 +273,13 @@
   {
    "a": "leica:body:m5:standard",
    "b": "leica:feature:meter",
-   "count": 73,
+   "count": 74,
    "example": "LEICA M5 + 50mm F2 SUMMICRON-M sn.1287 / sn.2294"
   },
   {
    "a": "leica:body:m5:standard",
    "b": "leica:feature:mechanical",
-   "count": 73,
+   "count": 74,
    "example": "LEICA M5 + 50mm F2 SUMMICRON-M sn.1287 / sn.2294"
   },
   {
@@ -293,18 +293,6 @@
    "b": "leica:feature:frameline-28",
    "count": 67,
    "example": "[위탁] M10-R (Black)"
-  },
-  {
-   "a": "leica:body:mp-film:standard",
-   "b": "leica:feature:meter",
-   "count": 64,
-   "example": "Leica MP Silver x0.72"
-  },
-  {
-   "a": "leica:body:mp-film:standard",
-   "b": "leica:feature:mechanical",
-   "count": 64,
-   "example": "Leica MP Silver x0.72"
   },
   {
    "a": "leica:feature:titanium",
@@ -326,6 +314,18 @@
   },
   {
    "a": "leica:body:mp-film:standard",
+   "b": "leica:feature:meter",
+   "count": 63,
+   "example": "Leica MP Silver x0.72"
+  },
+  {
+   "a": "leica:body:mp-film:standard",
+   "b": "leica:feature:mechanical",
+   "count": 63,
+   "example": "Leica MP Silver x0.72"
+  },
+  {
+   "a": "leica:body:mp-film:standard",
    "b": "leica:feature:frameline-28",
    "count": 62,
    "example": "Leica MP Silver x0.72"
@@ -341,6 +341,12 @@
    "b": "leica:feature:mechanical",
    "count": 62,
    "example": "LEICA M3 Single Stroke sn.1156"
+  },
+  {
+   "a": "leica:body:m9:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 59,
+   "example": "[중고] M9"
   },
   {
    "a": "leica:body:m10-monochrom:standard",
@@ -359,12 +365,6 @@
    "b": "leica:feature:titanium",
    "count": 58,
    "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
-  },
-  {
-   "a": "leica:body:m9:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 58,
-   "example": "[중고] M9"
   },
   {
    "a": "leica:body:m-monochrom-246:standard",
