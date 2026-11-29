@@ -10824,6 +10824,89 @@ def crawl_goldentimecamera():
     return results
 
 
+def _fotoprisma_name(name: str) -> str:
+    """Foto Prisma 이름 줄임말 → 모델 규칙이 읽는 꼴. 'Leica M Ob.  50/2' → 'Leica M 50/2' (매장식 렌즈 표기, 계열은 초점거리·조리개로 추론),
+    'Leica Vite Ob. 35/3,5 Summaron' → 'Leica L 35/3.5 Summaron'(Vite = 스크루 마운트), 'Leica M Corpo M3' → 'Leica M3'"""
+    name = re.sub(r"\s+", " ", name).strip()
+    name = re.sub(r"(\d),(\d)", r"\1.\2", name)
+    name = re.sub(r"\bPRENOTATO\b", "", name, flags=re.I).strip()
+    name = re.sub(r"^Leica (?:M|Vite|R) Corpo ", "Leica ", name, flags=re.I)
+    name = re.sub(r"^Leica Vite corpo ", "Leica ", name, flags=re.I)
+    name = re.sub(r"^Leica Vite ", "Leica L ", name, flags=re.I)
+    name = re.sub(r"\bOb\.\s*", "", name, flags=re.I)
+    for it, en in (("Impugnatura", "Grip"), ("Filtr[io]", "Filter"), ("Mirino", "Finder"), ("ingranditore", "Magnifier"),
+                   ("Paraluce", "Hood"), ("Valigia", "Case"), ("Borsa", "Bag"), ("Tappo", "Cap"), ("Telemetro", "Rangefinder"),
+                   ("Anello", "Ring"), ("Supporto", "Support"), ("Multifocale", "Multifocal"), ("a spalla", "Shoulder"),
+                   ("per", "for"), ("passo vite ", ""), ("camme", "cam")):
+        name = re.sub(rf"\b{it}\b", en, name, flags=re.I)
+    # 계열 이름 없이 초점거리/조리개만 적은 렌즈 중 규칙이 추론 못 하는 것
+    fam = {("M", "90", "4"): "Elmar", ("R", "180", "4"): "Elmar-R", ("R", "400", "6.8"): "Telyt-R", ("L", "200", "4.5"): "Telyt"}
+    m = re.match(r"Leica (M|R|L) (\d{2,3})/(\d+(?:\.\d+)?)\b", name)
+    if m and (m.group(1), m.group(2), m.group(3)) in fam and not FAMILY_WORD_FP.search(name):
+        name = f"{name} {fam[(m.group(1), m.group(2), m.group(3))]}"
+    return re.sub(r"\s+", " ", name).strip()
+
+
+FAMILY_WORD_FP = re.compile(r"summi|elmar|nocti|hektor|telyt|angulon|summar", re.I)
+
+
+def crawl_fotoprisma():
+    """Foto Prisma (이탈리아 볼로냐) - 중고 라이카 분류 한 페이지('/prodotti/usati/leica', 40여 개). 표 한 줄 = 사진·이름(h3)·설명(p)·가격.
+    상품별 페이지가 없어 링크는 분류 주소 + '#<사진 묶음 번호>'. 이름에 'PRENOTATO'(예약)면 예약중.
+    가격이 없는 줄('Contattateci…' 필터 목록)은 뺀다. 등급은 설명의 이탈리아어 말투(it_condition)"""
+    import html as _html
+    import requests
+    from condition_grade import it_condition
+    results = []
+    url = "https://fotoprisma.bo.it/prodotti/usati/leica"
+    headers = {"User-Agent": random.choice(USER_AGENTS)}
+    print(f"\n  📂 Foto Prisma 크롤링 시작")
+    try:
+        resp = requests.get(url, headers=headers, timeout=40)
+        resp.raise_for_status()
+    except Exception as e:
+        raise RuntimeError(f"Foto Prisma 목록 못 읽음: {e}")
+    rows = re.findall(r"<tr>(.*?)</tr>", resp.text, re.S)
+    for row in rows:
+        h3 = re.search(r"<h3>(.*?)</h3>", row, re.S)
+        pid = re.search(r"myCarousel-(\d+)", row)
+        price_m = re.search(r"€\s*([\d.,]+)", row)
+        if not (h3 and pid and price_m):
+            continue
+        raw = _html.unescape(re.sub(r"<[^>]+>", "", h3.group(1))).strip()
+        desc_m = re.search(r"<p>(.*?)</p>", row, re.S)
+        desc = _html.unescape(re.sub(r"<[^>]+>", " ", desc_m.group(1))).strip() if desc_m else ""
+        amount_txt = price_m.group(1)
+        amount = float(amount_txt.replace(".", "").replace(",", ".")) if "," in amount_txt else float(amount_txt)
+        if amount <= 0:
+            continue
+        name = _fotoprisma_name(raw)
+        img = re.search(r'<img class="uploads" src="([^"]+)"', row)
+        price = f"€{amount:,.0f}"
+        cat = detect_category(name, price)
+        results.append({
+            "site": "Foto Prisma (이탈리아)",
+            "label": auto_label(name),
+            "상품명": name,
+            "세대": detect_generation(name),
+            "컨디션": it_condition(desc) or "정보없음",
+            "가격": price,
+            "통화": "EUR",
+            "이미지": img.group(1) if img else "",
+            "링크": f"{url}#{pid.group(1)}",
+            "품절": False,
+            "예약중": bool(re.search(r"\bprenotat", raw, re.I)),
+            "mount": 'Accessory' if cat == 'Accessory' else detect_mount(name),
+            "category": cat,
+            "brand": "Leica",
+            "매장정보": {"desc": desc[:400]},
+        })
+    if not results:
+        raise RuntimeError("Foto Prisma 목록에서 매물을 못 읽음 (화면 구조 변경?)")
+    print(f"  ✅ Foto Prisma 완료: {len(results)}개")
+    return results
+
+
 def crawl_cameratweedehands():
     """Camera Tweedehands (네덜란드) - 중고 전문점(Lightspeed)의 브랜드 Leica 목록 JSON('/brands/leica/pageN.html?format=json',
     24개씩 5쪽쯤, 110개쯤). 가게 전체가 중고라 새 상품 거르기는 없음. 가격은 EUR. 등급 표기 없음.
@@ -16267,6 +16350,7 @@ def crawl_all():
         ("Lensrentals (미국)", lambda: ce.wrap_full_run("Lensrentals (미국)", crawl_lensrentals)),
         ("Camera Lux HK (홍콩)", lambda: ce.wrap_full_run("Camera Lux HK (홍콩)", crawl_cameraluxhk)),
         ("Golden Time Camera (홍콩)", lambda: ce.wrap_full_run("Golden Time Camera (홍콩)", crawl_goldentimecamera)),
+        ("Foto Prisma (이탈리아)", lambda: ce.wrap_full_run("Foto Prisma (이탈리아)", crawl_fotoprisma)),
         ("Focus Filme (브라질)", lambda: ce.wrap_full_run("Focus Filme (브라질)", crawl_focusfilme)),
         ("PROCAM (미국)", lambda: ce.wrap_full_run("PROCAM (미국)", crawl_procam)),
         ("District Camera (미국)", lambda: ce.wrap_full_run("District Camera (미국)", crawl_districtcamera)),

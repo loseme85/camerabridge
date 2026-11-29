@@ -884,3 +884,9 @@ def test_lensrentals_overall_rating():
     assert grade_of(site, "Lensrentals: Good")[0] == "C"
     assert grade_of(site, "Lensrentals: Meh")[0] == "D"
     assert grade_of(site, "Lensrentals: Parts only")[0] == "X"
+
+
+def test_italian_molto_buono():
+    """Foto Prisma 'Stato di conservazione molto buono' (2026-11-30)"""
+    from condition_grade import it_condition
+    assert it_condition("Stato di conservazione molto buono") == "IT: molto buono"

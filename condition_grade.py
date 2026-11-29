@@ -329,7 +329,7 @@ _IT = [
     (r"mai (?:stato )?(?:aperto|usato)|ancora (?:sigillat|imballat)|nuovo di (?:negozio|fabbrica)", "S"),
     (r"(?:pari|come) (?:al )?nuovo|perfette condizioni|condizioni perfette|stato perfetto|perfetto stato", "S"),
     (r"eccellenti condizioni|condizioni eccellenti|eccellente stato|stato eccellente|bellissim[oa]", "A"),
-    (r"ottime condizioni|condizioni ottime|ottimo stato|stato ottimo|lievi segni d.uso|\bbell[oa]\b", "B"),
+    (r"ottime condizioni|condizioni ottime|ottimo stato|stato ottimo|lievi segni d.uso|\bbell[oa]\b|molto buon[oa]", "B"),  # 'molto buono' Foto Prisma (2026-11-30)
     (r"buone condizioni|condizioni buone|buono stato|discrete condizioni|normali segni d.uso|segni d.uso", "C"),
     (r"evidenti segni d.uso|forti segni|molto usat|da revisionare|difettos", "D"),
 ]
