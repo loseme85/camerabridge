@@ -10659,6 +10659,86 @@ def crawl_lensrentals():
     return results
 
 
+def crawl_cameraluxhk():
+    """Camera Lux HK (홍콩) - 빈티지 라이카·니콘 소규모 매장(Wix). 상품 사이트맵(store-products-sitemap.xml)에서 라이카 쪽 주소만 골라
+    상품 페이지의 JSON-LD(Product)에서 이름·가격(HKD)·사진·설명을 읽는다. 판매된 상품은 이름에 '(SOLD)'가 붙고 가격이 0
+    (재고 표시는 늘 InStock이라 믿지 않음). 상품이 백 개 안팎이라 매번 전부 본다. 등급 표기 없음 → 설명 글"""
+    import requests
+    from condition_grade import describe_text
+    results = []
+    base = "https://www.cameraluxhk.com"
+    headers = {"User-Agent": random.choice(USER_AGENTS)}
+    print(f"\n  📂 Camera Lux HK 크롤링 시작")
+    try:
+        resp = requests.get(f"{base}/store-products-sitemap.xml", headers=headers, timeout=40)
+        resp.raise_for_status()
+    except Exception as e:
+        raise RuntimeError(f"Camera Lux HK 사이트맵 못 읽음: {e}")
+    locs = re.findall(r"<loc>([^<]+)</loc>", resp.text)
+    if not locs:
+        raise RuntimeError("Camera Lux HK 사이트맵에 상품 없음")
+    want = [u for u in locs if re.search(r"leica|leitz|summ|elmar|noct|hektor|visoflex|angulon|telyt", u, re.I)]
+    print(f"    └─ 상품 {len(locs)}개 중 라이카 쪽 {len(want)}개")
+    for url in want:
+        try:
+            page = requests.get(url, headers=headers, timeout=40)
+            page.raise_for_status()
+        except Exception as e:
+            raise RuntimeError(f"Camera Lux HK 상품 못 읽음 {url}: {e}")
+        prod = None
+        for block in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', page.text, re.S):
+            try:
+                data = json.loads(block)
+            except ValueError:
+                continue
+            if isinstance(data, dict) and data.get("@type") == "Product":
+                prod = data
+                break
+        if not prod:
+            continue
+        raw_name = re.sub(r"\s+", " ", prod.get("name") or "").strip()
+        offer = prod.get("Offers") or prod.get("offers") or {}
+        if isinstance(offer, list):
+            offer = offer[0] if offer else {}
+        try:
+            amount = float(offer.get("price") or 0)
+        except (TypeError, ValueError):
+            amount = 0
+        sold = bool(re.search(r"\(\s*sold\s*\)", raw_name, re.I)) or amount <= 0
+        name = re.sub(r"\(\s*sold\s*\)", "", raw_name, flags=re.I).strip()
+        name = re.sub(r"\s/w\s", " with ", name)  # '… 11823 /w hood 12549'(후드 포함)이 후드 단품으로 가지 않게
+        if not re.search(r"leica|leitz", name, re.I):
+            continue
+        if not re.match(r"(?:leica|leitz)\b", name, re.I):
+            name = "Leica " + name
+        price = f"HK${amount:,.0f}" if amount > 0 else "문의요망"
+        images = prod.get("image") or []
+        img = ""
+        if images and isinstance(images, list):
+            first = images[0]
+            img = first.get("contentUrl", "") if isinstance(first, dict) else str(first)
+        cat = detect_category(name, price)
+        results.append({
+            "site": "Camera Lux HK (홍콩)",
+            "label": auto_label(name),
+            "상품명": name,
+            "세대": detect_generation(name),
+            "컨디션": describe_text(prod.get("description") or "") or "정보없음",
+            "가격": price,
+            "통화": "HKD",
+            "이미지": img,
+            "링크": url,
+            "품절": sold,
+            "예약중": False,
+            "mount": 'Accessory' if cat == 'Accessory' else detect_mount(name),
+            "category": cat,
+            "brand": detect_brand(name),
+        })
+        time.sleep(random.uniform(0.8, 1.5))
+    print(f"  ✅ Camera Lux HK 완료: {len(results)}개 (판매 중 {sum(1 for r in results if not r['품절'])})")
+    return results
+
+
 def crawl_cameratweedehands():
     """Camera Tweedehands (네덜란드) - 중고 전문점(Lightspeed)의 브랜드 Leica 목록 JSON('/brands/leica/pageN.html?format=json',
     24개씩 5쪽쯤, 110개쯤). 가게 전체가 중고라 새 상품 거르기는 없음. 가격은 EUR. 등급 표기 없음.
@@ -16100,6 +16180,7 @@ def crawl_all():
         ("Fotohandel Delfshaven (네덜란드)", lambda: ce.wrap_full_run("Fotohandel Delfshaven (네덜란드)", crawl_delfshaven)),
         ("Camera Tweedehands (네덜란드)", lambda: ce.wrap_full_run("Camera Tweedehands (네덜란드)", crawl_cameratweedehands)),
         ("Lensrentals (미국)", lambda: ce.wrap_full_run("Lensrentals (미국)", crawl_lensrentals)),
+        ("Camera Lux HK (홍콩)", lambda: ce.wrap_full_run("Camera Lux HK (홍콩)", crawl_cameraluxhk)),
         ("Focus Filme (브라질)", lambda: ce.wrap_full_run("Focus Filme (브라질)", crawl_focusfilme)),
         ("PROCAM (미국)", lambda: ce.wrap_full_run("PROCAM (미국)", crawl_procam)),
         ("District Camera (미국)", lambda: ce.wrap_full_run("District Camera (미국)", crawl_districtcamera)),
