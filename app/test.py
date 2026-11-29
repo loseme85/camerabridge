@@ -10739,6 +10739,91 @@ def crawl_cameraluxhk():
     return results
 
 
+def crawl_goldentimecamera():
+    """Golden Time Camera (홍콩) - 라이카 중고 매장(Wix). 상품 사이트맵(store-products-sitemap.xml)에서 라이카 쪽 주소만 골라
+    상품 페이지 JSON-LD(Product)의 이름·가격(HKD)·사진·설명을 읽는다. 판매된 상품은 이름이 'Sold'로 바뀐다(설명 맨 앞에도 'Sold').
+    재고 표시는 늘 InStock이라 믿지 않음. 상태는 설명 첫머리 '95%New'·'99%新' → 컨디션 '95%'(퍼센트 등급)"""
+    import requests
+    from condition_grade import describe_text
+    results = []
+    base = "https://www.goldentimecamera.com"
+    headers = {"User-Agent": random.choice(USER_AGENTS)}
+    print(f"\n  📂 Golden Time Camera 크롤링 시작")
+    try:
+        resp = requests.get(f"{base}/store-products-sitemap.xml", headers=headers, timeout=40)
+        resp.raise_for_status()
+    except Exception as e:
+        raise RuntimeError(f"Golden Time Camera 사이트맵 못 읽음: {e}")
+    locs = re.findall(r"<loc>([^<]+)</loc>", resp.text)
+    if not locs:
+        raise RuntimeError("Golden Time Camera 사이트맵에 상품 없음")
+    want = [u for u in locs if re.search(r"leica|leitz|summ|elmar|noct|hektor|thambar|visoflex|angulon|telyt", u, re.I)]
+    print(f"    └─ 상품 {len(locs)}개 중 라이카 쪽 {len(want)}개")
+    for url in want:
+        try:
+            page = requests.get(url, headers=headers, timeout=40)
+            page.raise_for_status()
+        except Exception as e:
+            raise RuntimeError(f"Golden Time Camera 상품 못 읽음 {url}: {e}")
+        prod = None
+        for block in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', page.text, re.S):
+            try:
+                data = json.loads(block)
+            except ValueError:
+                continue
+            if isinstance(data, dict) and data.get("@type") == "Product":
+                prod = data
+                break
+        if not prod:
+            continue
+        name = re.sub(r"\s+", " ", prod.get("name") or "").strip()
+        desc = re.sub(r"\s+", " ", prod.get("description") or "").strip()
+        if re.fullmatch(r"sold", name, re.I) or re.match(r"sold\b", desc, re.I):
+            continue  # 판매된 상품은 이름이 'Sold'뿐이라 모델을 알 수 없음 (이전에 담았던 행은 다음 실행에서 사라짐)
+        if not re.search(r"leica|leitz", name, re.I):
+            continue
+        name = name.replace("虎爪版", " Tiger Claw ").replace("高腳", " High Leg ").replace("德版", " Germany ").replace("銅", " Brass ").replace("尾期Leica字", " late Leica lettering ").replace("（", "(").replace("）", ")")
+        name = re.sub(r"[（(]?(?:雙非球面|7枚玉|8枚玉)[）)]?", lambda m: {"雙非球面": " Double Aspherical", "7枚玉": " 7 Elements", "8枚玉": " 8 Elements"}[re.sub(r"[（）()]", "", m.group(0))], name)
+        name = re.sub(r"\s+", " ", name).strip()
+        offer = prod.get("Offers") or prod.get("offers") or {}
+        if isinstance(offer, list):
+            offer = offer[0] if offer else {}
+        try:
+            amount = float(offer.get("price") or 0)
+        except (TypeError, ValueError):
+            amount = 0
+        if amount <= 0:
+            continue
+        pct = re.search(r"(\d{2,3})\s*%\s*(?:new|新)", desc[:120], re.I)  # 'Leica M4   90%New …'처럼 이름 뒤에 올 때도
+        cond = f"{pct.group(1)}%" if pct else (describe_text(desc) or "정보없음")
+        images = prod.get("image") or []
+        img = ""
+        if images and isinstance(images, list):
+            first = images[0]
+            img = first.get("contentUrl", "") if isinstance(first, dict) else str(first)
+        price = f"HK${amount:,.0f}"
+        cat = detect_category(name, price)
+        results.append({
+            "site": "Golden Time Camera (홍콩)",
+            "label": auto_label(name),
+            "상품명": name,
+            "세대": detect_generation(name),
+            "컨디션": cond,
+            "가격": price,
+            "통화": "HKD",
+            "이미지": img,
+            "링크": url,
+            "품절": False,
+            "예약중": False,
+            "mount": 'Accessory' if cat == 'Accessory' else detect_mount(name),
+            "category": cat,
+            "brand": detect_brand(name),
+        })
+        time.sleep(random.uniform(0.8, 1.5))
+    print(f"  ✅ Golden Time Camera 완료: {len(results)}개")
+    return results
+
+
 def crawl_cameratweedehands():
     """Camera Tweedehands (네덜란드) - 중고 전문점(Lightspeed)의 브랜드 Leica 목록 JSON('/brands/leica/pageN.html?format=json',
     24개씩 5쪽쯤, 110개쯤). 가게 전체가 중고라 새 상품 거르기는 없음. 가격은 EUR. 등급 표기 없음.
@@ -16181,6 +16266,7 @@ def crawl_all():
         ("Camera Tweedehands (네덜란드)", lambda: ce.wrap_full_run("Camera Tweedehands (네덜란드)", crawl_cameratweedehands)),
         ("Lensrentals (미국)", lambda: ce.wrap_full_run("Lensrentals (미국)", crawl_lensrentals)),
         ("Camera Lux HK (홍콩)", lambda: ce.wrap_full_run("Camera Lux HK (홍콩)", crawl_cameraluxhk)),
+        ("Golden Time Camera (홍콩)", lambda: ce.wrap_full_run("Golden Time Camera (홍콩)", crawl_goldentimecamera)),
         ("Focus Filme (브라질)", lambda: ce.wrap_full_run("Focus Filme (브라질)", crawl_focusfilme)),
         ("PROCAM (미국)", lambda: ce.wrap_full_run("PROCAM (미국)", crawl_procam)),
         ("District Camera (미국)", lambda: ce.wrap_full_run("District Camera (미국)", crawl_districtcamera)),
