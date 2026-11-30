@@ -29,6 +29,8 @@ TRAITS: dict[str, str] = {
     "black-nickel": r"black ?/ ?nickel|black ?(?:and|&) ?nickel|black ?nickel|schwarz ?/? ?nickel|\bblack\b|schwarz|ブラック|黒",
     # 블랙페인트 — 라이카플렉스(SL)에서 크롬보다 훨씬 비쌈. M 바디는 기존 블랙페인트 갈래가 이미 있어 같은 결과
     "black-paint": r"black ?paint|blackpaint|블랙 ?페인트|ブラックペイント",
+    # 블랙 크롬 — M4 기본형(실버)에 섞이면 시세가 두 배 가까이 차이 남 (2026-11-23 실버 중간값 $2,322 vs 블랙 크롬 $4,220)
+    "black-chrome": r"black ?-?chrome|blackchrome|schwarz ?verchromt|ブラッククロー?ム|블랙 ?크롬",
     # 기념판·한정판 표시 — 그 모델에 해당 판 갈래가 있으면 그 갈래가 먼저, 없으면 '확인 필요'
     "edition": r"\bedition\b|limited|限定|한정|signature|safari|サファリ|사파리|titan|チタン|티탄|anniversary|\bjahre\b|周年|주년|\bjaguar\b|\bred\s*anodi[sz]ed\b",  # red anodised: M262 한정판 (2026-11-30)
 }
@@ -44,7 +46,8 @@ DESC_TRAITS: dict[str, str] = {
 
 # 특징 → 갈래 이름 (모델이 그 갈래를 가질 때만)
 TRAIT_BUCKET = {"repaint": "repaint", "canada": "canada", "motor": "m2-m", "rare": "rare", "edition": "review",
-                "converted": "converted", "black-nickel": "black-nickel", "black-paint": "black-paint"}
+                "converted": "converted", "black-nickel": "black-nickel", "black-paint": "black-paint",
+                "black-chrome": "black-chrome"}
 
 # 새 갈래 이름 (영어 표시명 꼬리, 한국어 꼬리)
 BUCKET_NAMES = {
@@ -55,6 +58,7 @@ BUCKET_NAMES = {
     "converted": ("Converted (Umbau)", "개조·변환"),
     "black-nickel": ("Black / Nickel", "블랙/니켈"),
     "black-paint": ("Black Paint", "블랙페인트"),
+    "black-chrome": ("Black Chrome", "블랙 크롬"),
 }
 
 # ── 모델별 갈래표 ──
@@ -67,7 +71,7 @@ FAMILIES: dict[str, dict] = {
                       "priority": ["black-paint", "first-batch", "early", "repaint", "canada", "rare", "*", "review", "double-stroke", "single-stroke", "standard"]},
     "leica:body:m2": {"standard": ["standard"], "new": ["m2-m", "canada", "repaint", "rare", "review"],
                       "priority": ["black-paint", "m2-m", "canada", "repaint", "rare", "*", "review", "button-rewind", "standard"]},
-    "leica:body:m4": {"standard": ["standard"], "new": ["repaint", "rare", "review"], "priority": ["black-paint"] + _COMMON + ["standard"]},
+    "leica:body:m4": {"standard": ["standard"], "new": ["black-chrome", "repaint", "rare", "review"], "priority": ["black-paint", "*", "black-chrome", "repaint", "rare", "review", "standard"]},  # 50주년(기존 갈래 *)이 블랙 크롬보다 먼저
     "leica:body:m4-2": {"standard": ["standard"], "new": ["repaint", "rare", "review"], "priority": _COMMON + ["standard"]},
     "leica:body:m4-p": {"standard": ["standard"], "new": ["repaint", "rare", "review"], "priority": _COMMON + ["standard"]},
     "leica:body:m5": {"standard": ["standard"], "new": ["repaint", "rare", "review"], "priority": _COMMON + ["standard"]},
@@ -147,7 +151,7 @@ def add_children(MODELS: dict, PARENTS: dict, ALIASES: dict, NAME_KO: dict) -> N
             words = {"repaint": ["repaint", "리페인트", "custom"], "canada": ["canada", "캐나다", "midland"],
                      "rare": ["prototype", "시제품"], "review": ["needs review", "확인 필요"],
                      "converted": ["umbau", "converted", "개조"], "black-nickel": ["black nickel", "블랙 니켈"],
-                     "black-paint": ["black paint", "블랙페인트"]}.get(slug, [])
+                     "black-paint": ["black paint", "블랙페인트"], "black-chrome": ["black chrome", "블랙 크롬"]}.get(slug, [])
             ALIASES[key] = ["leica m2-m", "m2-m", "m2m", "m2 motor"] if slug == "m2-m" else [f"{short} {w}" for w in words]
             NAME_KO[key] = display_ko
             kids = kids + [key]
