@@ -10840,10 +10840,15 @@ def _fotoprisma_name(name: str) -> str:
                    ("per", "for"), ("passo vite ", ""), ("camme", "cam")):
         name = re.sub(rf"\b{it}\b", en, name, flags=re.I)
     # 계열 이름 없이 초점거리/조리개만 적은 렌즈 중 규칙이 추론 못 하는 것
-    fam = {("M", "90", "4"): "Elmar", ("R", "180", "4"): "Elmar-R", ("R", "400", "6.8"): "Telyt-R", ("L", "200", "4.5"): "Telyt"}
+    # 아래 'mm f/' 꼴로 바꾸면 규칙이 '50/2' 같은 매장식 표기로 하던 계열 추론을 못 해서, 이 매장에 나오는 것은 계열을 직접 붙임
+    fam = {("M", "90", "4"): "Elmar", ("R", "180", "4"): "Elmar-R", ("R", "400", "6.8"): "Telyt-R", ("L", "200", "4.5"): "Telyt",
+           ("M", "50", "2"): "Summicron", ("M", "135", "2.8"): "Elmarit", ("R", "60", "2.8"): "Macro-Elmarit-R",
+           ("R", "135", "2.8"): "Elmarit-R", ("R", "180", "2.8"): "Elmarit-R"}
     m = re.match(r"Leica (M|R|L) (\d{2,3})/(\d+(?:\.\d+)?)\b", name)
     if m and (m.group(1), m.group(2), m.group(3)) in fam and not FAMILY_WORD_FP.search(name):
         name = f"{name} {fam[(m.group(1), m.group(2), m.group(3))]}"
+    # 'M 90/4' → 'M 90mm f/4': 검색이 초점거리·조리개를 못 읽어 순위가 밀렸음 ('elmar 90 f4'에서 293위, 2026-11-30)
+    name = re.sub(r"^(Leica (?:M|R|L)) (\d{2,3})/(\d+(?:\.\d+)?)\b", r"\1 \2mm f/\3", name)
     return re.sub(r"\s+", " ", name).strip()
 
 
