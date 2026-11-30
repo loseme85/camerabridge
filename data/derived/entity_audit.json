@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1132,
+   "count": 1131,
    "example": "Leica M3 Silver"
   },
   {
@@ -213,7 +213,7 @@
   {
    "a": "leica:body:m11-p:standard",
    "b": "leica:feature:frameline-28",
-   "count": 90,
+   "count": 89,
    "example": "Leica M11-P Silver"
   },
   {
@@ -469,22 +469,22 @@
    "example": "[위탁] Leica M4-P (Black)"
   },
   {
+   "a": "leica:feature:black-paint",
+   "b": "leica:feature:ttl-flash",
+   "count": 41,
+   "example": "[중고] M6 TTL 0.72 Millennium (Black paint)"
+  },
+  {
    "a": "leica:body:m4-2:standard",
    "b": "leica:feature:no-meter",
-   "count": 42,
+   "count": 41,
    "example": "[위탁] Leica M4-2 (Black)"
   },
   {
    "a": "leica:body:m4-2:standard",
    "b": "leica:feature:mechanical",
-   "count": 42,
-   "example": "[위탁] Leica M4-2 (Black)"
-  },
-  {
-   "a": "leica:feature:black-paint",
-   "b": "leica:feature:ttl-flash",
    "count": 41,
-   "example": "[중고] M6 TTL 0.72 Millennium (Black paint)"
+   "example": "[위탁] Leica M4-2 (Black)"
   },
   {
    "a": "leica:body:m6:ttl-millennium",
@@ -1309,6 +1309,12 @@
    "example": "Leica M6 TTL (0.85) サファリ"
   },
   {
+   "a": "leica:lens:summicron-l:90",
+   "b": "leica:lens:summicron-m:90",
+   "count": 6,
+   "example": "Leica Summicron L 90mm f2"
+  },
+  {
    "a": "leica:acc:hood:12575",
    "b": "leica:acc:hood:12585",
    "count": 6,
@@ -1493,12 +1499,6 @@
    "b": "leica:feature:black-paint",
    "count": 4,
    "example": "Leica M6 TTL 0.85 Dragon 2000’Black paint 341-500"
-  },
-  {
-   "a": "leica:lens:summicron-l:90",
-   "b": "leica:lens:summicron-m:90",
-   "count": 4,
-   "example": "Leica Summicron L 90mm f2"
   },
   {
    "a": "leica:body:m2:repaint",
