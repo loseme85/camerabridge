@@ -3,25 +3,25 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1133,
+   "count": 1132,
    "example": "Leica M3 Silver"
   },
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 989,
+   "count": 990,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 861,
+   "count": 862,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 818,
+   "count": 819,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -45,19 +45,19 @@
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:meter",
-   "count": 269,
+   "count": 270,
    "example": "[위탁] M6(T) + M50/2.8(S)"
   },
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:mechanical",
-   "count": 269,
+   "count": 270,
    "example": "[위탁] M6(T) + M50/2.8(S)"
   },
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:frameline-28",
-   "count": 255,
+   "count": 256,
    "example": "[위탁] M6(T) + M50/2.8(S)"
   },
   {
@@ -75,7 +75,7 @@
   {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:frameline-28",
-   "count": 224,
+   "count": 225,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
@@ -225,13 +225,13 @@
   {
    "a": "leica:body:m3:double-stroke",
    "b": "leica:feature:no-meter",
-   "count": 81,
+   "count": 80,
    "example": "LEICA M3 Double stroke sn.8008"
   },
   {
    "a": "leica:body:m3:double-stroke",
    "b": "leica:feature:mechanical",
-   "count": 81,
+   "count": 80,
    "example": "LEICA M3 Double stroke sn.8008"
   },
   {
@@ -421,6 +421,18 @@
    "example": "Leica M11 Monochrome Black"
   },
   {
+   "a": "leica:body:m11:black-paint",
+   "b": "leica:feature:frameline-28",
+   "count": 48,
+   "example": "신품 Leica M11 Glossy Black City Edition \"BUSAN\""
+  },
+  {
+   "a": "leica:body:m11:black-paint",
+   "b": "leica:feature:black-paint",
+   "count": 48,
+   "example": "신품 Leica M11 Glossy Black City Edition \"BUSAN\""
+  },
+  {
    "a": "leica:body:m-monochrom-ccd",
    "b": "leica:feature:frameline-28",
    "count": 48,
@@ -431,18 +443,6 @@
    "b": "leica:feature:monochrom",
    "count": 48,
    "example": "[위탁] M Monochrom CCD"
-  },
-  {
-   "a": "leica:body:m11:black-paint",
-   "b": "leica:feature:frameline-28",
-   "count": 47,
-   "example": "신품 Leica M11 Glossy Black City Edition \"BUSAN\""
-  },
-  {
-   "a": "leica:body:m11:black-paint",
-   "b": "leica:feature:black-paint",
-   "count": 47,
-   "example": "신품 Leica M11 Glossy Black City Edition \"BUSAN\""
   },
   {
    "a": "leica:feature:frameline-28",
@@ -625,6 +625,12 @@
    "example": "Leica M11-D Black"
   },
   {
+   "a": "leica:body:q3-monochrom",
+   "b": "leica:feature:monochrom",
+   "count": 25,
+   "example": "[중고] Q3 Monochrom"
+  },
+  {
    "a": "leica:feature:black-paint",
    "b": "leica:lens:summicron-m:35:asph-black-paint",
    "count": 24,
@@ -635,12 +641,6 @@
    "b": "leica:lens:summilux-m:35:v1-steel-rim-goggles",
    "count": 24,
    "example": "[위탁] M 35/1.4 Steel Rim EYE (Silver)"
-  },
-  {
-   "a": "leica:body:q3-monochrom",
-   "b": "leica:feature:monochrom",
-   "count": 24,
-   "example": "Leica Q3 Monochrom"
   },
   {
    "a": "leica:body:m2-r",
@@ -1709,7 +1709,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "black paint",
-   "count": 236,
+   "count": 237,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
