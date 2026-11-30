@@ -10912,6 +10912,59 @@ def crawl_fotoprisma():
     return results
 
 
+def crawl_camistry():
+    """Camistry (이탈리아, camistry.eu) - Shopify 중고 전문점(전부 중고, 100여 개, 대부분 다른 브랜드).
+    products.json 전체에서 제목이 Leica·Leitz로 시작하는 것만('Mint! Leica …'의 앞말은 뗌).
+    'Panasonic … Leica Lens'·'… Leica M Mount'(다른 브랜드)는 뺌. 품절도 목록에 남아 품절로 표시.
+    등급 표기 없음 → 영어 설명 글(describe_text). 이 맥은 Shopify 429라 GitHub 서버에서 시험함"""
+    import requests
+    from condition_grade import describe_text
+    base = "https://camistry.eu"
+    sess = requests.Session()
+    sess.headers["User-Agent"] = random.choice(USER_AGENTS)
+    results, seen = [], set()
+    print(f"\n  📂 Camistry 크롤링 시작")
+    for p in _shopify_all(sess, base + "/products.json", "Camistry"):
+        raw = re.sub(r"\s+", " ", (p.get("title") or "")).strip()
+        title = re.sub(r"^(?:mint|rare|new|wow)!?\s+", "", raw, flags=re.I)
+        if not re.match(r"(leica|leitz)\b", title, re.I) or any(b2 in title.lower() for b2 in THIRD_PARTY_BRANDS):
+            continue
+        name = re.sub(r"\s+-\s+.*$", "", title).strip()  # ' - 1 Year Warranty', ' - Unused with original box'
+        link = f"{base}/products/{p['handle']}" if p.get("handle") else ""
+        if not link or link in seen:
+            continue
+        seen.add(link)
+        variant = p["variants"][0] if p.get("variants") else {}
+        try:
+            price = f"€{float(variant.get('price')):,.0f}"
+        except (TypeError, ValueError):
+            continue
+        body = re.sub(r"<[^>]+>", " ", p.get("body_html") or "")
+        cond = describe_text(body) or "정보없음"
+        img = p["images"][0].get("src", "") if p.get("images") else ""
+        cat = detect_category(name, price)
+        results.append({
+            "게시일": _shopify_listed(p),
+            "매장정보": _shopify_meta(p),
+            "site": "Camistry (이탈리아)",
+            "label": auto_label(name),
+            "상품명": name,
+            "세대": detect_generation(name),
+            "컨디션": cond,
+            "가격": price,
+            "통화": "EUR",
+            "이미지": img,
+            "링크": link,
+            "품절": not any(v.get("available") for v in p.get("variants") or []),
+            "예약중": False,
+            "mount": 'Accessory' if cat == 'Accessory' else detect_mount(name),
+            "category": cat,
+            "brand": "Leica",
+        })
+    print(f"  ✅ Camistry 완료: {len(results)}개 (판매 중 {sum(1 for r in results if not r['품절'])})")
+    return results
+
+
 def crawl_cameratweedehands():
     """Camera Tweedehands (네덜란드) - 중고 전문점(Lightspeed)의 브랜드 Leica 목록 JSON('/brands/leica/pageN.html?format=json',
     24개씩 5쪽쯤, 110개쯤). 가게 전체가 중고라 새 상품 거르기는 없음. 가격은 EUR. 등급 표기 없음.
@@ -16356,6 +16409,7 @@ def crawl_all():
         ("Camera Lux HK (홍콩)", lambda: ce.wrap_full_run("Camera Lux HK (홍콩)", crawl_cameraluxhk)),
         ("Golden Time Camera (홍콩)", lambda: ce.wrap_full_run("Golden Time Camera (홍콩)", crawl_goldentimecamera)),
         ("Foto Prisma (이탈리아)", lambda: ce.wrap_full_run("Foto Prisma (이탈리아)", crawl_fotoprisma)),
+        ("Camistry (이탈리아)", lambda: ce.wrap_full_run("Camistry (이탈리아)", crawl_camistry)),
         ("Focus Filme (브라질)", lambda: ce.wrap_full_run("Focus Filme (브라질)", crawl_focusfilme)),
         ("PROCAM (미국)", lambda: ce.wrap_full_run("PROCAM (미국)", crawl_procam)),
         ("District Camera (미국)", lambda: ce.wrap_full_run("District Camera (미국)", crawl_districtcamera)),
