@@ -9,19 +9,19 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 986,
+   "count": 989,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 858,
+   "count": 861,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 815,
+   "count": 818,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -45,19 +45,19 @@
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:meter",
-   "count": 267,
+   "count": 269,
    "example": "[위탁] M6(T) + M50/2.8(S)"
   },
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:mechanical",
-   "count": 267,
+   "count": 269,
    "example": "[위탁] M6(T) + M50/2.8(S)"
   },
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:frameline-28",
-   "count": 253,
+   "count": 255,
    "example": "[위탁] M6(T) + M50/2.8(S)"
   },
   {
@@ -111,7 +111,7 @@
   {
    "a": "leica:body:m11:standard",
    "b": "leica:feature:frameline-28",
-   "count": 137,
+   "count": 136,
    "example": "[중고] M11 (Black)"
   },
   {
@@ -219,7 +219,7 @@
   {
    "a": "leica:feature:eyes",
    "b": "leica:lens:elmarit-m:135",
-   "count": 87,
+   "count": 86,
    "example": "[위탁] M135/2.8 Elmarit (Black)"
   },
   {
@@ -295,6 +295,18 @@
    "example": "[위탁] M10-R (Black)"
   },
   {
+   "a": "leica:body:mp-film:standard",
+   "b": "leica:feature:meter",
+   "count": 63,
+   "example": "Leica MP Silver x0.72"
+  },
+  {
+   "a": "leica:body:mp-film:standard",
+   "b": "leica:feature:mechanical",
+   "count": 63,
+   "example": "Leica MP Silver x0.72"
+  },
+  {
    "a": "leica:feature:titanium",
    "b": "leica:lens:summilux-m:35:titan",
    "count": 63,
@@ -308,13 +320,7 @@
   },
   {
    "a": "leica:body:mp-film:standard",
-   "b": "leica:feature:meter",
-   "count": 62,
-   "example": "Leica MP Silver x0.72"
-  },
-  {
-   "a": "leica:body:mp-film:standard",
-   "b": "leica:feature:mechanical",
+   "b": "leica:feature:frameline-28",
    "count": 62,
    "example": "Leica MP Silver x0.72"
   },
@@ -335,12 +341,6 @@
    "b": "leica:feature:titanium",
    "count": 61,
    "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
-  },
-  {
-   "a": "leica:body:mp-film:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 61,
-   "example": "Leica MP Silver x0.72"
   },
   {
    "a": "leica:body:m10-monochrom:standard",
@@ -1995,18 +1995,5 @@
    "example": "Leica II (Model D) Black Paint with Elmar 5cm f/3.5 Nickel"
   }
  ],
- "new": [
-  {
-   "a": "leica:feature:safari",
-   "b": "leica:lens:apo-summicron-m:90:safari",
-   "count": 3,
-   "example": "[중고] M 90/2 APO Safari"
-  },
-  {
-   "a": "leica:body:m240:review",
-   "b": "leica:feature:frameline-28",
-   "count": 3,
-   "example": "Leica M Typ 240 with 35mm f2 Summmicron-M ASPH (Mr. Porter Limited Edition 10/10"
-  }
- ]
+ "new": []
 }
