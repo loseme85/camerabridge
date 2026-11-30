@@ -1137,3 +1137,43 @@ if __name__ == "__main__":
     test_body_intent_candidate_narrowing_reduces_scored_records_without_changing_top()
     test_body_intent_candidate_narrowing_keeps_accessory_and_lens_visible()
     print("test_search_service: ok")
+
+
+def test_body_candidate_cap_keeps_all_active_listings_from_late_sources() -> None:
+    """판매 중 후보가 바디 후보 한도(260)보다 많아도 목록 끝(늦게 붙은 매장)의 판매 중 매물이 빠지지 않음 (2026-11-30, 'leica m3')"""
+    from search_service import narrow_candidate_records, parse_query, BODY_CANDIDATE_MAX_RECORDS
+
+    def body(index: int, sold: str, source: str) -> dict:
+        return _record(
+            5000 + index,
+            {
+                "source": source,
+                "source_url": f"https://example.invalid/{source}-{index}",
+                "title_raw": f"Leica M3 body {index}",
+                "price_raw": "$2,000",
+                "currency": "USD",
+                "brand": "Leica",
+                "mount": "M",
+                "category": "Body",
+                "label": "M Body",
+                "model_raw": "M3",
+                "model_canonical": "M3",
+                "variant": [],
+                "focal_length": None,
+                "sold_quality": sold,
+            },
+        )
+
+    sold = [body(i, "sold_confirmed", "old-sold") for i in range(200)]
+    early = [body(1000 + i, "asking", "early") for i in range(BODY_CANDIDATE_MAX_RECORDS)]
+    late = [body(2000 + i, "asking", "late") for i in range(30)]
+    filler = [_record(9000 + i, {"source": "x", "source_url": f"https://example.invalid/x-{i}", "title_raw": f"Leica R lens {i}",
+                                 "brand": "Leica", "mount": "R", "category": "Lens", "sold_quality": "asking"}) for i in range(1000)]
+    records = sold + early + late + filler
+
+    selected, stats = narrow_candidate_records(parse_query("leica m3"), records)
+
+    assert stats["applied"] is True
+    chosen = {id(r) for r in selected}
+    assert all(id(r) in chosen for r in late)
+    assert all(id(r) in chosen for r in early)
