@@ -53,6 +53,7 @@ JA_TO_EN = {
 
 # 사전보다 먼저 바꿔야 하는 표기 (긴 말이 짧은 말에 먹히지 않게)
 JA_PRE = {
+    'ハンドグリップ': 'Handgrip ',  # 'グリップ'보다 먼저 (D-LUX8用ハンドグリップ → 액세서리, 2026-11-30)
     'モノクローム': 'Monochrom', 'ノクチルックス': 'Noctilux',
     'アンギュロン': 'Angulon', '沈胴': 'Collapsible', '固定': 'Rigid',
     'アポ-': 'APO-', 'バリオ-': 'Vario-', 'スーパー-': 'Super-',
@@ -87,7 +88,13 @@ LENS_NAMES = ('APO-Summicron|Vario-Elmarit|Vario-Elmar|Super-Elmar|Tri-Elmar|Tel
               'Elmarit|Elmar|Noctilux|Hektor|Thambar|Hologon|Angulon|Xenon|Telyt')
 
 
+# 옛 표기에서 작은 ッ를 큰 ツ로 쓰는 매장 (카메라노나니와 'ハンドグリツプ ブラツク', 'MP ブラツクPaint' — 2026-11-23·30).
+# 가타카나 자음 앞의 ツ는 거의 늘 작은 ッ라서 바꾼 뒤 단어표에 넘긴다 ('ドイツ'처럼 낱말 끝 ツ는 그대로).
+_BIG_TSU = _re.compile(r'ツ(?=[カ-コガ-ゴサ-ソザ-ゾタ-トダ-ドハ-ホバ-ボパ-ポ])')
+
+
 def ja_to_en(text: str) -> str:
+    text = _BIG_TSU.sub('ッ', text)
     text = text.replace('・', '-').replace('（', '(').replace('）', ')')
     for ja, en in JA_PRE.items():
         text = text.replace(ja, en)

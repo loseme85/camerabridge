@@ -22,3 +22,10 @@ def test_japanese_listing_titles_become_matchable_english():
     }
     for ja_title, en in cases.items():
         assert ja.ja_to_en(ja_title) == en, ja_title
+
+
+def test_big_tsu_written_for_small_tsu() -> None:
+    """옛 표기 큰 ツ(작은 ッ 자리) — 카메라노나니와 'ハンドグリツプ ブラツク'·'ブラツクPaint' (2026-11-30, 수정사항 24-③)."""
+    assert ja.ja_to_en("Leica D-LUX8用ハンドグリツプ ブラツク 19687") == "Leica D-LUX8 for Handgrip Black 19687"
+    assert "BlackPaint" in ja.ja_to_en("Leica 10302 MP 0.72 ブラツクPaint")
+    assert ja.ja_to_en("ドイツ製") == "ドイツ製"  # 낱말 끝 ツ는 그대로
