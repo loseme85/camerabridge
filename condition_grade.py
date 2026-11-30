@@ -85,6 +85,12 @@ def grade_of(site: str | None, condition: str | None, title: str | None = "") ->
                 return grade, "text"
         return None, None
 
+    # Lensrentals (미국): 구매 페이지 매물마다 종합(Overall) 등급 New·Like new·Excellent·Very good·Good·Fair·Meh·Parts only.
+    # 매물별 사진이 없어(대표 사진만) 사진 평가를 못 함 → 매장 등급 설명(외관 Very Good = '긁힘·가벼운 찍힘·가벼운 브라싱',
+    # Passed = '찍힘 많음·깊은 찍힘·심한 도장 벗겨짐')과 다른 미국 매장 대응에 맞춰 정함 (2026-11-30 밤샘, 확인 필요)
+    if site == "Lensrentals (미국)" and cond.startswith("Lensrentals: "):
+        return {"new": "N", "like new": "A", "excellent": "A", "very good": "B", "good": "C", "fair": "D",
+                "meh": "D", "parts only": "X"}.get(cond.removeprefix("Lensrentals: ").strip().lower()), "label"
     # Cambrian Photography (영국): 태그 Excellent/Good, 없으면 설명 'Condition: Used … light signs of use'. 2026-11-19 밤샘 사진 4개(렌즈·악세사리 전부): 4/4 일치.
     if site == "Cambrian Photography (영국)" and cond.startswith("Cambrian: "):
         return {"excellent": "A", "good": "B", "used": "B"}.get(cond.removeprefix("Cambrian: ").strip().lower()), "text"
