@@ -130,8 +130,28 @@ def _event(kind: str, row: dict, now: str, **extra: Any) -> dict:
     return e
 
 
+def _title_key(title: Any) -> str:
+    return re.sub(r"[^0-9a-z가-힣ぁ-んァ-ン一-龥]", "", str(title or "").lower())
+
+
 def check_health(prev_rows: list[dict], run: dict) -> str | None:
-    """이전보다 크게 줄었으면 이유 문자열, 괜찮으면 None."""
+    """이전보다 크게 줄었으면 이유 문자열, 괜찮으면 None.
+
+    매장이 쇼핑몰 프로그램을 옮기면 같은 상품이 새 주소로 다시 나온다(Classic Connection: WooCommerce '/product/…' →
+    Shopify '/products/…', 2026-11-20). 옛 주소 매물까지 '이전 판매 중'으로 세면 새 수집이 절반으로 보여 의심으로 막히고,
+    열리지 않는 옛 링크가 새 링크와 함께 두 번씩 판매 중으로 남는다 (2026-11-22~30, 옛 177개 중 168개가 새 주소에 그대로 있었음).
+    그래서 이번 수집에 **같은 상품명·다른 주소**로 다시 나온 이전 행은 기준에서 뺀다. 상품명이 안 나온 행은 그대로 세므로
+    수집이 일부 실패한 경우는 예전처럼 막힌다. 같은 이름이 둘 이상인 상품(일본 매장의 'Leica M6' 여러 대 등)은 빼지 않는다."""
+    from collections import Counter
+    cur_links = {r.get("링크") for r in run["rows"]}
+    cur_count = Counter(_title_key(r.get("상품명")) for r in run["rows"])
+    prev_count = Counter(_title_key(r.get("상품명")) for r in prev_rows if r.get("링크") not in cur_links)  # 이번에 안 나온 이전 행끼리
+
+    def moved(r: dict) -> bool:  # 상품명이 이전·이번 모두 하나뿐이고 주소만 바뀜 (같은 이름 매물이 여럿인 매장은 건드리지 않음)
+        key = _title_key(r.get("상품명"))
+        return bool(key) and r.get("링크") not in cur_links and prev_count[key] == 1 and cur_count[key] == 1
+
+    prev_rows = [r for r in prev_rows if not moved(r)]
     prev_active = sum(1 for r in prev_rows if not r.get("품절"))
     cur_active = sum(1 for r in run["rows"] if not r.get("품절"))
     if prev_active >= HEALTH_MIN_BASE and cur_active < HEALTH_RATIO * prev_active:
