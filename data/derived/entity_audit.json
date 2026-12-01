@@ -3,13 +3,13 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1130,
+   "count": 1133,
    "example": "Leica M3 Silver"
   },
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 995,
+   "count": 996,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
@@ -63,13 +63,13 @@
   {
    "a": "leica:body:m3:standard",
    "b": "leica:feature:no-meter",
-   "count": 247,
+   "count": 248,
    "example": "Leica M3 Silver"
   },
   {
    "a": "leica:body:m3:standard",
    "b": "leica:feature:mechanical",
-   "count": 247,
+   "count": 248,
    "example": "Leica M3 Silver"
   },
   {
@@ -117,13 +117,13 @@
   {
    "a": "leica:body:m2:standard",
    "b": "leica:feature:no-meter",
-   "count": 131,
+   "count": 132,
    "example": "[위탁] M2 (Silver)"
   },
   {
    "a": "leica:body:m2:standard",
    "b": "leica:feature:mechanical",
-   "count": 131,
+   "count": 132,
    "example": "[위탁] M2 (Silver)"
   },
   {
@@ -225,13 +225,13 @@
   {
    "a": "leica:body:m3:double-stroke",
    "b": "leica:feature:no-meter",
-   "count": 81,
+   "count": 82,
    "example": "LEICA M3 Double stroke sn.8008"
   },
   {
    "a": "leica:body:m3:double-stroke",
    "b": "leica:feature:mechanical",
-   "count": 81,
+   "count": 82,
    "example": "LEICA M3 Double stroke sn.8008"
   },
   {
@@ -267,13 +267,13 @@
   {
    "a": "leica:body:m5:standard",
    "b": "leica:feature:meter",
-   "count": 75,
+   "count": 76,
    "example": "LEICA M5 + 50mm F2 SUMMICRON-M sn.1287 / sn.2294"
   },
   {
    "a": "leica:body:m5:standard",
    "b": "leica:feature:mechanical",
-   "count": 75,
+   "count": 76,
    "example": "LEICA M5 + 50mm F2 SUMMICRON-M sn.1287 / sn.2294"
   },
   {
@@ -625,16 +625,16 @@
    "example": "Leica M11-D Black"
   },
   {
-   "a": "leica:feature:black-paint",
-   "b": "leica:lens:summicron-m:35:asph-black-paint",
-   "count": 26,
-   "example": "[중고] M 35/2 Summicron ASPH (Black paint)"
-  },
-  {
    "a": "leica:body:q3-monochrom",
    "b": "leica:feature:monochrom",
    "count": 25,
    "example": "[중고] Q3 Monochrom"
+  },
+  {
+   "a": "leica:feature:black-paint",
+   "b": "leica:lens:summicron-m:35:asph-black-paint",
+   "count": 25,
+   "example": "[중고] M 35/2 Summicron ASPH (Black paint)"
   },
   {
    "a": "leica:feature:eyes",
@@ -2013,18 +2013,5 @@
    "example": "Leica II (Model D) Black Paint with Elmar 5cm f/3.5 Nickel"
   }
  ],
- "new": [
-  {
-   "a": "leica:body:m2:m2-m",
-   "b": "leica:feature:no-meter",
-   "count": 3,
-   "example": "Leica M2-M chrome Body"
-  },
-  {
-   "a": "leica:body:m2:m2-m",
-   "b": "leica:feature:mechanical",
-   "count": 3,
-   "example": "Leica M2-M chrome Body"
-  }
- ]
+ "new": []
 }
