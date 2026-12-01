@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1131,
+   "count": 1130,
    "example": "Leica M3 Silver"
   },
   {
@@ -15,7 +15,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 867,
+   "count": 868,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
@@ -27,13 +27,13 @@
   {
    "a": "leica:feature:meter",
    "b": "leica:feature:ttl-flash",
-   "count": 340,
+   "count": 341,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:ttl-flash",
-   "count": 293,
+   "count": 294,
    "example": "Leica M7 Black 0.72x [Japan Version]"
   },
   {
@@ -129,13 +129,13 @@
   {
    "a": "leica:body:m7:standard",
    "b": "leica:feature:ttl-flash",
-   "count": 121,
+   "count": 122,
    "example": "Leica M7 Black 0.72x [Japan Version]"
   },
   {
    "a": "leica:body:m7:standard",
    "b": "leica:feature:meter",
-   "count": 121,
+   "count": 122,
    "example": "Leica M7 Black 0.72x [Japan Version]"
   },
   {
@@ -147,7 +147,7 @@
   {
    "a": "leica:body:m7:standard",
    "b": "leica:feature:frameline-28",
-   "count": 114,
+   "count": 115,
    "example": "Leica M7 Black 0.72x [Japan Version]"
   },
   {
@@ -225,13 +225,13 @@
   {
    "a": "leica:body:m3:double-stroke",
    "b": "leica:feature:no-meter",
-   "count": 82,
+   "count": 81,
    "example": "LEICA M3 Double stroke sn.8008"
   },
   {
    "a": "leica:body:m3:double-stroke",
    "b": "leica:feature:mechanical",
-   "count": 82,
+   "count": 81,
    "example": "LEICA M3 Double stroke sn.8008"
   },
   {
@@ -279,7 +279,7 @@
   {
    "a": "leica:body:m10-p:standard",
    "b": "leica:feature:frameline-28",
-   "count": 73,
+   "count": 72,
    "example": "[중고] M10-P (Black)"
   },
   {
@@ -631,12 +631,6 @@
    "example": "[중고] M 35/2 Summicron ASPH (Black paint)"
   },
   {
-   "a": "leica:body:q3-monochrom",
-   "b": "leica:feature:monochrom",
-   "count": 24,
-   "example": "[중고] Q3 Monochrom"
-  },
-  {
    "a": "leica:feature:eyes",
    "b": "leica:lens:summilux-m:35:v1-steel-rim-goggles",
    "count": 24,
@@ -659,6 +653,12 @@
    "b": "leica:feature:mechanical",
    "count": 23,
    "example": "LEICA M2-R sn.1249"
+  },
+  {
+   "a": "leica:body:q3-monochrom",
+   "b": "leica:feature:monochrom",
+   "count": 22,
+   "example": "[중고] Q3 Monochrom"
   },
   {
    "a": "leica:body:cl-film",
@@ -703,6 +703,12 @@
    "example": "[중고] M11-P (Safari)"
   },
   {
+   "a": "leica:feature:safari",
+   "b": "leica:lens:summicron-m:28:safari",
+   "count": 20,
+   "example": "[중고] M 28/2 Safari"
+  },
+  {
    "a": "leica:body:mp-film:a-la-carte",
    "b": "leica:feature:meter",
    "count": 20,
@@ -731,12 +737,6 @@
    "b": "leica:feature:safari",
    "count": 19,
    "example": "[중고] M11-P (Safari)"
-  },
-  {
-   "a": "leica:feature:safari",
-   "b": "leica:lens:summicron-m:28:safari",
-   "count": 19,
-   "example": "[중고] M 28/2 Safari"
   },
   {
    "a": "leica:body:m3:black-paint",
