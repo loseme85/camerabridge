@@ -10916,6 +10916,107 @@ def crawl_fotoprisma():
     return results
 
 
+def _fcf_name(raw: str) -> str:
+    """FCF 이름 정리: 'LEICA ELMARIT-R 180mm F2.8 USATO - GARANZIA 6 MESI FCF' → 'Leica ELMARIT-R 180mm F2.8'"""
+    name = re.sub(r"\s*-\s*GARANZIA.*$", "", raw, flags=re.I)
+    name = re.sub(r"\bUSAT[OA]\b", "", name, flags=re.I)
+    # 매장 오타·띄어쓰기 (2026-12-01): SUPER-VERIO-ELMAR-TL, VARIO-ALMAR-T, 'SUMMICRON R 50mm'
+    name = re.sub(r"\bVERIO\b", "VARIO", name, flags=re.I)
+    name = re.sub(r"\bALMAR\b", "ELMAR", name, flags=re.I)
+    name = re.sub(r"\b(SUMMICRON|SUMMILUX|ELMARIT|ELMAR|SUMMARIT|NOCTILUX) (R|M)\b", r"\1-\2", name, flags=re.I)
+    for it, en in (("ESPOSIMETRO", "Meter"), ("NER[OA]", "Black"), ("CROMAT[OA]", "Chrome"), ("ARGENTO", "Silver"),
+                   ("OBIETTIVO", "Lens"), ("CUSTODIA", "Case"), ("PARALUCE", "Hood"), ("MIRINO", "Finder"),
+                   ("IMPUGNATURA", "Grip"), ("BORSA", "Bag"), ("CORPO", "Body"), ("PER", "for")):
+        name = re.sub(rf"\b{it}\b", en, name, flags=re.I)
+    name = re.sub(r"^(LEICA|LEITZ)\b", lambda m: m.group(1).capitalize(), name.strip(), flags=re.I)
+    return re.sub(r"\s+", " ", name).strip(" -")
+
+
+def crawl_fcf():
+    """FCF Forniture Cine Foto (이탈리아 밀라노) - PrestaShop. 중고 분류 5개(디지털·필름 바디, 렌즈, 필름 렌즈, 액세서리)를
+    '?resultsPerPage=200'으로 한 쪽씩 받아(분류마다 20~110개) 이름이 LEICA·LEITZ로 시작하는 것만 고른다
+    (검색 화면 controller=search는 robots.txt가 막음). 상품 화면 JSON-LD에서 설명·재고(InStock)·사진을 읽음.
+    등급 표기 없음 → 설명의 이탈리아어 말투(it_condition)"""
+    import html as _html
+    import json as _json
+    import requests
+    from condition_grade import it_condition
+    base = "https://www.fcf.it"
+    cats = ["776-macchine-fotografiche-usate", "905-macchine-fotografiche-analogiche-usate", "783-obiettivi-usati",
+            "906-obiettivi-analogici-usati", "903-accessori-macchine-fotografiche-usate"]
+    headers = {"User-Agent": random.choice(USER_AGENTS), "Accept-Language": "it,en"}
+    results, seen = [], set()
+    print(f"\n  📂 FCF 크롤링 시작")
+    for cat_path in cats:
+        try:
+            resp = requests.get(f"{base}/{cat_path}?resultsPerPage=200", headers=headers, timeout=40)
+            resp.raise_for_status()
+        except Exception as e:
+            raise RuntimeError(f"FCF 분류 못 읽음 {cat_path}: {e}")  # 빠진 분류가 판매완료로 바뀌지 않게
+        for _pid, card in re.findall(r'<article[^>]*data-id-product="(\d+)"(.*?)</article>', resp.text, re.S):
+            t = re.search(r'product-title[^>]*>\s*<a[^>]*href="([^"]+)"[^>]*>([^<]+)', card)
+            if not t:
+                continue
+            link, raw = t.group(1), _html.unescape(t.group(2)).strip()
+            if not re.match(r"(LEICA|LEITZ)\b", raw, re.I) or link in seen:
+                continue
+            seen.add(link)
+            time.sleep(random.uniform(1.0, 2.0))
+            try:
+                d = requests.get(link, headers=headers, timeout=40)
+                d.raise_for_status()
+            except Exception as e:
+                print(f"    ⚠️ 상품 화면 못 읽음 {link}: {e}")
+                continue
+            ld = {}
+            for blk in re.findall(r'<script type="application/ld\+json">(.*?)</script>', d.text, re.S):
+                try:
+                    obj = _json.loads(blk)
+                except Exception:
+                    continue
+                if isinstance(obj, dict) and obj.get("@type") == "Product":
+                    ld = obj
+                    break
+            offer = ld.get("offers") or {}
+            if isinstance(offer, list):
+                offer = offer[0] if offer else {}
+            try:
+                amount = float(offer.get("price"))
+            except (TypeError, ValueError):
+                m = re.search(r"([\d.]+,\d{2})\s*€", card)
+                amount = float(m.group(1).replace(".", "").replace(",", ".")) if m else 0
+            if amount <= 0:
+                continue
+            desc = _html.unescape(str(ld.get("description") or "")).strip()
+            imgs = ld.get("image") or []
+            img = imgs[0] if isinstance(imgs, list) and imgs else (imgs if isinstance(imgs, str) else "")
+            sold = "OutOfStock" in str(offer.get("availability") or "")
+            name = _fcf_name(raw)
+            price = f"€{amount:,.0f}"
+            category = detect_category(name, price)
+            results.append({
+                "site": "FCF (이탈리아)",
+                "label": auto_label(name),
+                "상품명": name,
+                "세대": detect_generation(name),
+                "컨디션": it_condition(desc) or "정보없음",
+                "가격": price,
+                "통화": "EUR",
+                "이미지": img,
+                "링크": link,
+                "품절": sold,
+                "예약중": False,
+                "mount": 'Accessory' if category == 'Accessory' else detect_mount(name),
+                "category": category,
+                "brand": "Leica",
+                "매장정보": {"desc": desc[:400]},
+            })
+    if not results:
+        raise RuntimeError("FCF 중고 분류에서 라이카 매물을 못 읽음 (화면 구조 변경?)")
+    print(f"  ✅ FCF 완료: {len(results)}개 (판매 중 {sum(1 for r in results if not r['품절'])})")
+    return results
+
+
 def crawl_cameratweedehands():
     """Camera Tweedehands (네덜란드) - 중고 전문점(Lightspeed)의 브랜드 Leica 목록 JSON('/brands/leica/pageN.html?format=json',
     24개씩 5쪽쯤, 110개쯤). 가게 전체가 중고라 새 상품 거르기는 없음. 가격은 EUR. 등급 표기 없음.
@@ -16360,6 +16461,7 @@ def crawl_all():
         ("Camera Lux HK (홍콩)", lambda: ce.wrap_full_run("Camera Lux HK (홍콩)", crawl_cameraluxhk)),
         ("Golden Time Camera (홍콩)", lambda: ce.wrap_full_run("Golden Time Camera (홍콩)", crawl_goldentimecamera)),
         ("Foto Prisma (이탈리아)", lambda: ce.wrap_full_run("Foto Prisma (이탈리아)", crawl_fotoprisma)),
+        ("FCF (이탈리아)", lambda: ce.wrap_full_run("FCF (이탈리아)", crawl_fcf)),
         ("Focus Filme (브라질)", lambda: ce.wrap_full_run("Focus Filme (브라질)", crawl_focusfilme)),
         ("PROCAM (미국)", lambda: ce.wrap_full_run("PROCAM (미국)", crawl_procam)),
         ("District Camera (미국)", lambda: ce.wrap_full_run("District Camera (미국)", crawl_districtcamera)),
