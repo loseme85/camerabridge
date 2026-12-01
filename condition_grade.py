@@ -91,6 +91,11 @@ def grade_of(site: str | None, condition: str | None, title: str | None = "") ->
     if site == "Lensrentals (미국)" and cond.startswith("Lensrentals: "):
         return {"new": "N", "like new": "A", "excellent": "A", "very good": "B", "good": "C", "fair": "D",
                 "meh": "D", "parts only": "X"}.get(cond.removeprefix("Lensrentals: ").strip().lower()), "label"
+    # Andreella (이탈리아): 별점 5단계 Come nuovo·Ottimo('pochissimi segni d'uso, vicino al nuovo')·Buono('lievi segni')·
+    # Discreto('segni d'uso visibili')·Vintage('evidenti segni, garanzia limitata'). 매장 등급표 글로 정함 (2026-12-01 밤샘, 매물 1개라 사진 평가 못 함)
+    if site == "Andreella (이탈리아)" and cond.startswith("Andreella: "):
+        return {"come nuovo": "S", "ottimo": "A", "buono": "B", "discreto": "C", "vintage": "D"}.get(
+            cond.removeprefix("Andreella: ").strip().lower()), "label"
     # Photo40 (이탈리아): 요약 첫머리 'Condizioni B+' (A+·A·A-·B+·B·B-·C). 2026-12-01 밤샘 사진 11개(렌즈 8·바디 3, 매장 B+ 9·A- 1·B 1):
     # 렌즈는 대체로 A, 바디는 B로 보여 매장 B+ ≈ 공통 B. 정확히 일치 5/11 · 한 등급 이내 11/11
     if site == "Photo40 (이탈리아)" and cond.startswith("Photo40: "):

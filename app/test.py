@@ -11166,6 +11166,64 @@ def crawl_photo40():
     return results
 
 
+def crawl_andreella():
+    """Andreella Photo (이탈리아 부스토아르시치오) - 자체 ASP 쇼핑몰의 중고 'Usato Leica' 분류 한 쪽
+    ('shop_usato_prodotti.asp?cat=1&sct=691'). 카드마다 이름·별점 등급(aria-label 'Condizione: Come nuovo')·가격.
+    등급 5단계: Come nuovo·Ottimo·Buono·Discreto·Vintage (매장 '등급표' shop_usato_info.asp)"""
+    import html as _html
+    import requests
+    base = "https://www.andreella.it"
+    headers = {"User-Agent": random.choice(USER_AGENTS), "Accept-Language": "it,en"}
+    print(f"\n  📂 Andreella 크롤링 시작")
+    try:
+        resp = requests.get(f"{base}/shop_usato_prodotti.asp?cat=1&sct=691", headers=headers, timeout=40)
+        resp.raise_for_status()
+    except Exception as e:
+        raise RuntimeError(f"Andreella 라이카 중고 분류 못 읽음: {e}")
+    if "prod-listing" not in resp.text:
+        raise RuntimeError("Andreella 목록 모양이 바뀜 (prod-listing 없음)")
+    results, seen = [], set()
+    for card in resp.text.split('class="prod-listing-title"')[1:]:
+        t = re.search(r'<a href="(shop_prodotto_single\.asp\?prd=(\d+))">([^<]+)</a>', card)
+        if not t or t.group(2) in seen:
+            continue
+        seen.add(t.group(2))
+        raw = _html.unescape(t.group(3)).strip()
+        if not re.match(r"(leica|leitz)\b", raw, re.I):
+            continue
+        cond = re.search(r'aria-label="Condizione:\s*([^"]+)"', card)
+        pm = re.search(r'class="prod-listing-price">\s*(?:<ins>)?\s*&euro;\s*([\d.]+,\d{2})', card)
+        if not pm:
+            continue
+        amount = float(pm.group(1).replace(".", "").replace(",", "."))
+        name = re.sub(r"\s*\((?:CN|CNA?)\)\s*$", "", raw)  # '(CN)' = 매장 재고 표시
+        price = f"€{amount:,.0f}"
+        cat = detect_category(name, price)
+        results.append({
+            "site": "Andreella (이탈리아)",
+            "label": auto_label(name),
+            "상품명": name,
+            "세대": detect_generation(name),
+            "컨디션": ("Andreella: " + cond.group(1).strip()) if cond else "정보없음",
+            "가격": price,
+            "통화": "EUR",
+            "이미지": "",
+            "링크": f"{base}/{t.group(1)}",
+            "품절": False,
+            "예약중": False,
+            "mount": 'Accessory' if cat == 'Accessory' else detect_mount(name),
+            "category": cat,
+            "brand": "Leica",
+        })
+    m_img = {}
+    for pid, img in re.findall(r'shop_prodotto_single\.asp\?prd=(\d+)"[^>]*>\s*<img src="(showpic\.asp\?[^"]+)"', resp.text):
+        m_img[pid] = f"{base}/" + _html.unescape(img).replace("sx=400", "sx=1000")
+    for r in results:
+        r["이미지"] = m_img.get(r["링크"].rsplit("=", 1)[-1], "")
+    print(f"  ✅ Andreella 완료: {len(results)}개")
+    return results
+
+
 def crawl_cameratweedehands():
     """Camera Tweedehands (네덜란드) - 중고 전문점(Lightspeed)의 브랜드 Leica 목록 JSON('/brands/leica/pageN.html?format=json',
     24개씩 5쪽쯤, 110개쯤). 가게 전체가 중고라 새 상품 거르기는 없음. 가격은 EUR. 등급 표기 없음.
@@ -16610,6 +16668,7 @@ def crawl_all():
         ("Camera Lux HK (홍콩)", lambda: ce.wrap_full_run("Camera Lux HK (홍콩)", crawl_cameraluxhk)),
         ("Golden Time Camera (홍콩)", lambda: ce.wrap_full_run("Golden Time Camera (홍콩)", crawl_goldentimecamera)),
         ("Foto Prisma (이탈리아)", lambda: ce.wrap_full_run("Foto Prisma (이탈리아)", crawl_fotoprisma)),
+        ("Andreella (이탈리아)", lambda: ce.wrap_full_run("Andreella (이탈리아)", crawl_andreella)),
         ("Photo40 (이탈리아)", lambda: ce.wrap_full_run("Photo40 (이탈리아)", crawl_photo40)),
         ("Camistry (이탈리아)", lambda: ce.wrap_full_run("Camistry (이탈리아)", crawl_camistry)),
         ("FCF (이탈리아)", lambda: ce.wrap_full_run("FCF (이탈리아)", crawl_fcf)),
