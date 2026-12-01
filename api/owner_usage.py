@@ -126,6 +126,8 @@ def _ref_name(host: str | None, landing: str | None = None) -> str:
     """들어온 곳 묶음 이름. host 는 2026-11-07부터 '도메인/경로', 그 전은 도메인만."""
     if not host and "utm_source=model_page" in (landing or ""):
         return "카메라브릿지 모델 페이지"
+    if not host and "utm_source=chatgpt.com" in (landing or ""):
+        return "ChatGPT (링크에 붙은 표시)"  # ChatGPT 앱·웹은 출처를 안 알려 줘 주소의 utm_source 로 구분
     if not host:
         return "직접·앱 (주소 입력·즐겨찾기·레딧 앱 등)"
     domain = host.split("/", 1)[0].lower()
