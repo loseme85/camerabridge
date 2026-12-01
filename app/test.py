@@ -9886,14 +9886,19 @@ def crawl_ohbayashi():
     except (OSError, ValueError):
         pass
     results, seen = [], set()
+    counted = True  # 분류마다 화면의 「（全N件）」과 실제로 읽은 상품 수가 맞는지
     print(f"\n  📂 カメラの大林 크롤링 시작 (이전 등급 {len(known)}개)")
     for cat in OHBAYASHI_CATEGORIES:
+        cat_seen, cat_total = 0, None
         for page_num in range(1, 20):
             try:
                 resp = sess.get(f"{base}/view/category/{cat}", params={"page": page_num} if page_num > 1 else None, timeout=30)
                 resp.raise_for_status()
             except Exception as e:
                 raise RuntimeError(f"カメラの大林 {cat} {page_num}페이지 못 읽음: {e}")  # 빠진 쪽이 판매완료로 바뀌지 않게
+            tot = re.search(r"（全\s*(?:<span>)?\s*(\d+)\s*(?:</span>)?\s*件）", resp.text)
+            if page_num == 1:
+                cat_total = int(tot.group(1)) if tot else (0 if '<div class="item-list-image">' not in resp.text else None)
             new = 0
             for card in resp.text.split('<div class="item-list-image">')[1:]:
                 m = re.search(r'<p class="item-name"><a href="(/view/item/(\d+))[^"]*">([^<]+)</a>', card)
@@ -9902,6 +9907,7 @@ def crawl_ohbayashi():
                 link = base + m.group(1)
                 seen.add(link)
                 new += 1
+                cat_seen += 1
                 raw = _html.unescape(m.group(3)).replace("　", " ").strip()
                 if re.search(r"Konica|コニカ|Voigtl|フォクトレンダー|Zeiss|ツァイス|ミノルタ|シグマ|Sigma|Panasonic|パナソニック", raw, re.I):
                     continue  # 라이카 분류에 섞인 다른 회사 렌즈·어댑터 (L 마운트 공용 렌즈 등)
@@ -9929,6 +9935,9 @@ def crawl_ohbayashi():
             if not new:
                 break
             time.sleep(random.uniform(1.0, 2.0))
+        if cat_total != cat_seen:
+            counted = False
+            print(f"    ⚠️ {cat} 화면 전체 {cat_total}건 ≠ 읽은 {cat_seen}건")
     read = 0
     for r in results:
         prev = known.get(r["링크"])
@@ -9945,8 +9954,8 @@ def crawl_ohbayashi():
         except Exception as e:
             print(f"    ⚠️ 상세 못 읽음: {r['링크'][-30:]} ({e})")
         time.sleep(random.uniform(1.0, 2.0))
-    print(f"  ✅ カメラの大林 완료: {len(results)}개 (상세 새로 {read}개)")
-    return results
+    print(f"  ✅ カメラの大林 완료: {len(results)}개 (상세 새로 {read}개, 화면 건수 {'맞음' if counted else '다름'})")
+    return _ce.SiteCountedRows(results) if counted else results
 
 
 def _ohbayashi_name(title):

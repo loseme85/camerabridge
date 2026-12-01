@@ -134,6 +134,12 @@ def _title_key(title: Any) -> str:
     return re.sub(r"[^0-9a-z가-힣ぁ-んァ-ン一-龥]", "", str(title or "").lower())
 
 
+class SiteCountedRows(list):
+    """매장 화면이 알려 준 전체 건수(「全45件」 등)와 수집한 수가 맞은 결과. 판매가 실제로 많이 빠져도 의심으로 막지 않는다
+    (カメラの大林: 11/23 96개 → 11/30 실제 61개인데 감소 비율로 막혀 팔린 매물 35개가 판매 중으로 남음, 2026-12-02)."""
+    site_counted = True
+
+
 def check_health(prev_rows: list[dict], run: dict) -> str | None:
     """이전보다 크게 줄었으면 이유 문자열, 괜찮으면 None.
 
@@ -142,6 +148,8 @@ def check_health(prev_rows: list[dict], run: dict) -> str | None:
     열리지 않는 옛 링크가 새 링크와 함께 두 번씩 판매 중으로 남는다 (2026-11-22~30, 옛 177개 중 168개가 새 주소에 그대로 있었음).
     그래서 이번 수집에 **같은 상품명·다른 주소**로 다시 나온 이전 행은 기준에서 뺀다. 상품명이 안 나온 행은 그대로 세므로
     수집이 일부 실패한 경우는 예전처럼 막힌다. 같은 이름이 둘 이상인 상품(일본 매장의 'Leica M6' 여러 대 등)은 빼지 않는다."""
+    if run.get("site_counted"):
+        return None  # 매장 화면의 전체 건수와 수집 수가 맞음 — 감소는 실제 판매
     from collections import Counter
     cur_links = {r.get("링크") for r in run["rows"]}
     cur_count = Counter(_title_key(r.get("상품명")) for r in run["rows"])
@@ -426,8 +434,10 @@ def wrap_full_run(site_name: str, collect: Callable[[], list[dict]]) -> dict:
     """기존 수집 함수(전체 목록을 돌려주는 것)를 엔진 형식으로."""
     started = time.time()
     try:
-        rows = collect() or []
+        got = collect() or []
+        rows = list(got)
         return {"site": site_name, "ok": bool(rows), "rows": rows, "coverage": "full",
+                "site_counted": bool(getattr(got, "site_counted", False)) and bool(rows),
                 "error": None if rows else "0건", "seconds": round(time.time() - started, 1)}
     except Exception as e:  # noqa: BLE001
         return {"site": site_name, "ok": False, "rows": [], "coverage": "full", "error": str(e)[:200],
