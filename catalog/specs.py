@@ -89,22 +89,22 @@ SPECS: dict[str, dict] = {
     B + "q3": dict(years="2023–", kind="컴팩트", mount="고정 Summilux 28mm f/1.7", sensor_mp=60, sensor="풀프레임 BSI CMOS",
                    finder="EVF 576만 화소", video="8K", weight_g=743, note="틸트 액정"),
     B + "q3-43": dict(years="2024–", kind="컴팩트", mount="고정 APO-Summicron 43mm f/2", sensor_mp=60,
-                      sensor="풀프레임 BSI CMOS", finder="EVF 576만 화소", note="틸트 액정"),
+                      sensor="풀프레임 BSI CMOS", finder="EVF 576만 화소", note="틸트 액정", weight_g=772),
     B + "d-lux-7": dict(years="2018–", kind="컴팩트", mount="고정 24–75mm 환산 f/1.7–2.8", sensor_mp=17, sensor="포서드"),
     B + "d-lux-8": dict(years="2024–", kind="컴팩트", mount="고정 24–75mm 환산 f/1.7–2.8", sensor_mp=17, sensor="포서드"),
 
     # ───────────── 바르낙 (스크루 마운트) · R ─────────────
     B + "i": dict(years="1925–", kind="필름 RF", mount="LTM", finder="거리계 없음", top_speed="1/500"),
-    B + "ii": dict(years="1932–", kind="필름 RF", mount="LTM", finder="연동 거리계", top_speed="1/500"),
-    B + "iii": dict(years="1933–", kind="필름 RF", mount="LTM", finder="연동 거리계", top_speed="1/500", note="저속 셔터 추가"),
-    B + "iiia": dict(years="1935–", kind="필름 RF", mount="LTM", finder="연동 거리계", top_speed="1/1000"),
+    B + "ii": dict(years="1932–1948", kind="필름 RF", mount="LTM", finder="연동 거리계", top_speed="1/500"),
+    B + "iii": dict(years="1933–1939", kind="필름 RF", mount="LTM", finder="연동 거리계", top_speed="1/500", note="저속 셔터 추가"),
+    B + "iiia": dict(years="1935–1940", kind="필름 RF", mount="LTM", finder="연동 거리계", top_speed="1/1000"),
     B + "iiic": dict(years="1940–1951", kind="필름 RF", mount="LTM", finder="연동 거리계", top_speed="1/1000",
                      note="다이캐스트 몸체로 길이가 늘어남"),
-    B + "iiif": dict(years="1950–1957", kind="필름 RF", mount="LTM", finder="연동 거리계", top_speed="1/1000",
+    B + "iiif": dict(years="1950–1956", kind="필름 RF", mount="LTM", finder="연동 거리계", top_speed="1/1000",
                      note="플래시 싱크 다이얼"),
     B + "iiig": dict(years="1957–1960", kind="필름 RF", mount="LTM", finder="밝은 프레임 50·90", top_speed="1/1000",
                      note="마지막 바르낙"),
-    B + "r4": dict(years="1980–1987", kind="필름 SLR", mount="R", shutter="전자식", note="P·A·S·M 노출 모드"),
+    B + "r4": dict(years="1980–1986", kind="필름 SLR", mount="R", shutter="전자식", note="P·A·S·M 노출 모드"),
 
     # ───────────── M 렌즈 ─────────────
     L + "summicron-m:50:current": dict(years="1979–", focal=50, aperture="f/2", mount="M", min_focus_m=0.7,
@@ -199,6 +199,22 @@ CHECKED: dict[str, str] = {  # 엔티티 ID → 출처 (확인한 것만)
     B + "m10-d": _WIKI + "Leica_M10-D",
     B + "q": _WIKI + "Leica_Q",
     B + "q2": _WIKI + "Leica_Q2",
+    # 2026-12-01 밤샘: 위키백과 (바르낙은 Leica II·III 표, R4·R6·R7은 Leica R4–R7, 라이카플렉스는 Leicaflex)
+    B + "ii": _WIKI + "Leica_II",
+    B + "iif": _WIKI + "Leica_II",
+    B + "iii": _WIKI + "Leica_III",
+    B + "iiia": _WIKI + "Leica_III",
+    B + "iiic": _WIKI + "Leica_III",
+    B + "iiif": _WIKI + "Leica_III",
+    B + "iiig": _WIKI + "Leica_III",
+    B + "m5": _WIKI + "Leica_M5",
+    B + "r4": _WIKI + "Leica_R4%E2%80%93R7#R4",
+    B + "r6": _WIKI + "Leica_R4%E2%80%93R7#R6",
+    B + "r7": _WIKI + "Leica_R4%E2%80%93R7",
+    B + "leicaflex": _WIKI + "Leicaflex",
+    B + "leicaflex-sl": _WIKI + "Leicaflex#Leicaflex_SL",
+    B + "d-lux-7": _WIKI + "Panasonic_Lumix_DMC-LX100#Leica_D-Lux_7",
+    B + "q3-43": _WIKI + "Leica_Q3_43",
 }
 
 
@@ -311,8 +327,8 @@ SPECS.update({
     B + "sofort": _b("즉석 카메라", "고정", "2016–", note="인스탁스 미니 필름"),
     B + "sofort-2": _b("즉석 카메라", "고정", "2019–", note="디지털로 찍고 골라서 인화"),
     # R·Leicaflex
-    B + "leicaflex": _b(SLR, "R", "1964–1968", meter="외부 노출계"),
-    B + "leicaflex-sl": _b(SLR, "R", "1968–1974", meter="TTL"),
+    B + "leicaflex": _b(SLR, "R", "1964–1968", meter="외부 노출계", top_speed="1/2000"),
+    B + "leicaflex-sl": _b(SLR, "R", "1968–1974", meter="TTL (5% 선택 측광)", weight_g=770),
     B + "leicaflex-sl2": _b(SLR, "R", "1974–1976", meter="TTL"),
     B + "r3": _b(SLR, "R", "1976–1980", shutter="전자식", note="조리개 우선 자동, 미놀타와 협업"),
     B + "r4s": _b(SLR, "R", "1983–", shutter="전자식", note="R4 보급형"),
