@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1132,
+   "count": 1131,
    "example": "Leica M3 Silver"
   },
   {
@@ -21,7 +21,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 823,
+   "count": 822,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -141,7 +141,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:no-meter",
-   "count": 118,
+   "count": 117,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -213,13 +213,13 @@
   {
    "a": "leica:body:m11-p:standard",
    "b": "leica:feature:frameline-28",
-   "count": 89,
+   "count": 90,
    "example": "Leica M11-P Silver"
   },
   {
    "a": "leica:feature:eyes",
    "b": "leica:lens:elmarit-m:135",
-   "count": 85,
+   "count": 86,
    "example": "[위탁] M135/2.8 Elmarit (Black)"
   },
   {
@@ -403,24 +403,6 @@
    "example": "[위탁] M Monochrom CCD"
   },
   {
-   "a": "leica:body:m-a:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 47,
-   "example": "Leica M-A Black Chrome x0.72"
-  },
-  {
-   "a": "leica:body:m-a:standard",
-   "b": "leica:feature:no-meter",
-   "count": 47,
-   "example": "Leica M-A Black Chrome x0.72"
-  },
-  {
-   "a": "leica:body:m-a:standard",
-   "b": "leica:feature:mechanical",
-   "count": 47,
-   "example": "Leica M-A Black Chrome x0.72"
-  },
-  {
    "a": "leica:body:m11-monochrom",
    "b": "leica:feature:frameline-28",
    "count": 47,
@@ -431,6 +413,24 @@
    "b": "leica:feature:monochrom",
    "count": 47,
    "example": "Leica M11 Monochrome Black"
+  },
+  {
+   "a": "leica:body:m-a:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 46,
+   "example": "Leica M-A Black Chrome x0.72"
+  },
+  {
+   "a": "leica:body:m-a:standard",
+   "b": "leica:feature:no-meter",
+   "count": 46,
+   "example": "Leica M-A Black Chrome x0.72"
+  },
+  {
+   "a": "leica:body:m-a:standard",
+   "b": "leica:feature:mechanical",
+   "count": 46,
+   "example": "Leica M-A Black Chrome x0.72"
   },
   {
    "a": "leica:body:m11:black-paint",
@@ -2025,18 +2025,5 @@
    "example": "Leica II (Model D) Black Paint with Elmar 5cm f/3.5 Nickel"
   }
  ],
- "new": [
-  {
-   "a": "leica:body:m2:review",
-   "b": "leica:feature:no-meter",
-   "count": 3,
-   "example": "[위탁] M2 (Silver)"
-  },
-  {
-   "a": "leica:body:m2:review",
-   "b": "leica:feature:mechanical",
-   "count": 3,
-   "example": "[위탁] M2 (Silver)"
-  }
- ]
+ "new": []
 }
