@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build_entity_index import krw_rates  # noqa: E402
+from build_entity_index import krw_rates, not_for_price  # noqa: E402
 from entity_catalog import load_catalog  # noqa: E402
 
 INDEX = ROOT / "data/derived/results_search_index_v1.json"
@@ -56,7 +56,7 @@ def main() -> None:
     by: dict[str, list] = defaultdict(list)
     for r in json.load(open(INDEX, encoding="utf-8"))["records"]:
         f = r["final_output"]
-        if f.get("sold_quality") != "asking" or f.get("entity_note") in ("duplicate", "defect"):
+        if f.get("sold_quality") != "asking" or f.get("entity_note") == "duplicate" or not_for_price(f):
             continue
         price, rate = f.get("parsed_price_numeric"), rates.get(str(f.get("currency") or "KRW").upper())
         leaves = [e for e in r.get("entity_ids") or [] if leaf(e)]

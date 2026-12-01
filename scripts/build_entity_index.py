@@ -195,6 +195,17 @@ def _home_quiz(records: list, catalog: dict, skip: set, to_krw: dict) -> list:
 
 # 대여(Rental, €100·€160)는 판매가가 아님 (시세 이탈 2차 2026-11-15, Fotohandel Delfshaven)
 _NOT_FOR_PRICE = re.compile(r"Kamerastore: issue\b|for (?:restoration|repair)|\brestoration\b|lens head only|senza lenti|without (?:glass|optics)|\brental\b|\bfor rent\b|レンタル|대여|\bparts\s*[-–:]|\bparts only\b", re.I)  # 'Parts - Leica M6 …' 부품용 (2026-11-15)
+# 렌즈 시제품·선행 생산·시네 개조·두 개 묶음 — 렌즈에는 아직 '시제품·희귀' 갈래가 없어 일반 모델 시세를 6~15배로 흔듦
+# (시세 이탈 본문 확인 2026-12-02: Telyt 400 Prototype HK$28,000, Super-Angulon 21 'A Pair … Pre-Production', Cine Hektor 50 €5,000).
+# 바디는 catalog/buckets.py 'rare' 갈래로 따로 감
+_LENS_NOT_STANDARD = re.compile(r"prototype|pre[- ]?production|pre[- ]?series|試作|プロトタイプ|\bcine\b|\ba pair of\b", re.I)
+
+
+def not_for_price(final: dict) -> bool:
+    """시세·가격 범위에서 뺄 매물 (고장·부품용·대여·렌즈 시제품 등)."""
+    text = f"{final.get('condition_raw') or ''} {final.get('title_raw') or ''}"
+    return (final.get("entity_note") == "defect" or bool(_NOT_FOR_PRICE.search(text))
+            or (final.get("category") == "Lens" and bool(_LENS_NOT_STANDARD.search(final.get("title_raw") or ""))))
 
 
 HISTORY = ROOT / "data" / "history"
@@ -282,7 +293,7 @@ def main() -> None:
         # 너무 싼 매물, 고장·부품용(X)은 가격 범위·시세에서 뺌 (매물 수에는 넣음).
         # 2026-11-12: Leica Store France M5 '부품용' 790€가 M5 최저가로 보이던 것
         # 2026-11-13 전체 점검: 하자 매물(Kamerastore 'issue' = 곰팡이·심한 흐림·작동 문제)·수리용·유리 없는 경통도 가격 범위·시세에서 뺌
-        defect = final.get("entity_note") == "defect" or bool(_NOT_FOR_PRICE.search(f"{final.get('condition_raw') or ''} {final.get('title_raw') or ''}"))
+        defect = not_for_price(final)
         krw = price * rate if price and rate and id(record) not in too_cheap and grade != "X" and not defect else None
         prefix = "set_" if id(record) in sets else ""
         for eid in record.get("entity_ids") or []:
