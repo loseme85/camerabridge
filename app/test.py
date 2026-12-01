@@ -3508,7 +3508,7 @@ def crawl_naniwa():
     등급은 목록 아이콘 글자 A·AB＋·AB·AB-·B+·B·C (일본 매장 공통 대응)"""
     import html as _html
     from ja_normalize import ja_to_en
-    results, seen = [], set()
+    results, seen, all_gids = [], set(), set()
     base = "https://cameranonaniwa.jp"
     print(f"\n  📂 카메라노나니와 크롤링 시작")
     for page_num in range(1, 40):
@@ -3566,8 +3566,12 @@ def crawl_naniwa():
                 "category": cat,
                 "brand": detect_brand(name),
             })
-        if len(items) < 100:
+        # 한 쪽이 100개보다 조금 적게 나올 때가 있어(2026-11-30 2쪽 99개 → 2쪽에서 멈춰 1,107 → 193) 개수로 끝을 판단하지 않음.
+        # 새 상품 번호가 하나도 없는 쪽(같은 쪽 반복)이거나 절반도 안 차면 끝
+        page_gids = set(re.findall(r'href="/shop/g/g(\d+)/"', "".join(items)))
+        if not page_gids - all_gids or len(items) < 50:
             break
+        all_gids |= page_gids
         time.sleep(random.uniform(1.5, 2.5))
     print(f"  ✅ 카메라노나니와 완료: {len(results)}개")
     return results
