@@ -11070,6 +11070,102 @@ def crawl_camistry():
     return results
 
 
+def _photo40_name(raw: str) -> str:
+    """Photo40 이름: '135mm F.2,8 Leica-Elmarit-R 2 camme Rif.573' → 'Leica Elmarit-R 135mm f/2.8 2 cam'"""
+    name = re.sub(r"\bRif\.?\s*\d+", "", raw, flags=re.I)
+    name = re.sub(r"(\d),(\d)", r"\1.\2", name)
+    name = re.sub(r"\bF\.\s*(\d)", r"f/\1", name)
+    name = re.sub(r"\bLeica-(?=[A-Z])", "Leica ", name)
+    name = re.sub(r"\bNero\s*/\s*Black\b", "Black", name, flags=re.I)
+    for it, en in (("camm[ae]", "cam"), ("Nero", "Black"), ("Cromat[oa]", "Chrome"), ("Argento", "Silver"),
+                   ("Anello", "Ring"), ("Custodia", "Case"), ("Paraluce", "Hood"), ("Mirino", "Finder"),
+                   ("Esposimetro", "Meter"), ("Corpo", "Body"), ("per", "for"), ("obiettivi", "lenses")):
+        name = re.sub(rf"\b{it}\b", en, name, flags=re.I)
+    # '135mm f/2.8 Leica Elmarit-R' → 'Leica Elmarit-R 135mm f/2.8' (모델 이름을 앞으로)
+    m = re.match(r"^((?:\d+(?:-\d+)?(?:mm|cm))\s+f/[\d.\-]+)\s+(Leica(?:-[MR])?)\s+(.*)$", name.strip(), re.I)
+    if m:
+        name = f"Leica {m.group(3)} {m.group(1)}" if m.group(2).lower() == "leica" else f"{m.group(2)} {m.group(3)} {m.group(1)}"
+    if not re.match(r"(leica|leitz)\b", name, re.I):
+        name = "Leica " + name
+    return re.sub(r"\s+", " ", name).strip()
+
+
+def crawl_photo40():
+    """Photo40 (이탈리아 밀라노 근처) - WooCommerce 중고 전문점. 사이트 검색 '?s=leica&post_type=product'를
+    15개씩 끝까지(지금 2쪽, 25개). 상품 칸의 브랜드 표시(pa_brand-leica)가 있는 것만. 재고는 칸의 instock/outofstock.
+    등급은 요약 첫머리 'Condizioni B+'(A+·A·A-·B+·B·B-·C)"""
+    import html as _html
+    import requests
+    base = "https://www.photo40.it"
+    headers = {"User-Agent": random.choice(USER_AGENTS), "Accept-Language": "it,en"}
+    results, seen = [], set()
+    print(f"\n  📂 Photo40 크롤링 시작")
+    for page_num in range(1, 20):
+        url = (f"{base}/page/{page_num}/" if page_num > 1 else f"{base}/") + "?s=leica&post_type=product"
+        try:
+            resp = requests.get(url, headers=headers, timeout=40)
+            if resp.status_code == 404 and page_num > 1:
+                break
+            resp.raise_for_status()
+        except Exception as e:
+            raise RuntimeError(f"Photo40 {page_num}페이지 못 읽음: {e}")
+        cards = []
+        for chunk in resp.text.split('<div class="grid_item product_item ')[1:]:
+            classes, _, card = chunk.partition('">')
+            cards.append((classes, card.split('<div class="tcol-')[0]))
+        if not cards:
+            break
+        new = 0
+        for classes, card in cards:
+            if "pa_brand-leica" not in classes:
+                continue
+            a = re.search(r'<a href="([^"]+)" class="product_item_link">\s*<h5>(.*?)</h5>', card, re.S)
+            if not a or a.group(1) in seen:
+                continue
+            link = a.group(1)
+            seen.add(link)
+            new += 1
+            raw = _html.unescape(re.sub(r"<[^>]+>", "", a.group(2))).strip()
+            ex = re.search(r'class="product_excerpt">(.*?)</div>', card, re.S)
+            excerpt = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", ex.group(1)))).strip() if ex else ""
+            g = re.search(r"Condizion[ei]\s*:?\s*([ABC][+\-]?)(?![A-Za-z])", excerpt)
+            pm = re.search(r'class="amount">\s*(?:&euro;|€)\s*([\d.]+,\d{2}|[\d.]+)', card)
+            if not pm:
+                continue
+            amount = float(pm.group(1).replace(".", "").replace(",", ".")) if "," in pm.group(1) else float(pm.group(1).replace(".", ""))
+            if amount <= 0:
+                continue
+            img = re.search(r'<img[^>]*src="([^"]+)"', card)
+            img_url = re.sub(r"-\d+x\d+(\.\w+)$", r"\1", img.group(1)) if img else ""
+            name = _photo40_name(raw)
+            price = f"€{amount:,.0f}"
+            cat = detect_category(name, price)
+            results.append({
+                "site": "Photo40 (이탈리아)",
+                "label": auto_label(name),
+                "상품명": name,
+                "세대": detect_generation(name),
+                "컨디션": ("Photo40: " + g.group(1)) if g else "정보없음",
+                "가격": price,
+                "통화": "EUR",
+                "이미지": img_url,
+                "링크": link,
+                "품절": "outofstock" in classes,
+                "예약중": False,
+                "mount": 'Accessory' if cat == 'Accessory' else detect_mount(name),
+                "category": cat,
+                "brand": "Leica",
+                "매장정보": {"desc": excerpt[:400]},
+            })
+        if not new:
+            break
+        time.sleep(random.uniform(1.5, 2.5))
+    if not results:
+        raise RuntimeError("Photo40 검색 결과에서 라이카 매물을 못 읽음 (화면 구조 변경?)")
+    print(f"  ✅ Photo40 완료: {len(results)}개 (판매 중 {sum(1 for r in results if not r['품절'])})")
+    return results
+
+
 def crawl_cameratweedehands():
     """Camera Tweedehands (네덜란드) - 중고 전문점(Lightspeed)의 브랜드 Leica 목록 JSON('/brands/leica/pageN.html?format=json',
     24개씩 5쪽쯤, 110개쯤). 가게 전체가 중고라 새 상품 거르기는 없음. 가격은 EUR. 등급 표기 없음.
@@ -16514,6 +16610,7 @@ def crawl_all():
         ("Camera Lux HK (홍콩)", lambda: ce.wrap_full_run("Camera Lux HK (홍콩)", crawl_cameraluxhk)),
         ("Golden Time Camera (홍콩)", lambda: ce.wrap_full_run("Golden Time Camera (홍콩)", crawl_goldentimecamera)),
         ("Foto Prisma (이탈리아)", lambda: ce.wrap_full_run("Foto Prisma (이탈리아)", crawl_fotoprisma)),
+        ("Photo40 (이탈리아)", lambda: ce.wrap_full_run("Photo40 (이탈리아)", crawl_photo40)),
         ("Camistry (이탈리아)", lambda: ce.wrap_full_run("Camistry (이탈리아)", crawl_camistry)),
         ("FCF (이탈리아)", lambda: ce.wrap_full_run("FCF (이탈리아)", crawl_fcf)),
         ("Focus Filme (브라질)", lambda: ce.wrap_full_run("Focus Filme (브라질)", crawl_focusfilme)),

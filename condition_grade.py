@@ -91,6 +91,11 @@ def grade_of(site: str | None, condition: str | None, title: str | None = "") ->
     if site == "Lensrentals (미국)" and cond.startswith("Lensrentals: "):
         return {"new": "N", "like new": "A", "excellent": "A", "very good": "B", "good": "C", "fair": "D",
                 "meh": "D", "parts only": "X"}.get(cond.removeprefix("Lensrentals: ").strip().lower()), "label"
+    # Photo40 (이탈리아): 요약 첫머리 'Condizioni B+' (A+·A·A-·B+·B·B-·C). 2026-12-01 밤샘 사진 11개(렌즈 8·바디 3, 매장 B+ 9·A- 1·B 1):
+    # 렌즈는 대체로 A, 바디는 B로 보여 매장 B+ ≈ 공통 B. 정확히 일치 5/11 · 한 등급 이내 11/11
+    if site == "Photo40 (이탈리아)" and cond.startswith("Photo40: "):
+        return {"A+": "S", "A": "A", "A-": "A", "B+": "B", "B": "C", "B-": "C", "C+": "D", "C": "D"}.get(
+            cond.removeprefix("Photo40: ").strip().upper()), "label"
     # Cambrian Photography (영국): 태그 Excellent/Good, 없으면 설명 'Condition: Used … light signs of use'. 2026-11-19 밤샘 사진 4개(렌즈·악세사리 전부): 4/4 일치.
     if site == "Cambrian Photography (영국)" and cond.startswith("Cambrian: "):
         return {"excellent": "A", "good": "B", "used": "B"}.get(cond.removeprefix("Cambrian: ").strip().lower()), "text"

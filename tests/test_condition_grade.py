@@ -890,3 +890,10 @@ def test_italian_molto_buono():
     """Foto Prisma 'Stato di conservazione molto buono' (2026-11-30)"""
     from condition_grade import it_condition
     assert it_condition("Stato di conservazione molto buono") == "IT: molto buono"
+
+
+def test_photo40_letter_grade():
+    site = "Photo40 (이탈리아)"
+    assert grade_of(site, "Photo40: A-")[0] == "A"
+    assert grade_of(site, "Photo40: B+")[0] == "B"
+    assert grade_of(site, "Photo40: B")[0] == "C"
