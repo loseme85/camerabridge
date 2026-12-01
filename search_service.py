@@ -747,6 +747,11 @@ def narrow_candidate_records(
         strong_limit = candidate_max
         if body_anchor_active and broad:
             strong_limit = max(candidate_max - min(candidate_broad_records, len(broad)), 0)
+        # 판매 중 후보는 개수 제한으로 자르지 않음. 목록 순서로 자르니 늦게 붙은 매장의 판매 중 매물이 늘 빠졌음
+        # ('leica m3' 판매 중 후보 378개 중 260개만 남아 Foto Prisma M3가 안 보임, 2026-11-30). 팔린 매물만 남는 자리만큼.
+        strong.sort(key=lambda item: (item[1], item[0], item[2]))
+        active_strong = sum(1 for item in strong if item[1] == 0)
+        strong_limit = max(strong_limit, active_strong)
         selected = [item[-1] for item in strong[:strong_limit]]
         remaining_slots = candidate_max - len(selected)
         broad_limit = min(candidate_broad_records, remaining_slots) if remaining_slots > 0 else 0
