@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1133,
+   "count": 1131,
    "example": "Leica M3 Silver"
   },
   {
@@ -39,7 +39,7 @@
   {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:mechanical",
-   "count": 292,
+   "count": 291,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
@@ -105,7 +105,7 @@
   {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:no-meter",
-   "count": 137,
+   "count": 136,
    "example": "Leica M2 BlackPaint"
   },
   {
@@ -213,7 +213,7 @@
   {
    "a": "leica:body:m11-p:standard",
    "b": "leica:feature:frameline-28",
-   "count": 89,
+   "count": 90,
    "example": "Leica M11-P Silver"
   },
   {
@@ -511,24 +511,6 @@
    "example": "[위탁] Leica M4-2 (Black)"
   },
   {
-   "a": "leica:body:m2:black-paint",
-   "b": "leica:feature:no-meter",
-   "count": 39,
-   "example": "Leica M2 BlackPaint"
-  },
-  {
-   "a": "leica:body:m2:black-paint",
-   "b": "leica:feature:mechanical",
-   "count": 39,
-   "example": "Leica M2 BlackPaint"
-  },
-  {
-   "a": "leica:body:m2:black-paint",
-   "b": "leica:feature:black-paint",
-   "count": 39,
-   "example": "Leica M2 BlackPaint"
-  },
-  {
    "a": "leica:body:m6:ttl-millennium",
    "b": "leica:feature:meter",
    "count": 39,
@@ -539,6 +521,24 @@
    "b": "leica:feature:mechanical",
    "count": 39,
    "example": "[중고] M6 TTL 0.72 Millennium (Black paint)"
+  },
+  {
+   "a": "leica:body:m2:black-paint",
+   "b": "leica:feature:no-meter",
+   "count": 38,
+   "example": "Leica M2 BlackPaint"
+  },
+  {
+   "a": "leica:body:m2:black-paint",
+   "b": "leica:feature:mechanical",
+   "count": 38,
+   "example": "Leica M2 BlackPaint"
+  },
+  {
+   "a": "leica:body:m2:black-paint",
+   "b": "leica:feature:black-paint",
+   "count": 38,
+   "example": "Leica M2 BlackPaint"
   },
   {
    "a": "leica:feature:black-paint",
@@ -625,16 +625,16 @@
    "example": "Leica M11-D Black"
   },
   {
-   "a": "leica:body:q3-monochrom",
-   "b": "leica:feature:monochrom",
-   "count": 25,
-   "example": "[중고] Q3 Monochrom"
-  },
-  {
    "a": "leica:feature:black-paint",
    "b": "leica:lens:summicron-m:35:asph-black-paint",
    "count": 25,
    "example": "[중고] M 35/2 Summicron ASPH (Black paint)"
+  },
+  {
+   "a": "leica:body:q3-monochrom",
+   "b": "leica:feature:monochrom",
+   "count": 24,
+   "example": "[중고] Q3 Monochrom"
   },
   {
    "a": "leica:feature:eyes",
@@ -1375,18 +1375,6 @@
    "example": "LEICA CL 50 Jahre sn.1402"
   },
   {
-   "a": "leica:body:m4:review",
-   "b": "leica:feature:no-meter",
-   "count": 5,
-   "example": "LEICA M4"
-  },
-  {
-   "a": "leica:body:m4:review",
-   "b": "leica:feature:mechanical",
-   "count": 5,
-   "example": "LEICA M4"
-  },
-  {
    "a": "leica:feature:titanium",
    "b": "leica:lens:summicron-m:35:titan",
    "count": 5,
@@ -1487,6 +1475,18 @@
    "b": "leica:feature:titanium",
    "count": 4,
    "example": "Brand New Leica M-A \"Titan\" Set with APO-Summicron-M 50 f/2 ASPH. Titanium Film "
+  },
+  {
+   "a": "leica:body:m4:review",
+   "b": "leica:feature:no-meter",
+   "count": 4,
+   "example": "LEICA M4"
+  },
+  {
+   "a": "leica:body:m4:review",
+   "b": "leica:feature:mechanical",
+   "count": 4,
+   "example": "LEICA M4"
   },
   {
    "a": "leica:body:m3:canada",
@@ -1721,7 +1721,7 @@
   {
    "entity": "leica:feature:mechanical",
    "word": "black paint",
-   "count": 296,
+   "count": 295,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
@@ -1745,7 +1745,7 @@
   {
    "entity": "leica:feature:no-meter",
    "word": "black paint",
-   "count": 131,
+   "count": 130,
    "example": "Leica M2 BlackPaint"
   },
   {
