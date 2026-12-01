@@ -816,7 +816,9 @@ _HARD_ACC_REGEX = (
     (r'\buva(?:\s+ii)?\b', "uva"),
     # 2026-11-23 데이터백: 'Data back Minizoom / Minilux'·한국어 '데이타백'이 바디·렌즈로 잡힘. 'R4 Body con Data Back'처럼 바디에 딸린 것은 제외
     (r'^(?!.*\b(?:with|con|mit|w/|inkl\.?|incl\.?)\s+data\s?back).*(?:\bdata\s?backs?\b|\bdatenr[üu]ckwand|데이[타터]백|データバック)', "data_back"),
-    (r'\b(?:picture|photo)\s+frames?\b', "picture_frame"),  # 2026-11-23 'Leica Picture Frame - Sofort Set'(액자)가 Sofort 바디로 잡힘
+    (r'\b(?:picture|photo)\s+frames?\b', "picture_frame"),
+    # 2026-11-30 'Z Blossom ... Tempered Glass Screen Guard for Leica M / M-P (Typ 240)'(액정 보호 유리)가 M 모노크롬 246 바디로 잡힘
+    (r'\bscreen\s+(?:guard|protector)s?\b|\btempered\s+glass\b|액정\s*보호|保護(?:フィルム|ガラス)', "screen_protector"),  # 2026-11-23 'Leica Picture Frame - Sofort Set'(액자)가 Sofort 바디로 잡힘
     (r'\buv(?:/ir)?\b', "uv"),
     (r'\buvir\b', "uvir_filter"),
     (r'\b(?:nd|skylight|yellow)\s+(?:filter|fiter)\b', "optical_filter"),
