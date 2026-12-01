@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1130,
+   "count": 1129,
    "example": "Leica M3 Silver"
   },
   {
@@ -75,7 +75,7 @@
   {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:frameline-28",
-   "count": 220,
+   "count": 221,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
@@ -171,13 +171,13 @@
   {
    "a": "leica:body:m4:standard",
    "b": "leica:feature:no-meter",
-   "count": 108,
+   "count": 107,
    "example": "[중고] M4 (Silver)"
   },
   {
    "a": "leica:body:m4:standard",
    "b": "leica:feature:mechanical",
-   "count": 108,
+   "count": 107,
    "example": "[중고] M4 (Silver)"
   },
   {
@@ -279,7 +279,7 @@
   {
    "a": "leica:body:m10-p:standard",
    "b": "leica:feature:frameline-28",
-   "count": 72,
+   "count": 73,
    "example": "[중고] M10-P (Black)"
   },
   {
@@ -919,12 +919,6 @@
    "example": "[위탁] Barnack IA + 50 / 3.5 Nickel elmar + Barnak III (Black Paint)"
   },
   {
-   "a": "leica:feature:safari",
-   "b": "leica:lens:summicron:50:safari",
-   "count": 13,
-   "example": "[중고] M50/2 Summicron (Safari)"
-  },
-  {
    "a": "leica:body:m-p240:safari",
    "b": "leica:feature:frameline-28",
    "count": 13,
@@ -949,6 +943,18 @@
    "example": "Leica M 35mm f2.8 Summaron EYE Silver"
   },
   {
+   "a": "leica:body:m9-p:black-paint",
+   "b": "leica:feature:frameline-28",
+   "count": 12,
+   "example": "[중고] M9-P (Black paint)"
+  },
+  {
+   "a": "leica:body:m9-p:black-paint",
+   "b": "leica:feature:black-paint",
+   "count": 12,
+   "example": "[중고] M9-P (Black paint)"
+  },
+  {
    "a": "leica:body:q:titanium-gray",
    "b": "leica:feature:titanium",
    "count": 12,
@@ -959,6 +965,12 @@
    "b": "leica:feature:frameline-28",
    "count": 12,
    "example": "[위탁] M6 LHSA (Black Paint)"
+  },
+  {
+   "a": "leica:feature:safari",
+   "b": "leica:lens:summicron:50:safari",
+   "count": 12,
+   "example": "[중고] M50/2 Summicron (Safari)"
   },
   {
    "a": "leica:body:m-p240:safari",
@@ -1019,18 +1031,6 @@
    "b": "leica:lens:summicron-m:35:millennium",
    "count": 11,
    "example": "Leica M 35mm f2 Summicron ASPH Black Paint Millenium"
-  },
-  {
-   "a": "leica:body:m9-p:black-paint",
-   "b": "leica:feature:frameline-28",
-   "count": 11,
-   "example": "[중고] M9-P (Black paint)"
-  },
-  {
-   "a": "leica:body:m9-p:black-paint",
-   "b": "leica:feature:black-paint",
-   "count": 11,
-   "example": "[중고] M9-P (Black paint)"
   },
   {
    "a": "leica:body:mp-film:50-jahre",
@@ -1727,7 +1727,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "black paint",
-   "count": 233,
+   "count": 234,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
