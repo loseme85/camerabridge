@@ -201,6 +201,27 @@ _NOT_FOR_PRICE = re.compile(r"Kamerastore: issue\b|for (?:restoration|repair)|\b
 _LENS_NOT_STANDARD = re.compile(r"prototype|pre[- ]?production|pre[- ]?series|試作|プロトタイプ|\bcine\b|\ba pair of\b", re.I)
 
 
+OUTLIER_AUDIT = ROOT / "data" / "derived" / "price_outlier_audit.json"
+OUTLIER_OK = ROOT / "data" / "config" / "outlier_ok.json"
+
+
+def held_outlier_urls() -> set[str]:
+    """지난 크롤 시세 이탈 점검에 걸린 매물 중 아직 '정상'으로 확인 안 된 주소 → 시세에서 잠시 뺌.
+
+    2026-11-16 사장님: "다음번엔 어떤 패턴으로 올라올지 모르잖아" — 단어 규칙보다 가격으로 먼저 막는다.
+    ('Parts - Leica M6'·센서 부식 Monochrom·대여가 점검엔 걸렸지만 시세엔 그대로 들어가던 것)
+    밤샘 2-8이 본문을 열어 정상이면 outlier_ok.json에 넣어 다시 셈. 매물 수·목록에는 그대로 남음."""
+    try:
+        flagged = {x.get("url") for x in json.loads(OUTLIER_AUDIT.read_text(encoding="utf-8")).get("items", [])}
+    except (OSError, ValueError):
+        return set()
+    try:
+        ok = set(json.loads(OUTLIER_OK.read_text(encoding="utf-8")).get("urls", []))
+    except (OSError, ValueError):
+        ok = set()
+    return {u for u in flagged if u} - ok
+
+
 def not_for_price(final: dict) -> bool:
     """시세·가격 범위에서 뺄 매물 (고장·부품용·대여·렌즈 시제품 등)."""
     text = f"{final.get('condition_raw') or ''} {final.get('title_raw') or ''}"
@@ -271,6 +292,8 @@ def main() -> None:
     INDEX.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     to_krw = krw_rates()
+    held = held_outlier_urls()
+    print(f"시세 이탈 확인 전 시세에서 뺌: {len(held)}개")
     sold_cutoff = (dt.date.today() - dt.timedelta(days=SOLD_MEDIAN_DAYS)).isoformat()
     stats: dict[str, dict] = {eid: {"total": 0, "active": 0, "active_prices": [], "sold_prices": [], "graded": [],
                                     "set_active": [], "set_sold": [], "set_graded": []} for eid in catalog["entities"]}
@@ -293,7 +316,7 @@ def main() -> None:
         # 너무 싼 매물, 고장·부품용(X)은 가격 범위·시세에서 뺌 (매물 수에는 넣음).
         # 2026-11-12: Leica Store France M5 '부품용' 790€가 M5 최저가로 보이던 것
         # 2026-11-13 전체 점검: 하자 매물(Kamerastore 'issue' = 곰팡이·심한 흐림·작동 문제)·수리용·유리 없는 경통도 가격 범위·시세에서 뺌
-        defect = not_for_price(final)
+        defect = not_for_price(final) or final.get("source_url") in held
         krw = price * rate if price and rate and id(record) not in too_cheap and grade != "X" and not defect else None
         prefix = "set_" if id(record) in sets else ""
         for eid in record.get("entity_ids") or []:
