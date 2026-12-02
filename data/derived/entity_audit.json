@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1138,
+   "count": 1137,
    "example": "Leica M3 Silver"
   },
   {
@@ -103,12 +103,6 @@
    "example": "[중고] M10 (Black)"
   },
   {
-   "a": "leica:body:m11:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 137,
-   "example": "[중고] M11 (Black)"
-  },
-  {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:no-meter",
    "count": 136,
@@ -125,6 +119,12 @@
    "b": "leica:feature:mechanical",
    "count": 133,
    "example": "[위탁] M2 (Silver)"
+  },
+  {
+   "a": "leica:body:m11:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 128,
+   "example": "[중고] M11 (Black)"
   },
   {
    "a": "leica:body:m7:standard",
@@ -627,7 +627,7 @@
   {
    "a": "leica:feature:black-paint",
    "b": "leica:lens:summicron-m:35:asph-black-paint",
-   "count": 25,
+   "count": 26,
    "example": "[중고] M 35/2 Summicron ASPH (Black paint)"
   },
   {
@@ -871,18 +871,6 @@
    "example": "LEICA M4-P \"1913-1983\" 70th Anniversary sn.1619"
   },
   {
-   "a": "leica:body:m4:black-chrome",
-   "b": "leica:feature:no-meter",
-   "count": 15,
-   "example": "LEICA M4 Black chrome sn.1380"
-  },
-  {
-   "a": "leica:body:m4:black-chrome",
-   "b": "leica:feature:mechanical",
-   "count": 15,
-   "example": "LEICA M4 Black chrome sn.1380"
-  },
-  {
    "a": "leica:body:m262:standard",
    "b": "leica:feature:frameline-28",
    "count": 15,
@@ -905,6 +893,18 @@
    "b": "leica:feature:mechanical",
    "count": 14,
    "example": "LEICA M6J 40 Years Edition sn.1963"
+  },
+  {
+   "a": "leica:body:m4:black-chrome",
+   "b": "leica:feature:no-meter",
+   "count": 14,
+   "example": "LEICA M4 Black chrome sn.1380"
+  },
+  {
+   "a": "leica:body:m4:black-chrome",
+   "b": "leica:feature:mechanical",
+   "count": 14,
+   "example": "LEICA M4 Black chrome sn.1380"
   },
   {
    "a": "leica:body:m6:ttl-titan",
