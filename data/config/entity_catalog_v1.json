@@ -8944,6 +8944,7 @@
     "title_must_not": [
      "titan|티탄|チタン",
      "hammertone|해머톤|ハンマートーン|LHSA",
+     "edition ?70|에디션 ?70|エディション ?70|platinum|플래티넘|プラチナ",
      "leeworks",
      "light ?lens ?lab",
      "\\bLLL\\b",
@@ -9080,6 +9081,77 @@
     "title_must": [
      "\\bM-?A\\b",
      "hammertone|해머톤|ハンマートーン|LHSA"
+    ],
+    "title_must_not": [
+     "leeworks",
+     "light ?lens ?lab",
+     "\\bLLL\\b",
+     "7 ?artisans",
+     "ttartisan",
+     "voigtl",
+     "zeiss",
+     "sigma",
+     "ms-?optics",
+     "kipon",
+     "호환",
+     "\\bcopy\\b",
+     "카피",
+     "^(?!.*\\b(with|w/)\\s.*\\bhood).*\\bhood\\b",
+     "후드",
+     "\\bcap\\b",
+     "캡",
+     "^(?!.*\\b(with|w/)\\s.*case).*case",
+     "케이스",
+     "strap",
+     "스트랩",
+     "holster",
+     "홀스터",
+     "grip",
+     "그립",
+     "battery",
+     "배터리",
+     "charger",
+     "충전기",
+     "protector",
+     "cover\\b",
+     "부속품",
+     "adapter",
+     "어댑터",
+     "plate",
+     "플레이트",
+     "thumb",
+     "썸",
+     "manual",
+     "설명서",
+     "box only",
+     "박스만"
+    ]
+   }
+  },
+  {
+   "id": "leica:body:m-a:edition-70",
+   "name": "Leica M Edition 70 (M-A platinum set, 250 sets, 2025)",
+   "name_ko": "M 에디션 70 (M-A 플래티넘 세트, 250세트, 2025)",
+   "kind": "Body",
+   "mount": "M",
+   "parent": "leica:body:m-a",
+   "children": [],
+   "aliases": [
+    "leica m edition 70 (m-a platinum set, 250 sets, 2025)",
+    "m edition 70",
+    "m edition 70 (m-a platinum set, 250 sets, 2025)",
+    "m 에디션 70",
+    "m-a edition 70",
+    "medition70(maplatinumset,250sets,2025)",
+    "라이카 m edition 70 (m-a platinum set, 250 sets, 2025)"
+   ],
+   "codes": [],
+   "match": {
+    "category": "Body",
+    "mount": "M",
+    "title_must": [
+     "\\bM-?A\\b",
+     "edition ?70|에디션 ?70|エディション ?70|platinum|플래티넘|プラチナ"
     ],
     "title_must_not": [
      "leeworks",
@@ -53599,6 +53671,7 @@
     "leica:body:m-a:standard",
     "leica:body:m-a:titan",
     "leica:body:m-a:hammertone",
+    "leica:body:m-a:edition-70",
     "leica:body:m-a:repaint",
     "leica:body:m-a:rare",
     "leica:body:m-a:review"
