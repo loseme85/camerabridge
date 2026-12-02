@@ -247,6 +247,9 @@ fam("leica:body:mp6", "Leica MP6", "라이카 MP6", "M", [r"\bMP ?6\b"], [], [])
 fam("leica:body:m-a", "Leica M-A (Typ 127)", "라이카 M-A", "M", [r"\bM-?A\b"], [], ["ma typ 127", "m-a typ 127", "엠에이"], [
     v("titan", "Leica M-A 'Titan' Set", "M-A 티탄", r"titan|티탄|チタン", ["m-a titan"]),
     v("hammertone", "Leica M-A Hammertone (LHSA)", "M-A 해머톤", r"hammertone|해머톤|ハンマートーン|LHSA", ["m-a hammertone"]),
+    # 2025 M 시스템 70주년 250세트 한정(사장님 자료 2026-12-02): 플래티넘 도금 M-A + APO-Summicron-M 50 + Leicavit M + 필름 컨테이너 세트
+    v("edition-70", "Leica M Edition 70 (M-A platinum set, 250 sets, 2025)", "M 에디션 70 (M-A 플래티넘 세트, 250세트, 2025)",
+      r"edition ?70|에디션 ?70|エディション ?70|platinum|플래티넘|プラチナ", ["m edition 70", "m-a edition 70", "m 에디션 70"]),
 ])
 
 # ── M 디지털 바디 ──

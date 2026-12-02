@@ -142,6 +142,13 @@ def test_m11p_kevlar_edition_is_its_own_bucket() -> None:
     assert _leaf("Leica M11-P Black")[0] == ["leica:body:m11-p:standard"]
 
 
+def test_m_edition_70_is_its_own_bucket() -> None:
+    """사장님 2026-12-02: M Edition 70(M-A 플래티넘 세트 250개)은 일반 M-A 스탠다드와 따로"""
+    assert _leaf("Leica M Edition 70 M-A Platinum Set")[0] == ["leica:body:m-a:edition-70"]
+    assert _leaf("라이카 M-A 에디션 70")[0] == ["leica:body:m-a:edition-70"]
+    assert _leaf("Leica M-A Black Chrome")[0] == ["leica:body:m-a:standard"]
+
+
 def test_m240_100_years_edition_is_its_own_bucket() -> None:
     """사장님 2026-11-22: 2014 M (Typ 240) 100주년 기념판은 일반 M240과 따로. 'M Edition 100' 세트와는 다른 물건"""
     assert _leaf("Leica M 240 100 Jahre demo model + doos")[0] == ["leica:body:m240:100-years"]
