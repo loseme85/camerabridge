@@ -81,7 +81,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:monochrom",
-   "count": 215,
+   "count": 216,
    "example": "Leica M11 Monochrome Black"
   },
   {
@@ -199,16 +199,16 @@
    "example": "Leica MP BlackPaint x0.72"
   },
   {
+   "a": "leica:body:m240:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 98,
+   "example": "Leica M240 Silver"
+  },
+  {
    "a": "leica:body:mp-film:black-paint",
    "b": "leica:feature:frameline-28",
    "count": 98,
    "example": "Leica MP BlackPaint x0.72"
-  },
-  {
-   "a": "leica:body:m240:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 97,
-   "example": "Leica M240 Silver"
   },
   {
    "a": "leica:body:m11-p:standard",
@@ -267,13 +267,13 @@
   {
    "a": "leica:body:m5:standard",
    "b": "leica:feature:meter",
-   "count": 76,
+   "count": 75,
    "example": "LEICA M5 + 50mm F2 SUMMICRON-M sn.1287 / sn.2294"
   },
   {
    "a": "leica:body:m5:standard",
    "b": "leica:feature:mechanical",
-   "count": 76,
+   "count": 75,
    "example": "LEICA M5 + 50mm F2 SUMMICRON-M sn.1287 / sn.2294"
   },
   {
@@ -385,22 +385,22 @@
    "example": "Leica M 35mm f2 Summicron 1st 8elements EYE Black Repaint"
   },
   {
+   "a": "leica:body:m-monochrom-ccd",
+   "b": "leica:feature:frameline-28",
+   "count": 49,
+   "example": "[위탁] M Monochrom CCD"
+  },
+  {
+   "a": "leica:body:m-monochrom-ccd",
+   "b": "leica:feature:monochrom",
+   "count": 49,
+   "example": "[위탁] M Monochrom CCD"
+  },
+  {
    "a": "leica:body:q2-monochrom:standard",
    "b": "leica:feature:monochrom",
    "count": 49,
    "example": "[중고] Leica Q2 Monochrome"
-  },
-  {
-   "a": "leica:body:m-monochrom-ccd",
-   "b": "leica:feature:frameline-28",
-   "count": 48,
-   "example": "[위탁] M Monochrom CCD"
-  },
-  {
-   "a": "leica:body:m-monochrom-ccd",
-   "b": "leica:feature:monochrom",
-   "count": 48,
-   "example": "[위탁] M Monochrom CCD"
   },
   {
    "a": "leica:body:m11-monochrom",
@@ -1745,7 +1745,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "monochrom",
-   "count": 215,
+   "count": 216,
    "example": "Leica M11 Monochrome Black"
   },
   {
