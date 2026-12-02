@@ -154,3 +154,17 @@ def test_health_still_blocks_partial_crawl_after_url_change_rule() -> None:
     # 같은 이름이 여럿인 매장(일본 'Leica M6' 여러 대)은 이름이 겹쳐도 빼지 않는다
     same = [{"링크": f"https://shop.test/p/{i}", "상품명": "Leica M6"} for i in range(40)]
     assert ce.check_health(same, {"rows": same[:12], "coverage": "full"})
+
+
+def test_site_counted_run_is_not_suspect():
+    """매장 화면 전체 건수와 수집 수가 맞으면 판매가 많이 빠져도 의심으로 막지 않음 (カメラの大林 96 → 61, 2026-12-02)."""
+    SiteCountedRows, check_health, wrap_full_run = ce.SiteCountedRows, ce.check_health, ce.wrap_full_run
+    prev = [{"링크": f"https://x/{i}", "상품명": f"Leica {i}"} for i in range(96)]
+    cur = [{"링크": f"https://x/{i}", "상품명": f"Leica {i}"} for i in range(61)]
+    plain = wrap_full_run("가게", lambda: list(cur))
+    assert plain["site_counted"] is False
+    assert check_health(prev, plain) == "판매 중 96 → 61"
+    counted = wrap_full_run("가게", lambda: SiteCountedRows(cur))
+    assert counted["site_counted"] is True and type(counted["rows"]) is list
+    assert check_health(prev, counted) is None
+    assert wrap_full_run("가게", lambda: SiteCountedRows([]))["site_counted"] is False
