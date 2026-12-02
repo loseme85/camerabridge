@@ -589,3 +589,38 @@ for _value, _ids in _BATTERY.items():
 for _key, _spec in SPECS.items():
     if _key.startswith(B) and "battery" not in _spec and _spec.get("kind") in (DIGI_RF, MIRRORLESS, COMPACT, FILM_COMPACT, MEDIUM, "즉석 카메라", "브리지 컴팩트"):
         _spec["battery"] = BAT_ALWAYS
+
+
+# ═════════════ 2026-12-02 밤샘: 현행 M 렌즈 — 라이카 공식 technical-specification 페이지 ═════════════
+# 공식 값으로 확인·채움. 같은 엔티티에 옛 버전이 섞인 렌즈(Elmarit-M 28 ASPH·Summicron-M 35 ASPH)는 옛 값을 두고 note에 개정판 차이.
+_LENS_OFF = "https://leica-camera.com/en-int/photography/lenses/m/"
+for _id, _upd in {
+    "summicron-m:50:current": dict(weight_g=240),
+    "apo-summicron-m:50": dict(weight_g=300),
+    "apo-summicron-m:90": dict(weight_g=500),
+    "apo-summicron-m:75": dict(elements="7/5", weight_g=430),
+    "apo-summicron-m:35": dict(years="2021–", focal=35, aperture="f/2", mount="M", min_focus_m=0.3, elements="10/5", filter="E39",
+                               weight_g=320, note="최단 30cm 근접"),
+    "summicron-m:35:asph": dict(note="2016년 개정판은 나사식 금속 후드 안에 Series VII 필터"),
+    "elmarit-m:28:asph": dict(note="2016년 개정판(현행)은 필터 E39, 약 175g"),
+    "summilux-m:28": dict(min_focus_m=0.7, elements="10/7", weight_g=440),
+    "summilux-m:21": dict(min_focus_m=0.7, elements="10/8", filter="Series VII (후드 안)", weight_g=580),
+    "noctilux-m:50:f0.95": dict(weight_g=700),
+    "super-elmar-m:21": dict(min_focus_m=0.7, elements="8/7", filter="E46", weight_g=298),
+    "tri-elmar-m:16-18-21": dict(min_focus_m=0.5, elements="10/7", filter="E67", weight_g=335),
+}.items():
+    SPECS.setdefault(L + _id, {}).update(_upd)
+CHECKED.update({
+    L + "summicron-m:50:current": _LENS_OFF + "summicron-m-50mm-f2-black/technical-specification",
+    L + "apo-summicron-m:50": _LENS_OFF + "apo-summicron-m-50mm-f2-asph-black/technical-specification",
+    L + "apo-summicron-m:90": _LENS_OFF + "apo-summicron-m-90mm-f2-asph-black/technical-specification",
+    L + "apo-summicron-m:75": _LENS_OFF + "apo-summicron-m-75mm-f2-asph-black/technical-specification",
+    L + "apo-summicron-m:35": _LENS_OFF + "apo-summicron-m-35-f2-asph-black-anodized-finish/technical-specification",
+    L + "summicron-m:35:asph": _LENS_OFF + "summicron-m-35mm-f2-asph-black/technical-specification",
+    L + "elmarit-m:28:asph": _LENS_OFF + "elmarit-m-28mm-f2-8-asph-black/technical-specification",
+    L + "summilux-m:28": _LENS_OFF + "summilux-m-28mm-f1-4-asph-black/technical-specification",
+    L + "summilux-m:21": _LENS_OFF + "summilux-m-21mm-f1-4-asph-black/technical-specification",
+    L + "noctilux-m:50:f0.95": _LENS_OFF + "noctilux-m-50mm-f0-95-asph-black/technical-specification",
+    L + "super-elmar-m:21": _LENS_OFF + "super-elmar-m-21mm-f3-4-asph-black/technical-specification",
+    L + "tri-elmar-m:16-18-21": _LENS_OFF + "tri-elmar-m-16-18-21mm-f4-asph-black/technical-specification",
+})
