@@ -9,19 +9,19 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1024,
+   "count": 1025,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 892,
+   "count": 893,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 845,
+   "count": 846,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -75,13 +75,13 @@
   {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:frameline-28",
-   "count": 228,
+   "count": 230,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:monochrom",
-   "count": 215,
+   "count": 217,
    "example": "Leica M11 Monochrome Black"
   },
   {
@@ -103,16 +103,16 @@
    "example": "[중고] M10 (Black)"
   },
   {
+   "a": "leica:body:m11:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 137,
+   "example": "[중고] M11 (Black)"
+  },
+  {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:no-meter",
    "count": 136,
    "example": "Leica M2 BlackPaint"
-  },
-  {
-   "a": "leica:body:m11:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 135,
-   "example": "[중고] M11 (Black)"
   },
   {
    "a": "leica:body:m2:standard",
@@ -225,13 +225,13 @@
   {
    "a": "leica:body:m3:double-stroke",
    "b": "leica:feature:no-meter",
-   "count": 83,
+   "count": 82,
    "example": "LEICA M3 Double Stroke Year 1955 sn.7364"
   },
   {
    "a": "leica:body:m3:double-stroke",
    "b": "leica:feature:mechanical",
-   "count": 83,
+   "count": 82,
    "example": "LEICA M3 Double Stroke Year 1955 sn.7364"
   },
   {
@@ -295,6 +295,18 @@
    "example": "[위탁] M10-R (Black)"
   },
   {
+   "a": "leica:body:mp-film:standard",
+   "b": "leica:feature:meter",
+   "count": 67,
+   "example": "Leica MP Silver x0.72"
+  },
+  {
+   "a": "leica:body:mp-film:standard",
+   "b": "leica:feature:mechanical",
+   "count": 67,
+   "example": "Leica MP Silver x0.72"
+  },
+  {
    "a": "leica:feature:titanium",
    "b": "leica:lens:summilux-m:35:titan",
    "count": 67,
@@ -302,20 +314,8 @@
   },
   {
    "a": "leica:body:mp-film:standard",
-   "b": "leica:feature:meter",
-   "count": 66,
-   "example": "Leica MP Silver x0.72"
-  },
-  {
-   "a": "leica:body:mp-film:standard",
-   "b": "leica:feature:mechanical",
-   "count": 66,
-   "example": "Leica MP Silver x0.72"
-  },
-  {
-   "a": "leica:body:mp-film:standard",
    "b": "leica:feature:frameline-28",
-   "count": 65,
+   "count": 66,
    "example": "Leica MP Silver x0.72"
   },
   {
@@ -351,7 +351,7 @@
   {
    "a": "leica:body:m9:standard",
    "b": "leica:feature:frameline-28",
-   "count": 59,
+   "count": 60,
    "example": "[중고] M9"
   },
   {
@@ -411,13 +411,13 @@
   {
    "a": "leica:body:m-monochrom-ccd",
    "b": "leica:feature:frameline-28",
-   "count": 48,
+   "count": 50,
    "example": "[위탁] M Monochrom CCD"
   },
   {
    "a": "leica:body:m-monochrom-ccd",
    "b": "leica:feature:monochrom",
-   "count": 48,
+   "count": 50,
    "example": "[위탁] M Monochrom CCD"
   },
   {
@@ -769,6 +769,18 @@
    "example": "LEICA M8.2 sn.3556"
   },
   {
+   "a": "leica:body:m2:button-rewind",
+   "b": "leica:feature:no-meter",
+   "count": 18,
+   "example": "Leica M2 Round Button Rewind Silver Film Rangefinder Camera Boxed"
+  },
+  {
+   "a": "leica:body:m2:button-rewind",
+   "b": "leica:feature:mechanical",
+   "count": 18,
+   "example": "Leica M2 Round Button Rewind Silver Film Rangefinder Camera Boxed"
+  },
+  {
    "a": "leica:body:m6:lhsa",
    "b": "leica:feature:meter",
    "count": 17,
@@ -779,18 +791,6 @@
    "b": "leica:feature:mechanical",
    "count": 17,
    "example": "[위탁] M6 LHSA (Black Paint)"
-  },
-  {
-   "a": "leica:body:m2:button-rewind",
-   "b": "leica:feature:no-meter",
-   "count": 17,
-   "example": "Leica M2 Round Button Rewind Silver Film Rangefinder Camera Boxed"
-  },
-  {
-   "a": "leica:body:m2:button-rewind",
-   "b": "leica:feature:mechanical",
-   "count": 17,
-   "example": "Leica M2 Round Button Rewind Silver Film Rangefinder Camera Boxed"
   },
   {
    "a": "leica:body:mp3",
@@ -943,6 +943,18 @@
    "example": "Leica M 35mm f2.8 Summaron EYE Silver"
   },
   {
+   "a": "leica:body:m9-p:black-paint",
+   "b": "leica:feature:frameline-28",
+   "count": 13,
+   "example": "[중고] M9-P (Black paint)"
+  },
+  {
+   "a": "leica:body:m9-p:black-paint",
+   "b": "leica:feature:black-paint",
+   "count": 13,
+   "example": "[중고] M9-P (Black paint)"
+  },
+  {
    "a": "leica:body:q:titanium-gray",
    "b": "leica:feature:titanium",
    "count": 13,
@@ -1003,18 +1015,6 @@
    "example": "LEITZ Leica Summilux M 35mm/F1.4 Pre-Asph Black Lens Yr.1979 Canada"
   },
   {
-   "a": "leica:body:m9-p:black-paint",
-   "b": "leica:feature:frameline-28",
-   "count": 12,
-   "example": "[중고] M9-P (Black paint)"
-  },
-  {
-   "a": "leica:body:m9-p:black-paint",
-   "b": "leica:feature:black-paint",
-   "count": 12,
-   "example": "[중고] M9-P (Black paint)"
-  },
-  {
    "a": "leica:body:m6:lhsa",
    "b": "leica:feature:frameline-28",
    "count": 12,
@@ -1031,6 +1031,18 @@
    "b": "leica:feature:safari",
    "count": 12,
    "example": "LEICA M10-P sn.5501"
+  },
+  {
+   "a": "leica:body:m10-r:black-paint",
+   "b": "leica:feature:frameline-28",
+   "count": 12,
+   "example": "LEICA M10-R Black Paint finish sn.5653"
+  },
+  {
+   "a": "leica:body:m10-r:black-paint",
+   "b": "leica:feature:black-paint",
+   "count": 12,
+   "example": "LEICA M10-R Black Paint finish sn.5653"
   },
   {
    "a": "leica:body:m4:50-jahre",
@@ -1097,18 +1109,6 @@
    "b": "leica:feature:mechanical",
    "count": 11,
    "example": "LEICA M6 PLATINUM 150 JAHRE sn.1757"
-  },
-  {
-   "a": "leica:body:m10-r:black-paint",
-   "b": "leica:feature:frameline-28",
-   "count": 11,
-   "example": "LEICA M10-R Black Paint finish sn.5653"
-  },
-  {
-   "a": "leica:body:m10-r:black-paint",
-   "b": "leica:feature:black-paint",
-   "count": 11,
-   "example": "LEICA M10-R Black Paint finish sn.5653"
   },
   {
    "a": "leica:feature:titanium",
@@ -1751,13 +1751,13 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "black paint",
-   "count": 236,
+   "count": 238,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
    "entity": "leica:feature:frameline-28",
    "word": "monochrom",
-   "count": 215,
+   "count": 217,
    "example": "Leica M11 Monochrome Black"
   },
   {
