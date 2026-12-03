@@ -123,7 +123,7 @@
   {
    "a": "leica:body:m11:standard",
    "b": "leica:feature:frameline-28",
-   "count": 127,
+   "count": 129,
    "example": "[중고] M11 (Black)"
   },
   {
@@ -213,7 +213,7 @@
   {
    "a": "leica:body:m11-p:standard",
    "b": "leica:feature:frameline-28",
-   "count": 90,
+   "count": 92,
    "example": "Leica M11-P Silver"
   },
   {
@@ -235,6 +235,12 @@
    "example": "LEICA M3 Double Stroke Year 1955 sn.7364"
   },
   {
+   "a": "leica:body:m8:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 80,
+   "example": "Leica M8 Silver"
+  },
+  {
    "a": "leica:body:m4:black-paint",
    "b": "leica:feature:no-meter",
    "count": 79,
@@ -251,12 +257,6 @@
    "b": "leica:feature:black-paint",
    "count": 79,
    "example": "LEICA M4 Black paint sn.1266"
-  },
-  {
-   "a": "leica:body:m8:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 78,
-   "example": "Leica M8 Silver"
   },
   {
    "a": "leica:body:m6:ttl",
@@ -337,12 +337,6 @@
    "example": "LEICA M3 Single Stroke sn.1156"
   },
   {
-   "a": "leica:body:m9:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 60,
-   "example": "[중고] M9"
-  },
-  {
    "a": "leica:body:m10-monochrom:standard",
    "b": "leica:feature:frameline-28",
    "count": 60,
@@ -353,6 +347,12 @@
    "b": "leica:feature:monochrom",
    "count": 60,
    "example": "[중고] M10 Monochrom"
+  },
+  {
+   "a": "leica:body:m9:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 59,
+   "example": "[중고] M9"
   },
   {
    "a": "leica:feature:mechanical",
@@ -1519,6 +1519,12 @@
    "example": "Parts - Leica M6 Classic in Original Zinc Finish"
   },
   {
+   "a": "leica:feature:safari",
+   "b": "leica:lens:apo-summicron-m:90:safari",
+   "count": 3,
+   "example": "[중고] M 90/2 APO Safari"
+  },
+  {
    "a": "leica:lens:telyt-r:long:400",
    "b": "leica:lens:telyt-r:long:560",
    "count": 3,
@@ -2016,7 +2022,7 @@
    "entity": "leica:lens:summilux-m:35:infinity-lock",
    "word": "black paint",
    "count": 3,
-   "example": "Leica Summilux-M 35mm f1.4 Pre Asph with Black Paint Infinity Lock"
+   "example": "Leica Summilux 35mm f1.4 V2 with infinity lock and black paint goggles"
   },
   {
    "entity": "leica:body:m8-2:standard",
@@ -2037,5 +2043,12 @@
    "example": "Leica 35mm f1.4 Summilux-M ASPH FLE + 50mm f0.95 Noctilux-M Silver Set \"70th Ann"
   }
  ],
- "new": []
+ "new": [
+  {
+   "a": "leica:feature:safari",
+   "b": "leica:lens:apo-summicron-m:90:safari",
+   "count": 3,
+   "example": "[중고] M 90/2 APO Safari"
+  }
+ ]
 }
