@@ -189,3 +189,12 @@ def test_store_meta_survives_compaction_and_shopify_meta_cleans_html() -> None:
     got = ns["_shopify_meta"]({"product_type": "Cameras", "tags": "Used, M2", "body_html": "<p>A&nbsp;B</p>" + "x" * 900})
     assert got["tags"] == ["Used", "M2"] and got["type"] == "Cameras" and len(got["desc"]) == 500 and got["desc"].startswith("A B")
     assert ns["_shopify_meta"]({"title": "x"}) == {}
+
+
+def test_parse_price_numeric_european_decimal_comma():
+    from search_index import parse_price_numeric as p
+    assert p("59,00 EUR") == 59.0
+    assert p("1.750,00 EUR") == 1750.0
+    assert p("€1,750") == 1750.0
+    assert p("$1,234.50") == 1234.5
+    assert p("2,350,000원") == 2350000.0
