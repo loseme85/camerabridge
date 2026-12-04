@@ -172,6 +172,8 @@ def grade_of(site: str | None, condition: str | None, title: str | None = "") ->
         return _AUDIOPHIL.get(cond[len(AUDIOPHIL_PREFIX):].strip().upper()), "label"
     if cond.startswith(CAMERA31_PREFIX):
         return _CAMERA31.get(cond[len(CAMERA31_PREFIX):].strip().upper()), "label"
+    if cond.startswith(PHOTORUSER_PREFIX):
+        return _PHOTORUSER.get(cond[len(PHOTORUSER_PREFIX):].strip().upper()), "label"
     if cond.startswith(KUECHER_PREFIX):
         return _KUECHER.get(cond[len(KUECHER_PREFIX):].strip().upper()), "label"
     if cond.startswith(DCGRAZ_PREFIX):
@@ -1138,6 +1140,10 @@ _AUDIOPHIL = {"A": "A", "AB": "B", "B": "B", "BC": "C", "C": "C", "CD": "D", "D"
 # 'A'는 거의 새것(mint)이라 A, 'A-'·'B/A'·'A/B'는 B, 'B+'·'B'는 B, 'B-'·'C'는 C. 사진 평가는 다음 등급 점검 때 (표본이 적음, 2026-12-05 밤샘)
 CAMERA31_PREFIX = "camera31: "
 _CAMERA31 = {"A": "A", "A-": "A", "A/B": "B", "B/A": "B", "B+": "B", "B": "B", "B-": "C", "B/C": "C", "C+": "C", "C": "C", "C-": "D"}
+# 독일 Kamerashop Ruser: 상세 설명 'Zustand: BC'·'Zustand: BC / DEFEKT*' (A·AB·B·BC·C, DEFEKT = 고장). audiophil-foto와 같은 글자 대응.
+# 사진 평가는 다음 등급 점검 때 (판매 중 라이카 10점 안팎이라 표본이 적음, 2026-12-05 밤샘)
+PHOTORUSER_PREFIX = "Ruser: "
+_PHOTORUSER = {"A": "A", "AB": "B", "B": "B", "BC": "C", "C": "C", "CD": "D", "D": "D", "DEFEKT": "X"}
 
 # 오스트리아 Kücher: 상세 설명 'Zustand: A' (A+·A·A-·B+·B·B-·C·D). 판매 중 라이카 22점 중 15점은 사진이 매장 로고뿐이라
 # 표기를 가린 채 상세 설명 글(흠·먼지·곰팡이·기름·셔터)로 평가 (2026-11-09 밤샘): A+ S 1 · A S 1·A 5·C 1(R6 셔터 늦음) · A- A 2 ·
