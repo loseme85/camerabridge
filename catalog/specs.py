@@ -624,3 +624,27 @@ CHECKED.update({
     L + "super-elmar-m:21": _LENS_OFF + "super-elmar-m-21mm-f3-4-asph-black/technical-specification",
     L + "tri-elmar-m:16-18-21": _LENS_OFF + "tri-elmar-m-16-18-21mm-f4-asph-black/technical-specification",
 })
+
+# 2026-12-05 밤샘: 라이카 공식 사양 페이지로 확인한 현행 M 렌즈 8개
+_LENS_OFF2 = "https://leica-camera.com/en-int/photography/lenses/m/"
+for _id, _upd in {
+    "summilux-m:50:asph:asph-ii": dict(focal=50, aperture="f/1.4", mount="M", min_focus_m=0.45, elements="8/5", filter="E46", weight_g=377),
+    "summilux-m:35:asph-fle2": dict(focal=35, aperture="f/1.4", mount="M", min_focus_m=0.4, elements="9/5", filter="E46", weight_g=338),
+    "summicron-m:28:asph:v3": dict(focal=28, aperture="f/2", mount="M", min_focus_m=0.4, elements="9/6", filter="E46", weight_g=275),
+    "noctilux-m:75": dict(min_focus_m=0.85, elements="9/6", filter="E67", weight_g=1055),
+    "noctilux-m:35": dict(aperture="f/1.2", min_focus_m=0.5, elements="10/5", filter="E49", weight_g=416),
+    "macro-elmar-m:90": dict(min_focus_m=0.8, elements="4/4", filter="E39", weight_g=230, note="접이식 경통, 매크로 어댑터를 끼면 최대 1:2 (무게 약 350g)"),
+    "apo-telyt-m:135": dict(elements="5/4", filter="E49", weight_g=450),
+    "summaron-m:28:f5.6:reissue": dict(min_focus_m=1.0, elements="6/4", filter="E34", weight_g=165),
+}.items():
+    SPECS.setdefault(L + _id, {}).update(_upd)
+CHECKED.update({
+    L + "summilux-m:50:asph:asph-ii": _LENS_OFF2 + "leica-summilux-m-50-f14-asph-black/technical-specification",
+    L + "summilux-m:35:asph-fle2": _LENS_OFF2 + "summilux-m-35mm-f1-4-asph-black/technical-specification",
+    L + "summicron-m:28:asph:v3": _LENS_OFF2 + "summicron-m-28-f2-asph-black/technical-specification",
+    L + "noctilux-m:75": _LENS_OFF2 + "noctilux-m-75-f1-25-asph/technical-specification",
+    L + "noctilux-m:35": _LENS_OFF2 + "noctilux-m-35mm-f1-2-asph-black/technical-specification",
+    L + "macro-elmar-m:90": _LENS_OFF2 + "macro-elmar-m-90mm-f4-black/technical-specification",
+    L + "apo-telyt-m:135": _LENS_OFF2 + "apo-telyt-m-135mm-f3-4-black/technical-specification",
+    L + "summaron-m:28:f5.6:reissue": _LENS_OFF2 + "summaron-m-28mm-f5-6-silver/technical-specification",
+})
