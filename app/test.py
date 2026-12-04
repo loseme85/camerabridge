@@ -8811,6 +8811,92 @@ def _audiophil_name(title):
     return n
 
 
+def crawl_camera31():
+    """camera31 (오스트리아 빈, 수집가용 카메라점, WordPress 블록 테마, 2026-12-05 밤샘). 상품이 블로그 글처럼 올라옴 — 카테고리 쪽(Leica M·R 렌즈,
+    M39 나사 마운트, 거리계·렌즈)과 검색 '?s=leica' 결과(robots.txt는 wp-admin만 막음)를 모아 Leica·Leitz 것만. REST API(wp-json)는 403이라 쓰지 않음.
+    글 제목에 브랜드가 없는 렌즈('Elmarit-M 2.8/21 ASPH.')는 앞에 Leica를 붙이고 '2.8/21' → '21mm f2.8'. 가격은 설명의 'Euro 1.880,-',
+    등급은 설명의 '(A)'·'(A-)'·'(A/B)'·'(B+)'. 'sold'가 든 글은 뺌"""
+    import html as _html
+    import requests
+    from condition_grade import CAMERA31_PREFIX
+    results, seen = [], set()
+    sess = requests.Session()
+    sess.headers["User-Agent"] = random.choice(USER_AGENTS)
+    base = "https://www.camera31.com"
+    print(f"\n  📂 camera31 크롤링 시작")
+    lens_cats = {"/category/lenses/leica-m-lenses/", "/category/lenses/leica-r-lenses/"}
+    pages = ["/category/lenses/leica-m-lenses/", "/category/lenses/leica-r-lenses/", "/category/lenses/m39-screw-mount/",
+             "/category/lenses/rangefinder-35mm/", "/category/cameras/rangefinder-35mm-cameras/", "/?s=leica"]
+    got_any = False
+    for path in pages:
+        for page in range(1, 12):
+            if path.startswith("/?s="):
+                url = f"{base}/page/{page}/?s=leica" if page > 1 else f"{base}{path}"
+            else:
+                url = f"{base}{path}" + (f"page/{page}/" if page > 1 else "")
+            resp = sess.get(url, timeout=30)
+            if resp.status_code == 404 and page > 1:
+                break
+            resp.raise_for_status()
+            blocks = resp.text.split('<li class="wp-block-post')[1:]
+            if not blocks:
+                break
+            got_any = True
+            for b in blocks:
+                tm = re.search(r'wp-block-post-title[^>]*>\s*<a href="([^"]+)"[^>]*>(.*?)</a>', b, re.S)
+                if not tm or tm.group(1) in seen:
+                    continue
+                seen.add(tm.group(1))
+                title = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", "", tm.group(2)))).strip()
+                em = re.search(r'excerpt__excerpt">(.*?)</p>', b, re.S)
+                desc = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", "", em.group(1)))).strip() if em else ""
+                in_lens_cat = path in lens_cats
+                if not (re.search(r"(?i)\bleica\b|\bleitz\b", title) or in_lens_cat):
+                    continue
+                if re.search(r"(?i)komura|voigtl|sigma|tamron|zeiss|cosina|novoflex|tokina|angenieux|\bsold\b", title + " " + desc[:60]):
+                    continue
+                pm = re.search(r"Euro\s*([\d.]+),", desc)
+                gm = re.search(r"\(([ABC][+-]?(?:/[ABC][+-]?)?)\)\s*(?:Order|no scratches|,|\.|$)", desc) or re.search(r"\(([ABC][+-]?(?:/[ABC][+-]?)?)\)", desc)
+                im = re.search(r'<img [^>]*src="([^"]+)"', b)
+                name = _camera31_name(title)
+                price = f"EUR {int(pm.group(1).replace('.', '')):,}" if pm else "문의요망"
+                cat = detect_category(name, price)
+                results.append({
+                    "site": "camera31 (오스트리아)",
+                    "label": auto_label(name),
+                    "상품명": name,
+                    "세대": detect_generation(name),
+                    "컨디션": CAMERA31_PREFIX + gm.group(1) if gm else "정보없음",
+                    "가격": price,
+                    "통화": "EUR",
+                    "이미지": im.group(1) if im else "",
+                    "링크": tm.group(1),
+                    "품절": False,
+                    "예약중": False,
+                    "mount": 'Accessory' if cat == 'Accessory' else detect_mount(name),
+                    "category": cat,
+                    "brand": detect_brand(name),
+                })
+            time.sleep(1.2)
+    if not got_any:
+        raise RuntimeError("camera31 목록 0개 — 구조 확인 필요")  # 빠진 쪽이 판매완료로 바뀌지 않게
+    print(f"  ✅ camera31 완료: {len(results)}개")
+    return results
+
+
+def _camera31_name(title):
+    """'Elmarit-R 2.8/90mm (II)' → 'Leica Elmarit-R 90mm f2.8 (II)'. 브랜드가 없으면 Leica를 붙이고 '2.8/21'(밝기/초점거리)을 '21mm f2.8'로"""
+    n = title
+    n = re.sub(r"(?<![\d.])(\d(?:\.\d)?)/(\d{1,2}(?:\.\d)?)\s?cm\b", lambda m: f"{round(float(m.group(2)) * 10)}mm f{m.group(1)}", n)  # '4.5/13.5cm' → 135mm f4.5
+    n = re.sub(r"(?<![\d.])(\d(?:\.\d)?)/(\d{2,3})-(\d{2,3})(?:\s?mm)?\b", lambda m: f"{m.group(2)}-{m.group(3)}mm f{m.group(1)}", n)  # '4.5/80-200' 줌
+    n = re.sub(r"(?<![\d.])(\d(?:\.\d)?)/(\d{2,3})(?:\s?mm)?\b(?![.\d])", lambda m: f"{m.group(2)}mm f{m.group(1)}", n)
+    if re.search(r"(?i)\belmaron\b", n):  # 슬라이드 프로젝터 렌즈
+        n += " projector lens accessory"
+    if not re.search(r"(?i)\bleica\b|\bleitz\b", n):
+        n = "Leica " + n
+    return re.sub(r"\s+", " ", n).strip()
+
+
 def crawl_kuecher():
     """Foto-Video Kücher (오스트리아 잘츠부르크·린츠, Shopware 6, 2026-11-09 밤샘) - 'Gebrauchtbörse Foto' 분류를
     제조사(Hersteller (Gebraucht)) = Leica 필터로 받음 (20여 개, 한 쪽). 가격은 EUR.
@@ -16862,6 +16948,7 @@ def crawl_all():
         ("Digitalstore (오스트리아)", lambda: ce.wrap_full_run("Digitalstore (오스트리아)", crawl_digitalstore)),
         ("Foto Hebenstreit (오스트리아)", lambda: ce.wrap_full_run("Foto Hebenstreit (오스트리아)", crawl_hebenstreit)),
         ("audiophil-foto (독일)", lambda: ce.wrap_full_run("audiophil-foto (독일)", crawl_audiophilfoto)),
+        ("camera31 (오스트리아)", lambda: ce.wrap_full_run("camera31 (오스트리아)", crawl_camera31)),
         ("Kücher (오스트리아)", lambda: ce.wrap_full_run("Kücher (오스트리아)", crawl_kuecher)),
         ("Blackdove Cameras (이탈리아)", lambda: ce.wrap_full_run("Blackdove Cameras (이탈리아)", crawl_blackdove)),
         ("Romana Photo (이탈리아)", lambda: ce.wrap_full_run("Romana Photo (이탈리아)", crawl_romanaphoto)),

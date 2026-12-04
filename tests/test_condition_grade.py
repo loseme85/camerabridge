@@ -919,3 +919,10 @@ def test_audiophil_foto_zustand_letters():
     assert grade_of(site, AUDIOPHIL_PREFIX + "A")[0] == "A"
     assert grade_of(site, AUDIOPHIL_PREFIX + "AB")[0] == "B"
     assert grade_of(site, AUDIOPHIL_PREFIX + "BC")[0] == "C"
+
+def test_camera31_bracket_grades():
+    from condition_grade import grade_of, CAMERA31_PREFIX
+    site = "camera31 (오스트리아)"
+    assert grade_of(site, CAMERA31_PREFIX + "A")[0] == "A"
+    assert grade_of(site, CAMERA31_PREFIX + "A/B")[0] == "B"
+    assert grade_of(site, CAMERA31_PREFIX + "B+")[0] == "B"
