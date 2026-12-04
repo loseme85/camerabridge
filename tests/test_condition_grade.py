@@ -911,3 +911,11 @@ def test_abccamera():
     assert grade_of(site, ABC_PREFIX + "NEW")[0] == "S"
     assert grade_of(site, ABC_PREFIX + "SS")[0] == "A"
     assert grade_of(site, ABC_PREFIX + "AA")[0] == "B"
+
+
+def test_audiophil_foto_zustand_letters():
+    from condition_grade import grade_of, AUDIOPHIL_PREFIX
+    site = "audiophil-foto (독일)"
+    assert grade_of(site, AUDIOPHIL_PREFIX + "A")[0] == "A"
+    assert grade_of(site, AUDIOPHIL_PREFIX + "AB")[0] == "B"
+    assert grade_of(site, AUDIOPHIL_PREFIX + "BC")[0] == "C"
