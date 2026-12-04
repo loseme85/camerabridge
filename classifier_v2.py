@@ -830,7 +830,9 @@ _HARD_ACC_REGEX = (
     (r'\bsekonic\b', "sekonic_meter"),
     (r'\brig\b|\bcamera\s+rig\b|\bdji\s+rs\s*\d\b', "rig"),
     (r'\bsf[-\s]?(?:20|24d?|26|40|58|60|64|c1)\b', "flash_code"),
-    (r'\bbp-scl\d+\b', "battery_code"),
+    (r'\bbp-scl\s?\d+\b', "battery_code"),
+    # 2026-12-05 시세 이탈 본문 확인: Q·Q3용 보호 필름·보호 케이스·DC 커플러·핸드그립(스웨덴어)·근접 링이 바디·렌즈로 잡힘
+    (r"\b(?:display|screen)\s+protect(?:ion|or)\b|\bprotection\s+(?:foil|film|noire|black)\b|\bdc\s+coupler\b|\bhandgrepp\b|\bbrevi\s+distanze\b", "q_accessory_words"),
     (r'\b(?:leica\s+)?m\s+motor\b|\bmotor\s+m\b', "motor_winder"),
     (r'\bbooks?\b', "book"),
     (r'\bfor\s*(?:lens|rear|front|body)?\s*cap\b|リア ?cap', "cap_for"),
