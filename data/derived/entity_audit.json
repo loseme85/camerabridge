@@ -3,25 +3,25 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1136,
+   "count": 1138,
    "example": "Leica M3 Silver"
   },
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1020,
+   "count": 1019,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 893,
+   "count": 892,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 845,
+   "count": 844,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -63,13 +63,13 @@
   {
    "a": "leica:body:m3:standard",
    "b": "leica:feature:no-meter",
-   "count": 251,
+   "count": 253,
    "example": "Leica M3 Silver"
   },
   {
    "a": "leica:body:m3:standard",
    "b": "leica:feature:mechanical",
-   "count": 251,
+   "count": 253,
    "example": "Leica M3 Silver"
   },
   {
@@ -1075,24 +1075,6 @@
    "example": "[중고] M-E (CCD)"
   },
   {
-   "a": "leica:body:mp-film:hermes",
-   "b": "leica:feature:frameline-28",
-   "count": 11,
-   "example": "LECIA MP silver chrome sn.2940"
-  },
-  {
-   "a": "leica:body:mp-film:hermes",
-   "b": "leica:feature:meter",
-   "count": 11,
-   "example": "LECIA MP silver chrome sn.2940"
-  },
-  {
-   "a": "leica:body:mp-film:hermes",
-   "b": "leica:feature:mechanical",
-   "count": 11,
-   "example": "LECIA MP silver chrome sn.2940"
-  },
-  {
    "a": "leica:body:m6:platinum",
    "b": "leica:feature:frameline-28",
    "count": 11,
@@ -1127,6 +1109,24 @@
    "b": "leica:lens:summilux-m:50:millennium",
    "count": 10,
    "example": "[중고] M 50/1.4 Summilux Millennium (Black Paint)"
+  },
+  {
+   "a": "leica:body:mp-film:hermes",
+   "b": "leica:feature:frameline-28",
+   "count": 10,
+   "example": "LECIA MP silver chrome sn.2940"
+  },
+  {
+   "a": "leica:body:mp-film:hermes",
+   "b": "leica:feature:meter",
+   "count": 10,
+   "example": "LECIA MP silver chrome sn.2940"
+  },
+  {
+   "a": "leica:body:mp-film:hermes",
+   "b": "leica:feature:mechanical",
+   "count": 10,
+   "example": "LECIA MP silver chrome sn.2940"
   },
   {
    "a": "leica:feature:eyes",
@@ -1267,6 +1267,12 @@
    "example": "Leica Extension Tube Set (14158-1) (14135) (14158-2)"
   },
   {
+   "a": "leica:feature:black-paint",
+   "b": "leica:lens:summilux-m:50:black-paint-reissue",
+   "count": 7,
+   "example": "Leica Summilux-M 50mm f1.4 GlossyBlackPaint[11713]"
+  },
+  {
    "a": "leica:body:m4-2:gold",
    "b": "leica:feature:no-meter",
    "count": 7,
@@ -1277,12 +1283,6 @@
    "b": "leica:feature:mechanical",
    "count": 7,
    "example": "Leica M4-2 Gold Painted Body"
-  },
-  {
-   "a": "leica:feature:black-paint",
-   "b": "leica:lens:summilux-m:50:black-paint-reissue",
-   "count": 6,
-   "example": "Leica Summilux-M 50mm f1.4 GlossyBlackPaint[11713]"
   },
   {
    "a": "leica:feature:black-paint",
@@ -1857,12 +1857,6 @@
    "example": "LEICA M4-P \"1913-1983\" 70th Anniversary sn.1619"
   },
   {
-   "entity": "leica:feature:frameline-28",
-   "word": "hermes",
-   "count": 13,
-   "example": "LEICA M7 HERMES EDITION ETOUPE SET 185/200"
-  },
-  {
    "entity": "leica:feature:mechanical",
    "word": "gold",
    "count": 13,
@@ -1873,6 +1867,12 @@
    "word": "black paint",
    "count": 12,
    "example": "신품 Leica M 50mm F1.2 Noctilux ASPH 6bit Glossy Black Paint Finish"
+  },
+  {
+   "entity": "leica:feature:frameline-28",
+   "word": "hermes",
+   "count": 12,
+   "example": "LEICA M7 HERMES EDITION ETOUPE SET 185/200"
   },
   {
    "entity": "leica:feature:no-meter",
@@ -1889,20 +1889,26 @@
   {
    "entity": "leica:feature:meter",
    "word": "hermes",
-   "count": 10,
-   "example": "LEICA M7 HERMES EDITION ETOUPE SET 185/200"
-  },
-  {
-   "entity": "leica:feature:mechanical",
-   "word": "hermes",
    "count": 9,
-   "example": "LEICA MP Edition HERMES SUMMICRON-M 1:2/35mm ASPH. sn.2940"
+   "example": "LEICA M7 HERMES EDITION ETOUPE SET 185/200"
   },
   {
    "entity": "leica:feature:ttl-flash",
    "word": "anniversary",
    "count": 8,
    "example": "Leica M7 + M 50mm f1.4 ASPH Titan Edition M-System 50 Jahre Set"
+  },
+  {
+   "entity": "leica:lens:summicron-m:50:current",
+   "word": "anniversary",
+   "count": 8,
+   "example": "[중고] M 50/2 Summicron 70주년 (Black)"
+  },
+  {
+   "entity": "leica:feature:mechanical",
+   "word": "hermes",
+   "count": 8,
+   "example": "LEICA MP Edition HERMES SUMMICRON-M 1:2/35mm ASPH. sn.2940"
   },
   {
    "entity": "leica:feature:mechanical",
@@ -1915,12 +1921,6 @@
    "word": "anniversary",
    "count": 7,
    "example": "Leica M7 + M 50mm f1.4 ASPH Titan Edition M-System 50 Jahre Set"
-  },
-  {
-   "entity": "leica:lens:summicron-m:50:current",
-   "word": "anniversary",
-   "count": 7,
-   "example": "[중고] M 50/2 Summicron 70주년 (Black)"
   },
   {
    "entity": "leica:lens:summicron-m:28:asph:unspecified",
