@@ -8897,6 +8897,84 @@ def _camera31_name(title):
     return re.sub(r"\s+", " ", n).strip()
 
 
+def crawl_photoruser():
+    """Kamerashop Ruser (독일 뮌헨 근처, Gambio, 2026-12-05 밤샘) - '중고(Gebrauchtware)' 분류 '/sales/?page=N'(16개씩 15쪽쯤, robots.txt는
+    page=SN_·제조사·정렬 필터만 막음)에서 제목에 Leica·Leitz가 든 것만 상세를 읽음 (7~10개). 다른 회사 렌즈('Panasonic … Leica')는 뺌.
+    가격은 상세 '재고 … 5.500,00 EUR', 등급은 설명 'Zustand: BC'·'Zustand: BC / DEFEKT*'(A·AB·B·BC·C, DEFEKT는 고장)"""
+    import html as _html
+    import requests
+    from condition_grade import PHOTORUSER_PREFIX
+    results, seen, links = [], set(), []
+    sess = requests.Session()
+    sess.headers["User-Agent"] = random.choice(USER_AGENTS)
+    base = "https://www.photo-ruser.de"
+    print(f"\n  📂 Kamerashop Ruser 크롤링 시작")
+    for page in range(1, 40):
+        resp = sess.get(f"{base}/sales/", params={"page": page} if page > 1 else None, timeout=30)
+        resp.raise_for_status()
+        urls = re.findall(r'<a href="(https://www\.photo-ruser\.de/[^"]+\.html)"[^>]*class="product-url', resp.text)
+        new = [u for u in dict.fromkeys(urls) if u not in seen]
+        if not new:
+            break
+        seen.update(new)
+        links += new
+        time.sleep(1.2)
+    if len(links) < 20:
+        raise RuntimeError(f"Kamerashop Ruser 중고 목록 {len(links)}개 — 구조 확인 필요")  # 빠진 쪽이 판매완료로 바뀌지 않게
+    leica = [u for u in links if re.search(r"(?i)leica|leitz", u) and not re.search(r"(?i)panasonic|lumix|sigma|tamron|voigtl|fuer-leica|ttartisan", u)]
+    print(f"    └─ 중고 {len(links)}개 중 라이카 {len(leica)}개")
+    for link in leica:
+        try:
+            t = sess.get(link, timeout=30).text
+        except Exception as e:
+            print(f"    ⚠️ Ruser 상세 오류: {e}")
+            continue
+        time.sleep(1.2)
+        title = re.search(r"<h1[^>]*>\s*(.*?)\s*</h1>", t, re.S)
+        plain = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>", "", t, flags=re.S))))
+        pm = re.search(r"Lagerbestand:?[^E]{0,40}?([\d.]+),(\d\d)\s*EUR", plain)
+        if not title or not pm or re.search(r"(?i)nicht auf lager|ausverkauft|nicht lieferbar", plain[:3000]):
+            continue
+        name = _photoruser_name(re.sub(r"<[^>]+>", "", title.group(1)))
+        zm = re.search(r"Zustand:\s*([A-D]{1,2})\b(?:\s*/\s*(DEFEKT))?", plain)
+        cond = PHOTORUSER_PREFIX + ("DEFEKT" if zm and zm.group(2) else zm.group(1)) if zm else "정보없음"
+        im = re.search(r'og:image" content="([^"]+)"', t)
+        price_str = f"EUR {int(pm.group(1).replace('.', '')):,}"
+        cat = detect_category(name, price_str)
+        results.append({
+            "site": "Kamerashop Ruser (독일)",
+            "label": auto_label(name),
+            "상품명": name,
+            "세대": detect_generation(name),
+            "컨디션": cond,
+            "가격": price_str,
+            "통화": "EUR",
+            "이미지": im.group(1) if im else "",
+            "링크": link,
+            "품절": False,
+            "예약중": False,
+            "mount": 'Accessory' if cat == 'Accessory' else detect_mount(name),
+            "category": cat,
+            "brand": detect_brand(name),
+        })
+    print(f"  ✅ Kamerashop Ruser 완료: {len(results)}개")
+    return results
+
+
+def _photoruser_name(title):
+    """'Leitz 35mm Summicron-R F2,0 -Gebrauchtartikel-' → 'Leitz 35mm Summicron-R f2.0'. 꼬리 '-Gebrauchtartikel-' 떼기, F2,0 → f2.0,
+    'Leitz R4 Body'처럼 바디 이름은 그대로, 'Elpro'·'Extender'·'Polfilter'는 부속품 말을 덧붙임"""
+    n = re.sub(r"(?i)\s*-?\s*Geb(?:r)?auchtartikel\s*-?\s*", " ", title)
+    n = re.sub(r"(?i)\bF\s?(\d)[,.](\d)\b", r"f\1.\2", n)
+    n = re.sub(r"(?i)\b(\d)\s?:\s?(\d)[,.](\d)\b", r"f\2.\3", n)
+    n = re.sub(r"(?i)\bLeica \(Leitz\)", "Leica", n)
+    n = re.sub(r"(?<![\d.:])1\s?:\s?(\d+(?:[.,]\d)?)\b", lambda m: "f" + m.group(1).replace(",", "."), n)  # '90mm 1:2' → '90mm f2'
+    n = re.sub(r"(?i)^\s*Leitz (R\d\w?) Body\s*$", r"Leica \1 Body", n)  # 'Leitz R4 Body'는 부속품으로 읽힘
+    if re.search(r"(?i)extender|elpro|nahlinse|polfilter|p-cir", n):
+        n += " accessory"
+    return re.sub(r"\s+", " ", n).strip(" ,")
+
+
 def crawl_kuecher():
     """Foto-Video Kücher (오스트리아 잘츠부르크·린츠, Shopware 6, 2026-11-09 밤샘) - 'Gebrauchtbörse Foto' 분류를
     제조사(Hersteller (Gebraucht)) = Leica 필터로 받음 (20여 개, 한 쪽). 가격은 EUR.
@@ -16949,6 +17027,7 @@ def crawl_all():
         ("Foto Hebenstreit (오스트리아)", lambda: ce.wrap_full_run("Foto Hebenstreit (오스트리아)", crawl_hebenstreit)),
         ("audiophil-foto (독일)", lambda: ce.wrap_full_run("audiophil-foto (독일)", crawl_audiophilfoto)),
         ("camera31 (오스트리아)", lambda: ce.wrap_full_run("camera31 (오스트리아)", crawl_camera31)),
+        ("Kamerashop Ruser (독일)", lambda: ce.wrap_full_run("Kamerashop Ruser (독일)", crawl_photoruser)),
         ("Kücher (오스트리아)", lambda: ce.wrap_full_run("Kücher (오스트리아)", crawl_kuecher)),
         ("Blackdove Cameras (이탈리아)", lambda: ce.wrap_full_run("Blackdove Cameras (이탈리아)", crawl_blackdove)),
         ("Romana Photo (이탈리아)", lambda: ce.wrap_full_run("Romana Photo (이탈리아)", crawl_romanaphoto)),

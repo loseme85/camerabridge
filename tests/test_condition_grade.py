@@ -926,3 +926,10 @@ def test_camera31_bracket_grades():
     assert grade_of(site, CAMERA31_PREFIX + "A")[0] == "A"
     assert grade_of(site, CAMERA31_PREFIX + "A/B")[0] == "B"
     assert grade_of(site, CAMERA31_PREFIX + "B+")[0] == "B"
+
+def test_photoruser_zustand_letters():
+    from condition_grade import grade_of, PHOTORUSER_PREFIX
+    site = "Kamerashop Ruser (독일)"
+    assert grade_of(site, PHOTORUSER_PREFIX + "BC")[0] == "C"
+    assert grade_of(site, PHOTORUSER_PREFIX + "B")[0] == "B"
+    assert grade_of(site, PHOTORUSER_PREFIX + "DEFEKT")[0] == "X"
