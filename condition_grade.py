@@ -168,6 +168,8 @@ def grade_of(site: str | None, condition: str | None, title: str | None = "") ->
         return _DIGITALSTORE.get(cond[len(DIGITALSTORE_PREFIX):].strip().upper()), "label"
     if cond.startswith(HEBENSTREIT_PREFIX):
         return _HEBENSTREIT.get(cond[len(HEBENSTREIT_PREFIX):].strip().upper()), "label"
+    if cond.startswith(AUDIOPHIL_PREFIX):
+        return _AUDIOPHIL.get(cond[len(AUDIOPHIL_PREFIX):].strip().upper()), "label"
     if cond.startswith(KUECHER_PREFIX):
         return _KUECHER.get(cond[len(KUECHER_PREFIX):].strip().upper()), "label"
     if cond.startswith(DCGRAZ_PREFIX):
@@ -1125,6 +1127,11 @@ _DIGITALSTORE = {"A": "A", "B": "B", "C": "C", "D": "D"}
 # B-C A 1 · C B 2. 사진이 평균 0.8등급 후함(기존 매장과 같음) → 글자 앞쪽대로: 정확 일치 3/11 · 한 등급 이내 10/11
 HEBENSTREIT_PREFIX = "Hebenstreit: "
 _HEBENSTREIT = {"A": "A", "A-B": "B", "B": "B", "B-C": "C", "C": "C", "C-D": "D", "D": "D"}
+
+# 독일 audiophil-foto: 중고 제목 끝 'Zustand: A, V'·'AB'·'B'·'BC'·'C' (V = 원래 상자 있음). 글자 앞쪽대로 (Hebenstreit와 같은 대응).
+# 사진 평가는 다음 등급 점검 때 (판매 중 라이카 40점쯤이라 표본이 적음, 2026-12-05 밤샘)
+AUDIOPHIL_PREFIX = "audiophil: "
+_AUDIOPHIL = {"A": "A", "AB": "B", "B": "B", "BC": "C", "C": "C", "CD": "D", "D": "D"}
 
 # 오스트리아 Kücher: 상세 설명 'Zustand: A' (A+·A·A-·B+·B·B-·C·D). 판매 중 라이카 22점 중 15점은 사진이 매장 로고뿐이라
 # 표기를 가린 채 상세 설명 글(흠·먼지·곰팡이·기름·셔터)로 평가 (2026-11-09 밤샘): A+ S 1 · A S 1·A 5·C 1(R6 셔터 늦음) · A- A 2 ·

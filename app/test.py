@@ -8725,6 +8725,92 @@ def _hebenstreit_name(title):
     return n
 
 
+def crawl_audiophilfoto():
+    """audiophil-foto (독일, 중고 'SECOND HAND' 분류, Shopware 6, 2026-12-05 밤샘). robots.txt가 물음표 주소(/*?)를 모두 막아
+    분류 쪽 넘김을 못 씀 → 사이트맵의 상품 주소 중 'GEBRAUCHT'와 'leica·leitz'가 들어간 것만 상세를 읽음 (40개쯤).
+    다른 회사 렌즈·어댑터('für Leica M')는 뺌. 판매 중은 itemprop availability InStock.
+    등급은 제목 끝 'Zustand: A, V' (A·AB·B·BC·C, V는 상자 있음)"""
+    import gzip
+    import html as _html
+    import requests
+    from condition_grade import AUDIOPHIL_PREFIX
+    results = []
+    sess = requests.Session()
+    sess.headers["User-Agent"] = random.choice(USER_AGENTS)
+    base = "https://www.audiophil-foto.de"
+    print(f"\n  📂 audiophil-foto 크롤링 시작")
+    index = sess.get(f"{base}/sitemap.xml", timeout=30)
+    index.raise_for_status()
+    urls = []
+    for sm in re.findall(r"<loc>([^<]+)</loc>", index.text):
+        raw = sess.get(sm, timeout=90).content
+        text = gzip.decompress(raw).decode("utf-8", "ignore") if sm.endswith(".gz") else raw.decode("utf-8", "ignore")
+        urls += [u for u in re.findall(r"<loc>([^<]+)</loc>", text)
+                 if not u.endswith("/") and re.search(r"(?i)gebraucht", u) and re.search(r"(?i)leica|leitz", u)
+                 and not re.search(r"(?i)ttartisan|voigtl|sigma|panasonic|-fuer-leica|-fur-leica", u)]
+    if not urls:
+        raise RuntimeError("audiophil-foto 사이트맵에서 중고 라이카 주소 0개 — 구조 확인 필요")  # 빠진 쪽이 판매완료로 바뀌지 않게
+    print(f"    └─ 사이트맵 중고 라이카 주소 {len(urls)}개")
+    for link in urls:
+        try:
+            t = sess.get(link, timeout=30).text
+        except Exception as e:
+            print(f"    ⚠️ audiophil-foto 상세 오류: {e}")
+            continue
+        time.sleep(1.2)
+        if not re.search(r'itemprop="availability"\s+href="https://schema\.org/InStock"', t):
+            continue
+        title = re.search(r'product-detail-name" itemprop="name">\s*(.*?)\s*</h1>', t, re.S)
+        price = re.search(r'itemprop="price"\s+content="([\d.]+)"', t)
+        if not title:
+            continue
+        raw_title = re.sub(r"\s+", " ", _html.unescape(title.group(1))).strip()
+        zm = re.search(r"Zustand:?\s*([A-D]{1,2})(?![A-Za-z])", raw_title)  # 'Zustand: AB, V'·'Zustand: AV'(= A + 상자)
+        grade = zm.group(1) if zm else ""
+        if re.fullmatch(r"[A-D]V", grade):
+            grade = grade[0]
+        cond = AUDIOPHIL_PREFIX + grade if grade else "정보없음"
+        imgs = re.findall(r'data-full-image="([^"]+)"', t)
+        name = _audiophil_name(raw_title)
+        price_str = f"EUR {float(price.group(1)):,.0f}" if price else "문의요망"
+        cat = detect_category(name, price_str)
+        results.append({
+            "site": "audiophil-foto (독일)",
+            "label": auto_label(name),
+            "상품명": name,
+            "세대": detect_generation(name),
+            "컨디션": cond,
+            "가격": price_str,
+            "통화": "EUR",
+            "이미지": imgs[0] if imgs else "",
+            "링크": link,
+            "품절": False,
+            "예약중": False,
+            "mount": 'Accessory' if cat == 'Accessory' else detect_mount(name),
+            "category": cat,
+            "brand": detect_brand(name),
+        })
+    print(f"  ✅ audiophil-foto 완료: {len(results)}개")
+    return results
+
+
+def _audiophil_name(title):
+    """'Leica 11713 M 50/1,4 Summilux schwarz lackiert GEBRAUCHT Zustand: AB, V' → 'Leica 11713 M 50/1.4 Summilux black'.
+    'GEBRAUCHT'·'Zustand: …' 꼬리 떼기, 쉼표 소수점 → 점, 독일어 말(Gehäuse·schwarz·silbern verchromt…)"""
+    n = re.sub(r"(?i)\s*,?\s*\bGEBRAUCHT\b.*$", lambda m: " " + (re.sub(r"(?i).*?(inkl\.[^,]*)(?:,.*)?$", r"\1", m.group(0)) if re.search(r"(?i)inkl\.", m.group(0)) else ""), title)
+    n = re.sub(r"(?i)\binkl\.\s*", "+ ", n)
+    n = re.sub(r"(?<=\d),(?=\d)", ".", n)
+    for de, en in (("Gehäuse", "Body"), ("silbern verchromt", "silver chrome"), ("silber", "silver"), ("grau", "grey"),
+                   ("schwarz lackiert", "black paint"), ("schwarz", "black"), ("Handgriff", "Handgrip"), ("Sucher", "Viewfinder")):
+        n = re.sub(rf"(?i)\b{de}\b", en, n)
+    n = re.sub(r"\s+", " ", n).strip(" ,")
+    if re.search(r"(?i)\brepro\b", n):  # 'Leica 16526 Repro Gerät Leica M' — 복사 장치(부속품)인데 'Leica M' 때문에 렌즈로 분류됨
+        n += " accessory"
+    if re.fullmatch(r"(?i)Leica (?:\d{5} )?(?:Minilux|Minizoom|CM|C1|C2)", n):  # 'Leica 18006 Minilux' — 필름 콤팩트 바디 이름만 있으면 렌즈로 분류됨
+        n += " Body"
+    return n
+
+
 def crawl_kuecher():
     """Foto-Video Kücher (오스트리아 잘츠부르크·린츠, Shopware 6, 2026-11-09 밤샘) - 'Gebrauchtbörse Foto' 분류를
     제조사(Hersteller (Gebraucht)) = Leica 필터로 받음 (20여 개, 한 쪽). 가격은 EUR.
@@ -16775,6 +16861,7 @@ def crawl_all():
         ("FOTO/C (덴마크)", lambda: ce.wrap_full_run("FOTO/C (덴마크)", crawl_fotoc)),
         ("Digitalstore (오스트리아)", lambda: ce.wrap_full_run("Digitalstore (오스트리아)", crawl_digitalstore)),
         ("Foto Hebenstreit (오스트리아)", lambda: ce.wrap_full_run("Foto Hebenstreit (오스트리아)", crawl_hebenstreit)),
+        ("audiophil-foto (독일)", lambda: ce.wrap_full_run("audiophil-foto (독일)", crawl_audiophilfoto)),
         ("Kücher (오스트리아)", lambda: ce.wrap_full_run("Kücher (오스트리아)", crawl_kuecher)),
         ("Blackdove Cameras (이탈리아)", lambda: ce.wrap_full_run("Blackdove Cameras (이탈리아)", crawl_blackdove)),
         ("Romana Photo (이탈리아)", lambda: ce.wrap_full_run("Romana Photo (이탈리아)", crawl_romanaphoto)),
