@@ -8975,6 +8975,85 @@ def _photoruser_name(title):
     return re.sub(r"\s+", " ", n).strip(" ,")
 
 
+def crawl_fujiicamera():
+    """藤井商店・フジイカメラ (일본 오사카 신사이바시, 클래식 카메라점, 2026-12-05 밤샘) - 제조사 Leica 목록
+    'itemlist.php?m=Leica&p=N'(12개씩 4쪽쯤, 정적 HTML)에서 이름·가격·사진, 상세 'item.php?i=N'의 '程度'(新同 98점 이상 · 極上 95점쯤 · A 90점쯤 · B · C).
+    가격 'ASK'는 문의요망. 판매된 상품은 목록에서 사라짐. robots.txt 없음. 이름은 ja_normalize로 영어로"""
+    import html as _html
+    import requests
+    from ja_normalize import ja_to_en
+    from condition_grade import FUJII_PREFIX
+    results, seen = [], set()
+    sess = requests.Session()
+    sess.headers["User-Agent"] = random.choice(USER_AGENTS)
+    base = "https://www.fujiicamera.com"
+    print(f"\n  📂 藤井商店・フジイカメラ 크롤링 시작")
+    cards = []
+    for page in range(0, 20):
+        resp = sess.get(f"{base}/itemlist.php", params={"m": "Leica", "c": "", "sh": "", "w": "", "sr": "-16", "re": "0", "p": page}, timeout=30)
+        resp.raise_for_status()
+        items = re.findall(r'<a href="(item\.php\?i=\d+)"><img src="([^"]+)"><p class="mk">([^<]*)</p><p class="nm">(.*?)</p><p class="pr">(.*?)</p>', resp.text, re.S)
+        new = [i for i in items if i[0] not in seen]
+        if not new:
+            break
+        for i in new:
+            seen.add(i[0])
+        cards += new
+        time.sleep(1.2)
+    if not cards:
+        raise RuntimeError("藤井商店 Leica 목록 0개 — 구조 확인 필요")  # 빠진 쪽이 판매완료로 바뀌지 않게
+    print(f"    └─ Leica {len(cards)}개")
+    for href, img, maker, nm, pr in cards:
+        if maker.strip().lower() != "leica":
+            continue
+        link = f"{base}/{href}"
+        try:
+            t = sess.get(link, timeout=30).text
+        except Exception as e:
+            print(f"    ⚠️ 藤井 상세 오류: {e}")
+            continue
+        time.sleep(1.2)
+        plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t))
+        gm = re.search(r"商品名.{0,100}?程度\s*(新同|極上|[ABC])品?\s*(?:付属品|備考)", plain)  # 위쪽 설명 '※程度 A…90点前後 極上…95点前後'의 A와 섞이지 않게
+        name = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", "", nm))).strip()
+        name = _fujii_name(ja_to_en(name))
+        pm = re.search(r"([\d,]+)", re.sub(r"<[^>]+>", "", _html.unescape(pr)).replace("¥", ""))
+        price = f"¥{pm.group(1)}" if pm and "ASK" not in pr else "문의요망"
+        cat = detect_category(name, price)
+        results.append({
+            "site": "藤井商店 (일본)",
+            "label": auto_label(name),
+            "상품명": name,
+            "세대": detect_generation(name),
+            "컨디션": FUJII_PREFIX + gm.group(1) if gm else "정보없음",
+            "가격": price,
+            "통화": "JPY",
+            "이미지": f"{base}/{img}",
+            "링크": link,
+            "품절": False,
+            "예약중": False,
+            "mount": 'Accessory' if cat == 'Accessory' else detect_mount(name),
+            "category": cat,
+            "brand": detect_brand(name),
+        })
+    print(f"  ✅ 藤井商店・フジイカメラ 완료: {len(results)}개")
+    return results
+
+
+def _fujii_name(name):
+    """'ライカ M1 ボデー 初期型' → 'Leica M1 Body Early型'. ボデー(바디)는 번역이 안 돼 이름만 있으면 렌즈로 분류됨, MDA 모터는 바디,
+    'Visoflex for …'·'Leica Visoflex …'(비소플렉스 하우징)는 부속품"""
+    n = re.sub(r"ボデー|ボディ", "Body", name)
+    n = re.sub(r"ファット\s?Elmar", "Fat Elmar", n)
+    n = re.sub(r"メガネ付", "with goggles", n)
+    n = re.sub(r"(?:逆像\s?)?ビドム(?!\s*Finder)", "Vidom Finder", n)  # 'ライカ 逆像ビドム BlackNickel' (VIDOM 파인더)가 렌즈로 읽힘
+    if re.search(r"\bMDA\b", n):
+        n = re.sub(r"\bMDA\b", "MDA Body", n, count=1)
+    if re.match(r"(?i)(?:Leica )?Visoflex\b", n):  # 비소플렉스 하우징 — 뒤에 렌즈 이름이 있어도 렌즈가 아님 ('adapter'가 있으면 부속품)
+        n = re.sub(r"(?i)\bVisoflex\b", "Visoflex Adapter", n, count=1)
+    return re.sub(r"\s+", " ", n).strip()
+
+
 def crawl_kuecher():
     """Foto-Video Kücher (오스트리아 잘츠부르크·린츠, Shopware 6, 2026-11-09 밤샘) - 'Gebrauchtbörse Foto' 분류를
     제조사(Hersteller (Gebraucht)) = Leica 필터로 받음 (20여 개, 한 쪽). 가격은 EUR.
@@ -17028,6 +17107,7 @@ def crawl_all():
         ("audiophil-foto (독일)", lambda: ce.wrap_full_run("audiophil-foto (독일)", crawl_audiophilfoto)),
         ("camera31 (오스트리아)", lambda: ce.wrap_full_run("camera31 (오스트리아)", crawl_camera31)),
         ("Kamerashop Ruser (독일)", lambda: ce.wrap_full_run("Kamerashop Ruser (독일)", crawl_photoruser)),
+        ("藤井商店 (일본)", lambda: ce.wrap_full_run("藤井商店 (일본)", crawl_fujiicamera)),
         ("Kücher (오스트리아)", lambda: ce.wrap_full_run("Kücher (오스트리아)", crawl_kuecher)),
         ("Blackdove Cameras (이탈리아)", lambda: ce.wrap_full_run("Blackdove Cameras (이탈리아)", crawl_blackdove)),
         ("Romana Photo (이탈리아)", lambda: ce.wrap_full_run("Romana Photo (이탈리아)", crawl_romanaphoto)),

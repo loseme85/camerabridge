@@ -933,3 +933,10 @@ def test_photoruser_zustand_letters():
     assert grade_of(site, PHOTORUSER_PREFIX + "BC")[0] == "C"
     assert grade_of(site, PHOTORUSER_PREFIX + "B")[0] == "B"
     assert grade_of(site, PHOTORUSER_PREFIX + "DEFEKT")[0] == "X"
+
+def test_fujii_condition_words():
+    from condition_grade import grade_of, FUJII_PREFIX
+    site = "藤井商店 (일본)"
+    assert grade_of(site, FUJII_PREFIX + "新同")[0] == "S"
+    assert grade_of(site, FUJII_PREFIX + "極上")[0] == "A"
+    assert grade_of(site, FUJII_PREFIX + "A")[0] == "B"
