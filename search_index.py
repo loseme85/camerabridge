@@ -124,6 +124,10 @@ def parse_price_numeric(value: Any) -> float | None:
     text = str(value or "")
     if not text or any(keyword in text for keyword in ["문의", "ASK", "Ask", "상담"]):
         return None
+    # 유럽식 소수점 쉼표('59,00 EUR'·'1.750,00 EUR')는 천 단위로 읽으면 100배가 된다 (2026-12-05 Grainlab)
+    euro = re.search(r"(?<![\d.,])(\d{1,3}(?:\.\d{3})+|\d+),(\d{1,2})(?![\d,])", text)
+    if euro and not re.search(r"\d\.\d", text.replace(euro.group(0), "")):
+        return float(euro.group(1).replace(".", "") + "." + euro.group(2))
     digits = re.findall(r"\d+(?:\.\d+)?", text.replace(",", ""))
     if not digits:
         return None
