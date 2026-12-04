@@ -174,6 +174,8 @@ def grade_of(site: str | None, condition: str | None, title: str | None = "") ->
         return _CAMERA31.get(cond[len(CAMERA31_PREFIX):].strip().upper()), "label"
     if cond.startswith(PHOTORUSER_PREFIX):
         return _PHOTORUSER.get(cond[len(PHOTORUSER_PREFIX):].strip().upper()), "label"
+    if cond.startswith(FUJII_PREFIX):
+        return _FUJII.get(cond[len(FUJII_PREFIX):].strip()), "label"
     if cond.startswith(KUECHER_PREFIX):
         return _KUECHER.get(cond[len(KUECHER_PREFIX):].strip().upper()), "label"
     if cond.startswith(DCGRAZ_PREFIX):
@@ -1144,6 +1146,10 @@ _CAMERA31 = {"A": "A", "A-": "A", "A/B": "B", "B/A": "B", "B+": "B", "B": "B", "
 # 사진 평가는 다음 등급 점검 때 (판매 중 라이카 10점 안팎이라 표본이 적음, 2026-12-05 밤샘)
 PHOTORUSER_PREFIX = "Ruser: "
 _PHOTORUSER = {"A": "A", "AB": "B", "B": "B", "BC": "C", "C": "C", "CD": "D", "D": "D", "DEFEKT": "X"}
+# 일본 藤井商店·フジイカメラ: 상세 '程度' — 新同(98점 이상) · 極上(95점쯤) · A(90점쯤) · B · C. 점수가 적혀 있어 사진 평가 전에 점수대로:
+# 新同 S · 極上 A · A B · B C · C D (일본 매장의 95~98점대 표기와 같은 줄). 사진 평가는 다음 등급 점검 때 (표본 40점쯤, 2026-12-05 밤샘)
+FUJII_PREFIX = "Fujii: "
+_FUJII = {"新同": "S", "極上": "A", "A": "B", "B": "C", "C": "D"}
 
 # 오스트리아 Kücher: 상세 설명 'Zustand: A' (A+·A·A-·B+·B·B-·C·D). 판매 중 라이카 22점 중 15점은 사진이 매장 로고뿐이라
 # 표기를 가린 채 상세 설명 글(흠·먼지·곰팡이·기름·셔터)로 평가 (2026-11-09 밤샘): A+ S 1 · A S 1·A 5·C 1(R6 셔터 늦음) · A- A 2 ·
