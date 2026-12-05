@@ -177,9 +177,9 @@ def merge_source(prev_rows: list[dict], run: dict, now: str) -> tuple[list[dict]
     site = run["site"]
     stat = {"site": site, "coverage": run.get("coverage"), "pages": run.get("pages"), "seconds": run.get("seconds")}
     if site == "라이카스토어 충무로":  # 충무로·대치 두 분류에 같은 상품이 두 번 잡히던 것 — 이전 기록·이번 수집 모두 합침 (cafe24_dedupe.py)
-        from cafe24_dedupe import dedupe_by_product_no
+        from cafe24_dedupe import dedupe_by_product_no, reuse_prev_links
         prev_rows = dedupe_by_product_no(prev_rows)
-        run = {**run, "rows": dedupe_by_product_no(run.get("rows") or [])}
+        run = {**run, "rows": reuse_prev_links(prev_rows, dedupe_by_product_no(run.get("rows") or []))}
     if not run.get("ok"):
         return list(prev_rows), [], {**stat, "status": "failed", "reason": run.get("error") or "수집 실패", "kept": len(prev_rows)}
     reason = check_health(prev_rows, run)
@@ -300,7 +300,8 @@ def http_get(url: str, headers: dict | None = None, via_relay: bool = False, tim
 CAFE24_SOLD_MARKERS = {
     "사진집": lambda html: "pdi_sold.png" in html or "품절" in html,
     "장씨카메라": lambda html: 'alt="품절"' in html or "icon_202505071559330700.gif" in html or "soldout" in html.lower(),
-    "라이카스토어 충무로": lambda html: "icon_202209171535309800.gif" in html or "SOLD OUT" in html or "품절" in html,
+    # 2026-12-02 스킨 변경: 모든 카드에 숨은 "SOLD OUT" 버튼(.prd-sold-btn)이 들어가 글자로는 못 가림 → 품절 아이콘만 봄
+    "라이카스토어 충무로": lambda html: "icon_202209171535309800.gif" in html,
     "강산 중고샵": lambda html: "icon_sellout.gif" in html or "품절" in html or "판매완료" in html,
 }
 
