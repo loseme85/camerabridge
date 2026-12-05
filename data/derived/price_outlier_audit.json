@@ -1,21 +1,31 @@
 {
-"total": 446,
+"total": 447,
 "by_hint": {
 "accessory": 65,
-"set": 58,
-"check": 281,
-"edition": 39,
+"set": 59,
+"check": 282,
+"edition": 38,
 "defect": 3
 },
 "new": [
 {
-"url": "https://mkkcamera.com/products/leica-summicron-m-35mm-f2-0-ver-4-7-elements-black-lucky-number-8888-11310-88728",
-"entity": "leica:lens:summicron-m:35:v3",
-"ratio": 2.55,
+"url": "https://www.leica-store-konstanz.de/leicastore_sh/leica-i-schwarz-65585-mit-elmar-50-35/",
+"entity": "leica:body:i:standard",
+"ratio": 0.45,
+"category": "Body",
+"title": "Leica I black mit Elmar 50mm f3.5 L39",
+"price": "€760",
+"source": "Leica Store Konstanz (독일)",
+"hint": "set"
+},
+{
+"url": "https://www.fujikoshi-camera.com/shopdetail/000000018754/006/X/page2/order/",
+"entity": "leica:lens:elmarit-r:35",
+"ratio": 2.72,
 "category": "Lens",
-"title": "Leica Summicron-M 35mm/F2.0 Ver.4 7 Elements Black Lucky Number 8888 11310",
-"price": "HK$38,888",
-"source": "M & K Kamera (홍콩)",
+"title": "Leica ELMARIT-R 35mm f2.8 (1-CAM) Silver",
+"price": "¥242,000",
+"source": "富士越カメラ (일본)",
 "hint": "check"
 }
 ],
@@ -883,10 +893,10 @@
 {
 "url": "https://districtcamera.com/products/used-leica-d-lux-3-w-original-case-for-parts",
 "entity": "leica:body:d-lux-3",
-"ratio": 0.36,
+"ratio": 0.35,
 "category": "Body",
 "title": "Leica D-Lux 3 - FOR PARTS",
-"price": "$149",
+"price": "$142",
 "source": "District Camera (미국)",
 "hint": "defect"
 },
@@ -897,6 +907,16 @@
 "category": "Body",
 "title": "Leica I mit Elmar 35mm f3.5 L39",
 "price": "€730",
+"source": "Leica Store Konstanz (독일)",
+"hint": "set"
+},
+{
+"url": "https://www.leica-store-konstanz.de/leicastore_sh/leica-i-schwarz-65585-mit-elmar-50-35/",
+"entity": "leica:body:i:standard",
+"ratio": 0.45,
+"category": "Body",
+"title": "Leica I black mit Elmar 50mm f3.5 L39",
+"price": "€760",
 "source": "Leica Store Konstanz (독일)",
 "hint": "set"
 },
@@ -1343,7 +1363,7 @@
 {
 "url": "https://www.leica-store.com.au/products/20027SH/038702",
 "entity": "leica:body:m10-p:standard",
-"ratio": 4.23,
+"ratio": 4.3,
 "category": "Body",
 "title": "LEICA M10-P \"Bold Grey\" #32/60 w/Summicron-M 35mm f2",
 "price": "A$34,990",
@@ -1713,7 +1733,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Apo-Summicron-M-11701-2-75mm-chrome-Asph.-6-bit-with-full-CLA/35964-1",
 "entity": "leica:lens:apo-summicron-m:75",
-"ratio": 3.48,
+"ratio": 3.45,
 "category": "Lens",
 "title": "Leica Apo-Summicron-M 11701 75mm f2.0 chrome Asph. 6-bit - with full CLA",
 "price": "€9,800",
@@ -1853,7 +1873,7 @@
 {
 "url": "https://lskamera.com/leica-mountain-elmar-105cm-f63-black-paintnickel",
 "entity": "leica:lens:elmar:105",
-"ratio": 2.92,
+"ratio": 2.79,
 "category": "Lens",
 "title": "Leica Mountain Elmar 10.5cm f/6.3 Black Paint/Nickel",
 "price": "HK$19,800",
@@ -2523,7 +2543,7 @@
 {
 "url": "https://www.vintagecameragear.com/produkt/leica-elmarit-r-28mm-f2-8-11333-e55-rom-objektiv-lens-leitz-99635-matching-box-kopie/",
 "entity": "leica:lens:elmarit-r:28",
-"ratio": 2.57,
+"ratio": 2.54,
 "category": "Lens",
 "title": "Leica Elmarit-R 28mm f/2.8 11333 E55 ROM lens Leitz 99635 matching Box",
 "price": "€1,650",
@@ -2533,7 +2553,7 @@
 {
 "url": "https://www.foto-koester.de/elmarit-r-28mm-f-2.8-rom-e55/7700005118818",
 "entity": "leica:lens:elmarit-r:28",
-"ratio": 2.65,
+"ratio": 2.61,
 "category": "Lens",
 "title": "Leica Elmarit-R 28mm f2.8 ROM E55",
 "price": "€1,699",
@@ -2543,7 +2563,7 @@
 {
 "url": "https://kamerastore.com/products/leica-28mm-f2-8-elmarit-r-type-ii-rom-11333-leica-r-t147911",
 "entity": "leica:lens:elmarit-r:28",
-"ratio": 2.67,
+"ratio": 2.63,
 "category": "Lens",
 "title": "Leica 28mm f2.8 Elmarit-R (Type II) (ROM) (11333)",
 "price": "€1,709",
@@ -2553,7 +2573,7 @@
 {
 "url": "https://kamerastore.com/products/leica-28mm-f2-8-elmarit-r-type-ii-rom-11333-leica-r-t141274",
 "entity": "leica:lens:elmarit-r:28",
-"ratio": 2.96,
+"ratio": 2.92,
 "category": "Lens",
 "title": "Leica 28mm f2.8 Elmarit-R (Type II) (ROM) (11333)",
 "price": "€1,899",
@@ -2563,7 +2583,7 @@
 {
 "url": "https://mkkcamera.com/products/leica-elmarit-r-28mm-f2-8-e55-ver-ii-v-2-rom-boxed-11333-23022",
 "entity": "leica:lens:elmarit-r:28",
-"ratio": 3.09,
+"ratio": 3.05,
 "category": "Lens",
 "title": "Leica Elmarit-R 28mm/F2.8 E55 Ver.II V.2 ROM Boxed 11333",
 "price": "HK$16,800",
@@ -2573,7 +2593,7 @@
 {
 "url": "https://mkkcamera.com/products/leica-elmarit-r-28mm-f2-8-e55-ver-ii-v-2-lens-yr-1993-germany-11333-87946",
 "entity": "leica:lens:elmarit-r:28",
-"ratio": 3.09,
+"ratio": 3.05,
 "category": "Lens",
 "title": "Leica Elmarit-R 28mm/F2.8 E55 Ver.II V.2 Lens Yr.1993 Germany 11333",
 "price": "HK$16,800",
@@ -2583,7 +2603,7 @@
 {
 "url": "https://schouten-select.com/products/leica-28mm-f2-8-elmarit-r-rom-box-1",
 "entity": "leica:lens:elmarit-r:28",
-"ratio": 3.12,
+"ratio": 3.08,
 "category": "Lens",
 "title": "Leica 28mm f2.8 Elmarit-R ROM",
 "price": "€2,000",
@@ -2593,7 +2613,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Elmarit-R-28mm-f-2.8-V2-11259/11259SH-3700827",
 "entity": "leica:lens:elmarit-r:28",
-"ratio": 3.27,
+"ratio": 3.23,
 "category": "Lens",
 "title": "Leica Elmarit-R 28mm f2.8 V2 11259",
 "price": "£1,750",
@@ -2601,9 +2621,19 @@
 "hint": "check"
 },
 {
+"url": "https://www.fujikoshi-camera.com/shopdetail/000000018754/006/X/page2/order/",
+"entity": "leica:lens:elmarit-r:35",
+"ratio": 2.72,
+"category": "Lens",
+"title": "Leica ELMARIT-R 35mm f2.8 (1-CAM) Silver",
+"price": "¥242,000",
+"source": "富士越カメラ (일본)",
+"hint": "check"
+},
+{
 "url": "https://www.fujikoshi-camera.com/shopdetail/000000018754/006/X/page1/order/",
 "entity": "leica:lens:elmarit-r:35",
-"ratio": 2.75,
+"ratio": 2.72,
 "category": "Lens",
 "title": "Leica ELMARIT-R 35mm f2.8 (1-CAM) Silver",
 "price": "¥242,000",
@@ -2923,7 +2953,7 @@
 {
 "url": "https://lskamera.com/leica-pair-of-consecutive-number-of-noctilux-m-50mm-f1-ver4-6-bit",
 "entity": "leica:lens:noctilux-m:50:f1.0:unspecified",
-"ratio": 3.48,
+"ratio": 3.44,
 "category": "Lens",
 "title": "Leica Pair of consecutive number of Noctilux-M 50mm f/1 Ver.4 6-Bit",
 "price": "HK$158,000",
@@ -3111,19 +3141,9 @@
 "hint": "check"
 },
 {
-"url": "https://www.fotopia.com.hk/#!product/showAjax/3619/Leica%20Summaron-M%2028mm%20F5.6%20-%20Black%20/%20v2%20/%20Matt%20Black%20Paint%20Finish%20/%2011928?stock=32204",
-"entity": "leica:lens:summaron-m:28:f5.6:reissue",
-"ratio": 2.73,
-"category": "Lens",
-"title": "Leica Summaron-M 28mm F5.6 - Black / v2 / Matt Black Paint Finish / 11928",
-"price": "HK$53,800",
-"source": "Fotopia (홍콩)",
-"hint": "edition"
-},
-{
 "url": "https://www.mfcamera.com/products/leica-summaron-m-28mm-f5-6-matte-black-lens-11928-like-new-minus",
 "entity": "leica:lens:summaron-m:28:f5.6:reissue",
-"ratio": 2.78,
+"ratio": 2.79,
 "category": "Lens",
 "title": "Leica Summaron-M 28mm f5.6 Matte Black",
 "price": "$7,000",
@@ -3133,7 +3153,7 @@
 {
 "url": "https://www.apertureuk.com/leica-28mm-f56-summaron-m-black-alc176601.html",
 "entity": "leica:lens:summaron-m:28:f5.6:reissue",
-"ratio": 2.83,
+"ratio": 2.84,
 "category": "Lens",
 "title": "Leica 28mm f5.6 Summaron-M Black",
 "price": "£5,490",
@@ -3143,7 +3163,7 @@
 {
 "url": "https://fotopro24.de/Leica_M/74753-Summaron-M_5_6_28_Black_11928.html",
 "entity": "leica:lens:summaron-m:28:f5.6:reissue",
-"ratio": 3.01,
+"ratio": 3.02,
 "category": "Lens",
 "title": "Leica Summaron-M 28mm f5.6 Black 11928",
 "price": "€6,999",
@@ -3153,7 +3173,7 @@
 {
 "url": "https://leicastore.pl/obiektywy-3/leica-28-f-5-6-summaron-m-matt-black",
 "entity": "leica:lens:summaron-m:28:f5.6:reissue",
-"ratio": 3.39,
+"ratio": 3.4,
 "category": "Lens",
 "title": "Leica Summaron-M 28mm f5.6 Matt Black",
 "price": "35,000 zł",
@@ -3163,7 +3183,7 @@
 {
 "url": "https://schouten-select.com/products/leica-28mm-f5-6-summaron-m-matte-black-paint-box-4",
 "entity": "leica:lens:summaron-m:28:f5.6:reissue",
-"ratio": 3.79,
+"ratio": 3.8,
 "category": "Lens",
 "title": "Leica 28mm f5.6 Summaron-M Matte Black Paint",
 "price": "€8,800",
@@ -3213,7 +3233,7 @@
 {
 "url": "https://www.japancamerahunter.com/product/leica-summicron-35-2-8-element-germany-clad/",
 "entity": "leica:lens:summicron-m:35:unspecified",
-"ratio": 2.88,
+"ratio": 2.9,
 "category": "Lens",
 "title": "Leica Summicron 35mm f2.0 8-Element Germany CLA'd",
 "price": "$6,000",
@@ -3223,7 +3243,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Summicron-M-35-f-2-Black-11309/11309SH-2663293",
 "entity": "leica:lens:summicron-m:35:unspecified",
-"ratio": 5.19,
+"ratio": 5.23,
 "category": "Lens",
 "title": "Leica Summicron-M 35 f2 Black 11309",
 "price": "€10,000",
@@ -3233,7 +3253,7 @@
 {
 "url": "https://www.camerawest.com/products/leica-35mm-f2-summicron-8-element-black-1744530",
 "entity": "leica:lens:summicron-m:35:unspecified",
-"ratio": 9.59,
+"ratio": 9.67,
 "category": "Lens",
 "title": "Leica 35mm f2 Summicron 8-Element Black",
 "price": "$19,995",
@@ -3243,7 +3263,7 @@
 {
 "url": "https://leica-store.my/products/pre-owned-11308-leica-summicron-35mm-f-2",
 "entity": "leica:lens:summicron-m:35:v1-8element",
-"ratio": 2.64,
+"ratio": 2.67,
 "category": "Lens",
 "title": "LEICA SUMMICRON 35MM F/2 11308",
 "price": "MYR 47,350",
@@ -3253,7 +3273,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340497673",
 "entity": "leica:lens:summicron-m:35:v1-8element",
-"ratio": 2.88,
+"ratio": 2.91,
 "category": "Lens",
 "title": "Leica Summicron M 35mm F2.0 Black 8枚玉 イエロースケール",
 "price": "¥1,982,000",
@@ -3263,7 +3283,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Summicron-M-35mm-f-2-V1-8-Element-Black/11308SH-2312870",
 "entity": "leica:lens:summicron-m:35:v1-8element",
-"ratio": 3.48,
+"ratio": 3.53,
 "category": "Lens",
 "title": "Leica Summicron-M 35mm f2 V1 8 Element Black",
 "price": "£11,500",
@@ -3273,7 +3293,7 @@
 {
 "url": "https://timlei.ca/products/leica-m-35mm-f-2-summicron-8-element-black-8e-red-scale-us-19500",
 "entity": "leica:lens:summicron-m:35:v1-8element",
-"ratio": 4.55,
+"ratio": 4.61,
 "category": "Lens",
 "title": "Leica M 35mm f/2 SUMMICRON 8 Element Black 8E Red Scale",
 "price": "$19,500",
@@ -3283,7 +3303,7 @@
 {
 "url": "https://lskamera.com/leica-summicron-m-35mm-f2-ver1-8-element-black-yellow-scale",
 "entity": "leica:lens:summicron-m:35:v1-8element",
-"ratio": 5.01,
+"ratio": 5.07,
 "category": "Lens",
 "title": "Leica Summicron-M 35mm f/2 Ver.1 8-Element Black Yellow Scale",
 "price": "HK$168,000",
@@ -3293,7 +3313,7 @@
 {
 "url": "https://lskamera.com/leica-summicron-m-35mm-f2-ver1-red-scale-black-8-element-canada",
 "entity": "leica:lens:summicron-m:35:v1-8element",
-"ratio": 6.49,
+"ratio": 6.58,
 "category": "Lens",
 "title": "Leica Summicron-M 35mm f/2 Ver.1 Red Scale Black 8-element Canada",
 "price": "HK$218,000",
@@ -3303,7 +3323,7 @@
 {
 "url": "https://lskamera.com/leica-summicron-m-35mm-f2-ver1-8-element-black-m3",
 "entity": "leica:lens:summicron-m:35:v1-8element",
-"ratio": 7.98,
+"ratio": 8.09,
 "category": "Lens",
 "title": "Leica Summicron-M 35mm f/2 Ver.1 8-Element Black M3",
 "price": "HK$268,000",
@@ -3503,7 +3523,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Summicron-90mm-f-2-Silver-Chrome-11137/11137SH-3616246",
 "entity": "leica:lens:summicron-m:90",
-"ratio": 3.11,
+"ratio": 3.1,
 "category": "Lens",
 "title": "Leica Summicron 90mm f2 Silver Chrome 11137",
 "price": "£2,200",
@@ -3523,7 +3543,7 @@
 {
 "url": "https://kamerastore.com/products/leica-90mm-f2-summicron-type-ii-preset-black-invoo-00001-leica-m-t116833",
 "entity": "leica:lens:summicron-m:90",
-"ratio": 5.89,
+"ratio": 5.88,
 "category": "Lens",
 "title": "Leica 90mm f2 Summicron (Type II, Preset) (Black, INVOO / 00001)",
 "price": "€4,999",
