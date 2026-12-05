@@ -1,130 +1,4 @@
 {
-  "Leica M10": {
-    "weighted_median": 7500000,
-    "sample_count": 148,
-    "min": 5400000,
-    "max": 17029533,
-    "avg": 7635482
-  },
-  "Leica D-LUX": {
-    "weighted_median": 1774145,
-    "sample_count": 104,
-    "min": 669490,
-    "max": 2850000,
-    "avg": 1596502
-  },
-  "50mm APO-Summicron": {
-    "weighted_median": 7680000,
-    "sample_count": 80,
-    "min": 3500000,
-    "max": 72750000,
-    "avg": 8508270
-  },
-  "50mm Summilux ASPH": {
-    "weighted_median": 4252500,
-    "sample_count": 202,
-    "min": 1135555,
-    "max": 22800000,
-    "avg": 4680942
-  },
-  "Leica M5": {
-    "weighted_median": 2284871,
-    "sample_count": 14,
-    "min": 1100000,
-    "max": 3980000,
-    "avg": 2357492
-  },
-  "70mm Elmarit": {
-    "weighted_median": 2700000,
-    "sample_count": 53,
-    "min": 1622083,
-    "max": 9880000,
-    "avg": 3096030
-  },
-  "Leica SL2-S": {
-    "weighted_median": 3363314,
-    "sample_count": 62,
-    "min": 2321087,
-    "max": 6780000,
-    "avg": 3780009
-  },
-  "50mm Summicron Black Paint": {
-    "weighted_median": 13900000,
-    "sample_count": 3,
-    "min": 13900000,
-    "max": 24000000,
-    "avg": 19800000
-  },
-  "35mm Summicron ASPH": {
-    "weighted_median": 3300000,
-    "sample_count": 134,
-    "min": 813685,
-    "max": 33000000,
-    "avg": 4181600
-  },
-  "90mm Summicron": {
-    "weighted_median": 1223285,
-    "sample_count": 46,
-    "min": 538650,
-    "max": 3415422,
-    "avg": 1450117
-  },
-  "Leica Q3": {
-    "weighted_median": 8083193,
-    "sample_count": 116,
-    "min": 750000,
-    "max": 11170000,
-    "avg": 8002864
-  },
-  "35mm APO-Summicron": {
-    "weighted_median": 7965011,
-    "sample_count": 35,
-    "min": 4400000,
-    "max": 11700000,
-    "avg": 7407216
-  },
-  "180mm R Lens": {
-    "weighted_median": 896077,
-    "sample_count": 7,
-    "min": 440911,
-    "max": 2500000,
-    "avg": 1043932
-  },
-  "90mm APO-Summicron": {
-    "weighted_median": 4289030,
-    "sample_count": 59,
-    "min": 2293887,
-    "max": 10112533,
-    "avg": 4652245
-  },
-  "24mm Elmarit ASPH": {
-    "weighted_median": 2458034,
-    "sample_count": 19,
-    "min": 957105,
-    "max": 3244213,
-    "avg": 2330792
-  },
-  "Leica M2": {
-    "weighted_median": 3105149,
-    "sample_count": 68,
-    "min": 131639,
-    "max": 86609174,
-    "avg": 5570334
-  },
-  "Summarit": {
-    "weighted_median": 1147500,
-    "sample_count": 20,
-    "min": 63450,
-    "max": 2693250,
-    "avg": 1467166
-  },
-  "28mm Summilux": {
-    "weighted_median": 6652458,
-    "sample_count": 18,
-    "min": 3503250,
-    "max": 8145878,
-    "avg": 5931212
-  },
   "Leica M240": {
     "weighted_median": 4377971,
     "sample_count": 19,
@@ -139,12 +13,26 @@
     "max": 803772,
     "avg": 584159
   },
+  "Leica D-LUX": {
+    "weighted_median": 1782761,
+    "sample_count": 105,
+    "min": 669490,
+    "max": 2850000,
+    "avg": 1609649
+  },
   "Leica Q2": {
     "weighted_median": 5180000,
     "sample_count": 109,
     "min": 3487479,
     "max": 6980000,
     "avg": 5157850
+  },
+  "35mm Summicron ASPH": {
+    "weighted_median": 3280000,
+    "sample_count": 133,
+    "min": 813685,
+    "max": 33000000,
+    "avg": 4187988
   },
   "50mm Summitar": {
     "weighted_median": 464498,
@@ -169,10 +57,10 @@
   },
   "Leica M11": {
     "weighted_median": 10538294,
-    "sample_count": 158,
+    "sample_count": 161,
     "min": 6484914,
     "max": 16730000,
-    "avg": 10800248
+    "avg": 10792364
   },
   "35mm Summarit": {
     "weighted_median": 1680000,
@@ -187,6 +75,20 @@
     "min": 800000,
     "max": 21800000,
     "avg": 5594930
+  },
+  "Leica M10": {
+    "weighted_median": 7411551,
+    "sample_count": 147,
+    "min": 5400000,
+    "max": 17029533,
+    "avg": 7577870
+  },
+  "Leica Q3": {
+    "weighted_median": 8083193,
+    "sample_count": 114,
+    "min": 750000,
+    "max": 11170000,
+    "avg": 7999759
   },
   "100mm R Lens": {
     "weighted_median": 1500000,
@@ -210,18 +112,18 @@
     "avg": 2826727
   },
   "135mm Hektor": {
-    "weighted_median": 180162,
-    "sample_count": 14,
+    "weighted_median": 193470,
+    "sample_count": 15,
     "min": 103950,
     "max": 867213,
-    "avg": 302134
+    "avg": 296272
   },
   "18mm Elmar": {
     "weighted_median": 789670,
-    "sample_count": 19,
+    "sample_count": 20,
     "min": 359789,
     "max": 3500000,
-    "avg": 1326380
+    "avg": 1296353
   },
   "35mm Summilux": {
     "weighted_median": 4880000,
@@ -265,12 +167,19 @@
     "max": 2579149,
     "avg": 748468
   },
+  "50mm APO-Summicron": {
+    "weighted_median": 7680000,
+    "sample_count": 78,
+    "min": 3500000,
+    "max": 72750000,
+    "avg": 8530086
+  },
   "50mm Summicron": {
-    "weighted_median": 2211112,
-    "sample_count": 165,
+    "weighted_median": 2213469,
+    "sample_count": 167,
     "min": 112775,
     "max": 12500000,
-    "avg": 2607090
+    "avg": 2604941
   },
   "28mm Summaron": {
     "weighted_median": 3000000,
@@ -301,32 +210,46 @@
     "avg": 1095785
   },
   "Summicron": {
-    "weighted_median": 1741250,
-    "sample_count": 30,
+    "weighted_median": 1885930,
+    "sample_count": 31,
     "min": 84661,
-    "max": 7203573,
-    "avg": 2045992
+    "max": 56407764,
+    "avg": 3799597
+  },
+  "Leica M2": {
+    "weighted_median": 3105149,
+    "sample_count": 68,
+    "min": 131639,
+    "max": 86609174,
+    "avg": 5568573
+  },
+  "Leica SL2-S": {
+    "weighted_median": 3355201,
+    "sample_count": 61,
+    "min": 2321087,
+    "max": 6780000,
+    "avg": 3784927
   },
   "Summilux": {
-    "weighted_median": 3785038,
-    "sample_count": 13,
+    "weighted_median": 4329100,
+    "sample_count": 14,
     "min": 1894618,
     "max": 8332732,
-    "avg": 4061867
+    "avg": 4097124
   },
   "Leica SL3": {
-    "weighted_median": 6957620,
-    "sample_count": 48,
+    "weighted_median": 6888185,
+    "sample_count": 50,
     "min": 4269853,
     "max": 9825578,
-    "avg": 7138234
+    "avg": 7085019
   },
   "28mm APO-Summicron": {
-    "weighted_median": 5043767,
-    "sample_count": 8,
+    "weighted_median": 4998156,
+    "sample_count": 9,
     "min": 3841440,
     "max": 5400000,
-    "avg": 4932142
+    "avg": 4939477
   },
   "35mm SL Lens": {
     "weighted_median": 5258250,
@@ -351,17 +274,24 @@
   },
   "28mm Elmarit ASPH": {
     "weighted_median": 2580000,
-    "sample_count": 53,
+    "sample_count": 54,
     "min": 1700000,
     "max": 3690527,
-    "avg": 2645188
+    "avg": 2650474
+  },
+  "50mm Summilux ASPH": {
+    "weighted_median": 4187925,
+    "sample_count": 202,
+    "min": 1135555,
+    "max": 22800000,
+    "avg": 4670483
   },
   "Noctilux": {
-    "weighted_median": 7356486,
-    "sample_count": 13,
+    "weighted_median": 7212349,
+    "sample_count": 14,
     "min": 3180699,
     "max": 29492433,
-    "avg": 9255528
+    "avg": 9104434
   },
   "Leica M7": {
     "weighted_median": 4980000,
@@ -376,6 +306,13 @@
     "min": 1207602,
     "max": 12417411,
     "avg": 4788905
+  },
+  "28mm Summilux": {
+    "weighted_median": 6652458,
+    "sample_count": 18,
+    "min": 3503250,
+    "max": 8145878,
+    "avg": 5929938
   },
   "50mm Noctilux f0.95": {
     "weighted_median": 9805812,
@@ -413,18 +350,18 @@
     "avg": 1537512
   },
   "50mm Summilux (올드)": {
-    "weighted_median": 3200000,
-    "sample_count": 70,
+    "weighted_median": 3199619,
+    "sample_count": 71,
     "min": 145989,
     "max": 6687656,
-    "avg": 3445388
+    "avg": 3433065
   },
   "18mm Super-Elmar": {
     "weighted_median": 3000000,
-    "sample_count": 11,
+    "sample_count": 12,
     "min": 138159,
-    "max": 3368250,
-    "avg": 2744397
+    "max": 3555831,
+    "avg": 2812017
   },
   "35mm Summicron": {
     "weighted_median": 3972679,
@@ -435,10 +372,10 @@
   },
   "50mm Summicron Rigid": {
     "weighted_median": 2116424,
-    "sample_count": 29,
+    "sample_count": 30,
     "min": 932507,
     "max": 11775264,
-    "avg": 2510278
+    "avg": 2551602
   },
   "28mm Elmarit-R": {
     "weighted_median": 921556,
@@ -468,6 +405,13 @@
     "max": 6044474,
     "avg": 2300875
   },
+  "35mm APO-Summicron": {
+    "weighted_median": 7965011,
+    "sample_count": 34,
+    "min": 4400000,
+    "max": 11700000,
+    "avg": 7344074
+  },
   "200mm Elmarit": {
     "weighted_median": 3507371,
     "sample_count": 7,
@@ -488,6 +432,13 @@
     "min": 1459943,
     "max": 1600000,
     "avg": 1509057
+  },
+  "Summarit": {
+    "weighted_median": 1126626,
+    "sample_count": 19,
+    "min": 63450,
+    "max": 2693250,
+    "avg": 1474448
   },
   "Leica MP": {
     "weighted_median": 6930000,
@@ -538,6 +489,13 @@
     "max": 1066090,
     "avg": 793340
   },
+  "90mm Summicron": {
+    "weighted_median": 1200000,
+    "sample_count": 45,
+    "min": 538650,
+    "max": 3415422,
+    "avg": 1451231
+  },
   "Leica M4": {
     "weighted_median": 4043250,
     "sample_count": 81,
@@ -575,10 +533,17 @@
   },
   "Leica CL": {
     "weighted_median": 2200000,
-    "sample_count": 33,
+    "sample_count": 34,
     "min": 260184,
     "max": 5965660,
-    "avg": 2412334
+    "avg": 2386648
+  },
+  "70mm Elmarit": {
+    "weighted_median": 2700000,
+    "sample_count": 52,
+    "min": 1622083,
+    "max": 9880000,
+    "avg": 3104634
   },
   "90mm Summicron-R": {
     "weighted_median": 1100469,
@@ -588,18 +553,18 @@
     "avg": 1626804
   },
   "35mm Elmar": {
-    "weighted_median": 567069,
-    "sample_count": 42,
+    "weighted_median": 589629,
+    "sample_count": 43,
     "min": 179894,
     "max": 1680000,
-    "avg": 780169
+    "avg": 791915
   },
   "50mm Elmar f3.5": {
     "weighted_median": 648790,
-    "sample_count": 37,
+    "sample_count": 38,
     "min": 265975,
     "max": 2466311,
-    "avg": 764338
+    "avg": 755498
   },
   "75mm Noctilux f1.25": {
     "weighted_median": 13493250,
@@ -666,10 +631,17 @@
   },
   "280mm Elmarit": {
     "weighted_median": 6001236,
-    "sample_count": 17,
-    "min": 4030777,
+    "sample_count": 18,
+    "min": 3576163,
     "max": 7833149,
-    "avg": 6107158
+    "avg": 5966547
+  },
+  "90mm APO-Summicron": {
+    "weighted_median": 4289030,
+    "sample_count": 59,
+    "min": 2293887,
+    "max": 10112533,
+    "avg": 4652245
   },
   "35mm Summilux ASPH FLE": {
     "weighted_median": 4580000,
@@ -679,11 +651,11 @@
     "avg": 4694261
   },
   "250mm R Lens": {
-    "weighted_median": 511686,
-    "sample_count": 5,
-    "min": 286392,
+    "weighted_median": 316567,
+    "sample_count": 6,
+    "min": 285608,
     "max": 868425,
-    "avg": 570299
+    "avg": 522851
   },
   "80mm Summilux-R": {
     "weighted_median": 2815023,
@@ -721,11 +693,11 @@
     "avg": 1344184
   },
   "135mm Elmarit": {
-    "weighted_median": 680000,
-    "sample_count": 10,
+    "weighted_median": 650000,
+    "sample_count": 11,
     "min": 398950,
     "max": 1251236,
-    "avg": 721544
+    "avg": 714369
   },
   "400mm R Lens": {
     "weighted_median": 932662,
@@ -749,11 +721,11 @@
     "avg": 1440349
   },
   "90mm Elmarit-R": {
-    "weighted_median": 398950,
-    "sample_count": 15,
+    "weighted_median": 421273,
+    "sample_count": 16,
     "min": 133650,
     "max": 803250,
-    "avg": 481376
+    "avg": 477619
   },
   "Leica M8": {
     "weighted_median": 2640374,
@@ -854,11 +826,11 @@
     "avg": 3603648
   },
   "Leica R5": {
-    "weighted_median": 609945,
-    "sample_count": 8,
+    "weighted_median": 706882,
+    "sample_count": 9,
     "min": 33750,
     "max": 11255648,
-    "avg": 1884673
+    "avg": 1753807
   },
   "Leica C-LUX": {
     "weighted_median": 700000,
@@ -868,11 +840,11 @@
     "avg": 823196
   },
   "75mm Summarit": {
-    "weighted_median": 1715468,
-    "sample_count": 16,
+    "weighted_median": 1642251,
+    "sample_count": 17,
     "min": 1050000,
     "max": 2480000,
-    "avg": 1590701
+    "avg": 1593733
   },
   "135mm Elmarit-R": {
     "weighted_median": 320191,
@@ -908,6 +880,13 @@
     "min": 1080000,
     "max": 1405388,
     "avg": 1243077
+  },
+  "24mm Elmarit ASPH": {
+    "weighted_median": 2288250,
+    "sample_count": 19,
+    "min": 957105,
+    "max": 3244213,
+    "avg": 2279382
   },
   "35mm Summilux Steel Rim": {
     "weighted_median": 4583250,
@@ -979,6 +958,13 @@
     "max": 1343250,
     "avg": 748719
   },
+  "180mm R Lens": {
+    "weighted_median": 896077,
+    "sample_count": 6,
+    "min": 440911,
+    "max": 2500000,
+    "avg": 1132179
+  },
   "11-23mm TL Lens": {
     "weighted_median": 1241927,
     "sample_count": 4,
@@ -1006,6 +992,13 @@
     "min": 5651775,
     "max": 7980000,
     "avg": 7284115
+  },
+  "Leica M5": {
+    "weighted_median": 2284871,
+    "sample_count": 13,
+    "min": 1100000,
+    "max": 3980000,
+    "avg": 2333415
   },
   "24mm Elmarit-R": {
     "weighted_median": 729420,
