@@ -13959,6 +13959,91 @@ def crawl_fotojorgen():
     return results
 
 
+def _bongi_name(raw):
+    """Ottica Bongi 제목 다듬기: 'LEICA-V HEKTOR 135mm F4.5' → 'Leica Hektor 135mm f4.5', 'LEICA-R 105-280mm F4,2 VARIO ELMAR' → 'Leica R 105-280mm f4.2 Vario Elmar'."""
+    import html as _html
+    t = _html.unescape(raw or "")
+    t = re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"^LEICA-V\b", "LEICA", t, flags=re.I)           # 옛 L39 렌즈
+    t = re.sub(r"^LEICA-R\b", "LEICA R", t, flags=re.I)
+    t = re.sub(r"(?<=\d),(?=\d)", ".", t)                      # 4,2 → 4.2
+    words = []
+    for w in t.split(" "):
+        if re.fullmatch(r"[Ff]\d+(?:\.\d+)?", w):
+            w = "f" + w[1:]
+        elif re.search(r"\d", w) and not re.fullmatch(r"[A-Za-z\-]+", w):
+            w = w.replace("MM", "mm")
+        elif w.isupper() and len(w) > 2 or w.isupper() and w.upper() in ("SL", "TL", "CL"):
+            w = w if w in ("SL", "TL", "CL", "UVa", "ASPH.", "ASPH") else w.title()
+        words.append(w)
+    return re.sub(r"\s+", " ", " ".join(words)).strip()
+
+
+def crawl_otticabongi():
+    """Ottica Bongi (이탈리아) - 중고 사진 장비점(WooCommerce) 상품 API(Store API) 전체 목록(200개쯤)에서 이름이 Leica로 시작하는
+    재고 있는 상품만 (20개 안팎, 제3사 호환·복제품은 뺌). 가격은 EUR(센트 단위 값). 등급 표기는 이탈리아어 설명이라
+    describe_text가 못 읽으면 정보없음 (사진 등급 대기열로). robots.txt: 상품 API 허용, 필터 주소(wlfilter)만 금지"""
+    import html as _html
+    import requests
+    from condition_grade import describe_text
+    base = "https://otticabongi.it"
+    print(f"\n  📂 Ottica Bongi 크롤링 시작")
+    results = []
+    for page_num in range(1, 10):
+        url = f"{base}/wp-json/wc/store/v1/products?per_page=100&page={page_num}"
+        for attempt in range(3):
+            try:
+                resp = requests.get(url, headers={"User-Agent": USER_AGENTS[1]}, timeout=60)
+                resp.raise_for_status()
+                products = resp.json()
+                break
+            except Exception as e:
+                if attempt == 2:
+                    raise RuntimeError(f"Ottica Bongi {page_num}페이지 못 읽음: {e}")  # 빠진 쪽이 판매완료로 바뀌지 않게
+                time.sleep(5)
+        if not isinstance(products, list) or not products:
+            break
+        print(f"    └─ {page_num}페이지 {len(products)}개 상품 발견")
+        for p in products:
+            raw = _html.unescape(p.get("name") or "")
+            if not re.match(r"\s*leica\b", raw, re.I) or not p.get("is_in_stock"):
+                continue
+            name = _bongi_name(raw)
+            if any(b2 in name.lower() for b2 in THIRD_PARTY_BRANDS) or re.search(r"\breplica\b|compatibil|\s\+\s", name, re.I):  # 세트('CL + 18mm')는 렌즈 시세를 오염시켜 뺌 (수정사항 26)
+                continue
+            prices = p.get("prices") or {}
+            try:
+                price = f"€{int(prices.get('price')) / 10 ** int(prices.get('currency_minor_unit', 2)):,.0f}"
+            except (TypeError, ValueError):
+                price = "문의요망"
+            text = _html.unescape(re.sub(r"<[^>]+>", " ", (p.get("short_description") or "") + " " + (p.get("description") or "")))
+            cond = describe_text(text) or "정보없음"
+            img = p["images"][0].get("src", "") if p.get("images") else ""
+            cat = detect_category(name, price)
+            mount = 'Accessory' if cat == 'Accessory' else detect_mount(name)
+            results.append({
+                "site": "Ottica Bongi (이탈리아)",
+                "label": auto_label(name),
+                "상품명": name,
+                "세대": detect_generation(name),
+                "컨디션": cond,
+                "가격": price,
+                "통화": "EUR",
+                "이미지": img,
+                "링크": p.get("permalink") or "",
+                "품절": False,
+                "예약중": False,
+                "mount": mount,
+                "category": cat,
+                "brand": detect_brand(name),
+            })
+        if len(products) < 100:
+            break
+        time.sleep(random.uniform(1.0, 2.0))
+    print(f"  ✅ Ottica Bongi 완료: {len(results)}개")
+    return results
+
+
 def crawl_bermingham():
     """Bermingham Cameras (아일랜드 더블린 라이카 딜러) - CS-Cart 'Pre-Owned' 분류 3개(라이카 렌즈·카메라·렌즈) 정적 HTML에서
     제목이 Leica/Leitz로 시작하는 상품만 상품 화면을 2초 간격으로 읽음 (3점 안팎). 상품 화면 JSON-LD(가격 EUR·재고 InStock·사진·
@@ -17349,6 +17434,7 @@ def crawl_all():
         ("Foto Sipkes (네덜란드)", lambda: ce.wrap_full_run("Foto Sipkes (네덜란드)", crawl_fotosipkes)),
         ("Foto.no (노르웨이)", lambda: ce.wrap_full_run("Foto.no (노르웨이)", crawl_fotono)),
         ("Bermingham Cameras (아일랜드)", lambda: ce.wrap_full_run("Bermingham Cameras (아일랜드)", crawl_bermingham)),
+        ("Ottica Bongi (이탈리아)", lambda: ce.wrap_full_run("Ottica Bongi (이탈리아)", crawl_otticabongi)),
         ("Foto-Jørgen (노르웨이)", lambda: ce.wrap_full_run("Foto-Jørgen (노르웨이)", crawl_fotojorgen)),
         ("Chiswick Camera Centre (영국)", lambda: ce.wrap_full_run("Chiswick Camera Centre (영국)", crawl_chiswick)),
         ("Foto Görlitz (독일)", lambda: ce.wrap_full_run("Foto Görlitz (독일)", crawl_fotogoerlitz)),
