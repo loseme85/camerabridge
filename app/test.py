@@ -13883,6 +13883,82 @@ def crawl_fotono():
     return results
 
 
+def crawl_fotojorgen():
+    """Foto-Jørgen (노르웨이 라이카 딜러) - 중고('Brukt') 상품. 분류 화면은 60개까지만 보이고 쪽 넘김 방법이 없어
+    사이트맵(sitemap.xml)에서 '/produkter/brukt/' 아래 라이카 주소(leica·leitz·렌즈 이름)만 상품 화면을 2초 간격으로 읽음 (5개 안팎).
+    가격 NOK(부가세 포함), 재고 표시(c-product-status in-stock)가 있는 것만 판매 중. 등급 표기 없음, 설명 글만 있음(describe_text).
+    robots.txt 없음(404)"""
+    import html as _html
+    import requests
+    import crawl_engine as _ce
+    from condition_grade import describe_text
+    base = "https://www.fotojorgen.no"
+    sess = requests.Session()
+    sess.headers["User-Agent"] = _ce.BROWSER_UA
+    print(f"\n  📂 Foto-Jørgen 크롤링 시작")
+    resp = sess.get(f"{base}/sitemap.xml", timeout=60)
+    resp.raise_for_status()
+    urls = re.findall(r"<loc>([^<]+)</loc>", resp.text)
+    if len(urls) < 1000:
+        raise RuntimeError(f"Foto-Jørgen 사이트맵 {len(urls)}개뿐")  # 덜 나오면 판매 완료로 바뀌지 않게
+    leica_slug = re.compile(r"/brukt-(?:leica|leitz|summilux|summicron|elmarit|noctilux|summarit|tri-elmar|hektor|thambar|telyt)", re.I)
+    links = [u for u in dict.fromkeys(urls) if "/produkter/brukt/" in u and leica_slug.search(u)]
+    print(f"    └─ 사이트맵 라이카 중고 {len(links)}개")
+    results = []
+    for link in links:
+        time.sleep(2)
+        try:
+            h = sess.get(link, timeout=30).text
+        except Exception as e:
+            print(f"    ⚠️ 상세 오류 {link[-50:]}: {e}")
+            continue
+        if not re.search(r'class="c-product-status in-stock', h):
+            continue
+        m_name = re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S)
+        if not m_name:
+            continue
+        name = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", "", m_name.group(1)))).strip()
+        name = re.sub(r"^Brukt\s+", "", name, flags=re.I)
+        if re.search(r"panasonic|lumix|sigma|laowa|voigtl", name, re.I):
+            continue
+        name = re.sub(r"H\u00e5ndgrep multifunksjon", "Multifunction Hand Grip", name)  # 노르웨이어 '핸드그립'이 바디로 갈리지 않게
+        name = re.sub(r"\s*\+\+\s*$", "", name)  # '[10770] ++'(상태 표시)
+        if not re.search(r"\b(?:leica|leitz)\b", name, re.I):
+            name = "Leica " + name
+        m_price = re.search(r'c-price__value[^>]*>\s*kr(?:&#160;|\s|\xa0)*([\d&#;0-9\s.,]+?)\s*<', h)
+        try:
+            amount = float(re.sub(r"&#160;|\s", "", m_price.group(1)).replace(".", "").replace(",", ".")) if m_price else None
+        except ValueError:
+            amount = None
+        price = f"NOK {int(amount):,}" if amount else "문의요망"
+        m_img = re.search(r'property="og:image" content="([^"]+)"', h)
+        m_desc = re.search(r'uc-product-view__product-tab-pane-description"[^>]*>(.*?)</div>', h, re.S)
+        desc_text = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", m_desc.group(1)))).strip() if m_desc else ""
+        desc_text = re.sub(r"Visste du at vi fotograferer.*", "", desc_text).strip()
+        cond = describe_text(desc_text) or "정보없음"
+        cat = detect_category(name)
+        mount = 'Accessory' if cat == 'Accessory' else detect_mount(name)
+        results.append({
+            "게시일": "",
+            "site": "Foto-Jørgen (노르웨이)",
+            "label": auto_label(name),
+            "상품명": name,
+            "세대": detect_generation(name),
+            "컨디션": cond,
+            "가격": price,
+            "통화": "NOK",
+            "이미지": _html.unescape(m_img.group(1)) if m_img else "",
+            "링크": link,
+            "품절": False,
+            "예약중": False,
+            "mount": mount,
+            "category": cat,
+            "brand": detect_brand(name),
+        })
+    print(f"  ✅ Foto-Jørgen 완료: {len(results)}개")
+    return results
+
+
 SIPKES_CATEGORIES = ["occasion-objectieven/leica", "occasion-compact-camera-s-digitaal/leica", "occasion-accessoires/leica"]
 
 
@@ -17187,6 +17263,7 @@ def crawl_all():
         ("Film Camera Tokyo (일본)", lambda: ce.wrap_full_run("Film Camera Tokyo (일본)", crawl_filmcameratokyo)),
         ("Foto Sipkes (네덜란드)", lambda: ce.wrap_full_run("Foto Sipkes (네덜란드)", crawl_fotosipkes)),
         ("Foto.no (노르웨이)", lambda: ce.wrap_full_run("Foto.no (노르웨이)", crawl_fotono)),
+        ("Foto-Jørgen (노르웨이)", lambda: ce.wrap_full_run("Foto-Jørgen (노르웨이)", crawl_fotojorgen)),
         ("Chiswick Camera Centre (영국)", lambda: ce.wrap_full_run("Chiswick Camera Centre (영국)", crawl_chiswick)),
         ("Foto Görlitz (독일)", lambda: ce.wrap_full_run("Foto Görlitz (독일)", crawl_fotogoerlitz)),
         ("Camera Obscura Elburg (네덜란드)", lambda: ce.wrap_full_run("Camera Obscura Elburg (네덜란드)", crawl_cameraobscura)),
