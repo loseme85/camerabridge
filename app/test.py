@@ -13959,6 +13959,91 @@ def crawl_fotojorgen():
     return results
 
 
+def crawl_bermingham():
+    """Bermingham Cameras (아일랜드 더블린 라이카 딜러) - CS-Cart 'Pre-Owned' 분류 3개(라이카 렌즈·카메라·렌즈) 정적 HTML에서
+    제목이 Leica/Leitz로 시작하는 상품만 상품 화면을 2초 간격으로 읽음 (3점 안팎). 상품 화면 JSON-LD(가격 EUR·재고 InStock·사진·
+    'Condition: Mint, Boxed…' 설명)를 씀. robots.txt: 일반 분류 목록은 허용(검색·장바구니·AI 봇만 금지)"""
+    import html as _html
+    import json as _json
+    import requests
+    import crawl_engine as _ce
+    from condition_grade import describe_text
+    base = "https://berminghamcameras.ie"
+    sess = requests.Session()
+    sess.headers["User-Agent"] = _ce.BROWSER_UA
+    print(f"\n  📂 Bermingham Cameras 크롤링 시작")
+    links, seen_cat = {}, 0
+    for cat in ("pre-owned-leica-lenses", "pre-owned-cameras", "pre-owned-lenses"):
+        time.sleep(2)
+        resp = sess.get(f"{base}/{cat}/", timeout=40)
+        if resp.status_code != 200:
+            raise RuntimeError(f"Bermingham 분류 {cat} {resp.status_code}")  # 빠진 쪽이 판매완료로 바뀌지 않게
+        found = re.findall(r'<a href="(https://berminghamcameras\.ie/[^"]+\.html)" class="product-title" title="([^"]*)"', resp.text)
+        seen_cat += len(found)
+        for href, title in found:
+            if re.match(r"\s*(?:leica|leitz)\b", _html.unescape(title), re.I):
+                links[href] = _html.unescape(title)
+    if seen_cat < 10:
+        raise RuntimeError(f"Bermingham 분류에서 상품 {seen_cat}개뿐")
+    print(f"    └─ 분류에서 라이카 중고 {len(links)}개")
+    results = []
+    for link, title in links.items():
+        time.sleep(2)
+        try:
+            h = sess.get(link, timeout=30).text
+        except Exception as e:
+            print(f"    ⚠️ 상세 오류 {link[-50:]}: {e}")
+            continue
+        ld = None
+        for blob in re.findall(r'<script type="application/ld\+json">\s*(.*?)</script>', h, re.S):
+            try:
+                cand = _json.loads(blob)
+            except ValueError:
+                continue
+            for node in (cand if isinstance(cand, list) else [cand]):
+                if isinstance(node, dict) and node.get("offers"):
+                    ld = node
+                    break
+            if ld:
+                break
+        if not ld:
+            continue
+        offer = ld.get("offers")
+        offer = (offer[0] if isinstance(offer, list) and offer else offer) or {}
+        if "InStock" not in str(offer.get("availability")):
+            continue
+        name = re.sub(r"\s+", " ", _html.unescape(ld.get("name") or title)).strip()
+        try:
+            price = f"€{float(offer.get('price')):,.0f}"
+        except (TypeError, ValueError):
+            price = "문의요망"
+        desc = _html.unescape(ld.get("description") or "")
+        cond = describe_text(desc) or "정보없음"
+        img = ld.get("image")
+        img = img[0] if isinstance(img, list) and img else (img or "")
+        cat = detect_category(name, price)
+        mount = 'Accessory' if cat == 'Accessory' else detect_mount(name)
+        results.append({
+            "게시일": "",
+            "site": "Bermingham Cameras (아일랜드)",
+            "label": auto_label(name),
+            "상품명": name,
+            "세대": detect_generation(name),
+            "컨디션": cond,
+            "가격": price,
+            "통화": "EUR",
+            "이미지": img,
+            "링크": link,
+            "품절": False,
+            "예약중": False,
+            "mount": mount,
+            "category": cat,
+            "brand": detect_brand(name),
+        })
+    print(f"  ✅ Bermingham Cameras 완료: {len(results)}개")
+    return results
+
+
 SIPKES_CATEGORIES = ["occasion-objectieven/leica", "occasion-compact-camera-s-digitaal/leica", "occasion-accessoires/leica"]
 
 
@@ -17263,6 +17348,7 @@ def crawl_all():
         ("Film Camera Tokyo (일본)", lambda: ce.wrap_full_run("Film Camera Tokyo (일본)", crawl_filmcameratokyo)),
         ("Foto Sipkes (네덜란드)", lambda: ce.wrap_full_run("Foto Sipkes (네덜란드)", crawl_fotosipkes)),
         ("Foto.no (노르웨이)", lambda: ce.wrap_full_run("Foto.no (노르웨이)", crawl_fotono)),
+        ("Bermingham Cameras (아일랜드)", lambda: ce.wrap_full_run("Bermingham Cameras (아일랜드)", crawl_bermingham)),
         ("Foto-Jørgen (노르웨이)", lambda: ce.wrap_full_run("Foto-Jørgen (노르웨이)", crawl_fotojorgen)),
         ("Chiswick Camera Centre (영국)", lambda: ce.wrap_full_run("Chiswick Camera Centre (영국)", crawl_chiswick)),
         ("Foto Görlitz (독일)", lambda: ce.wrap_full_run("Foto Görlitz (독일)", crawl_fotogoerlitz)),
