@@ -3,25 +3,25 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1132,
+   "count": 1133,
    "example": "Leica M2-R Silver"
   },
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1011,
+   "count": 1013,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 884,
+   "count": 885,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 838,
+   "count": 839,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -81,7 +81,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:monochrom",
-   "count": 214,
+   "count": 213,
    "example": "Leica M11 Monochrome Black"
   },
   {
@@ -201,7 +201,7 @@
   {
    "a": "leica:body:m240:standard",
    "b": "leica:feature:frameline-28",
-   "count": 101,
+   "count": 102,
    "example": "Leica M240 Silver"
   },
   {
@@ -225,7 +225,7 @@
   {
    "a": "leica:body:m8:standard",
    "b": "leica:feature:frameline-28",
-   "count": 80,
+   "count": 81,
    "example": "Leica M8 Silver"
   },
   {
@@ -399,7 +399,7 @@
   {
    "a": "leica:body:q2-monochrom:standard",
    "b": "leica:feature:monochrom",
-   "count": 49,
+   "count": 50,
    "example": "[중고] Leica Q2 Monochrome"
   },
   {
@@ -423,13 +423,13 @@
   {
    "a": "leica:body:m11-monochrom",
    "b": "leica:feature:frameline-28",
-   "count": 48,
+   "count": 47,
    "example": "Leica M11 Monochrome Black"
   },
   {
    "a": "leica:body:m11-monochrom",
    "b": "leica:feature:monochrom",
-   "count": 48,
+   "count": 47,
    "example": "Leica M11 Monochrome Black"
   },
   {
@@ -673,6 +673,24 @@
    "example": "Leica CL Black Film Rangefinder Camera"
   },
   {
+   "a": "leica:body:m6:reissue",
+   "b": "leica:feature:frameline-28",
+   "count": 20,
+   "example": "Leica M6 Re-Issue Black"
+  },
+  {
+   "a": "leica:body:m6:reissue",
+   "b": "leica:feature:meter",
+   "count": 20,
+   "example": "Leica M6 Re-Issue Black"
+  },
+  {
+   "a": "leica:body:m6:reissue",
+   "b": "leica:feature:mechanical",
+   "count": 20,
+   "example": "Leica M6 Re-Issue Black"
+  },
+  {
    "a": "leica:body:mp-film:a-la-carte",
    "b": "leica:feature:meter",
    "count": 20,
@@ -701,24 +719,6 @@
    "b": "leica:feature:mechanical",
    "count": 20,
    "example": "LEICA M1 sn.1060"
-  },
-  {
-   "a": "leica:body:m6:reissue",
-   "b": "leica:feature:frameline-28",
-   "count": 19,
-   "example": "Leica M6 Re-Issue Black"
-  },
-  {
-   "a": "leica:body:m6:reissue",
-   "b": "leica:feature:meter",
-   "count": 19,
-   "example": "Leica M6 Re-Issue Black"
-  },
-  {
-   "a": "leica:body:m6:reissue",
-   "b": "leica:feature:mechanical",
-   "count": 19,
-   "example": "Leica M6 Re-Issue Black"
   },
   {
    "a": "leica:body:m11-p:safari",
@@ -835,6 +835,18 @@
    "example": "LEICA M4-P \"1913-1983\" 70th Anniversary sn.1619"
   },
   {
+   "a": "leica:body:m4:black-chrome",
+   "b": "leica:feature:no-meter",
+   "count": 16,
+   "example": "LEICA M4 Black chrome sn.1380"
+  },
+  {
+   "a": "leica:body:m4:black-chrome",
+   "b": "leica:feature:mechanical",
+   "count": 16,
+   "example": "LEICA M4 Black chrome sn.1380"
+  },
+  {
    "a": "leica:body:m-p240:black-paint",
    "b": "leica:feature:frameline-28",
    "count": 15,
@@ -857,18 +869,6 @@
    "b": "leica:feature:mechanical",
    "count": 15,
    "example": "LEICA M6 EIN STUCK sn.2300"
-  },
-  {
-   "a": "leica:body:m4:black-chrome",
-   "b": "leica:feature:no-meter",
-   "count": 15,
-   "example": "LEICA M4 Black chrome sn.1380"
-  },
-  {
-   "a": "leica:body:m4:black-chrome",
-   "b": "leica:feature:mechanical",
-   "count": 15,
-   "example": "LEICA M4 Black chrome sn.1380"
   },
   {
    "a": "leica:feature:black-paint",
@@ -1657,6 +1657,18 @@
    "example": "Leica M2-M chrome Body"
   },
   {
+   "a": "leica:body:m5:review",
+   "b": "leica:feature:meter",
+   "count": 3,
+   "example": "Leica M5 3 lug black"
+  },
+  {
+   "a": "leica:body:m5:review",
+   "b": "leica:feature:mechanical",
+   "count": 3,
+   "example": "Leica M5 3 lug black"
+  },
+  {
    "a": "leica:body:m3:review",
    "b": "leica:feature:no-meter",
    "count": 3,
@@ -1745,7 +1757,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "monochrom",
-   "count": 214,
+   "count": 213,
    "example": "Leica M11 Monochrome Black"
   },
   {
@@ -1781,13 +1793,13 @@
   {
    "entity": "leica:feature:mechanical",
    "word": "anniversary",
-   "count": 57,
+   "count": 58,
    "example": "[위탁] MP 광복 70주년 (Black Paint)"
   },
   {
    "entity": "leica:feature:meter",
    "word": "anniversary",
-   "count": 44,
+   "count": 45,
    "example": "Leica M7 + M 50mm f1.4 ASPH Titan Edition M-System 50 Jahre Set"
   },
   {
@@ -2025,5 +2037,18 @@
    "example": "Leica II (Model D) Black Paint with Elmar 5cm f/3.5 Nickel"
   }
  ],
- "new": []
+ "new": [
+  {
+   "a": "leica:body:m5:review",
+   "b": "leica:feature:meter",
+   "count": 3,
+   "example": "Leica M5 3 lug black"
+  },
+  {
+   "a": "leica:body:m5:review",
+   "b": "leica:feature:mechanical",
+   "count": 3,
+   "example": "Leica M5 3 lug black"
+  }
+ ]
 }
