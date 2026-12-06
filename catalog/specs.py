@@ -648,3 +648,16 @@ CHECKED.update({
     L + "apo-telyt-m:135": _LENS_OFF2 + "apo-telyt-m-135mm-f3-4-black/technical-specification",
     L + "summaron-m:28:f5.6:reissue": _LENS_OFF2 + "summaron-m-28mm-f5-6-silver/technical-specification",
 })
+
+# 2026-12-06 밤샘: 라이카 공식 technical-specification 페이지 (SL 줌 3개 — 최단거리·구성·필터·무게 채움)
+_SL_OFF = "https://leica-camera.com/en-int/photography/lenses/sl/"
+SPECS.update({
+    L + "super-vario-elmar-sl:16-35": _l("16–35", "f/3.5–4.5", "L", min_focus_m=0.25, elements="18/12", filter="E82", weight_g=990),
+    L + "vario-elmarit-sl:24-90": _l("24–90", "f/2.8–4", "L", "2015–", min_focus_m="0.3 (24mm) · 0.45 (90mm)", elements="18/15", filter="E82", weight_g=1140),
+    L + "apo-vario-elmarit-sl:90-280": _l("90–280", "f/2.8–4", "L", min_focus_m="0.6 (90mm) · 1.4 (280mm)", elements="23/17", filter="E82", weight_g=1710),
+})
+CHECKED.update({
+    L + "super-vario-elmar-sl:16-35": _SL_OFF + "super-vario-elmar-sl-16-35mm-f3-5-4-5-asph-black/technical-specification",
+    L + "vario-elmarit-sl:24-90": _SL_OFF + "vario-elmarit-sl-24-90mm-f2-8-4-asph-black/technical-specification",
+    L + "apo-vario-elmarit-sl:90-280": _SL_OFF + "apo-vario-elmarit-sl-90-280mm-f2-8-4-black/technical-specification",
+})
