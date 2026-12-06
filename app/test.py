@@ -1133,7 +1133,7 @@ def is_ffordes_used(href):
 SITES = [
     {
         "name": "라이카스토어 충무로",
-        "active_first": True,  # 판매 중이 목록 앞 → 증분 수집 가능
+        "active_first": False,  # 위탁 상품이 등록순으로 섞여 판매 중이 152쪽까지 흩어짐 → 매번 전체 (증분이면 뒤쪽 56점이 품절로 오표시, 2026-12-06)
         "base": "https://leica-storebando.co.kr",
         "categories": [
             "https://leica-storebando.co.kr/product/list.html?cate_no=442",  # 충무로
