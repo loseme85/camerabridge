@@ -9,7 +9,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1010,
+   "count": 1011,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
@@ -1171,6 +1171,18 @@
    "example": "LEICA M-P sn.4913"
   },
   {
+   "a": "leica:body:m6:leitz-wetzlar",
+   "b": "leica:feature:meter",
+   "count": 9,
+   "example": "LEICA M6 Classic LEITZ WETZLAR sn.1712"
+  },
+  {
+   "a": "leica:body:m6:leitz-wetzlar",
+   "b": "leica:feature:mechanical",
+   "count": 9,
+   "example": "LEICA M6 Classic LEITZ WETZLAR sn.1712"
+  },
+  {
    "a": "leica:body:mp-film:hermes",
    "b": "leica:feature:frameline-28",
    "count": 9,
@@ -1217,18 +1229,6 @@
    "b": "leica:feature:mechanical",
    "count": 8,
    "example": "LEICA M6 sn.2005"
-  },
-  {
-   "a": "leica:body:m6:leitz-wetzlar",
-   "b": "leica:feature:meter",
-   "count": 8,
-   "example": "LEICA M6 Classic LEITZ WETZLAR sn.1712"
-  },
-  {
-   "a": "leica:body:m6:leitz-wetzlar",
-   "b": "leica:feature:mechanical",
-   "count": 8,
-   "example": "LEICA M6 Classic LEITZ WETZLAR sn.1712"
   },
   {
    "a": "leica:acc:hood-cap:14033",
