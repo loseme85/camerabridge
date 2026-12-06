@@ -1610,8 +1610,8 @@ def crawl_category(page, site):
                                      "soldout" in card_html.lower())
                         is_reserved = "예약중" in card_html
                     elif site_name == "라이카스토어 충무로":
-                        is_soldout = ("icon_202209171535309800.gif" in card_html or
-                                     "SOLD OUT" in card_html or "품절" in card_html)
+                        # 2026-12-02 스킨 변경: 모든 카드에 숨은 "SOLD OUT" 버튼 → 품절 아이콘만 봄
+                        is_soldout = "icon_202209171535309800.gif" in card_html
                         is_reserved = "예약중" in card_html
 
                     # label 자동 감지

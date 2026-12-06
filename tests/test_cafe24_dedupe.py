@@ -44,3 +44,25 @@ def test_merge_source_quietly_cleans_old_duplicate_records():
     assert len(merged) == 39
     assert all("/category/442/" in r["링크"] for r in merged)
     assert not events and stat["status"] == "ok"
+
+
+NEW = "https://leica-storebando.co.kr/product/detail.html?product_no={no}&cate_no={cat}&display_group=1"
+
+
+def test_new_link_shape_is_same_product():
+    from cafe24_dedupe import product_no
+    assert product_no(NEW.format(no=22614, cat=442)) == "22614"
+
+
+def test_new_link_shape_reuses_previous_link():
+    from cafe24_dedupe import reuse_prev_links
+    prev = [item(1, 442)]
+    rows = [{"링크": NEW.format(no=1, cat=442), "품절": False}, {"링크": NEW.format(no=2, cat=442), "품절": False}]
+    out = reuse_prev_links(prev, rows)
+    assert out[0]["링크"] == BASE.format(no=1, cat=442)
+    assert out[1]["링크"] == NEW.format(no=2, cat=442)  # 처음 보는 상품은 새 링크 그대로
+
+
+def test_new_link_shape_dedupes_two_categories():
+    out = dedupe_by_product_no([{"링크": NEW.format(no=5, cat=436)}, {"링크": NEW.format(no=5, cat=442)}])
+    assert len(out) == 1 and out[0]["링크"] == NEW.format(no=5, cat=442)
