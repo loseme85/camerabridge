@@ -1,20 +1,30 @@
 {
-"total": 445,
+"total": 447,
 "by_hint": {
-"accessory": 64,
+"accessory": 65,
 "set": 59,
-"check": 281,
+"check": 282,
 "edition": 38,
 "defect": 3
 },
 "new": [
 {
-"url": "https://fotohandeldelfshaven.nl/product/leica-leitz-elmarit-2-8-90mm-2-cam-lens/",
-"entity": "leica:lens:elmarit-m:90:unspecified",
-"ratio": 0.23,
+"url": "https://www.newoldcamera.com/Scheda.aspx?Codice=25U0970",
+"entity": "leica:acc:hood:12521",
+"ratio": 0.45,
+"category": "Accessory",
+"title": "Leica 12521 hood 50mm f/1.4 SUMMILUX",
+"price": "€70",
+"source": "Newoldcamera (이탈리아)",
+"hint": "accessory"
+},
+{
+"url": "https://fotohandeldelfshaven.nl/product/leica-summilux-50mm-f-1-4-version-2-issues-worn/",
+"entity": "leica:lens:summilux-m:50:v2",
+"ratio": 0.45,
 "category": "Lens",
-"title": "Leica Leitz Elmarit 2.8 / 90mm 2-cam lens",
-"price": "€180",
+"title": "Leica Summilux 50mm f1.4 version 2, issues/worn",
+"price": "€1,000",
 "source": "Fotohandel Delfshaven (네덜란드)",
 "hint": "check"
 }
@@ -251,9 +261,19 @@
 "hint": "accessory"
 },
 {
+"url": "https://www.newoldcamera.com/Scheda.aspx?Codice=25U0970",
+"entity": "leica:acc:hood:12521",
+"ratio": 0.45,
+"category": "Accessory",
+"title": "Leica 12521 hood 50mm f/1.4 SUMMILUX",
+"price": "€70",
+"source": "Newoldcamera (이탈리아)",
+"hint": "accessory"
+},
+{
 "url": "https://www.fotopia.com.hk/#!product/showAjax/483/Leica%20XOOIM%20/%2012521G%20Lens%20Hood?stock=27868",
 "entity": "leica:acc:hood:12521",
-"ratio": 2.91,
+"ratio": 2.85,
 "category": "Accessory",
 "title": "Leica XOOIM / 12521G Lens Hood",
 "price": "HK$3,800",
@@ -263,7 +283,7 @@
 {
 "url": "https://www.fotopia.com.hk/#!product/showAjax/4976/Leica%20XOOIM%20/%2012521G%20Lens%20Hood%20-%20Kanto%20Repaint?stock=28655",
 "entity": "leica:acc:hood:12521",
-"ratio": 5.2,
+"ratio": 5.11,
 "category": "Accessory",
 "title": "Leica XOOIM / 12521G Lens Hood - Kanto Repaint",
 "price": "HK$6,800",
@@ -273,7 +293,7 @@
 {
 "url": "https://www.fotopia.com.hk/#!product/showAjax/4976/Leica%20XOOIM%20/%2012521G%20Lens%20Hood%20-%20Kanto%20Repaint?stock=29231",
 "entity": "leica:acc:hood:12521",
-"ratio": 5.2,
+"ratio": 5.11,
 "category": "Accessory",
 "title": "Leica XOOIM / 12521G Lens Hood - Kanto Repaint",
 "price": "HK$6,800",
@@ -3423,7 +3443,7 @@
 {
 "url": "https://victorycamera.com/products/leica-summicron-m-50mm-f2-v4-rare-chrome-11825-lens-exc",
 "entity": "leica:lens:summicron-m:50:current",
-"ratio": 3.15,
+"ratio": 3.14,
 "category": "Lens",
 "title": "Leica Summicron-M 50mm f2 V4 Rare Chrome 11825 Lens",
 "price": "$4,945",
@@ -3433,7 +3453,7 @@
 {
 "url": "https://victorycamera.com/products/leica-summicron-m-50mm-f2-v4-rare-chrome-11825-lens-mint",
 "entity": "leica:lens:summicron-m:50:current",
-"ratio": 3.18,
+"ratio": 3.17,
 "category": "Lens",
 "title": "Leica Summicron-M 50mm f2 v4 Rare Chrome 11825 Lens",
 "price": "$4,995",
@@ -3443,7 +3463,7 @@
 {
 "url": "https://www.ekangsan.com/product/detail.html?product_no=4440&cate_no=163&display_group=1",
 "entity": "leica:lens:summicron-m:50:current",
-"ratio": 20.28,
+"ratio": 20.22,
 "category": "Lens",
 "title": "Leica Summicron 50mm F2 블렉페인트 시리얼 No, 1885... (5NO161002)",
 "price": "41,975,000원",
@@ -3863,7 +3883,7 @@
 {
 "url": "https://schouten-select.com/products/leica-35mm-f1-4-summilux-m-asph-fle-50mm-f0-95-noctilux-m-silver-set-70th-anniversary-republic-of-korea-box",
 "entity": "leica:lens:summilux-m:50:asph:silver-chrome",
-"ratio": 14.17,
+"ratio": 13.62,
 "category": "Lens",
 "title": "Leica 35mm f1.4 Summilux-M ASPH FLE + 50mm f0.95 Noctilux-M Silver Set \"70th Anniversary Republic of",
 "price": "€39,500",
@@ -3938,6 +3958,16 @@
 "title": "Leica Summilux-M 50mm f/1.4 Ver.1 Silver Reverse Scallop",
 "price": "HK$59,800",
 "source": "LS Kamera (홍콩)",
+"hint": "check"
+},
+{
+"url": "https://fotohandeldelfshaven.nl/product/leica-summilux-50mm-f-1-4-version-2-issues-worn/",
+"entity": "leica:lens:summilux-m:50:v2",
+"ratio": 0.45,
+"category": "Lens",
+"title": "Leica Summilux 50mm f1.4 version 2, issues/worn",
+"price": "€1,000",
+"source": "Fotohandel Delfshaven (네덜란드)",
 "hint": "check"
 },
 {
@@ -4403,7 +4433,7 @@
 {
 "url": "https://www.fotootticacavour.com/products/leica-cl-vario-elmar-tl-18-56mm-asph",
 "entity": "leica:lens:vario-elmar-tl:18-56",
-"ratio": 3.08,
+"ratio": 2.99,
 "category": "Lens",
 "title": "Leica CL + Vario-Elmar-TL 18-56mm ASPH.",
 "price": "€1,850",
@@ -4413,7 +4443,7 @@
 {
 "url": "https://camera-collection.jp/?p=135204",
 "entity": "leica:lens:vario-elmar-tl:18-56",
-"ratio": 3.16,
+"ratio": 3.07,
 "category": "Lens",
 "title": "Leica CL Vario-KIT(Vario-Elmar-TL 18-56mm f3.5-5.6",
 "price": "¥330,000",
