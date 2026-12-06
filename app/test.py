@@ -13959,6 +13959,111 @@ def crawl_fotojorgen():
     return results
 
 
+def _otsuka_name(group, title):
+    """大塚商会 제목 다듬기: 'A型　新エルマー50/3.5付' → 'Leica Ia with New Elmar 50mm f3.5', 'ズマロン３５/３．５L 整備済' → 'Leica Summaron 35mm f3.5 L39'.
+    제목에 'Leica'가 없고 모델도 줄여 쓰는 가게라 자주 나오는 꼴만 따로 풀고, 나머지는 ja_to_en + 낱말 사전"""
+    import unicodedata
+    from ja_normalize import ja_to_en
+    t = unicodedata.normalize("NFKC", title or "")
+    t = re.sub(r"整備済み?|万台|\s+", lambda m: " " if m.group(0).strip() == "" else "", t).strip()
+    lens = re.search(r"(\d{2,3})/(\d(?:\.\d)?)", t)
+    n, ap = (lens.group(1), lens.group(2)) if lens else (None, None)
+    if group in ("アクセサリー", "ファインダー", "三脚・一脚・雲台"):  # 후드·파인더 등은 'エルマー50/2.8用'처럼 렌즈 이름이 들어 있어도 렌즈가 아님
+        n = ap = None
+    if re.match(r"A型", t):
+        return "Leica Ia with New Elmar %smm f%s" % (n, ap) if n else "Leica Ia"
+    if re.match(r"IC", t):
+        return "Leica Ic"
+    if re.match(r"3F", t):
+        return "Leica IIIf with Self-timer"
+    if re.match(r"IIIA", t, re.I):
+        return "Leica IIIa"
+    if re.match(r"SL2", t) and "レンズ" not in group and "ンズ" not in group:
+        return "Leicaflex SL2 Silver" if "シルバー" in t else "Leicaflex SL2"
+    if n and re.search(r"ズマロン|summaron", t, re.I):
+        return "Leica Summaron %smm f%s L39" % (n, ap)
+    if n and re.search(r"ビゾ", t):
+        return "Leica Elmar %smm f%s Visoflex" % (n, ap)
+    if n and re.search(r"ズマリット|summarit", t, re.I):
+        return "Leica Summarit %smm f%s%s" % (n, ap, " L39" if re.search(r"スクリュー|L\b", t) else "")
+    if n and re.search(r"エルマーc|elmar-?c", t, re.I):
+        return "Leica Elmar-C %smm f%s" % (n, ap)
+    if n and re.search(r"エルマー|elmar", t, re.I):
+        return "Leica Elmar-M %smm f%s" % (n, ap) if re.search(r"M\b", t) else "Leica Elmar %smm f%s" % (n, ap)
+    en = ja_to_en(t)
+    for ja, e in (("革", "Leather "), ("ハード", "Hard "), ("ケース", "Case "), ("メタル", "Metal "), ("フィルター", "Filter "), ("黒", "Black "),
+                  ("折り畳み式", "Folding "), ("ブライト", "Bright "), ("ライツ", "Leitz "), ("用", " for "), ("付", " with "),
+                  ("イマレクトフアインダー", "Imarect Finder "), ("イマレクトファインダー", "Imarect Finder "), ("ファインダー", "Finder "),
+                  ("ミニ三脚", "Mini Tripod "), ("三脚", "Tripod "), ("アタッチメント", "Attachment "), ("フード", "Hood "), ("セルフ", "Self-timer ")):
+        en = en.replace(ja, e)
+    en = re.sub(r"(?<=[A-Za-z]{3})(?=\d)|(?<=\d)(?=[A-Za-z]{3,})|(?<=mm)(?=[A-Z])", " ", en)
+    en = re.sub(r"(\d) mm", r"\1mm", en)
+    en = re.sub(r"\s+", " ", en).strip()
+    return ("Leica " + en).strip()
+
+
+def crawl_otsuka():
+    """大塚商会 (일본, 나고야) - 라이카·니콘 중고 클래식 카메라 전문점(WordPress). 메이커 '라이카' 목록(/brand/leica/page/N/, 정적 HTML,
+    24점 안팎, 한 쪽 10점)의 카드에 분류·번호·이름·상태(美品·良品·中古並)·가격(세금 포함). 팔리면 목록에서 빠짐.
+    REST API(/wp-json)는 403이라 쓰지 않음. robots.txt: /wp-admin/만 금지"""
+    import html as _html
+    import requests
+    import crawl_engine as _ce
+    from condition_grade import OTSUKA_PREFIX
+    base = "https://otsukashokai.co.jp"
+    sess = requests.Session()
+    sess.headers["User-Agent"] = _ce.BROWSER_UA
+    print(f"\n  📂 大塚商会 크롤링 시작")
+    results, seen = [], set()
+    for page_num in range(1, 15):
+        url = f"{base}/brand/leica/" if page_num == 1 else f"{base}/brand/leica/page/{page_num}/"
+        resp = sess.get(url, timeout=30)
+        if resp.status_code == 404 and page_num > 1:
+            break
+        resp.raise_for_status()  # 빠진 쪽이 판매완료로 바뀌지 않게
+        cards = resp.text.split('<div id="item-')[1:]
+        print(f"    └─ {page_num}페이지 {len(cards)}개")
+        if page_num == 1 and len(cards) < 5:
+            raise RuntimeError(f"大塚商会 목록이 비어 있음 ({len(cards)}개)")
+        if not cards:
+            break
+        for card in cards:
+            m = re.search(r'item_name"><a href="([^"]+)">([^<]*)', card)
+            if not m or m.group(1) in seen:
+                continue
+            seen.add(m.group(1))
+            group = _html.unescape((re.search(r'item_group">([^<]*)', card) or [None, ""])[1]).strip()
+            title = _html.unescape(m.group(2)).strip()
+            name = _otsuka_name(group, title)
+            if any(b2 in name.lower() for b2 in THIRD_PARTY_BRANDS):
+                continue
+            deg = re.search(r'class="degrees[^"]*">([^<]*)', card)
+            pm = re.search(r'class="price">([\d,]+)', card)
+            price = f"¥{int(pm.group(1).replace(',', '')):,}" if pm else "문의요망"
+            img = re.search(r'<img[^>]+src="([^"]+)"', card)
+            cat = detect_category(name, price)
+            mount = 'Accessory' if cat == 'Accessory' else detect_mount(name)
+            results.append({
+                "site": "大塚商会 (일본)",
+                "label": auto_label(name),
+                "상품명": name,
+                "세대": detect_generation(name),
+                "컨디션": OTSUKA_PREFIX + deg.group(1).strip() if deg else "정보없음",
+                "가격": price,
+                "통화": "JPY",
+                "이미지": img.group(1) if img else "",
+                "링크": m.group(1),
+                "품절": False,
+                "예약중": False,
+                "mount": mount,
+                "category": cat,
+                "brand": detect_brand(name),
+            })
+        time.sleep(2)
+    print(f"  ✅ 大塚商会 완료: {len(results)}개")
+    return results
+
+
 def crawl_bermingham():
     """Bermingham Cameras (아일랜드 더블린 라이카 딜러) - CS-Cart 'Pre-Owned' 분류 3개(라이카 렌즈·카메라·렌즈) 정적 HTML에서
     제목이 Leica/Leitz로 시작하는 상품만 상품 화면을 2초 간격으로 읽음 (3점 안팎). 상품 화면 JSON-LD(가격 EUR·재고 InStock·사진·
@@ -17349,6 +17454,7 @@ def crawl_all():
         ("Foto Sipkes (네덜란드)", lambda: ce.wrap_full_run("Foto Sipkes (네덜란드)", crawl_fotosipkes)),
         ("Foto.no (노르웨이)", lambda: ce.wrap_full_run("Foto.no (노르웨이)", crawl_fotono)),
         ("Bermingham Cameras (아일랜드)", lambda: ce.wrap_full_run("Bermingham Cameras (아일랜드)", crawl_bermingham)),
+        ("大塚商会 (일본)", lambda: ce.wrap_full_run("大塚商会 (일본)", crawl_otsuka)),
         ("Foto-Jørgen (노르웨이)", lambda: ce.wrap_full_run("Foto-Jørgen (노르웨이)", crawl_fotojorgen)),
         ("Chiswick Camera Centre (영국)", lambda: ce.wrap_full_run("Chiswick Camera Centre (영국)", crawl_chiswick)),
         ("Foto Görlitz (독일)", lambda: ce.wrap_full_run("Foto Görlitz (독일)", crawl_fotogoerlitz)),
