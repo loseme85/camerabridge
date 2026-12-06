@@ -11596,6 +11596,65 @@ def crawl_andreella():
     return results
 
 
+def crawl_fotowolf():
+    """Foto Wolf Dresden (독일 드레스덴, foto-wolf-dresden.de) - 자체 쇼핑몰의 중고 'Leica-Gebrauchtware' 분류 한 쪽(정적 HTML, 쪽 넘김 없음).
+    카드마다 이름('… *gebraucht*')·가격·재고('Verfügbar')·이미지. 등급 표기는 따로 없고 설명 글(독일어 'Gebrauchspuren…')만 있음"""
+    import html as _html
+    import requests
+    from condition_grade import describe_text
+    base = "https://www.foto-wolf-dresden.de"
+    headers = {"User-Agent": random.choice(USER_AGENTS), "Accept-Language": "de,en"}
+    print(f"\n  📂 Foto Wolf Dresden 크롤링 시작")
+    try:
+        resp = requests.get(f"{base}/Gebrauchtware/Leica-Gebrauchtware/", headers=headers, timeout=40)
+        resp.raise_for_status()
+    except Exception as e:
+        raise RuntimeError(f"Foto Wolf 라이카 중고 분류 못 읽음: {e}")
+    if "product-container" not in resp.text:
+        raise RuntimeError("Foto Wolf 목록 모양이 바뀜 (product-container 없음)")
+    results, seen = [], set()
+    for card in resp.text.split('<div class="product-container has-gallery"')[1:]:
+        link_m = re.search(r'<a href="(https://www\.foto-wolf-dresden\.de/Gebrauchtware/Leica-Gebrauchtware/[^"]+\.html)"', card)
+        title_m = re.search(r'class="product-url[^"]*"[^>]*>\s*(.*?)\s*</a>', card, re.S)
+        pm = re.search(r'(\d[\d.]*,\d{2})\s*(?:€|&euro;|EUR)', card)
+        if not (link_m and title_m and pm) or link_m.group(1) in seen:
+            continue
+        seen.add(link_m.group(1))
+        raw = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", title_m.group(1)))).strip()
+        name = re.sub(r"\s*\*gebraucht\*\s*$", "", raw, flags=re.I).strip()
+        if not re.match(r"(leica|leitz)\b", name, re.I):
+            continue
+        name = re.sub(r"\bLeitz Wetzlar\s+", "", name)  # 'Leica Leitz Wetzlar Tele-Elmar-M' → 'Leica Tele-Elmar-M'
+        name = re.sub(r"\b(\d(?:,\d)?)/(\d{2,3})mm", lambda m: f"{m.group(2)}mm f/{m.group(1).replace(',', '.')}", name)  # '4/135mm' → '135mm f/4'
+        name = re.sub(r"(?<=[Ff])(\d),(\d)", r"\1.\2", name)  # 'F2,0' → 'F2.0'
+        amount = float(pm.group(1).replace(".", "").replace(",", "."))
+        price = f"€{amount:,.0f}"
+        desc = re.search(r'<div class="description[^"]*">(.*?)</div>', card, re.S)
+        desc_text = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", desc.group(1)))).strip() if desc else ""
+        cond = describe_text(desc_text) or "정보없음"
+        img = re.search(r'class="product-hover-main-image product-image">\s*<a[^>]*>\s*<img src="([^"]+)"', card)
+        sold = bool(re.search(r"nicht verf[uü]gbar|ausverkauft|vergriffen", card, re.I))
+        cat = detect_category(name, price)
+        results.append({
+            "site": "Foto Wolf Dresden (독일)",
+            "label": auto_label(name),
+            "상품명": name,
+            "세대": detect_generation(name),
+            "컨디션": cond,
+            "가격": price,
+            "통화": "EUR",
+            "이미지": f"{base}/{img.group(1)}" if img else "",
+            "링크": link_m.group(1),
+            "품절": sold,
+            "예약중": False,
+            "mount": 'Accessory' if cat == 'Accessory' else detect_mount(name),
+            "category": cat,
+            "brand": "Leica",
+        })
+    print(f"  ✅ Foto Wolf Dresden 완료: {len(results)}개")
+    return results
+
+
 def crawl_cameratweedehands():
     """Camera Tweedehands (네덜란드) - 중고 전문점(Lightspeed)의 브랜드 Leica 목록 JSON('/brands/leica/pageN.html?format=json',
     24개씩 5쪽쯤, 110개쯤). 가게 전체가 중고라 새 상품 거르기는 없음. 가격은 EUR. 등급 표기 없음.
@@ -17041,6 +17100,7 @@ def crawl_all():
         ("Golden Time Camera (홍콩)", lambda: ce.wrap_full_run("Golden Time Camera (홍콩)", crawl_goldentimecamera)),
         ("Foto Prisma (이탈리아)", lambda: ce.wrap_full_run("Foto Prisma (이탈리아)", crawl_fotoprisma)),
         ("Andreella (이탈리아)", lambda: ce.wrap_full_run("Andreella (이탈리아)", crawl_andreella)),
+        ("Foto Wolf Dresden (독일)", lambda: ce.wrap_full_run("Foto Wolf Dresden (독일)", crawl_fotowolf)),
         ("Photo40 (이탈리아)", lambda: ce.wrap_full_run("Photo40 (이탈리아)", crawl_photo40)),
         ("Camistry (이탈리아)", lambda: ce.wrap_full_run("Camistry (이탈리아)", crawl_camistry)),
         ("FCF (이탈리아)", lambda: ce.wrap_full_run("FCF (이탈리아)", crawl_fcf)),
