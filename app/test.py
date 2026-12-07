@@ -4844,6 +4844,7 @@ def crawl_sanpou():
     제목 끝 【AB】·【B】가 등급. robots.txt 없음. 품절 상품은 목록에서 빠짐"""
     import html as _html
     import requests
+    import crawl_engine as _ce
     from ja_normalize import ja_to_en
     from condition_grade import SANPOU_PREFIX
     base = "https://www.sanpou.ne.jp"
@@ -4851,6 +4852,7 @@ def crawl_sanpou():
     sess.headers["User-Agent"] = random.choice(USER_AGENTS)
     print("\n  📂 三宝カメラ 크롤링 시작")
     results, seen = [], set()
+    cat_cards = {}  # 분류마다 읽은 카드 수 (세 분류 모두 비지 않으면 화면 전체를 읽은 것)
     for ct in (316, 330, 344):
         for page_num in range(1, 10):
             url = f"{base}/shopbrand/ct{ct}/" if page_num == 1 else f"{base}/shopbrand/ct{ct}/page{page_num}/order/"
@@ -4864,6 +4866,7 @@ def crawl_sanpou():
             print(f"    └─ ct{ct} {page_num}페이지 {len(cards)}개")
             if not cards:
                 break
+            cat_cards[ct] = cat_cards.get(ct, 0) + len(cards)
             for card in cards:
                 m = re.search(r'<p class="item-name"><a href="(/shopdetail/(\d+))[^"]*">([^<]+)</a>', card)
                 if not m or m.group(2) in seen:
@@ -4901,8 +4904,11 @@ def crawl_sanpou():
                 break
             time.sleep(2)
         time.sleep(2)
-    print(f"  ✅ 三宝カメラ 완료: {len(results)}개")
-    return results
+    # 품절은 목록에서 빠지고 한 쪽에 다 나오는 사이트 — 세 분류를 모두 읽었으면 감소는 실제 판매 (2026-12-06: 판매 중 48 → 26이
+    # 감소 비율에 막혀 3주간 팔린 매물이 판매 중으로 남음). 한 분류라도 비면 예전처럼 의심으로 막음
+    counted = all(cat_cards.get(ct, 0) > 0 for ct in (316, 330, 344))
+    print(f"  ✅ 三宝カメラ 완료: {len(results)}개 (세 분류 {'모두 읽음' if counted else '일부 빔'})")
+    return _ce.SiteCountedRows(results) if counted else results
 
 
 _HEIDELBERG_WORDS = [(r"schwarz(?:es)? glänzend(?: lackiert)?", "black gloss paint"), (r"schwarz(?:es)?", "black"),
