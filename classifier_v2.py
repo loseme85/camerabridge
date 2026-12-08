@@ -1095,6 +1095,7 @@ _STRONG_ACC_KW = (
     "lens turret", "turret",
     "fokus rangefinder", "fokos rangefinder", "fokus rf", "fokos rf",  # Leica Fokus/FOKOS 초점 보조 악세사리 (Soper, M&K 2026-11-19)
     "digiscope",
+    "luoox",  # 'Leica IIIf Red Box LUOOX IIIf Accessory' (Leica Classic 2026-12-09 시세 이탈 — 제목에 Accessory가 있는데 IIIf 바디로)
     "elmarit-p2", "elmarit-p 2", "colorplan-p", "pradovit",  # 슬라이드 프로젝터 렌즈 (Cambrian 2026-11-19)
     "cool shoe", "coolshoe",  # M3·M2·M4용 핫슈 악세사리 (Fotopia 'Leica M3/M2/M4 Cool Shoe - Black Paint'가 M3 블랙페인트 바디로, 수정사항 14번)
     # 2026-11-15 시세 이탈 2차: 접사 장치·필터가 렌즈 칸에 ('Nah Brille Nahvorsatz für Summicron'·'Nooky-Hesum närbildstillsats'·
@@ -1165,6 +1166,13 @@ def detect_category(
     if not m or m.start() < 6:
         return result
     head = name[:m.start()]
+    # 'Leica Q3 & Q3 43 Wireless Charging Handgrip'처럼 '&' 뒤가 같은 모델을 한 번 더 말하는 호환 모델 나열이면 세트가 아니라 부속품
+    # (2026-12-09 Cardinal Camera Q3 핸드그립 $160이 Q3 바디로 — 시세 이탈)
+    if m.group(0).strip() == "&":
+        tail = name[m.end():].strip()
+        last = head.split()[-1] if head.split() else ""
+        if last and re.search(r"\d", last) and tail[:len(last)].lower() == last.lower() and (len(tail) == len(last) or not tail[len(last)].isalnum()):
+            return result
     # 'Leicaflex / MK1 / SL/SL2 + Cinghia ever-ready case'처럼 앞부분이 맞는 바디 나열(/ 3개 이상)이면 부속품
     if _HEAD_ACC.search(head) or _SAYS_ACCESSORY.search(normalized_name) or head.count("/") >= 3:
         return result
