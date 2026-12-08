@@ -654,9 +654,9 @@ def build(out: Path) -> dict:
             name = display_name(e, lang)
             lo_hi = (rows[0]["krw"], rows[-1]["krw"]) if rows else None
             range_text = f"{money(conv(lo_hi[0]), cur, lang, True)} – {money(conv(lo_hi[1]), cur, lang, True)}" if lo_hi else "—"
-            # 2026-11-19 서치 콘솔: 4~15위인데 클릭 0 → 검색 결과 제목에 최저가·매물 수 (크롤마다 바뀜)
-            title = (t["title_from"].format(name=name, low=title_money(conv(lo_hi[0]), cur, lang), n=len(all_rows))
-                     if lo_hi else t["title"].format(name=name))
+            # 2026-12-07 시험: 11-27 구글 순위 급락(노출 810→50) 뒤 제목에서 크롤마다 바뀌는 최저가·매물 수를 뺌.
+            # 11-19~12-07에는 t["title_from"](최저가·매물 수 포함)을 썼다. 효과가 없으면 되돌린다.
+            title = t["title"].format(name=name)
             desc = t["desc"].format(name=name, active=len(all_rows), shops=shops, range=range_text)
             json_ld = {"@context": "https://schema.org", "@type": "Product", "name": e["name"].replace(" (all)", ""),
                        "brand": {"@type": "Brand", "name": "Leica"}, "url": page_url(lang, slug)}
