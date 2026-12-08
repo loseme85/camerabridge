@@ -9713,8 +9713,8 @@ def _auvieuxformat_name(title):
     return t if re.match(r"(?:leica|leitz)\b", t, re.I) else "Leica " + t
 
 
-FOTOCURATOLO_CATEGORIES = ["catalogo-395-229-Usato-garantito-Fotocamere-usate-Usato-leica.html",
-                           "catalogo-463-229-Usato-garantito-Obiettivi-fotografici-usati-Usato-attacco-leica.html"]
+FOTOCURATOLO_CATEGORIES = ["catalogo/395-usato-leica",
+                           "catalogo/463-usato-attacco-leica"]  # 2026-12 사이트 개편으로 주소가 바뀜 (옛 .html 주소는 이쪽으로 넘어감)
 
 
 def crawl_fotocuratolo():
@@ -9737,10 +9737,10 @@ def crawl_fotocuratolo():
             resp.raise_for_status()
         except Exception as e:
             raise RuntimeError(f"Foto Curatolo 분류 못 읽음: {e}")  # 빠진 목록이 판매완료로 바뀌지 않게
-        for pid, card in re.findall(r"<article class='default_height Singlearticle[^']*' id=\"article(\d+)\">(.*?)</article>", resp.text, re.S):
-            href = re.search(r'href="(\d+-Usato[^"]*\.html)"', card)
-            if href and re.search(r"(?i)leica|leitz", href.group(1)):
-                links.append(f"{base}/{href.group(1)}")
+        # 개편 뒤 목록은 카드마다 /prodotto/<번호>-...-usato-...-leica-... 주소 (추천 상품 카드가 섞여 있어 이름에 usato·leica가 든 것만)
+        for href in re.findall(r'href="(/prodotto/\d+-[^"]+)"', resp.text):
+            if re.search(r"(?i)usato", href) and re.search(r"(?i)leica|leitz", href):
+                links.append(f"{base}{href}")
         time.sleep(random.uniform(1.0, 2.0))
     results = []
     for link in dict.fromkeys(links):
