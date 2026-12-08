@@ -81,7 +81,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:monochrom",
-   "count": 210,
+   "count": 211,
    "example": "Leica M11 Monochrome Black"
   },
   {
@@ -99,7 +99,7 @@
   {
    "a": "leica:body:m10:standard",
    "b": "leica:feature:frameline-28",
-   "count": 141,
+   "count": 142,
    "example": "[중고] M10 (Black)"
   },
   {
@@ -135,7 +135,7 @@
   {
    "a": "leica:body:m11:standard",
    "b": "leica:feature:frameline-28",
-   "count": 125,
+   "count": 124,
    "example": "[중고] M11 (Black)"
   },
   {
@@ -421,22 +421,34 @@
    "example": "[위탁] M Monochrom CCD"
   },
   {
+   "a": "leica:feature:frameline-28",
+   "b": "leica:feature:safari",
+   "count": 47,
+   "example": "[위탁] M10-P Safari Edition"
+  },
+  {
    "a": "leica:body:m11:black-paint",
    "b": "leica:feature:frameline-28",
-   "count": 47,
+   "count": 46,
    "example": "신품 Leica M11 Glossy Black City Edition \"BUSAN\""
   },
   {
    "a": "leica:body:m11:black-paint",
    "b": "leica:feature:black-paint",
-   "count": 47,
+   "count": 46,
    "example": "신품 Leica M11 Glossy Black City Edition \"BUSAN\""
   },
   {
-   "a": "leica:feature:frameline-28",
-   "b": "leica:feature:safari",
-   "count": 47,
-   "example": "[위탁] M10-P Safari Edition"
+   "a": "leica:body:m11-monochrom",
+   "b": "leica:feature:frameline-28",
+   "count": 44,
+   "example": "Leica M11 Monochrome Black"
+  },
+  {
+   "a": "leica:body:m11-monochrom",
+   "b": "leica:feature:monochrom",
+   "count": 44,
+   "example": "Leica M11 Monochrome Black"
   },
   {
    "a": "leica:feature:black-paint",
@@ -461,18 +473,6 @@
    "b": "leica:feature:mechanical",
    "count": 44,
    "example": "[위탁] Leica M4-P (Black)"
-  },
-  {
-   "a": "leica:body:m11-monochrom",
-   "b": "leica:feature:frameline-28",
-   "count": 43,
-   "example": "Leica M11 Monochrome Black"
-  },
-  {
-   "a": "leica:body:m11-monochrom",
-   "b": "leica:feature:monochrom",
-   "count": 43,
-   "example": "Leica M11 Monochrome Black"
   },
   {
    "a": "leica:body:m6:titan",
@@ -823,40 +823,40 @@
    "example": "[위탁] M 50/2 Summicron (Safari)"
   },
   {
-   "a": "leica:body:mp3",
-   "b": "leica:feature:meter",
-   "count": 16,
-   "example": "[위탁] MP3 (Black Paint)"
-  },
-  {
-   "a": "leica:body:mp3",
-   "b": "leica:feature:mechanical",
-   "count": 16,
-   "example": "[위탁] MP3 (Black Paint)"
-  },
-  {
-   "a": "leica:body:m6:ein-stueck",
-   "b": "leica:feature:meter",
-   "count": 16,
-   "example": "LEICA M6 EIN STUCK sn.2300"
-  },
-  {
-   "a": "leica:body:m6:ein-stueck",
-   "b": "leica:feature:mechanical",
-   "count": 16,
-   "example": "LEICA M6 EIN STUCK sn.2300"
-  },
-  {
    "a": "leica:body:m-p240:black-paint",
    "b": "leica:feature:frameline-28",
-   "count": 15,
+   "count": 16,
    "example": "[중고] M-P (Black paint)"
   },
   {
    "a": "leica:body:m-p240:black-paint",
    "b": "leica:feature:black-paint",
-   "count": 15,
+   "count": 16,
    "example": "[중고] M-P (Black paint)"
+  },
+  {
+   "a": "leica:body:mp3",
+   "b": "leica:feature:meter",
+   "count": 16,
+   "example": "[위탁] MP3 (Black Paint)"
+  },
+  {
+   "a": "leica:body:mp3",
+   "b": "leica:feature:mechanical",
+   "count": 16,
+   "example": "[위탁] MP3 (Black Paint)"
+  },
+  {
+   "a": "leica:body:m6:ein-stueck",
+   "b": "leica:feature:meter",
+   "count": 16,
+   "example": "LEICA M6 EIN STUCK sn.2300"
+  },
+  {
+   "a": "leica:body:m6:ein-stueck",
+   "b": "leica:feature:mechanical",
+   "count": 16,
+   "example": "LEICA M6 EIN STUCK sn.2300"
   },
   {
    "a": "leica:body:m4-p:70-jahre",
@@ -1757,7 +1757,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "monochrom",
-   "count": 210,
+   "count": 211,
    "example": "Leica M11 Monochrome Black"
   },
   {
