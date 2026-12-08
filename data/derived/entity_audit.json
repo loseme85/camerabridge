@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1139,
+   "count": 1140,
    "example": "Leica M2-R Silver"
   },
   {
@@ -15,7 +15,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 883,
+   "count": 884,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
@@ -27,13 +27,13 @@
   {
    "a": "leica:feature:meter",
    "b": "leica:feature:ttl-flash",
-   "count": 346,
+   "count": 347,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:ttl-flash",
-   "count": 300,
+   "count": 301,
    "example": "Leica M7 Black 0.72x [Japan Version]"
   },
   {
@@ -45,19 +45,19 @@
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:meter",
-   "count": 270,
+   "count": 268,
    "example": "[위탁] M6(T) + M50/2.8(S)"
   },
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:mechanical",
-   "count": 270,
+   "count": 268,
    "example": "[위탁] M6(T) + M50/2.8(S)"
   },
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:frameline-28",
-   "count": 256,
+   "count": 255,
    "example": "[위탁] M6(T) + M50/2.8(S)"
   },
   {
@@ -121,22 +121,22 @@
    "example": "[위탁] M2 (Silver)"
   },
   {
-   "a": "leica:body:m11:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 125,
-   "example": "[중고] M11 (Black)"
-  },
-  {
    "a": "leica:body:m7:standard",
    "b": "leica:feature:ttl-flash",
-   "count": 124,
+   "count": 125,
    "example": "Leica M7 Black 0.72x [Japan Version]"
   },
   {
    "a": "leica:body:m7:standard",
    "b": "leica:feature:meter",
-   "count": 124,
+   "count": 125,
    "example": "Leica M7 Black 0.72x [Japan Version]"
+  },
+  {
+   "a": "leica:body:m11:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 125,
+   "example": "[중고] M11 (Black)"
   },
   {
    "a": "leica:feature:frameline-28",
@@ -147,7 +147,7 @@
   {
    "a": "leica:body:m7:standard",
    "b": "leica:feature:frameline-28",
-   "count": 117,
+   "count": 118,
    "example": "Leica M7 Black 0.72x [Japan Version]"
   },
   {
@@ -327,13 +327,13 @@
   {
    "a": "leica:body:m3:single-stroke",
    "b": "leica:feature:no-meter",
-   "count": 63,
+   "count": 64,
    "example": "LEICA M3 Single Stroke sn.1156"
   },
   {
    "a": "leica:body:m3:single-stroke",
    "b": "leica:feature:mechanical",
-   "count": 63,
+   "count": 64,
    "example": "LEICA M3 Single Stroke sn.1156"
   },
   {
@@ -781,6 +781,18 @@
    "example": "Leica M2 Round Button Rewind Silver Film Rangefinder Camera Boxed"
   },
   {
+   "a": "leica:body:m6:lhsa",
+   "b": "leica:feature:meter",
+   "count": 17,
+   "example": "[위탁] M6 LHSA (Black Paint)"
+  },
+  {
+   "a": "leica:body:m6:lhsa",
+   "b": "leica:feature:mechanical",
+   "count": 17,
+   "example": "[위탁] M6 LHSA (Black Paint)"
+  },
+  {
    "a": "leica:body:m6:panda",
    "b": "leica:feature:meter",
    "count": 17,
@@ -809,18 +821,6 @@
    "b": "leica:lens:summicron:50:safari",
    "count": 16,
    "example": "[위탁] M 50/2 Summicron (Safari)"
-  },
-  {
-   "a": "leica:body:m6:lhsa",
-   "b": "leica:feature:meter",
-   "count": 16,
-   "example": "[위탁] M6 LHSA (Black Paint)"
-  },
-  {
-   "a": "leica:body:m6:lhsa",
-   "b": "leica:feature:mechanical",
-   "count": 16,
-   "example": "[위탁] M6 LHSA (Black Paint)"
   },
   {
    "a": "leica:body:mp3",
@@ -1021,6 +1021,24 @@
    "example": "LEICA MP anthracite kit ( M시리즈 50년 기념 )"
   },
   {
+   "a": "leica:body:m6:platinum",
+   "b": "leica:feature:frameline-28",
+   "count": 12,
+   "example": "LEICA M6 PLATINUM 150 JAHRE sn.1757"
+  },
+  {
+   "a": "leica:body:m6:platinum",
+   "b": "leica:feature:meter",
+   "count": 12,
+   "example": "LEICA M6 PLATINUM 150 JAHRE sn.1757"
+  },
+  {
+   "a": "leica:body:m6:platinum",
+   "b": "leica:feature:mechanical",
+   "count": 12,
+   "example": "LEICA M6 PLATINUM 150 JAHRE sn.1757"
+  },
+  {
    "a": "leica:body:m4:50-jahre",
    "b": "leica:feature:no-meter",
    "count": 12,
@@ -1055,24 +1073,6 @@
    "b": "leica:feature:frameline-28",
    "count": 11,
    "example": "[위탁] M6 LHSA (Black Paint)"
-  },
-  {
-   "a": "leica:body:m6:platinum",
-   "b": "leica:feature:frameline-28",
-   "count": 11,
-   "example": "LEICA M6 PLATINUM 150 JAHRE sn.1757"
-  },
-  {
-   "a": "leica:body:m6:platinum",
-   "b": "leica:feature:meter",
-   "count": 11,
-   "example": "LEICA M6 PLATINUM 150 JAHRE sn.1757"
-  },
-  {
-   "a": "leica:body:m6:platinum",
-   "b": "leica:feature:mechanical",
-   "count": 11,
-   "example": "LEICA M6 PLATINUM 150 JAHRE sn.1757"
   },
   {
    "a": "leica:body:m10-r:black-paint",
@@ -1745,7 +1745,7 @@
   {
    "entity": "leica:feature:mechanical",
    "word": "black paint",
-   "count": 297,
+   "count": 298,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
@@ -1763,7 +1763,7 @@
   {
    "entity": "leica:feature:meter",
    "word": "black paint",
-   "count": 174,
+   "count": 175,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
@@ -1805,13 +1805,13 @@
   {
    "entity": "leica:feature:meter",
    "word": "LHSA",
-   "count": 40,
+   "count": 41,
    "example": "[위탁] M6 LHSA (Black Paint)"
   },
   {
    "entity": "leica:feature:mechanical",
    "word": "LHSA",
-   "count": 40,
+   "count": 41,
    "example": "[위탁] M6 LHSA (Black Paint)"
   },
   {
