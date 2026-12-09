@@ -1086,6 +1086,8 @@ _STRONG_ACC_KW = (
     "motor drive", "motor-drive", "motor winder", "motor-winder", "motorwinder", "fondelli", "leicameter", "cinghia",
     "説明書", "取説", "bedienungsanleitung", "anleitung", "brochure", "prospekt", "katalog",
     "rückspulhebel", "ruckspulhebel", "rückspul", "fondello", "protektor", "multifunktionsprotektor", "視度",
+    # 2026-12-10 시세 이탈: 'Leica 19533 Duimsteun Q3'(네덜란드어 엄지 받침)가 Q3 바디로, 'Leica M5 Deckklappe'(뒷덮개 부품)가 M5로
+    "duimsteun", "deckklappe",
     "andruckplatte", "back door", "sonnenblende", "zubehör", "ersatzteile", "spare part", "dreifuß", "dreifuss", "stativ",
     "kompaktblitz", "巻き戻し", "ポーチ", "サムサポート", "repose pouce", "handgriff", "extension tube", "zwischenring",
     "balgen", "bellows", "schild oskar", "dummy", "werbung", "advertising", "blinkdisplay", "uhr kamera", "watch camera",
