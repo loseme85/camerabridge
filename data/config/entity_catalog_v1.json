@@ -378,7 +378,7 @@
     "title_must": [
      "(summicron|\\bcron\\b)",
      "(?<![\\d./\\-–])35(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "(8 ?el|8매|8枚|eight|1st|1세대|\\bv\\.? ?1\\b)|\\b1st\\b|\\b1th\\b|first|1세대|\\bv\\.?1\\b|\\b(type|ver\\.?|version) ?i\\b|\\bver(sion)?\\.? ?1\\b|第1世代"
+     "(8 ?el|8매|8枚|eight|1st|1세대|\\bv\\.? ?1\\b)|\\b1st\\b|\\b1th\\b|first|1세대|\\bv\\.?1\\b|\\b(type|ver\\.?|version) ?i\\b|\\(i\\)|\\bver(sion)?\\.? ?1\\b|第1世代"
     ],
     "title_must_not": [
      "ASPH",
@@ -463,7 +463,7 @@
     "title_must": [
      "(summicron|\\bcron\\b)",
      "(?<![\\d./\\-–])35(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "(4th|v4|4세대|6매|6 ?el|IV\\b|king ?of ?bokeh|bokeh ?king|\\bKOB\\b)|\\b4th\\b|fourth|4세대|\\bv\\.?4\\b|\\b(type|ver\\.?|version) ?iv\\b|\\bver(sion)?\\.? ?4\\b|第4世代"
+     "(4th|v4|4세대|6매|6 ?el|IV\\b|king ?of ?bokeh|bokeh ?king|\\bKOB\\b)|\\b4th\\b|fourth|4세대|\\bv\\.?4\\b|\\b(type|ver\\.?|version) ?iv\\b|\\(iv\\)|\\bver(sion)?\\.? ?4\\b|第4世代"
     ],
     "title_must_not": [
      "ASPH",
@@ -497,7 +497,7 @@
      "box only",
      "박스만",
      "7 ?el|7매|7枚",
-     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\bver(sion)?\\.? ?2\\b|第2世代",
+     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\(ii\\)|\\bver(sion)?\\.? ?2\\b|第2世代",
      "leeworks",
      "light ?lens ?lab",
      "\\bLLL\\b",
@@ -741,7 +741,7 @@
      "설명서",
      "box only",
      "박스만",
-     "\\b3rd\\b|\\b3th\\b|third|3세대|\\bv\\.?3\\b|\\b(type|ver\\.?|version) ?iii\\b|\\bver(sion)?\\.? ?3\\b|第3世代",
+     "\\b3rd\\b|\\b3th\\b|third|3세대|\\bv\\.?3\\b|\\b(type|ver\\.?|version) ?iii\\b|\\(iii\\)|\\bver(sion)?\\.? ?3\\b|第3世代",
      "\\b(?:1st|2nd)\\b|[12]세대|\\bv\\.?[12]\\b|\\bfirst\\b|\\bsecond\\b|[12]代目|第[12]世代|\\b(type|ver\\.?|version) ?i{1,2}\\b|\\bver(sion)?\\.? ?[12]\\b",
      "50 ?jahre|50 ?years",
      "토륨|thorium|radioactive|collaps|침동",
@@ -33060,7 +33060,7 @@
     "title_must": [
      "(summilux|\\blux\\b)",
      "(?<![\\d./\\-–])35(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\bver(sion)?\\.? ?2\\b|第2世代|pre-?aspx"
+     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\(ii\\)|\\bver(sion)?\\.? ?2\\b|第2世代|pre-?aspx"
     ],
     "title_must_not": [
      "titan|티탄",
@@ -33527,7 +33527,7 @@
      "11874|11883",
      "safari|사파리|サファリ",
      "\\btype ?(ii|iii|iv)\\b",
-     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\bver(sion)?\\.? ?2\\b|第2世代",
+     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\(ii\\)|\\bver(sion)?\\.? ?2\\b|第2世代",
      "11301",
      "leeworks",
      "light ?lens ?lab",
@@ -34104,7 +34104,7 @@
     ],
     "title_must_not": [
      "re-?issue|복각|리이슈|202[12]|11301|^(?!.*(\\bM3\\b|1186[89]|11870|goggle|고글|안경|\\beyes?\\b|original|오리지널|\\b1st\\b|\\bv\\.?1\\b|first|196\\d|ollux|black ?paint|re-?paint)).*(summilux-m\\b.*(steel ?rim|스틸 ?림)|(steel ?rim|스틸 ?림).*summilux-m\\b)",
-     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\bver(sion)?\\.? ?2\\b|第2世代",
+     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\(ii\\)|\\bver(sion)?\\.? ?2\\b|第2世代",
      "titan|티탄",
      "leitz ?wetzlar",
      "10 ?jahre",
@@ -34188,7 +34188,7 @@
     "title_must": [
      "(summilux|\\blux\\b)",
      "(?<![\\d./\\-–])50(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "\\b1st\\b|\\b1th\\b|first|1세대|\\bv\\.?1\\b|\\b(type|ver\\.?|version) ?i\\b|\\bver(sion)?\\.? ?1\\b|第1世代"
+     "\\b1st\\b|\\b1th\\b|first|1세대|\\bv\\.?1\\b|\\b(type|ver\\.?|version) ?i\\b|\\(i\\)|\\bver(sion)?\\.? ?1\\b|第1世代"
     ],
     "title_must_not": [
      "\\bSL\\b",
@@ -34276,7 +34276,7 @@
     "title_must": [
      "(summilux|\\blux\\b)",
      "(?<![\\d./\\-–])50(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\bver(sion)?\\.? ?2\\b|第2世代"
+     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\(ii\\)|\\bver(sion)?\\.? ?2\\b|第2世代"
     ],
     "title_must_not": [
      "\\bSL\\b",
@@ -34364,7 +34364,7 @@
     "title_must": [
      "(summilux|\\blux\\b)",
      "(?<![\\d./\\-–])50(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "\\b3rd\\b|\\b3th\\b|third|3세대|\\bv\\.?3\\b|\\b(type|ver\\.?|version) ?iii\\b|\\bver(sion)?\\.? ?3\\b|第3世代"
+     "\\b3rd\\b|\\b3th\\b|third|3세대|\\bv\\.?3\\b|\\b(type|ver\\.?|version) ?iii\\b|\\(iii\\)|\\bver(sion)?\\.? ?3\\b|第3世代"
     ],
     "title_must_not": [
      "\\bSL\\b",
@@ -34465,7 +34465,7 @@
     "title_must": [
      "(summilux|\\blux\\b)",
      "(?<![\\d./\\-–])50(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "\\b4th\\b|fourth|4세대|\\bv\\.?4\\b|\\b(type|ver\\.?|version) ?iv\\b|\\bver(sion)?\\.? ?4\\b|第4世代|E46|11868|11856"
+     "\\b4th\\b|fourth|4세대|\\bv\\.?4\\b|\\b(type|ver\\.?|version) ?iv\\b|\\(iv\\)|\\bver(sion)?\\.? ?4\\b|第4世代|E46|11868|11856"
     ],
     "title_must_not": [
      "\\bSL\\b",
@@ -34498,6 +34498,9 @@
      "^box\\b|\\bbox rossa\\b",
      "treppiede|tripod|三脚",
      "front[- ]?rings?|frontringe?",
+     "11714|\\b2025\\b ?ver(sion)?",
+     "\\b1st\\b|\\b1th\\b|first|1세대|\\bv\\.?1\\b|\\b(type|ver\\.?|version) ?i\\b|\\(i\\)|\\bver(sion)?\\.? ?1\\b|第1世代",
+     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\(ii\\)|\\bver(sion)?\\.? ?2\\b|第2世代",
      "titan|티탄|チタン",
      "classic|클래식|reissue|복각",
      "millenn?ium|밀레니엄",
@@ -34522,7 +34525,7 @@
   },
   {
    "id": "leica:lens:summilux-m:50:classic",
-   "name": "Summilux-M 50mm f/1.4 'Classic'",
+   "name": "Summilux-M 50mm f/1.4 'Classic' (2025)",
    "name_ko": "주미룩스 50 클래식",
    "kind": "Lens",
    "mount": "M",
@@ -34537,6 +34540,7 @@
     "50 룩스 클래식",
     "50 주미룩스 classic",
     "50 주미룩스 클래식",
+    "classic (2025)",
     "lux 50 classic",
     "lux 50 클래식",
     "summilux 50 classic",
@@ -34555,7 +34559,7 @@
     "title_must": [
      "(summilux|\\blux\\b)",
      "(?<![\\d./\\-–])50(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "classic|클래식"
+     "classic|클래식|11714|\\b2025\\b ?ver(sion)?"
     ],
     "title_must_not": [
      "\\bSL\\b",
@@ -35030,11 +35034,11 @@
     "title_must_not": [
      "\\bSL\\b",
      "\\bTL\\b",
-     "\\b1st\\b|\\b1th\\b|first|1세대|\\bv\\.?1\\b|\\b(type|ver\\.?|version) ?i\\b|\\bver(sion)?\\.? ?1\\b|第1世代",
-     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\bver(sion)?\\.? ?2\\b|第2世代",
-     "\\b3rd\\b|\\b3th\\b|third|3세대|\\bv\\.?3\\b|\\b(type|ver\\.?|version) ?iii\\b|\\bver(sion)?\\.? ?3\\b|第3世代",
-     "\\b4th\\b|fourth|4세대|\\bv\\.?4\\b|\\b(type|ver\\.?|version) ?iv\\b|\\bver(sion)?\\.? ?4\\b|第4世代|E46|11868|11856",
-     "classic|클래식",
+     "\\b1st\\b|\\b1th\\b|first|1세대|\\bv\\.?1\\b|\\b(type|ver\\.?|version) ?i\\b|\\(i\\)|\\bver(sion)?\\.? ?1\\b|第1世代",
+     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\(ii\\)|\\bver(sion)?\\.? ?2\\b|第2世代",
+     "\\b3rd\\b|\\b3th\\b|third|3세대|\\bv\\.?3\\b|\\b(type|ver\\.?|version) ?iii\\b|\\(iii\\)|\\bver(sion)?\\.? ?3\\b|第3世代",
+     "\\b4th\\b|fourth|4세대|\\bv\\.?4\\b|\\b(type|ver\\.?|version) ?iv\\b|\\(iv\\)|\\bver(sion)?\\.? ?4\\b|第4世代|E46|11868|11856",
+     "classic|클래식|11714|\\b2025\\b ?ver(sion)?",
      "titan|티탄|チタン",
      "millenn?ium|밀레니엄",
      "LHSA",
@@ -35218,7 +35222,7 @@
     "title_must": [
      "(summicron|\\bcron\\b)",
      "(?<![\\d./\\-–])35(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\bver(sion)?\\.? ?2\\b|第2世代"
+     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\(ii\\)|\\bver(sion)?\\.? ?2\\b|第2世代"
     ],
     "title_must_not": [
      "\\bAPO\\b",
@@ -35316,7 +35320,7 @@
     "title_must": [
      "(summicron|\\bcron\\b)",
      "(?<![\\d./\\-–])35(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "\\b3rd\\b|\\b3th\\b|third|3세대|\\bv\\.?3\\b|\\b(type|ver\\.?|version) ?iii\\b|\\bver(sion)?\\.? ?3\\b|第3世代|7 ?el|7매"
+     "\\b3rd\\b|\\b3th\\b|third|3세대|\\bv\\.?3\\b|\\b(type|ver\\.?|version) ?iii\\b|\\(iii\\)|\\bver(sion)?\\.? ?3\\b|第3世代|7 ?el|7매"
     ],
     "title_must_not": [
      "\\bAPO\\b",
@@ -36041,7 +36045,7 @@
     "title_must": [
      "(summicron|\\bcron\\b)",
      "(?<![\\d./\\-–])50(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "\\b3rd\\b|\\b3th\\b|third|3세대|\\bv\\.?3\\b|\\b(type|ver\\.?|version) ?iii\\b|\\bver(sion)?\\.? ?3\\b|第3世代"
+     "\\b3rd\\b|\\b3th\\b|third|3세대|\\bv\\.?3\\b|\\b(type|ver\\.?|version) ?iii\\b|\\(iii\\)|\\bver(sion)?\\.? ?3\\b|第3世代"
     ],
     "title_must_not": [
      "\\bAPO\\b",
@@ -36237,7 +36241,7 @@
      "^box\\b|\\bbox rossa\\b",
      "treppiede|tripod|三脚",
      "front[- ]?rings?|frontringe?",
-     "\\b3rd\\b|\\b3th\\b|third|3세대|\\bv\\.?3\\b|\\b(type|ver\\.?|version) ?iii\\b|\\bver(sion)?\\.? ?3\\b|第3世代",
+     "\\b3rd\\b|\\b3th\\b|third|3세대|\\bv\\.?3\\b|\\b(type|ver\\.?|version) ?iii\\b|\\(iii\\)|\\bver(sion)?\\.? ?3\\b|第3世代",
      "50 ?jahre",
      "토륨|thorium",
      "safari|사파리|サファリ",
@@ -36299,7 +36303,7 @@
     "title_must": [
      "elmarit",
      "(?<![\\d./\\-–])28(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "\\b1st\\b|\\b1th\\b|first|1세대|\\bv\\.?1\\b|\\b(type|ver\\.?|version) ?i\\b|\\bver(sion)?\\.? ?1\\b|第1世代|9 ?el|9매|9枚"
+     "\\b1st\\b|\\b1th\\b|first|1세대|\\bv\\.?1\\b|\\b(type|ver\\.?|version) ?i\\b|\\(i\\)|\\bver(sion)?\\.? ?1\\b|第1世代|9 ?el|9매|9枚"
     ],
     "title_must_not": [
      "\\bR\\b|-R\\b",
@@ -36373,7 +36377,7 @@
     "title_must": [
      "elmarit",
      "(?<![\\d./\\-–])28(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\bver(sion)?\\.? ?2\\b|第2世代"
+     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\(ii\\)|\\bver(sion)?\\.? ?2\\b|第2世代"
     ],
     "title_must_not": [
      "\\bR\\b|-R\\b",
@@ -36449,7 +36453,7 @@
     "title_must": [
      "elmarit",
      "(?<![\\d./\\-–])28(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "\\b3rd\\b|\\b3th\\b|third|3세대|\\bv\\.?3\\b|\\b(type|ver\\.?|version) ?iii\\b|\\bver(sion)?\\.? ?3\\b|第3世代"
+     "\\b3rd\\b|\\b3th\\b|third|3세대|\\bv\\.?3\\b|\\b(type|ver\\.?|version) ?iii\\b|\\(iii\\)|\\bver(sion)?\\.? ?3\\b|第3世代"
     ],
     "title_must_not": [
      "\\bR\\b|-R\\b",
@@ -36525,7 +36529,7 @@
     "title_must": [
      "elmarit",
      "(?<![\\d./\\-–])28(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "\\b4th\\b|fourth|4세대|\\bv\\.?4\\b|\\b(type|ver\\.?|version) ?iv\\b|\\bver(sion)?\\.? ?4\\b|第4世代"
+     "\\b4th\\b|fourth|4세대|\\bv\\.?4\\b|\\b(type|ver\\.?|version) ?iv\\b|\\(iv\\)|\\bver(sion)?\\.? ?4\\b|第4世代"
     ],
     "title_must_not": [
      "\\bR\\b|-R\\b",
@@ -36597,10 +36601,10 @@
     "title_must_not": [
      "\\bR\\b|-R\\b",
      "ASPH|ASAPH",
-     "\\b1st\\b|\\b1th\\b|first|1세대|\\bv\\.?1\\b|\\b(type|ver\\.?|version) ?i\\b|\\bver(sion)?\\.? ?1\\b|第1世代|9 ?el|9매|9枚",
-     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\bver(sion)?\\.? ?2\\b|第2世代",
-     "\\b3rd\\b|\\b3th\\b|third|3세대|\\bv\\.?3\\b|\\b(type|ver\\.?|version) ?iii\\b|\\bver(sion)?\\.? ?3\\b|第3世代",
-     "\\b4th\\b|fourth|4세대|\\bv\\.?4\\b|\\b(type|ver\\.?|version) ?iv\\b|\\bver(sion)?\\.? ?4\\b|第4世代",
+     "\\b1st\\b|\\b1th\\b|first|1세대|\\bv\\.?1\\b|\\b(type|ver\\.?|version) ?i\\b|\\(i\\)|\\bver(sion)?\\.? ?1\\b|第1世代|9 ?el|9매|9枚",
+     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\(ii\\)|\\bver(sion)?\\.? ?2\\b|第2世代",
+     "\\b3rd\\b|\\b3th\\b|third|3세대|\\bv\\.?3\\b|\\b(type|ver\\.?|version) ?iii\\b|\\(iii\\)|\\bver(sion)?\\.? ?3\\b|第3世代",
+     "\\b4th\\b|fourth|4세대|\\bv\\.?4\\b|\\b(type|ver\\.?|version) ?iv\\b|\\(iv\\)|\\bver(sion)?\\.? ?4\\b|第4世代",
      "\\bSL\\b|-SL\\b",
      "\\bTL\\b|-TL?\\b",
      "-R\\b|\\bR ?\\d{2}|\\bR\\b ?\\d",
@@ -36673,7 +36677,7 @@
     "title_must": [
      "elmarit",
      "(?<![\\d./\\-–])90(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "\\b1st\\b|\\b1th\\b|first|1세대|\\bv\\.?1\\b|\\b(type|ver\\.?|version) ?i\\b|\\bver(sion)?\\.? ?1\\b|第1世代"
+     "\\b1st\\b|\\b1th\\b|first|1세대|\\bv\\.?1\\b|\\b(type|ver\\.?|version) ?i\\b|\\(i\\)|\\bver(sion)?\\.? ?1\\b|第1世代"
     ],
     "title_must_not": [
      "tele",
@@ -36749,7 +36753,7 @@
     "title_must": [
      "elmarit",
      "(?<![\\d./\\-–])90(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\bver(sion)?\\.? ?2\\b|第2世代"
+     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\(ii\\)|\\bver(sion)?\\.? ?2\\b|第2世代"
     ],
     "title_must_not": [
      "tele",
@@ -36901,8 +36905,8 @@
      "\\bR\\b|-R\\b",
      "APO",
      "macro",
-     "\\b1st\\b|\\b1th\\b|first|1세대|\\bv\\.?1\\b|\\b(type|ver\\.?|version) ?i\\b|\\bver(sion)?\\.? ?1\\b|第1世代",
-     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\bver(sion)?\\.? ?2\\b|第2世代",
+     "\\b1st\\b|\\b1th\\b|first|1세대|\\bv\\.?1\\b|\\b(type|ver\\.?|version) ?i\\b|\\(i\\)|\\bver(sion)?\\.? ?1\\b|第1世代",
+     "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\(ii\\)|\\bver(sion)?\\.? ?2\\b|第2世代",
      "visoflex|visofex|16464|otzfo|lens head|ヘッドノミ|ヘッドのみ",
      "\\bSL\\b|-SL\\b",
      "\\bTL\\b|-TL?\\b",
