@@ -47,8 +47,7 @@ CODES: dict[str, list[str]] = {
     L + "summilux-m:50:asph": ["11891", "11716", "11717"],
     L + "summilux-m:50:asph:silver-chrome": ["11892"],
     L + "summilux-m:50:asph:asph-ii": ["11728", "11729"],  # 2023 근접 45cm (매물 제목 '2023'·'Close Focus')
-    L + "summilux-m:50:asph:black-chrome": ["11688"],  # 라이카 공식 중고 몰: Black Chrome (2026-12-09)
-    L + "summilux-m:50:asph-black-paint": ["11715"],
+    L + "summilux-m:50:asph:black-chrome": ["11688", "11715"],  # 라이카 공식 중고 몰: Black Chrome · 'sw chrom' (2026-12-09)
     L + "summilux-m:50:asph-lhsa": ["11627", "11628"],
     L + "summilux-m:50:asph-safari": ["11736"],
     L + "summilux-m:75": ["11814", "11815", "11810"],
@@ -233,7 +232,7 @@ CODES: dict[str, list[str]] = {
     B + "m2": ["10300", "10308"],
     B + "md": ["10103"],  # MDa
     B + "m4:standard": ["10400"],
-    B + "m4:black-paint": ["10402"],
+    # 10402는 공식 중고 몰이 M4 'schwarz verchromt'(블랙 크롬), 다른 매장은 블랙 페인트로 적어 확인 전까지 뺌 (2026-12-09)
     B + "m4-2:standard": ["10410"],
     B + "m4-p:standard": ["10415"],
     B + "m4-p:70-jahre": ["10416"],
