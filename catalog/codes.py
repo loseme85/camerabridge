@@ -38,7 +38,8 @@ CODES: dict[str, list[str]] = {
     L + "summilux-m:35:steel-rim-reissue": ["11301"],
     L + "summilux-m:35:safari": ["11734"],
     L + "summilux-m:50": ["11113", "11114"],  # 1·2세대가 같은 번호
-    L + "summilux-m:50:v4": ["11868", "11856"],  # 1992–2004 후드 내장 (라이카 공식 목록)
+    # 11868·11856(1992–2004 후드 내장)은 2세대 후기 매물에도 적힌 예가 있어(One Of Many '(II) 11868', 1972년산) 번호만으로 세대를 정하지 않음.
+    # 세대 표기 없는 매물은 이름 규칙(lenses.py v4: E46|11868|11856)이 4세대로 보냄 (2026-12-09)
     L + "summilux-m:50:titan": ["11869"],
     L + "summilux-m:50:millennium": ["11623"],
     L + "summilux-m:50:classic": ["11714"],
@@ -71,7 +72,7 @@ CODES: dict[str, list[str]] = {
     L + "summicron-m:35:asph-korea-60": ["11641"],
     L + "apo-summicron-m:35": ["11699"],
     L + "summicron:50:collapsible": ["11016", "11116"],
-    L + "summicron:50:rigid": ["11117", "11118", "11818"],
+    L + "summicron:50:rigid": ["11117", "11118"],  # 11818은 매장마다 rigid·3세대로 갈려 확인 전까지 뺌 (2026-12-09)
     L + "summicron:50:dr": ["11918", "11318", "11320"],
     L + "summicron:50:v3": ["11817"],
     L + "summicron-m:50:current": ["11819", "11825", "11826", "11816", "11719"],
