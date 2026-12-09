@@ -5,13 +5,17 @@
 화면에 '사진으로 추정'으로 나온다. 한 번 본 매물은 다시 대기열에 오르지 않는다 ('?' = 사진으로 판단 못 함도 기록).
 
   python3 scripts/photo_grade_queue.py status
-  python3 scripts/photo_grade_queue.py queue --n 30 --out <폴더>
-      → 비싼 매물부터 n개: 사진(000.jpg …)·시트(sheet*.jpg, 12개씩)·key.json
+  python3 scripts/photo_grade_queue.py queue --n 15 --out <폴더>
+      → 비싼 매물부터 n개: 매물마다 상세 페이지에서 사진을 최대 10장 모아(listing_photos) 시트 2장
+        (item000a.jpg = 1~5번째, item000b.jpg = 6~10번째)·key.json. 크롤링은 대표 사진 1장만 저장해서
+        평가할 때만 상세 페이지를 연다 (2026-12-09 사장님: 사진 1장으로는 뒷면·윗면·유리·마운트를 못 봄).
+        이 맥은 Shopify 매장에 막혀(403·429) GitHub 서버에서 돌린다: .github/workflows/photo-queue.yml
   (시트를 보고 번호마다 N·S·A·B·C·D·X 또는 ?를 mine.json에 {"0": "B", "1": "?", …})
   python3 scripts/photo_grade_queue.py apply --key <폴더>/key.json --mine <폴더>/mine.json
 
 사진 평가 기준: 매장 표기 대응을 맞출 때 사진이 매장 표기보다 평균 0.3~0.9등급 후했다 (grade_audit). 그래서 사진만 볼 때는
 한 단계 엄하게 본다 — 흠이 안 보이면 A(새것 같음·박스는 S), 가벼운 사용감 B, 뚜렷한 사용감·도장 벗겨짐 C, 찍힘·큰 흠 D, 부품·고장 X.
+닦으면 없어지는 겉의 먼지·때·지문은 감점하지 않는다 (2026-12-09 사장님). 상자·설명서만 찍힌 사진은 넘기고 본체·유리 사진으로 본다.
 """
 from __future__ import annotations
 
@@ -27,7 +31,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 from condition_grade import GRADES, grade_of  # noqa: E402
 from entity_catalog import load_catalog, price_krw  # noqa: E402
-from grade_audit import _sheets  # noqa: E402
+from listing_photos import listing_photos  # noqa: E402
 
 INDEX = ROOT / "data/derived/results_search_index_v1.json"
 GRADES_PATH = ROOT / "data/config/photo_grades.json"
@@ -78,15 +82,142 @@ def status(_args) -> None:
         print(f"  {site}: {n}")
 
 
+PHOTOS_PER_ITEM = 10
+TILE, COLS, PER_SHEET = 520, 3, 5  # 5장씩 3×2 — 2026-12-09 비교 시험에서 쓴 크기 (작게 줄이면 긁힘·백화가 안 보임)
+
+
+def _fingerprint(path: Path):
+    """크기만 다르고 파일 이름도 다른 같은 사진(cafe24 medium↔big 등)을 거르는 작은 그림 지문 (64×64 흑백)"""
+    from PIL import Image  # noqa: WPS433
+    try:
+        img = Image.open(path)
+        if max(img.size) < 300:  # 목록용 작은 썸네일은 흠이 안 보여 뺀다
+            return None
+        return img.convert("L").resize((64, 64)).tobytes()
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _same_photo(a: bytes, b: bytes) -> bool:
+    # 2026-12-09 시험: 같은 사진의 크기 변형은 크게 다른 점 0%, 같은 배경에서 돌려 찍은 다른 사진은 0.66% 이상
+    return sum(1 for x, y in zip(a, b) if abs(x - y) > 24) <= len(a) * 0.002
+
+
+def _split_tall(path: Path) -> list[Path]:
+    """국내 매장이 상세 설명에 여러 장을 세로로 이어 붙인 긴 그림(예: 2100×5012)은 가로:세로 4:3 조각으로 나눈다"""
+    from PIL import Image  # noqa: WPS433
+    try:
+        img = Image.open(path).convert("RGB")
+    except Exception:  # noqa: BLE001
+        return [path]
+    w, h = img.size
+    if h <= w * 2:
+        return [path]
+    step = int(w * 0.75)
+    parts = []
+    for k, top in enumerate(range(0, h, step)):
+        if h - top < step * 0.3:
+            break
+        part = path.with_name(f"{path.stem}_p{k}.jpg")
+        img.crop((0, top, w, min(h, top + step))).save(part, quality=88)
+        parts.append(part)
+    path.unlink(missing_ok=True)
+    return parts
+
+
+def _download(item: dict, out: Path) -> dict:
+    urls = listing_photos(item["link"], item["image"], PHOTOS_PER_ITEM + 6)  # 이름만 다른 같은 사진을 거르고도 10장이 남게
+    kept, prints = [], []
+    for url in urls:
+        if len(kept) >= PHOTOS_PER_ITEM:
+            break
+        path = out / f"dl_{item['n']:03d}_{len(prints)}_{len(kept)}.jpg"
+        subprocess.run(["curl", "-sL", "-m", "25", "-A", "Mozilla/5.0", "-o", str(path), url], check=False)
+        for piece, part in enumerate(_split_tall(path)):
+            if len(kept) >= PHOTOS_PER_ITEM:
+                part.unlink(missing_ok=True)
+                break
+            fp = _fingerprint(part)
+            if fp is None or any(_same_photo(fp, old) for old in prints):
+                part.unlink(missing_ok=True)
+                continue
+            target = out / f"{item['n']:03d}_{len(kept):02d}.jpg"
+            if part != target:
+                part.rename(target)
+            prints.append(fp)
+            kept.append(url + (f"#조각{piece + 1}" if part != path else ""))
+    for left in out.glob(f"dl_{item['n']:03d}_*"):
+        left.unlink(missing_ok=True)
+    item["photos"] = kept
+    item["_prints"] = prints
+    return item
+
+
+def _drop_shop_banners(items: list[dict], out: Path) -> None:
+    """같은 매장 다른 매물에 똑같이 들어간 그림(매장 안내·약도·배너)은 상품 사진이 아니라서 뺀다"""
+    seen: dict[tuple, set] = {}
+    for item in items:
+        for fp in item["_prints"]:
+            for key in seen:
+                if key[0] == item["site"] and _same_photo(key[1], fp):
+                    seen[key].add(item["n"])
+                    break
+            else:
+                seen[(item["site"], fp)] = {item["n"]}
+    shared = [key for key, owners in seen.items() if len(owners) >= 2]
+    for item in items:
+        keep = [k for k, fp in enumerate(item["_prints"])
+                if k == 0 or not any(site == item["site"] and _same_photo(fp, s) for site, s in shared)]
+        files = [out / f"{item['n']:03d}_{k:02d}.jpg" for k in range(len(item["photos"]))]
+        for k, path in enumerate(files):
+            if k not in keep:
+                path.unlink(missing_ok=True)
+        for new, old in enumerate(keep):
+            if new != old:
+                files[old].rename(out / f"{item['n']:03d}_{new:02d}.jpg")
+        item["photos"] = [item["photos"][k] for k in keep]
+        del item["_prints"]
+
+
+def _item_sheets(item: dict, out: Path) -> int:
+    from PIL import Image, ImageDraw  # noqa: WPS433
+    files = [out / f"{item['n']:03d}_{k:02d}.jpg" for k in range(len(item["photos"]))]
+    sheets = 0
+    for start in range(0, max(len(files), 1), PER_SHEET):
+        group = files[start:start + PER_SHEET]
+        canvas = Image.new("RGB", (TILE * COLS, TILE * 2), "white")
+        draw = ImageDraw.Draw(canvas)
+        for k, path in enumerate(group):
+            x, y = (k % COLS) * TILE, (k // COLS) * TILE
+            try:
+                img = Image.open(path).convert("RGB")
+                img.thumbnail((TILE - 8, TILE - 8))
+                canvas.paste(img, (x + 4, y + 4))
+            except Exception:  # noqa: BLE001
+                draw.text((x + 20, y + 40), "no image", fill="black")
+            draw.text((x + 8, y + 6), str(start + k + 1), fill="red")
+        draw.rectangle([TILE * 2 + 10, TILE + 10, TILE * 2 + 110, TILE + 50], fill="yellow")
+        draw.text((TILE * 2 + 20, TILE + 22), f"#{item['n']}", fill="black")  # 모델 이름은 key.json (시트 글꼴이 한글을 못 씀)
+        canvas.save(out / f"item{item['n']:03d}{'abcdefgh'[sheets]}.jpg", quality=85)
+        sheets += 1
+    return sheets
+
+
 def queue(args) -> None:
+    from concurrent.futures import ThreadPoolExecutor  # noqa: WPS433
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     items = candidates()[: args.n]
     for n, item in enumerate(items):
         item["n"] = n
-        subprocess.run(["curl", "-sL", "-m", "25", "-A", "Mozilla/5.0", "-o", str(out / f"{n:03d}.jpg"), item["image"]], check=False)
+    with ThreadPoolExecutor(6) as pool:
+        items = list(pool.map(lambda it: _download(it, out), items))
+    _drop_shop_banners(items, out)
+    sheets = sum(_item_sheets(item, out) for item in items)
     (out / "key.json").write_text(json.dumps({"items": items}, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"사진 {len(items)}개 · 시트 {_sheets(items, out) if items else 0}장 → {out} (대기 남음 {max(0, len(candidates()) - len(items))}개)")
+    one = sum(1 for item in items if len(item["photos"]) <= 1)
+    print(f"매물 {len(items)}개 · 사진 {sum(len(i['photos']) for i in items)}장 (1장뿐 {one}개) · 시트 {sheets}장 → {out}"
+          f" (대기 남음 {max(0, len(candidates()) - len(items))}개)")
 
 
 def apply(args) -> None:
@@ -115,7 +246,7 @@ def main() -> None:
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status").set_defaults(fn=status)
     q = sub.add_parser("queue")
-    q.add_argument("--n", type=int, default=30)
+    q.add_argument("--n", type=int, default=15)
     q.add_argument("--out", required=True)
     q.set_defaults(fn=queue)
     a = sub.add_parser("apply")
