@@ -3231,7 +3231,12 @@ def crawl_camtec():
             if link in globals().get('SOLD_LINKS', ()):
                 continue
             name, cond = _camtec_split(raw)
-            name = re.sub(r"\s+with .*\bEnsemble\b.*$", "", name)  # 'M11-D with Protector Leather Case Ensemble' → 바디로
+            name = re.sub(r"\s+with .*\bEnsemble\b.*$", "", name)
+            # 제목 밑 굵은 글씨의 라이카 제품 번호(<p class="bold">11714</p>)를 제목 끝에 붙임 — 번호로 세대·복각을 가름
+            # (2026-12-09: 'Summilux-M 50 Silver Chrome (E46)'은 11714 = 2025 복각인데 번호 없이 E46만 보여 4세대로 감)
+            code = re.search(r'<p class="bold">\s*(1\d{4})\s*</p>', b)
+            if code and code.group(1) not in name:
+                name = f"{name} ({code.group(1)})"  # 'M11-D with Protector Leather Case Ensemble' → 바디로
             if not re.match(r"(leica|leitz)\b", name, re.I) or re.search(r"a selection of", name, re.I) \
                     or any(b2 in name.lower() for b2 in THIRD_PARTY_BRANDS):
                 continue  # Voigtländer·Sigma·SmallRig 등 다른 브랜드('… for Leica Q3'), 여러 개 묶음

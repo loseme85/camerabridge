@@ -140,7 +140,8 @@ def c(slug, name, ko, marker, cnot=(), sfx=("",)):
 
 # Kamerastore 등은 '(Type I)'~'(Type IV)', 영국 매장은 'Version II', 일본 매장은 'Ver.2'·'第2世代'로 세대를 적음
 def _gen(n, words, roman):
-    return rf"{words}|{n}세대|\bv\.?{n}\b|\b(type|ver\.?|version) ?{roman}\b|\bver(sion)?\.? ?{n}\b|第{n}世代"
+    # '(II)'처럼 괄호 속 로마 숫자만 적는 매장도 있음 (One Of Many 'Summilux (II) 11868', 2026-12-09)
+    return rf"{words}|{n}세대|\bv\.?{n}\b|\b(type|ver\.?|version) ?{roman}\b|\({roman}\)|\bver(sion)?\.? ?{n}\b|第{n}世代"
 GEN1, GEN2, GEN3, GEN4 = (_gen(1, r"\b1st\b|\b1th\b|first", "i"), _gen(2, r"\b2nd\b|second", "ii"),
                           _gen(3, r"\b3rd\b|\b3th\b|third", "iii"), _gen(4, r"\b4th\b|fourth", "iv"))
 # 주미룩스 35 스틸림 복각(2022, 11301): 복각 표기가 없어도 오리지널 근거(M3·11869·11870·고글·1960년대 등) 없이 'Summilux-M … steel rim'이면 복각
@@ -197,7 +198,8 @@ group("leica:lens:summilux-m:50", "Summilux-M 50mm f/1.4", "주미룩스 50", "M
     c("v2", "Summilux 50mm f/1.4 2nd", "주미룩스 50 2세대", GEN2, [], ["2nd", "2세대"]),
     c("v3", "Summilux-M 50mm f/1.4 3rd", "주미룩스 50 3세대", GEN3, [], ["3rd", "3세대"]),
     c("v4", "Summilux-M 50mm f/1.4 4th (E46, built-in hood)", "주미룩스 50 4세대", GEN4 + r"|E46|11868|11856", [], ["4th", "4세대", "e46"]),
-    c("classic", "Summilux-M 50mm f/1.4 'Classic'", "주미룩스 50 클래식", r"classic|클래식", [], ["classic", "클래식"]),  # 확인 필요
+    # 2025 Leica Classic Line 복각 (1959 1세대 모양·2세대 광학, E46, 떼는 원형 후드). 은색 11714 — 라이카 공식 확인 2026-12-09
+    c("classic", "Summilux-M 50mm f/1.4 'Classic' (2025)", "주미룩스 50 클래식", r"classic|클래식|11714|\b2025\b ?ver(sion)?", [], ["classic", "클래식"]),
     c("titan", "Summilux-M 50mm f/1.4 Titan", "주미룩스 50 티탄", r"titan|티탄|チタン", [], ["titan"]),
     c("millennium", "Summilux-M 50mm f/1.4 Millennium (Black Paint)", "주미룩스 50 밀레니엄", r"millenn?ium|밀레니엄", [], ["millennium", "밀레니엄"]),
     c("asph-lhsa", "Summilux-M 50mm f/1.4 ASPH LHSA", "주미룩스 50 ASPH LHSA", r"LHSA", [], ["asph lhsa", "lhsa"]),
@@ -210,6 +212,8 @@ TIGHTEN["leica:lens:summilux-m:50:asph"] = [r"LHSA", r"kravitz|lenny", r"titan|�
 MODELS["leica:lens:summilux-m:50:unspecified"]["title_must_not"] += [r"ASPH", r"\b5th\b|5세대"]
 # 해외 'Type III'는 E46 후드 내장(11868·11856)이라 한국 셈법으로 4세대 (2026-10-30)
 TIGHTEN["leica:lens:summilux-m:50:v3"] = [r"E46|11868|11856"]
+# 4세대 표지(E46·11868·11856)가 있어도 2025 복각(11714·2025 Version)이거나 매장이 1·2세대라고 적었으면 4세대가 아님 (2026-12-09)
+TIGHTEN["leica:lens:summilux-m:50:v4"] = [r"11714|\b2025\b ?ver(sion)?", GEN1, GEN2]
 TIGHTEN["leica:lens:summilux-m:35:pre-asph-unspecified"] = TIGHTEN.get("leica:lens:summilux-m:35:pre-asph-unspecified", []) + [r"11874|11883"]  # 1994 ASPH 품번
 # 티탄·클래식(2세대 복각)·밀레니엄은 세대 모델이 아니라 에디션으로만 (2026-11-02: '4th Titan'이 4세대·티탄 둘 다에 붙음)
 for _gen in ("v1", "v2", "v3", "v4", "unspecified"):
