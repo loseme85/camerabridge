@@ -323,8 +323,10 @@ group("leica:lens:summaron:35", "Summaron 35mm", "즈마론 35", None, "summaron
 ])
 lens("leica:lens:super-elmar-m:18", "Super-Elmar-M 18mm f/3.8 ASPH", "수퍼엘마 18", "M", "super-elmar", "18")
 group("leica:lens:tri-elmar-m:28-35-50", "Tri-Elmar-M 28-35-50mm f/4 (MATE)", "트라이엘마 28-35-50", "M", "tri-elmar", "28-35-50", [
-    c("e49", "Tri-Elmar-M 28-35-50 E49 (1st)", "트라이엘마 28-35-50 E49", r"E49|1st|1세대|구형", [], ["e49"]),
-    c("e46", "Tri-Elmar-M 28-35-50 ASPH E46 (2nd)", "트라이엘마 28-35-50 E46", r"E46|ASPH|2nd|2세대|신형", [r"E49"], ["e46", "asph"]),
+    # 1세대 1998–2000 E55 (11890·11894), 2세대 2000– E49 (11625). 둘 다 ASPH — 예전엔 'ASPH'만 보고 2세대로 보냄 (2026-12-09 바로잡음).
+    # 주소(엔티티 ID) e49·e46은 이미 공개된 페이지라 그대로 둠: e49 = 1세대, e46 = 2세대
+    c("e49", "Tri-Elmar-M 28-35-50 ASPH 1st (E55)", "트라이엘마 28-35-50 1세대 (E55)", r"E55|\b1st\b|1세대|구형|11890|11894|\(type ?i\)|\bver\.? ?1\b|\bv\.?1\b", [r"E49", r"11625"], ["e55", "1st"]),
+    c("e46", "Tri-Elmar-M 28-35-50 ASPH 2nd (E49)", "트라이엘마 28-35-50 2세대 (E49)", r"E49|\b2nd\b|2세대|신형|11625|\(type ?ii\)|\bver\.? ?2\b|\bv\.?2\b", [r"E55", r"11890|11894"], ["e49", "2nd"]),
 ], parent_aliases=["mate", "메이트"])
 group("leica:lens:super-angulon:21", "Super-Angulon 21mm", "슈퍼앵귤론 21", "M", "super-angulon", "21", [
     c("f4", "Super-Angulon 21mm f/4", "슈퍼앵귤론 21 f/4", r"(?<![\d.])4\b|f/?4\b", [r"3\.4"], ["f4"]),

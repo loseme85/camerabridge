@@ -76,7 +76,7 @@ model("leica:lens:noctilux-m:35", "Noctilux-M 35mm f/1.2 ASPH", "Lens", "M", [r"
 model("leica:lens:elmarit-m:28:asph", "Elmarit-M 28mm f/2.8 ASPH", "Lens", "M", [r"elmarit", f("28"), r"ASPH|ASAPH"], ACC_NOT)  # ASAPH: 장씨카메라 오타
 model("leica:lens:summicron-m:90", "Summicron-M 90mm f/2", "Lens", "M", [r"summicron|cron", f("90")], [r"\bAPO\b", r"-R\b|\bR ?90", r"\bSL\b"] + ACC_NOT)
 model("leica:lens:summilux-m:75", "Summilux-M 75mm f/1.4", "Lens", "M", [r"(summilux|\blux\b)", f("75")], [r"\bSL\b"] + ACC_NOT)
-model("leica:lens:tri-elmar-m:16-18-21", "Tri-Elmar-M 16-18-21mm f/4 (WATE)", "Lens", "M", [r"(tri.?elmar|WATE)", r"16"], ACC_NOT)
+model("leica:lens:tri-elmar-m:16-18-21", "Tri-Elmar-M 16-18-21mm f/4 (WATE)", "Lens", "M", [r"(tri.?elmar|WATE)", r"(?<!\d)16(?!\d)"], ACC_NOT)  # 숫자 속 16(11625 등)에 걸리지 않게 (2026-12-09)
 model("leica:lens:super-elmar-m:21", "Super-Elmar-M 21mm f/3.4 ASPH", "Lens", "M", [r"super-? ?elmar", f("21")], ACC_NOT)
 # ── SL · R 렌즈 ──
 model("leica:lens:vario-elmarit-sl:24-90", "Vario-Elmarit-SL 24-90mm f/2.8-4 ASPH", "Lens", "SL", [r"24-90"], ACC_NOT)
