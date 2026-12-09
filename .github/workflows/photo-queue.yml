@@ -1,0 +1,33 @@
+name: Photo grade queue
+
+# 사진 등급 대기열 사진 모으기 (2026-12-09). 이 맥은 Shopify 매장에 막혀(403·429) 상세 페이지 사진을 못 모아서 GitHub 서버에서 돌린다.
+# 저녁루틴: env -u GITHUB_TOKEN gh workflow run photo-queue.yml -f n=15 → 끝나면 gh run download <번호> -n photo-queue -D <폴더>
+# 시트를 보고 mine.json을 쓴 뒤 이 맥에서 scripts/photo_grade_queue.py apply (결과 커밋·PR은 이 맥에서).
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: '매물 수'
+        default: '15'
+  push:
+    branches: ['photo-queue-test/**']
+
+permissions:
+  contents: read
+
+jobs:
+  queue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow
+      - run: python scripts/photo_grade_queue.py queue --n "${{ inputs.n || '15' }}" --out photo_queue
+      - uses: actions/upload-artifact@v4
+        with:
+          name: photo-queue
+          path: photo_queue
+          retention-days: 3
