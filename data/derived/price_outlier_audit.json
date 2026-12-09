@@ -1,22 +1,32 @@
 {
 "total": 429,
 "by_hint": {
-"accessory": 62,
-"set": 58,
+"accessory": 61,
+"set": 59,
 "check": 269,
 "edition": 38,
 "defect": 2
 },
 "new": [
 {
-"url": "https://classic.leica-camera.com/en/Leica-Summicron-R-50mm-f-2-V2-ROM-11345/11345SH-3667351",
-"entity": "leica:lens:summicron-r:50",
-"ratio": 2.52,
-"category": "Lens",
-"title": "Leica Summicron-R 50mm f2 V2 ROM 11345",
-"price": "£1,000",
-"source": "Leica Classic (영국)",
+"url": "https://classicconnection.com/products/leica-iiia-chrome-camera-circa-1938-ex-copy",
+"entity": "leica:body:iiia:standard",
+"ratio": 0.42,
+"category": "Body",
+"title": "Leica IIIa chrome",
+"price": "$199",
+"source": "Classic Connection (미국)",
 "hint": "check"
+},
+{
+"url": "https://www.fotocuratolo.it/prodotto/8868-usato-garantito-2-anni-usato-leica-m3-ottica-summilux-50mm-f-14-custodia-in-pelle-originale",
+"entity": "leica:body:m3:standard",
+"ratio": 2.63,
+"category": "Body",
+"title": "Leica M3 with SUMMILUX 50mm f1.4 leather case",
+"price": "€4,490",
+"source": "Foto Curatolo (이탈리아)",
+"hint": "set"
 }
 ],
 "items": [
@@ -941,9 +951,19 @@
 "hint": "check"
 },
 {
+"url": "https://classicconnection.com/products/leica-iiia-chrome-camera-circa-1938-ex-copy",
+"entity": "leica:body:iiia:standard",
+"ratio": 0.42,
+"category": "Body",
+"title": "Leica IIIa chrome",
+"price": "$199",
+"source": "Classic Connection (미국)",
+"hint": "check"
+},
+{
 "url": "https://www.fotodotti.it/prodotti/leica/fotocamere/usato/fotocamera-analogica-leica-iiia-mod-g-con-elmar-5cm-f3-5-e-motor.html",
 "entity": "leica:body:iiia:standard",
-"ratio": 8.6,
+"ratio": 8.72,
 "category": "Body",
 "title": "Fotocamera analogica Leica IIIA Mod G con Elmar 5cm F3.5 e motor",
 "price": "€3,800",
@@ -1081,19 +1101,9 @@
 "hint": "check"
 },
 {
-"url": "https://classic.leica-camera.com/en/Leica-IIIf-Red-Box-LUOOX-IIIf/33098-16",
-"entity": "leica:body:iiif:standard",
-"ratio": 0.45,
-"category": "Body",
-"title": "Leica IIIf Red Box LUOOX IIIf Accessory",
-"price": "€220",
-"source": "Leica Classic (오스트리아)",
-"hint": "check"
-},
-{
 "url": "https://muhan8.co.kr/product/leica-iiif-l-28mm-f63-hektor-silvernbsp외부93-내부93바디-캡-렌즈-캡뒷위탁제품/1185/category/105/display/1/",
 "entity": "leica:body:iiif:standard",
-"ratio": 3.4,
+"ratio": 3.39,
 "category": "Body",
 "title": "Leica IIIf + L 28mm f6.3 Hektor Silver",
 "price": "2,380,000원",
@@ -1103,7 +1113,7 @@
 {
 "url": "https://www.japancamerahunter.com/product/leica-iiif-red-dial-w-elmar-5cm-f2-syoom-winder-sbooi-finder/",
 "entity": "leica:body:iiif:standard",
-"ratio": 4.69,
+"ratio": 4.68,
 "category": "Body",
 "title": "Leica IIIf Red Dial w/Elmar 50mm f3.5",
 "price": "$2,500",
@@ -1301,6 +1311,16 @@
 "hint": "edition"
 },
 {
+"url": "https://www.fotocuratolo.it/prodotto/8868-usato-garantito-2-anni-usato-leica-m3-ottica-summilux-50mm-f-14-custodia-in-pelle-originale",
+"entity": "leica:body:m3:standard",
+"ratio": 2.63,
+"category": "Body",
+"title": "Leica M3 with SUMMILUX 50mm f1.4 leather case",
+"price": "€4,490",
+"source": "Foto Curatolo (이탈리아)",
+"hint": "set"
+},
+{
 "url": "https://www.fotocuratolo.it/8868-Usato-garantito-2-anni-Usato-Leica-M3-OTTICA-SUMMILUX-50MM-F.-1,4-CUST....html",
 "entity": "leica:body:m3:standard",
 "ratio": 2.63,
@@ -1481,16 +1501,6 @@
 "hint": "edition"
 },
 {
-"url": "https://cardinalcameraused.com/products/leica-q3-q3-43-wireless-charging-handgrip-hg-dc1",
-"entity": "leica:body:q3",
-"ratio": 0.03,
-"category": "Body",
-"title": "Leica Q3 & Q3 43 Wireless Charging Handgrip HG-DC1",
-"price": "$160",
-"source": "Cardinal Camera Used (미국)",
-"hint": "accessory"
-},
-{
 "url": "https://five-star-camera.com/products/f0046664",
 "entity": "leica:body:r3:safari",
 "ratio": 2.62,
@@ -1503,7 +1513,7 @@
 {
 "url": "https://cameranonaniwa.jp/shop/g/g2221070477044/",
 "entity": "leica:body:r4:standard",
-"ratio": 0.43,
+"ratio": 0.42,
 "category": "Body",
 "title": "Leica R4 Black",
 "price": "¥15,800",
@@ -1556,7 +1566,7 @@
 "ratio": 0.28,
 "category": "Body",
 "title": "LEITZ LEICA STANDARD BLACK PAINT WITH NICKEL ELEMENTS NO. 102904 ELMAR",
-"price": "HK$2,117",
+"price": "HK$2,118",
 "source": "Artra Lab (홍콩)",
 "hint": "set"
 },
@@ -3251,6 +3261,16 @@
 "hint": "check"
 },
 {
+"url": "https://www.sazinzibb.com/product/leica-m-50mm-f2-summicron-silver/17163/category/28/display/1/",
+"entity": "leica:lens:summicron-m:50:current",
+"ratio": 0.33,
+"category": "Lens",
+"title": "Leica M 50mm f2 Summicron Silver",
+"price": "700,000원",
+"source": "사진집",
+"hint": "check"
+},
+{
 "url": "https://lucky-camera.com/item/leica%e3%83%a9%e3%82%a4%e3%82%ab-l%e3%82%ba%e3%83%9f%e3%82%af%e3%83%ad%e3%83%b35cmf2-2/",
 "entity": "leica:lens:summicron-m:50:current",
 "ratio": 0.33,
@@ -3258,16 +3278,6 @@
 "title": "Leica L Summicron 5cm F2",
 "price": "¥84,000",
 "source": "Lucky Camera (일본)",
-"hint": "check"
-},
-{
-"url": "https://www.sazinzibb.com/product/leica-m-50mm-f2-summicron-silver/17163/category/28/display/1/",
-"entity": "leica:lens:summicron-m:50:current",
-"ratio": 0.34,
-"category": "Lens",
-"title": "Leica M 50mm f2 Summicron Silver",
-"price": "700,000원",
-"source": "사진집",
 "hint": "check"
 },
 {
@@ -3313,7 +3323,7 @@
 {
 "url": "https://victorycamera.com/products/leica-summicron-m-50mm-f2-v4-rare-chrome-11825-lens-exc",
 "entity": "leica:lens:summicron-m:50:current",
-"ratio": 3.11,
+"ratio": 3.1,
 "category": "Lens",
 "title": "Leica Summicron-M 50mm f2 V4 Rare Chrome 11825 Lens",
 "price": "$4,945",
@@ -3323,7 +3333,7 @@
 {
 "url": "https://victorycamera.com/products/leica-summicron-m-50mm-f2-v4-rare-chrome-11825-lens-mint",
 "entity": "leica:lens:summicron-m:50:current",
-"ratio": 3.14,
+"ratio": 3.13,
 "category": "Lens",
 "title": "Leica Summicron-M 50mm f2 v4 Rare Chrome 11825 Lens",
 "price": "$4,995",
@@ -3333,7 +3343,7 @@
 {
 "url": "https://www.ekangsan.com/product/detail.html?product_no=4440&cate_no=163&display_group=1",
 "entity": "leica:lens:summicron-m:50:current",
-"ratio": 20.11,
+"ratio": 20.05,
 "category": "Lens",
 "title": "Leica Summicron 50mm F2 블렉페인트 시리얼 No, 1885... (5NO161002)",
 "price": "41,975,000원",
