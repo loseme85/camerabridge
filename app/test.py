@@ -3671,6 +3671,8 @@ def crawl_calumet():
         page = resp.text
         name = re.sub(r"\s+gebraucht\s*$", "", title, flags=re.I).strip()
         name = re.sub(r"\s+", " ", name)
+        mpn = re.search(r"Herstellernummer \(MPN\):\s*(?:<[^>]+>\s*)*(\d{5})\b", page)  # 상품 화면 사양표의 라이카 제품 번호
+        name = _with_code(name, mpn.group(1) if mpn else "")
         if any(b2 in name.lower() for b2 in THIRD_PARTY_BRANDS):
             continue
         shown_link, shown_img = _calumet_unit(page)
@@ -11008,6 +11010,8 @@ def crawl_lensrentals():
         except Exception as e:
             raise RuntimeError(f"Lensrentals {name} 구매 페이지 못 읽음: {e}")
         page = _html.unescape(resp.text)
+        mfr = re.search(r"Mfr\. Model Number\s*(?:<[^>]+>\s*)*(\d{5})\b", page)  # 사양표의 라이카 제품 번호 (Q2 = 19050)
+        name = _with_code(name, mfr.group(1) if mfr else "")
         listings = []
         m = re.search(r'"saleListings":(\[.*?\])\}', page)
         if m:
@@ -12794,6 +12798,7 @@ def crawl_leicastoreamsterdam():
                 name = re.sub(r"\s+", " ", name).strip(" ,.")
                 if not re.match(r"(?:leica|leitz)\b", name, re.I):
                     name = "Leica " + name
+                name = _with_code(name, p.get("sku"))  # 목록 JSON의 sku = 라이카 제품 번호 (M10 Monochrom = 20050)
                 cond = "정보없음"
                 try:
                     detail = s.get(f"{link}?format=json", timeout=30).json().get("product") or {}
@@ -13146,6 +13151,18 @@ _LEICA_CLASSIC_CACHE = {}
 _LEICA_CLASSIC_LOCK = threading.Lock()
 
 
+def _with_code(name, code):
+    """라이카 제품 번호(5자리)를 제목 끝에 '(11714)'로 붙인다. 이미 있거나 번호 꼴이 아니면 그대로 (2026-12-09 번호 우선 분류)"""
+    code = str(code or "").strip()
+    return f"{name} ({code})" if re.fullmatch(r"1[01]\d{3}|19\d{3}|20\d{3}", code) and code not in name else name
+
+
+def _leica_classic_code(name, link):
+    """주소 속 라이카 제품 번호('…/11812SH-3858972')를 제목 끝에 붙인다 — 번호로 세대·판을 가름 (2026-12-09, 매물 558건이 번호를 주소에만 가짐)"""
+    m = re.search(r"/(1\d{4})SH-\d", link or "")
+    return f"{name} ({m.group(1)})" if m and m.group(1) not in name else name
+
+
 def _leica_classic_name(name):
     """Leica Classic 제목 다듬기: 독일식 '조리개/초점거리' 순서('Summicron-M 2.0/50mm'·'Elmar 3,5/5cm'·'1:1.4/35')를
     '50mm f2.0'·'5cm f3.5'·'35mm f1.4'로, 긴 줄표 '–'는 '-'로 (그대로면 'R 3.5'가 R3 바디로 읽히는 등 연결이 안 됨)"""
@@ -13246,7 +13263,7 @@ def _leica_classic_all():
                     cc = next((c for _, c, site in LEICA_CLASSIC_COUNTRIES if site == prev["site"]), None)
                     if cc:
                         row = dict(prev)
-                        row["상품명"] = _leica_classic_name(row["상품명"])
+                        row["상품명"] = _leica_classic_code(_leica_classic_name(row["상품명"]), link)
                         rows_by_cc[cc].append(row)
                 continue
             store = info["store"]
@@ -13257,7 +13274,7 @@ def _leica_classic_all():
                 continue
             if not info["cart"]:  # 장바구니 버튼이 없으면 판매 끝 (사이트맵엔 아직 남은 것)
                 continue
-            name = _leica_classic_name(info["name"])
+            name = _leica_classic_code(_leica_classic_name(info["name"]), link)
             # 'Leica Systems > M-System > Cameras'인데 이름에 Body가 없으면 붙인다 ('Leica SL (Typ 601)'·'Leica M EV1'이 렌즈로 갈리지 않게)
             if re.search(r"> Cameras\b", info["path"]) and not re.search(r"\bbody\b|\bkit\b|\d\s?mm\b|\d\s?cm\b|dummy|not working", name, re.I):
                 name += " Body"
