@@ -10140,6 +10140,69 @@ def _fill_detail_conditions(site, results, read_detail, limit=80):
     print(f"    └─ 상세 상태: 새로 {fetched}개 열어 {found}개 찾음")
 
 
+def crawl_itocamera():
+    """伊藤カメラ (일본, 도쿄 스기나미) - 중고 카메라점 정적 HTML 검색 '/shop/?keyword=ライカ'(한 쪽에 다 나옴 — 24개쯤, 판매완료도 목록에 남음).
+    '販売済みです' 줄이 있으면 판매완료라 뺀다. 가격 JPY(세금 포함). 등급 표기는 없고 상세에 자유 설명 글뿐이라 등급 없음.
+    robots.txt는 403(서버 기본 차단 화면)이라 금지 표시 없음"""
+    import html as _html
+    import requests
+    import crawl_engine as _ce
+    from ja_normalize import ja_to_en
+    base = "https://itocamera.co.jp/shop/"
+    site = "伊藤カメラ (일본)"
+    sess = requests.Session()
+    sess.headers["User-Agent"] = _ce.BROWSER_UA
+    print("\n  📂 伊藤カメラ 크롤링 시작")
+    results, seen = [], set()
+    try:
+        resp = sess.get(base, params={"keyword": "ライカ", "page": 1}, timeout=30)
+        resp.raise_for_status()
+    except Exception as e:
+        raise RuntimeError(f"伊藤カメラ 목록 못 읽음: {e}")  # 빠진 쪽이 판매완료로 바뀌지 않게
+    text = resp.text
+    if "<article>" not in text:
+        raise RuntimeError("伊藤カメラ 목록에 상품이 없음 (화면 구조가 바뀜?)")
+    for art in re.findall(r"<article>([\s\S]*?)</article>", text):
+        m = re.search(r'<a class="name" href="detail\.html\?category=&item_number=(\d+)"[^>]*>\s*([^<]+?)\s*</a>', art)
+        pr = re.search(r'class="price">&yen;([\d,]+)', art)
+        if not m or not pr or m.group(1) in seen:
+            continue
+        seen.add(m.group(1))
+        if "販売済み" in art:
+            continue
+        raw = _html.unescape(m.group(2)).replace("\u3000", " ")
+        if any(b2 in raw.lower() for b2 in THIRD_PARTY_BRANDS):
+            continue
+        for a, b in (("Ⅲ", "III"), ("Ⅱ", "II"), ("Ⅰ", "I"), ("㎝", "cm"), ("2ストローク", "double stroke"), ("ライカフレックス", "Leicaflex")):
+            raw = raw.replace(a, b)
+        t = re.sub(r"\s+", " ", ja_to_en(raw)).strip()
+        name = t if re.match(r"(?:leica|leitz)\b", t, re.I) else "Leica " + t
+        name = re.sub(r"\bF(\d+(?:\.\d+)?)\b", r"f\1", name)
+        name = re.sub(r"\bD\s*II\b", "Leica II (Model D)", name) if re.fullmatch(r"Leica D\s*II", name) else name
+        if re.fullmatch(r"Leica (?:M1|M3|M2|Leicaflex|II \(Model D\))", name, re.I):
+            name += " Body"  # 이름이 짧으면 바디가 렌즈·부속품으로 분류되는 것을 막음
+        price = f"¥{int(pr.group(1).replace(',', '')):,}"
+        img = re.search(r'<img src="\.\./(items/[^"]+)"', art)
+        results.append({
+            "site": site,
+            "label": auto_label(name),
+            "상품명": name,
+            "세대": detect_generation(name),
+            "컨디션": "정보없음",
+            "가격": price,
+            "통화": "JPY",
+            "이미지": ("https://itocamera.co.jp/" + img.group(1)) if img else "",
+            "링크": f"https://itocamera.co.jp/shop/detail.html?category=&item_number={m.group(1)}",
+            "품절": False,
+            "예약중": False,
+            "mount": detect_mount(name),
+            "category": detect_category(name, price),
+            "brand": detect_brand(name),
+        })
+    print(f"  ✅ 伊藤カメラ 완료: {len(results)}개 (목록 {len(seen)}개 중 판매 중)")
+    return results
+
+
 def crawl_fujikoshi():
     """富士越カメラ (일본) - 라이카 정규 판매점 MakeShop 중고 라이카 분류(/shopbrand/006/X/, EUC-JP 정적 HTML, 50개씩 6쪽쯤 260개).
     목록에 있는 것은 판매 중, 가격 JPY(세금 포함). 등급은 상세 화면 '■程度 極上品'(新品＞新同品＞極上品＞美品＞上程度＞中程度＞ジャンク)뿐이라
@@ -17502,6 +17565,7 @@ def crawl_all():
         ("Leica Store Poland (폴란드)", lambda: ce.wrap_full_run("Leica Store Poland (폴란드)", crawl_leicastorepl)),
         ("Photo Warehouse (뉴질랜드)", lambda: ce.wrap_full_run("Photo Warehouse (뉴질랜드)", crawl_photowarehouse)),
         ("富士越カメラ (일본)", lambda: ce.wrap_full_run("富士越カメラ (일본)", crawl_fujikoshi)),
+        ("伊藤カメラ (일본)", lambda: ce.wrap_full_run("伊藤カメラ (일본)", crawl_itocamera)),
         ("カメラの大林 (일본)", lambda: ce.wrap_full_run("カメラの大林 (일본)", crawl_ohbayashi)),
         ("used-photo.de (독일)", lambda: ce.wrap_full_run("used-photo.de (독일)", crawl_usedphoto)),
         ("Howard Parker (영국)", lambda: ce.wrap_full_run("Howard Parker (영국)", crawl_howardparker)),
