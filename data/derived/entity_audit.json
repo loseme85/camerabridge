@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1138,
+   "count": 1139,
    "example": "Leica M2-R Silver"
   },
   {
@@ -15,13 +15,13 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 855,
+   "count": 856,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 810,
+   "count": 811,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -279,19 +279,19 @@
   {
    "a": "leica:body:m5:standard",
    "b": "leica:feature:meter",
-   "count": 70,
+   "count": 69,
    "example": "LEICA M5 + 50mm F2 SUMMICRON-M sn.1287 / sn.2294"
   },
   {
    "a": "leica:body:m5:standard",
    "b": "leica:feature:mechanical",
-   "count": 70,
+   "count": 69,
    "example": "LEICA M5 + 50mm F2 SUMMICRON-M sn.1287 / sn.2294"
   },
   {
    "a": "leica:body:m10-r:standard",
    "b": "leica:feature:frameline-28",
-   "count": 69,
+   "count": 68,
    "example": "[위탁] M10-R (Black)"
   },
   {
@@ -321,12 +321,18 @@
   {
    "a": "leica:body:mp-film:standard",
    "b": "leica:feature:meter",
-   "count": 60,
+   "count": 61,
    "example": "Leica MP Silver x0.72"
   },
   {
    "a": "leica:body:mp-film:standard",
    "b": "leica:feature:mechanical",
+   "count": 61,
+   "example": "Leica MP Silver x0.72"
+  },
+  {
+   "a": "leica:body:mp-film:standard",
+   "b": "leica:feature:frameline-28",
    "count": 60,
    "example": "Leica MP Silver x0.72"
   },
@@ -347,12 +353,6 @@
    "b": "leica:feature:titanium",
    "count": 59,
    "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
-  },
-  {
-   "a": "leica:body:mp-film:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 59,
-   "example": "Leica MP Silver x0.72"
   },
   {
    "a": "leica:body:m9:standard",
@@ -595,22 +595,22 @@
    "example": "[중고] M7 A La Carte - Black Paint"
   },
   {
-   "a": "leica:body:m7:a-la-carte",
-   "b": "leica:feature:frameline-28",
-   "count": 31,
-   "example": "[중고] M7 A La Carte - Black Paint"
-  },
-  {
    "a": "leica:body:md",
    "b": "leica:feature:no-meter",
-   "count": 31,
+   "count": 32,
    "example": "[중고] MDa (S)"
   },
   {
    "a": "leica:body:md",
    "b": "leica:feature:mechanical",
-   "count": 31,
+   "count": 32,
    "example": "[중고] MDa (S)"
+  },
+  {
+   "a": "leica:body:m7:a-la-carte",
+   "b": "leica:feature:frameline-28",
+   "count": 31,
+   "example": "[중고] M7 A La Carte - Black Paint"
   },
   {
    "a": "leica:feature:eyes",
@@ -2055,12 +2055,5 @@
    "example": "Leica 35mm f1.4 Summilux-M ASPH FLE + 50mm f0.95 Noctilux-M Silver Set \"70th Ann"
   }
  ],
- "new": [
-  {
-   "a": "leica:body:m9:review",
-   "b": "leica:feature:frameline-28",
-   "count": 3,
-   "example": "Leica M9 Black"
-  }
- ]
+ "new": []
 }
