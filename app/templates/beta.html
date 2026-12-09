@@ -16,9 +16,17 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Camera Bridge","url":"https://camerabridge.io/","potentialAction":{"@type":"SearchAction","target":"https://camerabridge.io/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
   <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light">
-  <!-- 서체 (2026-12-09 사장님): Noto Sans KR 하나로 통일 (soorim.org와 같은 투박한 공식 서체) -->
+  <!-- 서체 (2026-11-08 사장님 F안): 제목 EB Garamond · UI·숫자 Jost · 한글 Noto Sans KR(2026-12-09). 구글 글꼴 연결 대신 사이트에 직접 둠(독일 GDPR 판결 대응·속도) -->
+  <link rel="preload" href="/img/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/img/fonts/eb-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-sans-kr@5/index.css">
   <style>
+@font-face{font-family:"Jost";font-style:normal;font-weight:300 700;font-display:swap;src:url(/img/fonts/jost-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Jost";font-style:normal;font-weight:300 700;font-display:swap;src:url(/img/fonts/jost-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(/img/fonts/eb-garamond-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(/img/fonts/eb-garamond-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(/img/fonts/eb-garamond-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"EB Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(/img/fonts/eb-garamond-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
   </style>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-sans-kr@5/index.css">
   <style>
@@ -47,7 +55,7 @@
       min-height:100vh;
       background:var(--bg);
       color:var(--text);
-      font-family:"Noto Sans KR",system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;
+      font-family:"Jost","Noto Sans KR",system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;
       -webkit-font-smoothing:antialiased;
     }
     a{color:inherit}
@@ -1129,8 +1137,8 @@
       --accent-soft:rgba(31,74,58,0.07);
       --shadow:none;
       --radius:2px;
-      --serif:"Noto Sans KR",system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;   /* 제목·브랜드만 */
-      --sans:"Noto Sans KR",system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;  /* UI·숫자·데이터 */
+      --serif:"EB Garamond","Noto Sans KR",Georgia,serif;   /* 제목·브랜드만 */
+      --sans:"Jost","Noto Sans KR",system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;  /* UI·숫자·데이터 */
       --ladder-home:#212529;
       --ladder-abroad:#a8552e;
     }
