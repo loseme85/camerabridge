@@ -34,17 +34,20 @@ CODES: dict[str, list[str]] = {
     L + "summilux-m:35:10-jahre": ["11730"],
     L + "summilux-m:35:korea-70": ["11691", "11693"],
     L + "summilux-m:35:leitz-wetzlar": ["11700"],
-    L + "summilux-m:35:steel-rim-reissue": ["11300"],
-    L + "summilux-m:35:classic": ["11301"],
+    # 11301 = 2022 스틸림 복각 은색 (라이카 공식 중고 몰). 11300(2024 블랙 아노다이즈 200개 한정)은 갈래가 없어 넣지 않음 (2026-12-09)
+    L + "summilux-m:35:steel-rim-reissue": ["11301"],
     L + "summilux-m:35:safari": ["11734"],
     L + "summilux-m:50": ["11113", "11114"],  # 1·2세대가 같은 번호
-    L + "summilux-m:50:v4": ["11868", "11856"],  # 1992–2004 후드 내장 (라이카 공식 목록)
+    # 11868·11856(1992–2004 후드 내장)은 2세대 후기 매물에도 적힌 예가 있어(One Of Many '(II) 11868', 1972년산) 번호만으로 세대를 정하지 않음.
+    # 세대 표기 없는 매물은 이름 규칙(lenses.py v4: E46|11868|11856)이 4세대로 보냄 (2026-12-09)
     L + "summilux-m:50:titan": ["11869"],
     L + "summilux-m:50:millennium": ["11623"],
     L + "summilux-m:50:classic": ["11714"],
     L + "summilux-m:50:black-paint-reissue": ["11713"],
-    L + "summilux-m:50:asph": ["11891", "11892", "11716", "11717", "11728", "11729"],
-    L + "summilux-m:50:asph-black-paint": ["11688", "11715"],
+    L + "summilux-m:50:asph": ["11891", "11716", "11717"],
+    L + "summilux-m:50:asph:silver-chrome": ["11892"],
+    L + "summilux-m:50:asph:asph-ii": ["11728", "11729"],  # 2023 근접 45cm (매물 제목 '2023'·'Close Focus')
+    L + "summilux-m:50:asph:black-chrome": ["11688", "11715"],  # 라이카 공식 중고 몰: Black Chrome · 'sw chrom' (2026-12-09)
     L + "summilux-m:50:asph-lhsa": ["11627", "11628"],
     L + "summilux-m:50:asph-safari": ["11736"],
     L + "summilux-m:75": ["11814", "11815", "11810"],
@@ -61,14 +64,14 @@ CODES: dict[str, list[str]] = {
     L + "summicron-m:35:v4": ["11310", "11311"],
     L + "summicron-m:35:asph": ["11879", "11882", "11673", "11674", "11708", "11709"],
     L + "summicron:35:ltm-asph": ["11608"],  # 스크류(L) ASPH 한정판
-    L + "summicron-m:35:asph-black-paint": ["11689"],
+    L + "summicron-m:35:asph-black-chrome": ["11689"],  # 라이카 공식 중고 몰: Black Chrome (2026-12-09)
     L + "summicron-m:35:millennium": ["11611"],
     L + "summicron-m:35:titan": ["11609"],
     L + "summicron-m:35:asph-lhsa": ["11616"],
     L + "summicron-m:35:asph-korea-60": ["11641"],
     L + "apo-summicron-m:35": ["11699"],
     L + "summicron:50:collapsible": ["11016", "11116"],
-    L + "summicron:50:rigid": ["11117", "11118", "11818"],
+    L + "summicron:50:rigid": ["11117", "11118"],  # 11818은 매장마다 rigid·3세대로 갈려 확인 전까지 뺌 (2026-12-09)
     L + "summicron:50:dr": ["11918", "11318", "11320"],
     L + "summicron:50:v3": ["11817"],
     L + "summicron-m:50:current": ["11819", "11825", "11826", "11816", "11719"],
@@ -199,7 +202,8 @@ CODES: dict[str, list[str]] = {
     L + "summilux-r:80": ["11880", "11881", "11349"],
     L + "elmarit-r:90": ["11229", "11239", "11806", "11154"],
     L + "summicron-r:90": ["11219", "11254"],
-    L + "elmarit-r:100": ["11230", "11270", "11232", "11234"],
+    L + "elmarit-r:100": ["11232", "11234"],
+    L + "macro-elmar:100:bellows": ["11230", "11270"],  # 벨로즈용 헤드 1·2세대 (2026-12-09)
     L + "apo-macro-elmarit-r:100": ["11210", "11352"],
     L + "elmarit-r:135": ["11111", "11211"],
     L + "elmarit-r:180": ["11909", "11919", "11923"],
@@ -228,7 +232,7 @@ CODES: dict[str, list[str]] = {
     B + "m2": ["10300", "10308"],
     B + "md": ["10103"],  # MDa
     B + "m4:standard": ["10400"],
-    B + "m4:black-paint": ["10402"],
+    # 10402는 공식 중고 몰이 M4 'schwarz verchromt'(블랙 크롬), 다른 매장은 블랙 페인트로 적어 확인 전까지 뺌 (2026-12-09)
     B + "m4-2:standard": ["10410"],
     B + "m4-p:standard": ["10415"],
     B + "m4-p:70-jahre": ["10416"],
@@ -245,10 +249,10 @@ CODES: dict[str, list[str]] = {
     B + "m6:ttl-black-paint": ["10492"],
     B + "m6:reissue": ["10557"],
     B + "m7:standard": ["10503", "10504", "10505", "10560"],
-    B + "mp-film:standard": ["10301", "10302", "10305"],
+    B + "mp-film:standard": ["10301", "10305"],  # 10302 = 0.72 블랙 페인트 (라이카 공식 중고 몰, 2026-12-09)
     B + "mp-film:hermes": ["10307"],
     B + "mp-film:lhsa": ["10312", "10120", "10121"],
-    B + "mp-film:black-paint": ["10317"],
+    B + "mp-film:black-paint": ["10302", "10317"],
     B + "mp6": ["10311"],
     B + "m-a": ["10370", "10371"],
     # ── R·Leicaflex ──

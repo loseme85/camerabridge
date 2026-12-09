@@ -195,7 +195,7 @@
     "주미룩스 35 스틸림"
    ],
    "codes": [
-    "11300"
+    "11301"
    ],
    "match": {
     "category": "Lens",
@@ -602,11 +602,8 @@
    ],
    "codes": [
     "11891",
-    "11892",
     "11716",
-    "11717",
-    "11728",
-    "11729"
+    "11717"
    ],
    "match": {
     "category": "Lens",
@@ -785,7 +782,6 @@
    "codes": [
     "11117",
     "11118",
-    "11818",
     "somni"
    ],
    "match": {
@@ -1127,6 +1123,7 @@
      "신품",
      "\\b75\\b",
      "(?<![\\d./])35(?!\\s?/\\s?\\d{3})(?:\\s?mm|/|\\b)",
+     "/35\\b|11635",
      "0\\.95",
      "(?<![\\d.])1\\.0\\b|/1\\b(?!\\.\\d)|f/?1\\b(?!\\.\\d)|E58|E60",
      "^(?!.*\\b(with|w/)\\s.*\\bhood).*\\bhood\\b",
@@ -1211,6 +1208,7 @@
      "오리지널|original|double ?aspherical|\\bAA\\b",
      "\\b75\\b",
      "(?<![\\d./])35(?!\\s?/\\s?\\d{3})(?:\\s?mm|/|\\b)",
+     "/35\\b|11635",
      "^(?!.*\\b(with|w/)\\s.*\\bhood).*\\bhood\\b",
      "후드",
      "\\bcap\\b",
@@ -1348,7 +1346,7 @@
     "mount": "M",
     "title_must": [
      "nocti",
-     "(?<![\\d./])35(?!\\s?/\\s?\\d{3})(?:\\s?mm|/|\\b)"
+     "(?<![\\d./])35(?!\\s?/\\s?\\d{3})(?:\\s?mm|/|\\b)|/35\\b|11635"
     ],
     "title_must_not": [
      "^(?!.*\\b(with|w/)\\s.*\\bhood).*\\bhood\\b",
@@ -1658,7 +1656,7 @@
     "mount": "M",
     "title_must": [
      "(tri.?elmar|WATE)",
-     "16"
+     "(?<!\\d)16(?!\\d)"
     ],
     "title_must_not": [
      "^(?!.*\\b(with|w/)\\s.*\\bhood).*\\bhood\\b",
@@ -3609,9 +3607,7 @@
     "m4blackpaint",
     "라이카 m4 black paint"
    ],
-   "codes": [
-    "10402"
-   ],
+   "codes": [],
    "match": {
     "category": "Body",
     "mount": "M",
@@ -8075,7 +8071,6 @@
    ],
    "codes": [
     "10301",
-    "10302",
     "10305"
    ],
    "match": {
@@ -8637,6 +8632,7 @@
     "라이카 mp black paint"
    ],
    "codes": [
+    "10302",
     "10317"
    ],
    "match": {
@@ -33755,9 +33751,7 @@
     "주미룩스 35 classic",
     "주미룩스 35 클래식"
    ],
-   "codes": [
-    "11301"
-   ],
+   "codes": [],
    "match": {
     "category": "Lens",
     "mount": "M",
@@ -34455,10 +34449,7 @@
     "주미룩스 50 4세대",
     "주미룩스 50 e46"
    ],
-   "codes": [
-    "11868",
-    "11856"
-   ],
+   "codes": [],
    "match": {
     "category": "Lens",
     "mount": "M",
@@ -39441,17 +39432,21 @@
   },
   {
    "id": "leica:lens:tri-elmar-m:28-35-50:e49",
-   "name": "Tri-Elmar-M 28-35-50 E49 (1st)",
-   "name_ko": "트라이엘마 28-35-50 E49",
+   "name": "Tri-Elmar-M 28-35-50 ASPH 1st (E55)",
+   "name_ko": "트라이엘마 28-35-50 1세대 (E55)",
    "kind": "Lens",
    "mount": "M",
    "parent": "leica:lens:tri-elmar-m:28-35-50",
    "children": [],
    "aliases": [
-    "28-35-50 tri elmar e49",
-    "28-35-50 트라이엘마 e49",
-    "tri elmar 28-35-50 e49",
-    "트라이엘마 28-35-50 e49"
+    "28-35-50 tri elmar 1st",
+    "28-35-50 tri elmar e55",
+    "28-35-50 트라이엘마 1st",
+    "28-35-50 트라이엘마 e55",
+    "tri elmar 28-35-50 1st",
+    "tri elmar 28-35-50 e55",
+    "트라이엘마 28-35-50 1st",
+    "트라이엘마 28-35-50 e55"
    ],
    "codes": [
     "11890",
@@ -39463,9 +39458,11 @@
     "title_must": [
      "tri.?elmar|\\bMATE\\b",
      "28\\s?-\\s?35\\s?-\\s?50",
-     "E49|1st|1세대|구형"
+     "E55|\\b1st\\b|1세대|구형|11890|11894|\\(type ?i\\)|\\bver\\.? ?1\\b|\\bv\\.?1\\b"
     ],
     "title_must_not": [
+     "E49",
+     "11625",
      "\\bSL\\b|-SL\\b",
      "\\bTL\\b|-TL?\\b",
      "-R\\b|\\bR ?\\d{2}|\\bR\\b ?\\d",
@@ -39512,21 +39509,21 @@
   },
   {
    "id": "leica:lens:tri-elmar-m:28-35-50:e46",
-   "name": "Tri-Elmar-M 28-35-50 ASPH E46 (2nd)",
-   "name_ko": "트라이엘마 28-35-50 E46",
+   "name": "Tri-Elmar-M 28-35-50 ASPH 2nd (E49)",
+   "name_ko": "트라이엘마 28-35-50 2세대 (E49)",
    "kind": "Lens",
    "mount": "M",
    "parent": "leica:lens:tri-elmar-m:28-35-50",
    "children": [],
    "aliases": [
-    "28-35-50 tri elmar asph",
-    "28-35-50 tri elmar e46",
-    "28-35-50 트라이엘마 asph",
-    "28-35-50 트라이엘마 e46",
-    "tri elmar 28-35-50 asph",
-    "tri elmar 28-35-50 e46",
-    "트라이엘마 28-35-50 asph",
-    "트라이엘마 28-35-50 e46"
+    "28-35-50 tri elmar 2nd",
+    "28-35-50 tri elmar e49",
+    "28-35-50 트라이엘마 2nd",
+    "28-35-50 트라이엘마 e49",
+    "tri elmar 28-35-50 2nd",
+    "tri elmar 28-35-50 e49",
+    "트라이엘마 28-35-50 2nd",
+    "트라이엘마 28-35-50 e49"
    ],
    "codes": [
     "11625"
@@ -39537,10 +39534,11 @@
     "title_must": [
      "tri.?elmar|\\bMATE\\b",
      "28\\s?-\\s?35\\s?-\\s?50",
-     "E46|ASPH|2nd|2세대|신형"
+     "E49|\\b2nd\\b|2세대|신형|11625|\\(type ?ii\\)|\\bver\\.? ?2\\b|\\bv\\.?2\\b"
     ],
     "title_must_not": [
-     "E49",
+     "E55",
+     "11890|11894",
      "\\bSL\\b|-SL\\b",
      "\\bTL\\b|-TL?\\b",
      "-R\\b|\\bR ?\\d{2}|\\bR\\b ?\\d",
@@ -39606,8 +39604,8 @@
      "28\\s?-\\s?35\\s?-\\s?50"
     ],
     "title_must_not": [
-     "E49|1st|1세대|구형",
-     "E46|ASPH|2nd|2세대|신형",
+     "E55|\\b1st\\b|1세대|구형|11890|11894|\\(type ?i\\)|\\bver\\.? ?1\\b|\\bv\\.?1\\b",
+     "E49|\\b2nd\\b|2세대|신형|11625|\\(type ?ii\\)|\\bver\\.? ?2\\b|\\bv\\.?2\\b",
      "\\bSL\\b|-SL\\b",
      "\\bTL\\b|-TL?\\b",
      "-R\\b|\\bR ?\\d{2}|\\bR\\b ?\\d",
@@ -45199,8 +45197,6 @@
     "엘마 r 100"
    ],
    "codes": [
-    "11230",
-    "11270",
     "11232",
     "11234"
    ],
@@ -45272,7 +45268,10 @@
     "매크로 엘마 100",
     "매크로 엘마 100 벨로즈"
    ],
-   "codes": [],
+   "codes": [
+    "11230",
+    "11270"
+   ],
    "match": {
     "category": "Lens",
     "mount": null,
@@ -48790,10 +48789,7 @@
     "주미룩스 50 asph black paint",
     "주미룩스 50 asph 블랙페인트"
    ],
-   "codes": [
-    "11688",
-    "11715"
-   ],
+   "codes": [],
    "match": {
     "category": "Lens",
     "mount": "M",
@@ -49144,9 +49140,7 @@
     "크론 35 asph black paint",
     "크론 35 asph 블랙페인트"
    ],
-   "codes": [
-    "11689"
-   ],
+   "codes": [],
    "match": {
     "category": "Lens",
     "mount": "M",
@@ -50100,7 +50094,10 @@
     "주미룩스 50 asph black chrome",
     "주미룩스 50 asph 블랙크롬"
    ],
-   "codes": [],
+   "codes": [
+    "11688",
+    "11715"
+   ],
    "edition": true,
    "match": {
     "category": "Lens",
@@ -50186,7 +50183,10 @@
     "주미룩스 50 asph close focus",
     "주미룩스 50 asph 근접"
    ],
-   "codes": [],
+   "codes": [
+    "11728",
+    "11729"
+   ],
    "match": {
     "category": "Lens",
     "mount": "M",
@@ -50270,7 +50270,9 @@
     "주미룩스 50 asph silver chrome",
     "주미룩스 50 asph 실버 크롬"
    ],
-   "codes": [],
+   "codes": [
+    "11892"
+   ],
    "match": {
     "category": "Lens",
     "mount": "M",
@@ -51429,7 +51431,9 @@
     "summicron 35 asph black chrome",
     "주미크론 35 asph 블랙크롬"
    ],
-   "codes": [],
+   "codes": [
+    "11689"
+   ],
    "edition": true,
    "match": {
     "category": "Lens",

@@ -312,6 +312,7 @@ def match_entities(record: dict[str, Any], catalog: dict[str, Any] | None = None
     # '세대 미지정'에 붙었는데 제목에 형제 버전의 제품 번호가 있으면 그 버전으로 ('Elmarit 90mm (11129)' → 1세대,
     # 'Summicron 35 (11308)' → 8매 등). 시세 이탈 2차 점검 2026-11-15: 미지정 칸에 세대가 섞여 시세 폭이 넓어짐
     hits = [_code_refined(hit, title, catalog) for hit in hits]
+    hits = _code_first(hits, title, final, catalog)
     if not hits and final.get("category") in ("Lens", "Body"):
         # 본품 + 구성품 ('Summicron-M ASPH. (11879) + Lens Hood (12526)'·'M10 with Extra Battery'): 뒤의 후드·배터리 말 때문에
         # 모델 규칙(must_not)·번호 연결(NOT_THE_ITEM)이 막히므로 묶음말 앞부분으로 다시 본다 (2026-11-14, 분류는 classifier_v2 bundle_head)
@@ -336,6 +337,54 @@ BUILT_IN_HOOD = re.compile(r"built[- ]?in[- ]?hood", re.I)
 
 
 GENERATION_NAME = re.compile(r"\b(1st|2nd|3rd|4th|5th|6th|gen|generation|version|elements?)\b", re.I)
+
+
+# 이름 규칙이 고른 모델이 '세대 구분 없는 칸'(미지정·현행·일반)이면, 제목 속 제품 번호가 가리키는 같은 렌즈·바디의 세대로 옮긴다.
+# 나라마다 세대 세는 법이 달라('Type III' = 한국 4세대) 이름만으론 섞이는데, 라이카 제품 번호는 어디서나 같다 (2026-12-09 사장님).
+# 한정판·에디션(사파리·판다·블랙 크롬 등)은 기본 모델 번호를 같이 쓰는 일이 많아, 이름이 에디션을 가리키면 그대로 둔다.
+GENERIC_SLUG = re.compile(r"(^|[-:])(unspecified|current|standard|asph|pre-asph)$")
+
+
+def _is_generic(entity_id: str, catalog: dict[str, Any]) -> bool:
+    slug = entity_id.split(":", 3)[-1] if entity_id.count(":") >= 3 else ""
+    name = catalog["entities"].get(entity_id, {}).get("name") or ""
+    return bool(GENERIC_SLUG.search(slug) or GENERATION_NAME.search(name) or re.search(r"\(\d(st|nd|rd|th)", name))
+
+
+def _top(entity_id: str, catalog: dict[str, Any]) -> str:
+    ents = catalog["entities"]
+    while ents.get(entity_id, {}).get("parent"):
+        entity_id = ents[entity_id]["parent"]
+    return entity_id
+
+
+def _code_first(hits: list[str], title: str, final: dict, catalog: dict[str, Any]) -> list[str]:
+    if not hits:
+        return hits
+    coded = _code_hits(title, final, catalog)
+    if len(set(coded)) != 1:
+        return hits  # 번호가 없거나, 서로 다른 모델·세대를 가리키는 번호가 함께 적힘 (매장이 여러 번호를 나열) → 이름을 따름
+    ents = catalog["entities"]
+    out = []
+    for hit in hits:
+        pick = hit
+        for o in coded:
+            if o == hit or _top(o, catalog) != _top(hit, catalog):
+                continue  # 다른 렌즈 번호는 매장 오기일 수 있어 이름을 따름
+            if not ents.get(o, {}).get("parent"):
+                continue  # 여러 세대가 같이 쓰는 번호(상위 모델에 붙은 번호)는 세대를 정하지 못함
+            anc, e = set(), o
+            while ents.get(e, {}).get("parent"):
+                e = ents[e]["parent"]; anc.add(e)
+            h_anc, e = set(), hit
+            while ents.get(e, {}).get("parent"):
+                e = ents[e]["parent"]; h_anc.add(e)
+            if o in h_anc:
+                continue  # 번호가 이름보다 덜 구체적
+            if hit in anc or _is_generic(hit, catalog):
+                pick = o
+        out.append(pick)
+    return list(dict.fromkeys(out))
 
 
 def _code_refined(hit: str, title: str, catalog: dict[str, Any]) -> str:
