@@ -208,15 +208,15 @@ for _l, _v in {'ko': '{name} 중고: B등급 시세 {b}, {shops}개 매장에 {n
 CTA = {'ko': ('전 세계 매물 {n}개 전부 보기', '사진 · 등급(S~D) · 내 나라까지 배송비·관세 포함 예상 총액으로 비교'), 'en': ('See all {n} listings worldwide', 'Photos · condition grades (S–D) · estimated total to your country with shipping and duties'), 'ja': ('世界中の在庫 {n} 点をすべて見る', '写真 · 状態ランク（S〜D）· 送料・関税込みの到着予想総額で比較'), 'de': ('Alle {n} Angebote weltweit ansehen', 'Fotos · Zustandsnoten (S–D) · geschätzter Gesamtpreis inkl. Versand und Zoll in dein Land'), 'it': ('Vedi tutti i {n} annunci nel mondo', 'Foto · gradi di condizione (S–D) · totale stimato nel tuo paese con spedizione e dazi'), 'es': ('Ver los {n} anuncios de todo el mundo', 'Fotos · grados de estado (S–D) · total estimado a tu país con envío e impuestos'), 'pt': ('Ver todos os {n} anúncios do mundo', 'Fotos · graus de estado (S–D) · total estimado até o seu país com frete e impostos'), 'zh-Hans': ('查看全球全部 {n} 件在售', '照片 · 成色等级（S–D）· 含运费和关税的到手预估总价'), 'zh-Hant': ('查看全球全部 {n} 件在售', '照片 · 成色等級（S–D）· 含運費和關稅的到手預估總價')}
 
 CSS = """
-:root{--bg:#FDFCFA;--text:#22201E;--soft:#6E6A64;--muted:#8a9094;--border:#e1e4e3;--accent:#1f4a3a;--row:#f5f6f5}
-@media (prefers-color-scheme:dark){:root{--bg:#141617;--text:#e8eaea;--soft:#a9afb2;--muted:#7d8488;--border:#2c3133;--accent:#8cc5ad;--row:#1b1e1f}}
+:root{--bg:#ffffff;--text:#212529;--soft:#495057;--muted:#868e96;--border:#E6EAED;--accent:#1f4a3a;--row:#F2F4F6}
+@media not all{:root{--bg:#141617;--text:#e8eaea;--soft:#a9afb2;--muted:#7d8488;--border:#2c3133;--accent:#8cc5ad;--row:#1b1e1f}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Jost","Pretendard Variable",Pretendard,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Noto Sans KR",system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums}
 main{max-width:960px;margin:0 auto;padding:24px 16px 64px}
 nav{font-size:13px;color:var(--muted);margin-bottom:20px}
 nav a{color:var(--soft)}
-h1{font:500 34px/1.2 "EB Garamond","Pretendard Variable",Pretendard,Georgia,serif;margin:0 0 6px;letter-spacing:-.005em}
-h2{font-family:"EB Garamond","Pretendard Variable",Pretendard,Georgia,serif;font-weight:500}
+h1{font:500 34px/1.2 "Noto Sans KR",system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;margin:0 0 6px;letter-spacing:-.005em}
+h2{font-family:"Noto Sans KR",system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-weight:500}
 .ko-name{color:var(--soft);margin:0 0 20px}
 .lead{font-size:16px;margin:0 0 18px}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin:0 0 8px;border-top:1px solid var(--border)}
@@ -551,7 +551,7 @@ def head(lang: str, title: str, desc: str, url_for, json_ld: dict | None) -> str
             f'<link rel="canonical" href="{url_for(lang)}">{alternates}'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Camera Bridge">'
             f'<meta property="og:url" content="{url_for(lang)}"><meta property="og:title" content="{html.escape(title)}">'
-            f'<meta property="og:description" content="{html.escape(desc)}">{ld}<link rel=\"stylesheet\" href=\"/img/fonts/fonts.css\"><link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css\"><style>{CSS}{FOOTER_CSS}</style>'
+            f'<meta property="og:description" content="{html.escape(desc)}">{ld}<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-sans-kr@5/index.css\"><style>{CSS}{FOOTER_CSS}</style>'
             # 방문 기록(어디서 왔나·매장 클릭, 첫 화면과 같은 /api/usage)과 Vercel 방문 통계
             f'<script defer src="/track.js"></script><script defer src="/_vercel/insights/script.js"></script>{ICON_LINKS}</head><body><main>')
 
