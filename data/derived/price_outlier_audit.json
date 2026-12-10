@@ -1,21 +1,51 @@
 {
-"total": 438,
+"total": 442,
 "by_hint": {
 "accessory": 62,
-"set": 58,
-"check": 277,
+"set": 59,
+"check": 279,
 "edition": 39,
-"defect": 2
+"defect": 3
 },
 "new": [
 {
-"url": "https://fotohandeldelfshaven.nl/product/leica-leitz-elmar-5cm-12-8-m39-haze/",
-"entity": "leica:lens:elmar-m:50:f2.8:v1",
-"ratio": 0.34,
+"url": "https://districtcamera.com/products/used-leica-d-lux-3-w-original-case-for-parts",
+"entity": "leica:body:d-lux-3",
+"ratio": 0.4,
+"category": "Body",
+"title": "Leica D-Lux 3 - FOR PARTS",
+"price": "$142",
+"source": "District Camera (미국)",
+"hint": "defect"
+},
+{
+"url": "https://kamerastore.com/products/leica-d-lux-3-t157365",
+"entity": "leica:body:d-lux-3",
+"ratio": 0.41,
+"category": "Body",
+"title": "Leica D-Lux 3",
+"price": "€133",
+"source": "Kamerastore (핀란드)",
+"hint": "check"
+},
+{
+"url": "https://www.roter-punkt-kamera.de/product/leica-m3-silber-single-stroke-ss-werkstatt-geprueft-mit-seriennummer-top/",
+"entity": "leica:body:m3:single-stroke",
+"ratio": 3.27,
+"category": "Body",
+"title": "Leica M3 silver Single Stroke SS with Seriennummer Top Body",
+"price": "€4,850",
+"source": "Roter Punkt (독일)",
+"hint": "set"
+},
+{
+"url": "https://www.rangefinder.com.hk/store/leica-summicron-m-35mm-f2-0-pre-asph-v4-7-elements-silver-chrome-used-5/",
+"entity": "leica:lens:summicron-m:35:v3",
+"ratio": 3.35,
 "category": "Lens",
-"title": "Leica Leitz Elmar 50mm 1:2.8, M39, haze",
-"price": "€150",
-"source": "Fotohandel Delfshaven (네덜란드)",
+"title": "Leica Summicron-M 35mm f2.0 Pre-ASPH v4 / 7 Elements Silver Chrome",
+"price": "HK$44,000",
+"source": "Rangefinder (홍콩)",
 "hint": "check"
 }
 ],
@@ -831,6 +861,26 @@
 "hint": "check"
 },
 {
+"url": "https://districtcamera.com/products/used-leica-d-lux-3-w-original-case-for-parts",
+"entity": "leica:body:d-lux-3",
+"ratio": 0.4,
+"category": "Body",
+"title": "Leica D-Lux 3 - FOR PARTS",
+"price": "$142",
+"source": "District Camera (미국)",
+"hint": "defect"
+},
+{
+"url": "https://kamerastore.com/products/leica-d-lux-3-t157365",
+"entity": "leica:body:d-lux-3",
+"ratio": 0.41,
+"category": "Body",
+"title": "Leica D-Lux 3",
+"price": "€133",
+"source": "Kamerastore (핀란드)",
+"hint": "check"
+},
+{
 "url": "https://www.leica-store-konstanz.de/leicastore_sh/leica-i-52671-mit-elmar-35mm-3-5/",
 "entity": "leica:body:i:standard",
 "ratio": 0.45,
@@ -1341,6 +1391,16 @@
 "hint": "edition"
 },
 {
+"url": "https://www.roter-punkt-kamera.de/product/leica-m3-silber-single-stroke-ss-werkstatt-geprueft-mit-seriennummer-top/",
+"entity": "leica:body:m3:single-stroke",
+"ratio": 3.27,
+"category": "Body",
+"title": "Leica M3 silver Single Stroke SS with Seriennummer Top Body",
+"price": "€4,850",
+"source": "Roter Punkt (독일)",
+"hint": "set"
+},
+{
 "url": "https://www.fotocuratolo.it/prodotto/8868-usato-garantito-2-anni-usato-leica-m3-ottica-summilux-50mm-f-14-custodia-in-pelle-originale",
 "entity": "leica:body:m3:standard",
 "ratio": 2.65,
@@ -1593,7 +1653,7 @@
 {
 "url": "https://schouten-select.com/products/leica-sl-typ-601-box-1",
 "entity": "leica:body:sl601",
-"ratio": 2.51,
+"ratio": 2.52,
 "category": "Body",
 "title": "Leica SL (Typ 601)",
 "price": "€3,650",
@@ -1606,7 +1666,7 @@
 "ratio": 0.32,
 "category": "Body",
 "title": "LEITZ LEICA STANDARD BLACK PAINT WITH NICKEL ELEMENTS NO. 102904 ELMAR",
-"price": "HK$2,128",
+"price": "HK$2,134",
 "source": "Artra Lab (홍콩)",
 "hint": "set"
 },
@@ -2513,7 +2573,7 @@
 {
 "url": "https://www.fujikoshi-camera.com/shopdetail/000000018754/006/X/page2/order/",
 "entity": "leica:lens:elmarit-r:35",
-"ratio": 2.72,
+"ratio": 2.75,
 "category": "Lens",
 "title": "Leica ELMARIT-R 35mm f2.8 (1-CAM) Silver",
 "price": "¥242,000",
@@ -2833,7 +2893,7 @@
 {
 "url": "https://schouten-select.com/products/leica-50mm-f0-95-noctilux-m-asph-titan-box-1",
 "entity": "leica:lens:noctilux-m:50:f0.95",
-"ratio": 6.6,
+"ratio": 6.61,
 "category": "Lens",
 "title": "Leica 50mm f0.95 Noctilux-M ASPH Titan",
 "price": "€49,500",
@@ -2843,7 +2903,7 @@
 {
 "url": "https://www.cameraobscuraelburg.nl/product/leica-noctilux-0-95-50mm-asph-11612-edition-titan/",
 "entity": "leica:lens:noctilux-m:50:f0.95",
-"ratio": 6.67,
+"ratio": 6.68,
 "category": "Lens",
 "title": "Leica Noctilux 0.95/50mm ASPH. 11612 Edition ‘Titan’",
 "price": "€49,999",
@@ -3281,6 +3341,16 @@
 "hint": "set"
 },
 {
+"url": "https://www.rangefinder.com.hk/store/leica-summicron-m-35mm-f2-0-pre-asph-v4-7-elements-silver-chrome-used-5/",
+"entity": "leica:lens:summicron-m:35:v3",
+"ratio": 3.35,
+"category": "Lens",
+"title": "Leica Summicron-M 35mm f2.0 Pre-ASPH v4 / 7 Elements Silver Chrome",
+"price": "HK$44,000",
+"source": "Rangefinder (홍콩)",
+"hint": "check"
+},
+{
 "url": "https://www.used-photo.de/product/leica-nah-summicron-5cm-f-2-prod-1958/",
 "entity": "leica:lens:summicron-m:50:current",
 "ratio": 0.24,
@@ -3473,7 +3543,7 @@
 {
 "url": "https://kamerastore.com/products/leica-90mm-f2-summicron-type-ii-preset-black-invoo-00001-leica-m-t116833",
 "entity": "leica:lens:summicron-m:90",
-"ratio": 6.04,
+"ratio": 6.05,
 "category": "Lens",
 "title": "Leica 90mm f2 Summicron (Type II, Preset) (Black, INVOO / 00001)",
 "price": "€4,999",
@@ -3913,7 +3983,7 @@
 {
 "url": "https://www.foto.no/leica/174104/leica-leitz-summitar-5cm-f-2-tilstand-3--leica-skrufatning",
 "entity": "leica:lens:summitar:50",
-"ratio": 2.57,
+"ratio": 2.56,
 "category": "Lens",
 "title": "Leica Leitz Summitar 5cm f/2 LTM",
 "price": "NOK 12,500",
@@ -4013,7 +4083,7 @@
 {
 "url": "https://www.ekangsan.com/product/detail.html?product_no=5888&cate_no=163&display_group=1",
 "entity": "leica:lens:telyt-r:long:350",
-"ratio": 3.28,
+"ratio": 3.26,
 "category": "Lens",
 "title": "LEICA LEITZ TELYT-R 350mm F/4.8(32527xx)-e",
 "price": "2,750,000원",

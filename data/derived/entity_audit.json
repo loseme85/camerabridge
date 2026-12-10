@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1157,
+   "count": 1158,
    "example": "Leica M2-R Silver"
   },
   {
@@ -105,19 +105,19 @@
   {
    "a": "leica:body:m2:standard",
    "b": "leica:feature:no-meter",
-   "count": 141,
+   "count": 140,
    "example": "[위탁] M2 (Silver)"
   },
   {
    "a": "leica:body:m2:standard",
    "b": "leica:feature:mechanical",
-   "count": 141,
+   "count": 140,
    "example": "[위탁] M2 (Silver)"
   },
   {
    "a": "leica:body:m11:standard",
    "b": "leica:feature:frameline-28",
-   "count": 137,
+   "count": 138,
    "example": "[중고] M11 (Black)"
   },
   {
@@ -237,7 +237,7 @@
   {
    "a": "leica:body:m8:standard",
    "b": "leica:feature:frameline-28",
-   "count": 80,
+   "count": 79,
    "example": "Leica M8 Silver"
   },
   {
@@ -295,6 +295,18 @@
    "example": "[중고] M10-P (Black)"
   },
   {
+   "a": "leica:body:m3:single-stroke",
+   "b": "leica:feature:no-meter",
+   "count": 68,
+   "example": "LEICA M3 Single Stroke sn.1156"
+  },
+  {
+   "a": "leica:body:m3:single-stroke",
+   "b": "leica:feature:mechanical",
+   "count": 68,
+   "example": "LEICA M3 Single Stroke sn.1156"
+  },
+  {
    "a": "leica:feature:meter",
    "b": "leica:feature:titanium",
    "count": 67,
@@ -305,18 +317,6 @@
    "b": "leica:lens:summilux-m:35:titan",
    "count": 67,
    "example": "Leica M 35mm f1.4 Summilux ASPH 4th Titan"
-  },
-  {
-   "a": "leica:body:m3:single-stroke",
-   "b": "leica:feature:no-meter",
-   "count": 66,
-   "example": "LEICA M3 Single Stroke sn.1156"
-  },
-  {
-   "a": "leica:body:m3:single-stroke",
-   "b": "leica:feature:mechanical",
-   "count": 66,
-   "example": "LEICA M3 Single Stroke sn.1156"
   },
   {
    "a": "leica:body:mp-film:standard",
@@ -367,6 +367,12 @@
    "example": "Leica M-P Black"
   },
   {
+   "a": "leica:body:q2-monochrom:standard",
+   "b": "leica:feature:monochrom",
+   "count": 53,
+   "example": "[중고] Leica Q2 Monochrome"
+  },
+  {
    "a": "leica:body:m-monochrom-246:standard",
    "b": "leica:feature:frameline-28",
    "count": 53,
@@ -383,12 +389,6 @@
    "b": "leica:lens:summicron-m:35:v1-eyes",
    "count": 52,
    "example": "Leica M 35mm f2 Summicron 1st 8elements EYE Black Repaint"
-  },
-  {
-   "a": "leica:body:q2-monochrom:standard",
-   "b": "leica:feature:monochrom",
-   "count": 52,
-   "example": "[중고] Leica Q2 Monochrome"
   },
   {
    "a": "leica:body:m-a:standard",
