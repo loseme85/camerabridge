@@ -4576,7 +4576,7 @@ def crawl_tamarkin():
             print(f"    ⚠️ 상세 오류 {link[-40:]}: {e}")
             return None
         text = _html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<style.*?</style>", "", h, flags=re.S))))
-        m = re.search(re.escape(price) + r"\s+(?:Nr\.\s*)?\d+x+,\s*([A-Za-z +]+?)\s+Interested\?", text)
+        m = re.search(re.escape(price) + r"\s+(?:Call \(\d{3}\) BUY-LEICA\s+)?(?:Nr\.\s*)?\d+x+,\s*([A-Za-z +]+?)\s+Interested\?", text)
         return (card, m.group(1).strip()) if m else None
 
     with ThreadPoolExecutor(4) as ex:
