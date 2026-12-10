@@ -9,19 +9,19 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 977,
+   "count": 979,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 852,
+   "count": 854,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 804,
+   "count": 806,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -45,13 +45,13 @@
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:meter",
-   "count": 256,
+   "count": 258,
    "example": "[위탁] M6(T) + M50/2.8(S)"
   },
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:mechanical",
-   "count": 256,
+   "count": 258,
    "example": "[위탁] M6(T) + M50/2.8(S)"
   },
   {
@@ -69,7 +69,7 @@
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:frameline-28",
-   "count": 243,
+   "count": 245,
    "example": "[위탁] M6(T) + M50/2.8(S)"
   },
   {
@@ -81,7 +81,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:monochrom",
-   "count": 212,
+   "count": 213,
    "example": "Leica M11 Monochrome Black"
   },
   {
@@ -441,13 +441,13 @@
   {
    "a": "leica:body:m11-monochrom",
    "b": "leica:feature:frameline-28",
-   "count": 44,
+   "count": 45,
    "example": "Leica M11 Monochrome Black"
   },
   {
    "a": "leica:body:m11-monochrom",
    "b": "leica:feature:monochrom",
-   "count": 44,
+   "count": 45,
    "example": "Leica M11 Monochrome Black"
   },
   {
@@ -1117,6 +1117,12 @@
    "example": "LEICA MP sn.3006"
   },
   {
+   "a": "leica:feature:eyes",
+   "b": "leica:lens:summaron:35:f3.5-eyes",
+   "count": 10,
+   "example": "LEICA 35mm F3.5 eye SUMMARON sn.1552"
+  },
+  {
    "a": "leica:body:m7:titan",
    "b": "leica:feature:frameline-28",
    "count": 9,
@@ -1163,12 +1169,6 @@
    "b": "leica:feature:frameline-28",
    "count": 9,
    "example": "LEICA M-P sn.4913"
-  },
-  {
-   "a": "leica:feature:eyes",
-   "b": "leica:lens:summaron:35:f3.5-eyes",
-   "count": 9,
-   "example": "LEICA 35mm F3.5 eye SUMMARON sn.1552"
   },
   {
    "a": "leica:body:m6:leitz-wetzlar",
@@ -1763,7 +1763,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "monochrom",
-   "count": 211,
+   "count": 212,
    "example": "Leica M11 Monochrome Black"
   },
   {
