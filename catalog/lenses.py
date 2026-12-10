@@ -361,7 +361,10 @@ group("leica:lens:elmar:90", "Elmar 90mm f/4", "엘마 90", None, "elmar", "90",
     c("3-element", "Elmar 90mm f/4 3-element (rigid)", "엘마 90 3매", r"3 ?el|3매|triplet|tri-?プレット|トリプレット|3-?elemen|3 ?linser", [], ["3 element"]),
 ], must_not=[r"macro|tele|elmarit|-C\b|elmar ?c\b"])
 lens("leica:lens:elmar:65", "Elmar 65mm f/3.5 (Visoflex)", "엘마 65", None, "elmar", "65")
-lens("leica:lens:elmar:135", "Elmar 135mm f/4", "엘마 135", None, "elmar", "135", must_not=[r"tele"])
+# 2026-12-11 밤샘: 1930년대 Elmar 13.5cm f/4.5(니켈·M39)와 1960년 Elmar 135mm f/4가 한 모델에 섞여 시세가 어긋남 (Camera Boutique Graz €699 vs 일본 ¥20,800)
+group("leica:lens:elmar:135", "Elmar 135mm f/4", "엘마 135", None, "elmar", "135", [
+    c("f4.5", "Elmar 13.5cm f/4.5 (1930s, nickel/M39)", "엘마 135 f/4.5 (1930년대 니켈)", r"4[.,]5|13[.,]5 ?cm", [], ["f4.5", "13.5cm", "nickel"]),
+], must_not=[r"tele", r"hektor"])
 lens("leica:lens:macro-elmar-m:90", "Macro-Elmar-M 90mm f/4", "매크로 엘마 90", "M", "macro-elmar", "90")
 lens("leica:lens:apo-telyt-m:135", "APO-Telyt-M 135mm f/3.4", "아포 텔리트 135", "M", "apo-telyt", "135")
 lens("leica:lens:tele-elmar-m:135", "Tele-Elmar-M 135mm f/4", "텔레엘마 135", "M", "tele-elmar", "135")
