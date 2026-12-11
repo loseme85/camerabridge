@@ -1,21 +1,51 @@
 {
-"total": 439,
+"total": 442,
 "by_hint": {
 "accessory": 60,
 "set": 58,
-"check": 280,
+"check": 282,
 "edition": 39,
-"defect": 2
+"defect": 3
 },
 "new": [
 {
-"url": "https://www.calumet.de/product/leica-summicron-m-90mm-2-0-gebraucht/gebraucht/stark-gebraucht/26HAM014409413",
+"url": "https://districtcamera.com/products/used-leica-d-lux-3-w-original-case-for-parts",
+"entity": "leica:body:d-lux-3",
+"ratio": 0.4,
+"category": "Body",
+"title": "Leica D-Lux 3 - FOR PARTS",
+"price": "$142",
+"source": "District Camera (미국)",
+"hint": "defect"
+},
+{
+"url": "https://kamerastore.com/products/leica-d-lux-3-t157365",
+"entity": "leica:body:d-lux-3",
+"ratio": 0.41,
+"category": "Body",
+"title": "Leica D-Lux 3",
+"price": "€133",
+"source": "Kamerastore (핀란드)",
+"hint": "check"
+},
+{
+"url": "https://lampersky.com/termek/leicafelx-sl-3-leica-r-b-stock/",
+"entity": "leica:body:leicaflex-sl2:standard",
+"ratio": 0.41,
+"category": "Body",
+"title": "Leicaflex SL2",
+"price": "HUF 75,000",
+"source": "Lampersky (헝가리)",
+"hint": "check"
+},
+{
+"url": "https://www.fotodotti.it/prodotti/leica/obiettivi/usato/leica-m-summicron-90mm-f2-asph-11884.html",
 "entity": "leica:lens:summicron-m:90",
-"ratio": 0.3,
+"ratio": 2.88,
 "category": "Lens",
-"title": "Leica Summicron-M 90mm/2,0",
-"price": "€249",
-"source": "Calumet (독일)",
+"title": "Leica M Summicron 90mm F2 ASPH 11884",
+"price": "€2,400",
+"source": "Foto Dotti (이탈리아)",
 "hint": "check"
 }
 ],
@@ -41,19 +71,9 @@
 "hint": "set"
 },
 {
-"url": "https://cardinalcameraused.com/products/leica-series-vii-filter-retaining-ring-holder-14161-germany-1",
-"entity": "leica:acc:filter-ring:14161",
-"ratio": 0.24,
-"category": "Accessory",
-"title": "Leica Series VII Filter Retaining Ring Holder 14161 Germany",
-"price": "$5",
-"source": "Cardinal Camera Used (미국)",
-"hint": "check"
-},
-{
 "url": "https://cameranonaniwa.jp/shop/g/g2111012362760/",
 "entity": "leica:acc:filter-ring:14161",
-"ratio": 3.64,
+"ratio": 3.23,
 "category": "Accessory",
 "title": "Leica 14161 Filter",
 "price": "¥12,000",
@@ -63,7 +83,7 @@
 {
 "url": "https://www.fotodotti.it/prodotti/leica/accessori/usato/leica-14161-con-serie-vii-uva.html",
 "entity": "leica:acc:filter-ring:14161",
-"ratio": 4.18,
+"ratio": 3.71,
 "category": "Accessory",
 "title": "Leica 14161 con serie VII Uva",
 "price": "€79",
@@ -73,7 +93,7 @@
 {
 "url": "https://mkkcamera.com/products/leica-serie-vii-14161-retaining-ring-w-filter-11769",
 "entity": "leica:acc:filter-ring:14161",
-"ratio": 5.0,
+"ratio": 4.44,
 "category": "Accessory",
 "title": "Leica Serie VII 14161 Retaining Ring w/Filter",
 "price": "HK$800",
@@ -821,6 +841,26 @@
 "hint": "check"
 },
 {
+"url": "https://districtcamera.com/products/used-leica-d-lux-3-w-original-case-for-parts",
+"entity": "leica:body:d-lux-3",
+"ratio": 0.4,
+"category": "Body",
+"title": "Leica D-Lux 3 - FOR PARTS",
+"price": "$142",
+"source": "District Camera (미국)",
+"hint": "defect"
+},
+{
+"url": "https://kamerastore.com/products/leica-d-lux-3-t157365",
+"entity": "leica:body:d-lux-3",
+"ratio": 0.41,
+"category": "Body",
+"title": "Leica D-Lux 3",
+"price": "€133",
+"source": "Kamerastore (핀란드)",
+"hint": "check"
+},
+{
 "url": "https://www.japancamerahunter.com/product/leica-i-c-black-w-5cm-elmar-3-5-nickel/",
 "entity": "leica:body:ic:standard",
 "ratio": 3.01,
@@ -1118,6 +1158,16 @@
 "title": "Leica III g 1957 DBP Ernst Leitz Wetzlar",
 "price": "€399",
 "source": "fotopro24 (독일)",
+"hint": "check"
+},
+{
+"url": "https://lampersky.com/termek/leicafelx-sl-3-leica-r-b-stock/",
+"entity": "leica:body:leicaflex-sl2:standard",
+"ratio": 0.41,
+"category": "Body",
+"title": "Leicaflex SL2",
+"price": "HUF 75,000",
+"source": "Lampersky (헝가리)",
 "hint": "check"
 },
 {
@@ -1566,7 +1616,7 @@
 "ratio": 0.32,
 "category": "Body",
 "title": "LEITZ LEICA STANDARD BLACK PAINT WITH NICKEL ELEMENTS NO. 102904 ELMAR",
-"price": "HK$2,127",
+"price": "HK$2,126",
 "source": "Artra Lab (홍콩)",
 "hint": "set"
 },
@@ -2203,7 +2253,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Elmarit-2.8-28mm-11801/35621-1",
 "entity": "leica:lens:elmarit-m:28:unspecified",
-"ratio": 4.89,
+"ratio": 4.95,
 "category": "Lens",
 "title": "Leica Elmarit 28mm f2.8 11801",
 "price": "€5,400",
@@ -2213,7 +2263,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Elmarit-M-28mm-f-2.8-Transitional-11801/11801SH-2315133",
 "entity": "leica:lens:elmarit-m:28:unspecified",
-"ratio": 4.89,
+"ratio": 4.96,
 "category": "Lens",
 "title": "Leica Elmarit-M 28mm f2.8 Transitional 11801",
 "price": "£4,500",
@@ -2503,7 +2553,7 @@
 {
 "url": "https://cameranonaniwa.jp/shop/g/g2111012431572/",
 "entity": "leica:lens:elmarit-r:90",
-"ratio": 2.8,
+"ratio": 2.83,
 "category": "Lens",
 "title": "Leica Elmarit-R 90/2.8(3CAM)",
 "price": "¥177,000",
@@ -2513,7 +2563,7 @@
 {
 "url": "https://mkkcamera.com/products/leitz-leica-eliarit-r-90mm-f2-8-ser-vii-rare-lens-yr-1969-germany-21270",
 "entity": "leica:lens:elmarit-r:90",
-"ratio": 5.48,
+"ratio": 5.53,
 "category": "Lens",
 "title": "LEITZ Leica Elmarit-R 90mm/F2.8 Misprint Eliarit Rare Lens Yr.1969 Germany",
 "price": "HK$16,800",
@@ -3431,6 +3481,16 @@
 "hint": "check"
 },
 {
+"url": "https://www.fotodotti.it/prodotti/leica/obiettivi/usato/leica-m-summicron-90mm-f2-asph-11884.html",
+"entity": "leica:lens:summicron-m:90",
+"ratio": 2.88,
+"category": "Lens",
+"title": "Leica M Summicron 90mm F2 ASPH 11884",
+"price": "€2,400",
+"source": "Foto Dotti (이탈리아)",
+"hint": "check"
+},
+{
 "url": "https://classic.leica-camera.com/en/Leica-Summicron-90mm-f-2-Silver-Chrome-11137/11137SH-3616246",
 "entity": "leica:lens:summicron-m:90",
 "ratio": 3.17,
@@ -3493,7 +3553,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Summicron-R-50mm-f-2-V2-ROM-11345/11345SH-3667351",
 "entity": "leica:lens:summicron-r:50",
-"ratio": 2.55,
+"ratio": 2.53,
 "category": "Lens",
 "title": "Leica Summicron-R 50mm f2 V2 ROM 11345",
 "price": "£1,000",
@@ -3503,7 +3563,7 @@
 {
 "url": "https://www.leica-camera-france-occasions.com/en/occasion/summicron-r-50mm-f2-ii-7",
 "entity": "leica:lens:summicron-r:50",
-"ratio": 3.6,
+"ratio": 3.56,
 "category": "Lens",
 "title": "SUMMICRON-R 50mm f/2 (II)",
 "price": "€1,690",
