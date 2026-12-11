@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1158,
+   "count": 1157,
    "example": "Leica M2-R Silver"
   },
   {
@@ -75,7 +75,7 @@
   {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:frameline-28",
-   "count": 233,
+   "count": 232,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
@@ -103,22 +103,22 @@
    "example": "[중고] M10 (Black)"
   },
   {
+   "a": "leica:body:m11:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 138,
+   "example": "[중고] M11 (Black)"
+  },
+  {
    "a": "leica:body:m2:standard",
    "b": "leica:feature:no-meter",
-   "count": 139,
+   "count": 138,
    "example": "[위탁] M2 (Silver)"
   },
   {
    "a": "leica:body:m2:standard",
    "b": "leica:feature:mechanical",
-   "count": 139,
-   "example": "[위탁] M2 (Silver)"
-  },
-  {
-   "a": "leica:body:m11:standard",
-   "b": "leica:feature:frameline-28",
    "count": 138,
-   "example": "[중고] M11 (Black)"
+   "example": "[위탁] M2 (Silver)"
   },
   {
    "a": "leica:feature:black-paint",
@@ -627,7 +627,7 @@
   {
    "a": "leica:body:q3-monochrom",
    "b": "leica:feature:monochrom",
-   "count": 27,
+   "count": 28,
    "example": "[중고] Q3 Monochrom"
   },
   {
@@ -805,18 +805,6 @@
    "example": "LEICA M4 Black chrome sn.1380"
   },
   {
-   "a": "leica:body:m-p240:black-paint",
-   "b": "leica:feature:frameline-28",
-   "count": 16,
-   "example": "[중고] M-P (Black paint)"
-  },
-  {
-   "a": "leica:body:m-p240:black-paint",
-   "b": "leica:feature:black-paint",
-   "count": 16,
-   "example": "[중고] M-P (Black paint)"
-  },
-  {
    "a": "leica:body:mp3",
    "b": "leica:feature:meter",
    "count": 16,
@@ -877,6 +865,18 @@
    "example": "LEICA M4-P \"1913-1983\" 70th Anniversary sn.1619"
   },
   {
+   "a": "leica:body:m-p240:black-paint",
+   "b": "leica:feature:frameline-28",
+   "count": 15,
+   "example": "[중고] M-P (Black paint)"
+  },
+  {
+   "a": "leica:body:m-p240:black-paint",
+   "b": "leica:feature:black-paint",
+   "count": 15,
+   "example": "[중고] M-P (Black paint)"
+  },
+  {
    "a": "leica:feature:black-paint",
    "b": "leica:lens:summicron:50:black-paint",
    "count": 14,
@@ -887,12 +887,6 @@
    "b": "leica:feature:frameline-28",
    "count": 14,
    "example": "LEICA M-P sn.4928"
-  },
-  {
-   "a": "leica:body:m262:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 14,
-   "example": "LEICA M 262 sn.4982"
   },
   {
    "a": "leica:body:m6:ttl-titan",
@@ -983,6 +977,12 @@
    "b": "leica:feature:mechanical",
    "count": 13,
    "example": "LEICA M6J 40 Years Edition sn.1963"
+  },
+  {
+   "a": "leica:body:m262:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 13,
+   "example": "LEICA M 262 sn.4982"
   },
   {
    "a": "leica:body:m9-p:black-paint",
@@ -1757,7 +1757,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "black paint",
-   "count": 237,
+   "count": 236,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
@@ -1965,16 +1965,16 @@
    "example": "Leica Elmarit 90mm f2.8 Titanium"
   },
   {
-   "entity": "leica:body:ii:standard",
-   "word": "black paint",
-   "count": 5,
-   "example": "LEICA IID+50mm F3.5 Black paint sn.1480"
-  },
-  {
    "entity": "leica:body:d-lux-5",
    "word": "titan",
    "count": 5,
    "example": "Leica D-Lux 5 Titan"
+  },
+  {
+   "entity": "leica:body:ii:standard",
+   "word": "black paint",
+   "count": 4,
+   "example": "LEICA IID+50mm F3.5 Black paint sn.1480"
   },
   {
    "entity": "leica:lens:summilux-r:50:v1",
