@@ -617,6 +617,9 @@ def test_mixed_models_found_on_2026_11_02() -> None:
     assert "leica:lens:summicron-l:35" in ids("Leica Summicron 35mm f2 LTM 8 elements 11008")
     assert not any(i.startswith("leica:lens:summicron-m:35") for i in ids("Leica Summicron 35mm f2 LTM 8 elements 11008"))
     assert not any(i.startswith("leica:lens:summicron-m:35") for i in ids("LEICA 35mm F2 SUMMICRON-L sn.1743"))
+    # 'Leica L 35mm …'처럼 L 바로 뒤에 초점거리가 오는 표기도 스크루 (2026-12-11)
+    assert "leica:lens:summicron-l:35" in ids("Leica L 35mm f2 Summicron 1st 8elements Silver")
+    assert not any(i.startswith("leica:lens:summicron-m:35") for i in ids("Leica L 35mm f2 Summicron 1st 8elements Silver"))
     assert "leica:lens:summicron-m:50:current" not in ids("Leica 50mm f/2 RADIOACTIVE SUMMICRON chrome")
     assert "leica:lens:elmarit-m:28:v1" in ids("Leica Elmarit-M 28mm f2.8 9 Element Red Scale 11801")
     # 부품은 렌즈가 아님, 포커싱 마운트에 단 렌즈는 렌즈

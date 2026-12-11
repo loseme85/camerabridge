@@ -538,7 +538,7 @@ _add("leica:lens:summicron:50:ltm-limited", "Summicron 50mm f/2 screw mount (L) 
 EXTEND_PARENTS.setdefault("leica:lens:summicron:50", []).append("leica:lens:summicron:50:ltm-limited")
 # 주미크론 35 1세대 스크루 마운트(L39) 8매, 11008 (1958–1963, overgaard.dk 2026-12-11 확인)
 lens("leica:lens:summicron-l:35", "Summicron 35mm f/2 1st (8 elements) screw mount (L)", "주미크론 35 8매 스크류(L)", None, "summicron", "35",
-     [r"\bL\b(?!\s?\d{2,3}mm)|-L\b|LTM|L39|M39|screw|스크류|11008"], [r"ASPH", r"\bAPO\b|apo-", r"-R\b", r"\bSL\b"], suffixes=("l", "ltm"),
+     [r"\bL\b|-L\b|LTM|L39|M39|screw|스크류|11008"], [r"ASPH", r"\bAPO\b|apo-", r"-R\b", r"\bSL\b"], suffixes=("l", "ltm"),
      extra_aliases=["summicron 35 l39", "summicron 35 8 element ltm", "주미크론 35 8매 l39"])
 for _k in ("v1-8element", "v1-eyes", "v2", "v3", "v4", "unspecified"):
     TIGHTEN[f"{SC35}:{_k}"] = TIGHTEN.get(f"{SC35}:{_k}", []) + [r"-L\b|LTM|L39|M39|screw|스크류|11008"]
