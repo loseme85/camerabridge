@@ -348,6 +348,8 @@ SPECS.update({
     L + "summicron:50:dr": dict(years="1956–1968", min_focus_m=0.48, mount="M", note="듀얼 레인지, 근접은 안경(고글) 달고 48cm"),
     L + "summicron:50:v3": dict(years="1969–1979", min_focus_m=0.7, mount="M"),
     L + "summicron-m:35": dict(focal=35, aperture="f/2", mount="M"),
+    L + "summicron-m:35:asph:v1": dict(years="1997–2016", note="플라스틱 걸쇠식 후드"),
+    L + "summicron-m:35:asph:v2": dict(years="2016–", note="조리개 날 11장, 나사식 금속 후드"),
     L + "summicron-m:35:v1-8element": dict(years="1958–1969", min_focus_m=0.7, elements="8/6", note="8매 렌즈"),
     L + "summicron-m:35:v1-eyes": dict(years="1958–1969", elements="8/6", note="8매 렌즈, M3용 안경(고글) 달림"),
     L + "summicron-m:35:v2": dict(years="1969–1971", min_focus_m=0.7, elements="6", note="6매 렌즈, 독일 생산"),

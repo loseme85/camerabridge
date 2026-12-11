@@ -62,7 +62,8 @@ CODES: dict[str, list[str]] = {
     L + "summicron-m:35:v1-eyes": ["11104", "11108"],
     L + "summicron-m:35": ["11309"],  # 2·3세대가 같은 번호
     L + "summicron-m:35:v4": ["11310", "11311"],
-    L + "summicron-m:35:asph": ["11879", "11882", "11673", "11674", "11708", "11709"],
+    L + "summicron-m:35:asph:v1": ["11879", "11882"],  # 1997–2016 블랙·실버
+    L + "summicron-m:35:asph:v2": ["11673", "11674", "11708", "11709"],  # 2016– 블랙·실버, 11708·11709는 포르투갈 생산(lens-db)
     L + "summicron-l:35": ["11008"],  # 1세대 8매 스크루 마운트
     L + "summicron:35:ltm-asph": ["11608"],  # 스크류(L) ASPH 한정판
     L + "summicron-m:35:asph-black-chrome": ["11689"],  # 라이카 공식 중고 몰: Black Chrome (2026-12-09)

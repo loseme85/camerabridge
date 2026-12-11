@@ -881,3 +881,22 @@ def test_elmarit90_visoflex_head_is_not_the_m_mount_lens() -> None:
         assert leaves(title) == {"visoflex-head"}, title
     assert leaves("Leica Elmarit-M 90mm f2.8") == {"unspecified"}
     assert leaves("Leica Elmarit-M 90mm f2.8 2nd") == {"v2"}
+
+
+def test_summicron_35_asph_two_generations() -> None:
+    """주미크론 35 ASPH 1세대(1997–2016, 11879·11882)·2세대(2016–, 11673·11674) (2026-12-11)."""
+    a = "leica:lens:summicron-m:35:asph"
+    leaf = lambda t: [i for i in match_entities(_record(t)) if i.startswith(a + ":")]
+    assert leaf("Used Leica Summicron-M 35mm f/2 ASPH, black (11879) - 6-Bit") == [a + ":v1"]
+    assert leaf("Leica Summicron-M 35mm f/2 ASPH V2 11673") == [a + ":v2"]
+    assert leaf("Leica Summicron-M 35mm f/2 ASPH V1 11882") == [a + ":v1"]
+    assert leaf("Leica M 35mm f2 Summicron ASPH 6bit NEW Type Black") == [a + ":v2"]
+    assert leaf("LEICA 35mm F2 ASPH SUMMICRON-M sn.3907") == [a + ":v1"]
+    assert leaf("LEICA 35mm F2 ASPH (6bit) SUMMICRON-M sn.4130") == [a + ":v1"]
+    assert leaf("Leica Summicron-M 35mm f2 ASPH #4100762") == [a + ":v1"]
+    # 420만 이상은 세대를 정하지 않음, 'new'만 있으면 새 상품 상태일 수 있음
+    assert leaf("LEICA 35mm F2 ASPH SUMMICRON-M sn.4618") == [a + ":unspecified"]
+    assert leaf("LEICA 35mm F2 ASPH SUMMICRON-M (new) sn.4756") == [a + ":unspecified"]
+    assert leaf("[중고] M 35/2 Summicron ASPH 6bit (Black)") == [a + ":unspecified"]
+    assert a in match_entities(_record("[중고] M 35/2 Summicron ASPH 6bit (Black)"))
+
