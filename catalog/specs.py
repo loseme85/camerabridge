@@ -661,3 +661,20 @@ CHECKED.update({
     L + "vario-elmarit-sl:24-90": _SL_OFF + "vario-elmarit-sl-24-90mm-f2-8-4-asph-black/technical-specification",
     L + "apo-vario-elmarit-sl:90-280": _SL_OFF + "apo-vario-elmarit-sl-90-280mm-f2-8-4-black/technical-specification",
 })
+
+# 2026-12-11 밤샘: 라이카 공식 사양 페이지·라이카 위키로 6개 모델 확인 (값이 출처마다 다른 칸은 비움)
+SPECS.setdefault(L + "vario-elmarit-sl:24-70", {}).update(
+    min_focus_m="0.18 (24mm) · 0.38 (70mm)", elements="19/15", filter="E82", weight_g="856 (후드 제외)")
+SPECS.setdefault(L + "noctilux-m:50:f1.2-asph", {}).update(elements="6/4")
+SPECS.setdefault(L + "summarit-m:75:f2.4", {}).update(focal=75, mount="M", min_focus_m=0.7, elements="6/4", filter="E46", weight_g="325 (후드 제외)")
+SPECS.setdefault(L + "summarit-m:50:f2.4", {}).update(focal=50, mount="M", min_focus_m=0.8, filter="E46")
+SPECS.setdefault(L + "summarit-m:90:f2.4", {}).update(focal=90, mount="M", filter="E46", weight_g=346)
+SPECS.setdefault(B + "q2-monochrom", {}).update(sensor_mp=47.3, finder="EVF 368만 화소 OLED")
+CHECKED.update({
+    L + "vario-elmarit-sl:24-70": _SL_OFF + "vario-elmarit-sl-24-70-f2-8-asph-black-finish/technical-specification",
+    L + "noctilux-m:50:f1.2-asph": "https://leica-camera.com/en-int/photography/lenses/m/noctilux-m-50-f1-2-asph-black-finish/technical-specification",
+    L + "summarit-m:75:f2.4": "https://leica-camera.com/en-PT/photography/lenses/m/summarit-m-75mm-f2-4-silver/technical-specification",
+    L + "summarit-m:50:f2.4": "https://leica-camera.com/en-AU/photography/lenses/m/summarit-m-50mm-f2-4-silver/technical-specification",
+    L + "summarit-m:90:f2.4": "https://wiki.l-camera-forum.com/leica-wiki.en/index.php/90mm_f/2.4_Summarit-M",
+    B + "q2-monochrom": "https://leica-camera.com/en-US/node/4259",
+})
