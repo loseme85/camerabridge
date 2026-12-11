@@ -226,22 +226,26 @@ SC35 = "leica:lens:summicron-m:35"
 for slug, name, ko, marker, extra_not, sfx in [
     ("v1-eyes", "Summicron 35mm f/2 1st (8 elements) with eyes (M3)", "주미크론 35 8매 안경(고글)", r"\beyes?\b|고글|goggle|안경|眼鏡|メガネ", [], ["eye", "고글", "8 element eye"]),
     ("v2", "Summicron 35mm f/2 2nd", "주미크론 35 2세대", GEN2, [r"ASPH"], ["2nd", "2세대"]),
-    ("v3", "Summicron 35mm f/2 3rd (7 elements)", "주미크론 35 3세대 (7매)", GEN3 + r"|7 ?el|7매", [r"ASPH"], ["3rd", "3세대", "7 element", "7매"]),
+    ("v3", "Summicron 35mm f/2 3rd (6 elements, Canada)", "주미크론 35 3세대 (6매·캐나다)", GEN3, [r"ASPH"], ["3rd", "3세대"]),
     ("millennium", "Summicron-M 35mm f/2 Millennium (Black Paint)", "주미크론 35 밀레니엄", r"millenn?ium|밀레니엄", [], ["millennium"]),
     ("ara-guler", "Summicron-M 35mm f/2 ASPH Ara Güler", "주미크론 35 아라 귈러", r"ara ?g[uü]ler", [], ["ara guler"]),
     ("your-mark", "Summicron-M 35mm f/2 'Your Mark'", "주미크론 35 유어마크", r"your ?mark", [], ["your mark"]),  # 확인 필요
     ("titan", "Summicron-M 35mm f/2 ASPH Titan", "주미크론 35 티탄", r"titan|티탄", [], ["titan"]),
     ("unspecified", "Summicron 35mm f/2 pre-ASPH (generation not stated)", "주미크론 35 구형 (세대 미표기)",
-     r"^(?!.*(ASPH|APO|\bv\.? ?[1-5]\b|\bver(sion)?\.? ?([1-5]|i{1,3}|iv|v)\b|第[1-5]世代|1st|2nd|3rd|3th|4th|1세대|2세대|3세대|4세대|5세대|8 ?el|8매|8枚|7 ?el|7매|6매|6 ?el|eye|고글|goggle|안경|眼鏡|メガネ|현행|millenn|titan|ara ?g|your ?mark)).*$", [], [""]),
+     r"^(?!.*(ASPH|APO|\bv\.? ?[1-5]\b|\bver(sion)?\.? ?([1-5]|i{1,3}|iv|v)\b|第[1-5]世代|1st|2nd|3rd|3th|4th|1세대|2세대|3세대|4세대|5세대|8 ?el|8매|8枚|7 ?el|7매|7枚|eye|고글|goggle|안경|眼鏡|メガネ|현행|millenn|titan|ara ?g|your ?mark)).*$", [], [""]),
 ]:
     key = f"{SC35}:{slug}"
     _add(key, name, ko, "M", [FAM["summicron"][0], f("35"), marker], [r"\bAPO\b"] + list(extra_not), aliases("summicron", "35", sfx, "M"))
     EXTEND_PARENTS.setdefault(SC35, []).append(key)
 TIGHTEN[f"{SC35}:v1-8element"] = [r"\beyes?\b|고글|goggle|안경|眼鏡|メガネ"]
-# 장씨카메라·M&K는 7매를 '4th'·'Ver.4'로도 적음 → 렌즈 매수가 세대 숫자보다 먼저 (2026-10-30)
-TIGHTEN[f"{SC35}:v4"] = [r"7 ?el|7매|7枚", GEN2]  # '6 Elements V2'는 2세대 (6매는 2·4세대 둘 다)
+# 렌즈 매수: 1세대 8매, 2·3세대 6매(둘 다 11309), 4세대 7매(11310·11311, 1979–1997 'King of Bokeh').
+# 출처: overgaard.dk Summicron 35 글·렌즈 목록, 라이카 공식 중고 몰 11310 매물 (2026-12-11 확인).
+# 2026-10-30에 7매를 3세대로 적었던 것은 반대였음 — 장씨카메라·M&K의 '4th 7 element'가 맞음. 매수가 세대 숫자보다 먼저
+TIGHTEN[f"{SC35}:v4"] = [r"6 ?el|6매|6枚", GEN2]
+TIGHTEN[f"{SC35}:v2"] = TIGHTEN.get(f"{SC35}:v2", []) + [r"7 ?el|7매|7枚"]
+TIGHTEN[f"{SC35}:v3"] = TIGHTEN.get(f"{SC35}:v3", []) + [r"7 ?el|7매|7枚"]
 OVERRIDE_MUST[f"{SC35}:v1-8element"] = [FAM["summicron"][0], f("35"), r"(8 ?el|8매|8枚|eight|1st|1세대|\bv\.? ?1\b)|" + GEN1]
-OVERRIDE_MUST[f"{SC35}:v4"] = [FAM["summicron"][0], f("35"), r"(4th|v4|4세대|6매|6 ?el|IV\b|king ?of ?bokeh|bokeh ?king|\bKOB\b)|" + GEN4]
+OVERRIDE_MUST[f"{SC35}:v4"] = [FAM["summicron"][0], f("35"), r"(4th|v4|4세대|7 ?el|7매|7枚|IV\b|king ?of ?bokeh|bokeh ?king|\bKOB\b)|" + GEN4]
 TIGHTEN[f"{SC35}:asph"] = [r"millenn?ium|밀레니엄", r"ara ?g[uü]ler", r"your ?mark", r"titan|티탄", r"\bSL\b|-SL\b", r"\bTL\b"]
 OVERRIDE_MUST[f"{SC35}:asph"] = [FAM["summicron"][0], f("35"), r"ASPH|5세대|현행"]
 
@@ -532,6 +536,12 @@ TIGHTEN["leica:lens:summicron-m:90"] = TIGHTEN.get("leica:lens:summicron-m:90", 
 _add("leica:lens:summicron:50:ltm-limited", "Summicron 50mm f/2 screw mount (L) Limited", "주미크론 50 스크류(L) 한정판", None,  # 확인 필요
      [FAM["summicron"][0], f("50"), r"\bL\b|-L\b|LTM|L39|screw|스크류", r"limited|限定|한정"], [r"collaps|침동"], ["summicron 50 l limited", "주미크론 50 l 한정"])
 EXTEND_PARENTS.setdefault("leica:lens:summicron:50", []).append("leica:lens:summicron:50:ltm-limited")
+# 주미크론 35 1세대 스크루 마운트(L39) 8매, 11008 (1958–1963, overgaard.dk 2026-12-11 확인)
+lens("leica:lens:summicron-l:35", "Summicron 35mm f/2 1st (8 elements) screw mount (L)", "주미크론 35 8매 스크류(L)", None, "summicron", "35",
+     [r"\bL\b(?!\s?\d{2,3}mm)|-L\b|LTM|L39|M39|screw|스크류|11008"], [r"ASPH", r"\bAPO\b|apo-", r"-R\b", r"\bSL\b"], suffixes=("l", "ltm"),
+     extra_aliases=["summicron 35 l39", "summicron 35 8 element ltm", "주미크론 35 8매 l39"])
+for _k in ("v1-8element", "v1-eyes", "v2", "v3", "v4", "unspecified"):
+    TIGHTEN[f"{SC35}:{_k}"] = TIGHTEN.get(f"{SC35}:{_k}", []) + [r"-L\b|LTM|L39|M39|screw|스크류|11008"]
 lens("leica:lens:summicron:35:ltm-asph", "Summicron 35mm f/2 ASPH screw mount (L)", "주미크론 35 ASPH 스크류(L)", None, "summicron", "35",
      [r"ASPH", r"LTM|L39|M39|screw|스크류|11608"], [r"collaps|침동"], suffixes=(),
      extra_aliases=["summicron 35 asph l", "summicron 35 asph ltm", "주미크론 35 asph 스크류", "주미크론 35 l39"])

@@ -93,7 +93,7 @@ ALIASES: dict[str, list[str]] = {
     "leica:lens:summilux-m:35:steel-rim-reissue": ["summilux 35 steel rim reissue", "35 lux steel rim", "steel rim reissue", "스틸림 복각", "주미룩스 35 스틸림"],
     "leica:lens:summicron-m:35:asph": ["summicron-m 35 asph", "summicron 35 asph", "35 cron asph", "주미크론 35 asph", "35 크론 asph"],
     "leica:lens:summicron-m:35:v1-8element": ["summicron 35 8 element", "summicron 35 1st", "summicron 35 v1", "35 cron 8 element", "35 cron v1", "35 cron 1st", "8 element", "8매", "6군8매", "주미크론 35 8매", "주미크론 35 1세대", "35 크론 1세대", "35 크론 8매"],
-    "leica:lens:summicron-m:35:v4": ["summicron 35 4th", "summicron 35 v4", "35 cron v4", "35 cron 4th", "6매", "주미크론 35 4세대", "35 크론 4세대", "35 크론 v4", "칠공팔공 6매",
+    "leica:lens:summicron-m:35:v4": ["summicron 35 4th", "summicron 35 v4", "35 cron v4", "35 cron 4th", "7매", "주미크론 35 4세대", "주미크론 35 7매", "35 크론 4세대", "35 크론 v4", "35 크론 7매",
                                      "king of bokeh", "bokeh king", "kob", "35 cron kob", "킹 오브 보케", "보케 킹"],
     "leica:lens:apo-summicron-m:35": ["apo-summicron-m 35", "apo summicron m 35", "apo 35 cron", "아포 주미크론 35"],
     "leica:lens:summilux-m:50:asph": ["summilux-m 50 asph", "summilux 50 asph", "50 lux asph", "주미룩스 50 asph", "50 룩스 asph"],
@@ -124,7 +124,7 @@ ALIASES: dict[str, list[str]] = {
 NAME_KO = {
     "leica:lens:summilux-m:35:asph-fle": "주미룩스 35 FLE", "leica:lens:summilux-m:35:asph-fle2": "주미룩스 35 FLE II",
     "leica:lens:summilux-m:35:steel-rim-reissue": "주미룩스 35 스틸림 복각", "leica:lens:summicron-m:35:asph": "주미크론 35 ASPH",
-    "leica:lens:summicron-m:35:v1-8element": "주미크론 35 1세대 8매", "leica:lens:summicron-m:35:v4": "주미크론 35 4세대 (6매)",
+    "leica:lens:summicron-m:35:v1-8element": "주미크론 35 1세대 8매", "leica:lens:summicron-m:35:v4": "주미크론 35 4세대 (7매)",
     "leica:lens:apo-summicron-m:35": "아포 주미크론 M 35", "leica:lens:summilux-m:50:asph": "주미룩스 50 ASPH (블랙)",
     "leica:lens:summicron-m:50:current": "주미크론 M 50 (4·5세대)", "leica:lens:summicron:50:rigid": "주미크론 50 리짓 (전·후기 표기 없음)",
     "leica:lens:summicron:50:dr": "주미크론 50 DR", "leica:lens:apo-summicron-m:50": "아포 주미크론 M 50",

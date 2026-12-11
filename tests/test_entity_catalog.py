@@ -468,9 +468,14 @@ def test_generation_counts_differ_by_country_and_steel_rim_reissue_without_label
     assert lens("Leica Summicron-M 50mm f2.0 Version III", sc50) == ["leica:lens:summicron:50:v3"]
     assert lens("Leica Summicron M 50/2 第3世代", sc50) == ["leica:lens:summicron:50:v3"]
     assert lens("Leica SUMMICRON-M 50mm F2.0(VER.4)", sc50) == ["leica:lens:summicron-m:50:current"]
-    # 주미크론 35: 7매를 '4th'로 쓰는 매장 → 매수가 이김
+    # 주미크론 35: 4세대가 7매, 2·3세대가 6매 (overgaard.dk, 2026-12-11) → 매수가 세대 숫자보다 먼저
     sc35 = "leica:lens:summicron-m:35:"
-    assert lens("LEICA 35mm F2 (4th) 7 element SUMMICRON-M sn.3554", sc35) == [sc35 + "v3"]
+    assert lens("LEICA 35mm F2 (4th) 7 element SUMMICRON-M sn.3554", sc35) == [sc35 + "v4"]
+    assert lens("Leica Summicron-M 35mm F2 3rd 7 elements", sc35) == [sc35 + "v4"]
+    assert lens("Leica Summicron-M 35mm F2 4th 6 elements", sc35) == []
+    assert lens("Leica Summicron-M 35mm F2 6枚 第3世代 カナダ", sc35) == [sc35 + "v3"]
+    assert lens("Leica Summicron 35mm f2 6매", sc35) == [sc35 + "unspecified"]
+    assert lens("Leica Summicron-M 35mm F2 7매", sc35) == [sc35 + "v4"]
     assert lens("Leica SUMMICRON M 35mm F2.0 ver.4", sc35) == [sc35 + "v4"]
     assert lens("Leica SUMMICRON-M 35mm F2.0(VER.1)", sc35) == [sc35 + "v1-8element"]
     assert lens("Leica Elmarit-M 28/2.8 第2世代 Late E48", "leica:lens:elmarit-m:28") == ["leica:lens:elmarit-m:28:v2"]
@@ -609,6 +614,9 @@ def test_mixed_models_found_on_2026_11_02() -> None:
     assert "leica:lens:summicron-m:35:v1-eyes" in ids("Leica Summicron-M 35mm F2.0 眼鏡付 Black")
     assert "leica:lens:summicron-m:35:unspecified" not in ids("Leica Summicron-M 35mm f2.0 goggles")
     assert "leica:lens:summicron-m:35:v4" not in ids("Leica 6 Elements V2 Leica Leitz Summicron M 35mm F2")
+    assert "leica:lens:summicron-l:35" in ids("Leica Summicron 35mm f2 LTM 8 elements 11008")
+    assert not any(i.startswith("leica:lens:summicron-m:35") for i in ids("Leica Summicron 35mm f2 LTM 8 elements 11008"))
+    assert not any(i.startswith("leica:lens:summicron-m:35") for i in ids("LEICA 35mm F2 SUMMICRON-L sn.1743"))
     assert "leica:lens:summicron-m:50:current" not in ids("Leica 50mm f/2 RADIOACTIVE SUMMICRON chrome")
     assert "leica:lens:elmarit-m:28:v1" in ids("Leica Elmarit-M 28mm f2.8 9 Element Red Scale 11801")
     # 부품은 렌즈가 아님, 포커싱 마운트에 단 렌즈는 렌즈
