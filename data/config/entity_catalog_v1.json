@@ -203,7 +203,7 @@
     "title_must": [
      "(summilux|\\blux\\b)",
      "(?<![\\d./\\-–])35(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "re-?issue|복각|리이슈|202[12]|11301|^(?!.*(\\bM3\\b|1186[89]|11870|goggle|고글|안경|\\beyes?\\b|original|오리지널|\\b1st\\b|\\bv\\.?1\\b|first|196\\d|ollux|black ?paint|re-?paint)).*(summilux-m\\b.*(steel ?rim|스틸 ?림)|(steel ?rim|스틸 ?림).*summilux-m\\b)"
+     "re-?issue|복각|리이슈|202[1-4]|1130[01]|^(?!.*(\\bM3\\b|1186[89]|11870|goggle|고글|안경|\\beyes?\\b|original|오리지널|\\b1st\\b|\\bv\\.?1\\b|first|196\\d|ollux|black ?paint|re-?paint)).*(summilux-m\\b.*(steel ?rim|스틸 ?림)|(steel ?rim|스틸 ?림).*summilux-m\\b)"
     ],
     "title_must_not": [
      "^(?!.*\\b(with|w/)\\s.*\\bhood).*\\bhood\\b",
@@ -32875,7 +32875,7 @@
      "steel ?rim|스틸 ?림|early ?chrome"
     ],
     "title_must_not": [
-     "re-?issue|복각|리이슈|202[12]|11301|^(?!.*(\\bM3\\b|1186[89]|11870|goggle|고글|안경|\\beyes?\\b|original|오리지널|\\b1st\\b|\\bv\\.?1\\b|first|196\\d|ollux|black ?paint|re-?paint)).*(summilux-m\\b.*(steel ?rim|스틸 ?림)|(steel ?rim|스틸 ?림).*summilux-m\\b)",
+     "re-?issue|복각|리이슈|202[1-4]|1130[01]|^(?!.*(\\bM3\\b|1186[89]|11870|goggle|고글|안경|\\beyes?\\b|original|오리지널|\\b1st\\b|\\bv\\.?1\\b|first|196\\d|ollux|black ?paint|re-?paint)).*(summilux-m\\b.*(steel ?rim|스틸 ?림)|(steel ?rim|스틸 ?림).*summilux-m\\b)",
      "titan|티탄",
      "leitz ?wetzlar",
      "10 ?jahre",
@@ -34009,7 +34009,7 @@
      "^(?!.*(non-?|no |without |w/o |remov(?:e|ed|ing) )goggles?|.*ohne brille).*(goggles?|brille|lunettes|고글|안경|眼鏡|メガネ|\\beyes?\\b|(?<![가-힣])아이(?![가-힣])|아이 ?버전|\\bM3\\b|for ?M3|M3 ?용)"
     ],
     "title_must_not": [
-     "re-?issue|복각|리이슈|202[12]|11301|^(?!.*(\\bM3\\b|1186[89]|11870|goggle|고글|안경|\\beyes?\\b|original|오리지널|\\b1st\\b|\\bv\\.?1\\b|first|196\\d|ollux|black ?paint|re-?paint)).*(summilux-m\\b.*(steel ?rim|스틸 ?림)|(steel ?rim|스틸 ?림).*summilux-m\\b)",
+     "re-?issue|복각|리이슈|202[1-4]|1130[01]|^(?!.*(\\bM3\\b|1186[89]|11870|goggle|고글|안경|\\beyes?\\b|original|오리지널|\\b1st\\b|\\bv\\.?1\\b|first|196\\d|ollux|black ?paint|re-?paint)).*(summilux-m\\b.*(steel ?rim|스틸 ?림)|(steel ?rim|스틸 ?림).*summilux-m\\b)",
      "\\b2nd\\b|second|2세대|\\bv\\.?2\\b|\\b(type|ver\\.?|version) ?ii\\b|\\(ii\\)|\\bver(sion)?\\.? ?2\\b|第2世代",
      "titan|티탄",
      "leitz ?wetzlar",
