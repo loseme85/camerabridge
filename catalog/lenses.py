@@ -728,3 +728,29 @@ MODELS["leica:lens:elmar:50:f3.5:unspecified"]["title_must_not"].append(r"[ac]�
 _m = MODELS["leica:lens:elmar:90:unspecified"]  # 3매(triplet) 단서를 3-element 갈래와 같은 것으로 따로 뺌
 _m["title_must_not"] = [y for x in _m["title_must_not"] for y in (
     (r"3 ?el|3매", r"triplet|tri-?プレット|トリプレット|3-?elemen|3 ?linser") if x.startswith("3 ?el|3매|triplet") else (x,))]
+
+
+# ───────────── M: Summicron 35 ASPH 1·2세대 (2026-12-11 사장님 요청) ─────────────
+# 1세대 1997–2016: 11879 블랙·11882 실버, 플라스틱 걸쇠식 후드. 2세대 2016–: 11673 블랙·11674 실버(포르투갈 11708·11709),
+# 같은 광학에 조리개 날 11장·코팅 개선·나사식 금속 후드. 라이카 공식 중고 몰은 'ASPH V1'·'ASPH V2'로 적음.
+# 시리얼: 라이카 공식 중고 몰 매물 주소(번호SH-시리얼)로 보면 1세대 11879가 2014년에도 422만대(4225390), 2세대 11673이
+# 2016년 461만대(4617757)부터 있음. 2015 M-P 사파리 세트 렌즈가 493만대라 번호가 연도 순서대로만 붙지는 않음
+# → 420만 미만만 1세대로 보고, 2세대는 시리얼로 정하지 않음 (주미크론 28의 475만 경계는 여기 안 맞음).
+# 'new'만 적힌 것은 새 상품 상태일 수 있어 세대로 보지 않음 ('new type'·'신형'만 2세대)
+SC35A = f"{SC35}:asph"
+SC35A_V2 = (r"\b(II|2nd|v\.? ?2|ver\.? ?II|type ?II|new ?(type|version))\b|2세대|第2世代|신형|1167[34]|1170[89]|\b20(1[6-9]|2\d)\b"
+            r"|11 ?blades?|(metal|screw[- ]?(on|in)) ?hood|금속 ?후드")
+SC35A_V1 = (r"\b(1st|v\.? ?1|ver\.? ?I|type ?I)\b|1세대|第1世代|구형|11879|11882|\b(199[6-9]|200\d|201[0-5])\b"
+            r"|(plastic|clip[- ]?on) ?hood|플라스틱 ?후드"
+            rf"|{_SN}(3[,.]?[7-9]\d{{2}}|4[,.]?[01]\d{{2}})(?:[,.]?\d{{3}})?\b")
+_SC35A_NOT = TIGHTEN.pop(SC35A)
+OVERRIDE_MUST.pop(SC35A)
+group(SC35A, "Summicron-M 35mm f/2 ASPH", "주미크론 35 ASPH", "M", "summicron", "35", [
+    c("v1", "Summicron-M 35mm f/2 ASPH 1st (1997–2016, clip-on hood)", "주미크론 35 ASPH 1세대 (구형)", SC35A_V1, [SC35A_V2],
+      ["1st", "1세대", "구형", "v1", "asph 1st", "asph 구형", "asph v1"]),
+    c("v2", "Summicron-M 35mm f/2 ASPH 2nd (2016–, metal hood)", "주미크론 35 ASPH 2세대 (2016 신형)", SC35A_V2, [SC35A_V1],
+      ["2nd", "2세대", "신형", "ii", "2016", "asph 2nd", "asph ii", "asph v2", "asph 신형", "asph 2016"]),
+], extra_must=[r"ASPH|5세대|현행"], must_not=[r"\bAPO\b"] + _SC35A_NOT,
+   parent_aliases=["summicron-m 35 asph", "summicron 35 asph", "35 cron asph", "주미크론 35 asph", "35 크론 asph"])
+CHILD_ORDER[SC35A] = ["v1", "v2", "unspecified"]
+
