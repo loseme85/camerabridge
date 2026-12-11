@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1160,
+   "count": 1158,
    "example": "Leica M2-R Silver"
   },
   {
@@ -21,7 +21,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 828,
+   "count": 827,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -57,13 +57,13 @@
   {
    "a": "leica:body:m3:standard",
    "b": "leica:feature:no-meter",
-   "count": 252,
+   "count": 251,
    "example": "Leica M3 Silver"
   },
   {
    "a": "leica:body:m3:standard",
    "b": "leica:feature:mechanical",
-   "count": 252,
+   "count": 251,
    "example": "Leica M3 Silver"
   },
   {
@@ -141,7 +141,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:no-meter",
-   "count": 120,
+   "count": 119,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -379,33 +379,33 @@
    "example": "[위탁] M Monochrom TYP 246 (Black)"
   },
   {
-   "a": "leica:feature:eyes",
-   "b": "leica:lens:summicron-m:35:v1-eyes",
-   "count": 52,
-   "example": "Leica M 35mm f2 Summicron 1st 8elements EYE Black Repaint"
-  },
-  {
    "a": "leica:body:q2-monochrom:standard",
    "b": "leica:feature:monochrom",
    "count": 52,
    "example": "[중고] Leica Q2 Monochrome"
   },
   {
+   "a": "leica:feature:eyes",
+   "b": "leica:lens:summicron-m:35:v1-eyes",
+   "count": 51,
+   "example": "Leica M 35mm f2 Summicron 1st 8elements EYE Black Repaint"
+  },
+  {
    "a": "leica:body:m-a:standard",
    "b": "leica:feature:frameline-28",
-   "count": 50,
+   "count": 49,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
    "a": "leica:body:m-a:standard",
    "b": "leica:feature:no-meter",
-   "count": 50,
+   "count": 49,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
    "a": "leica:body:m-a:standard",
    "b": "leica:feature:mechanical",
-   "count": 50,
+   "count": 49,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -615,7 +615,7 @@
   {
    "a": "leica:feature:eyes",
    "b": "leica:lens:summilux-m:35:v1-steel-rim",
-   "count": 30,
+   "count": 31,
    "example": "Leica M 35mm f1.4 Summilux 1st Silver [Steel Rim]"
   },
   {
@@ -627,7 +627,7 @@
   {
    "a": "leica:body:q3-monochrom",
    "b": "leica:feature:monochrom",
-   "count": 28,
+   "count": 27,
    "example": "[중고] Q3 Monochrom"
   },
   {
@@ -760,13 +760,13 @@
    "a": "leica:body:m6:lhsa",
    "b": "leica:feature:meter",
    "count": 18,
-   "example": "[위탁] M6 LHSA (Black Paint)"
+   "example": "LEICA M6 LHSA black paint sn.2721"
   },
   {
    "a": "leica:body:m6:lhsa",
    "b": "leica:feature:mechanical",
    "count": 18,
-   "example": "[위탁] M6 LHSA (Black Paint)"
+   "example": "LEICA M6 LHSA black paint sn.2721"
   },
   {
    "a": "leica:body:m8-2:standard",
@@ -997,12 +997,6 @@
    "example": "[중고] M9-P (Black paint)"
   },
   {
-   "a": "leica:body:m6:lhsa",
-   "b": "leica:feature:frameline-28",
-   "count": 12,
-   "example": "[위탁] M6 LHSA (Black Paint)"
-  },
-  {
    "a": "leica:body:iii-black-paint",
    "b": "leica:feature:black-paint",
    "count": 12,
@@ -1025,6 +1019,12 @@
    "b": "leica:feature:mechanical",
    "count": 12,
    "example": "LEICA MP anthracite kit ( M시리즈 50년 기념 )"
+  },
+  {
+   "a": "leica:body:m6:lhsa",
+   "b": "leica:feature:frameline-28",
+   "count": 12,
+   "example": "LEICA M6 LHSA black paint sn.2721"
   },
   {
    "a": "leica:body:m10-r:black-paint",
@@ -1723,12 +1723,6 @@
    "example": "Leica M9-P M9p Hermes Edition + 50/1.4 Lux Set"
   },
   {
-   "a": "leica:lens:summicron-m:35:v3",
-   "b": "leica:lens:summicron-m:35:v4",
-   "count": 3,
-   "example": "Leica Summicron-M 35mm F2 - v3 / 6 Elements"
-  },
-  {
    "a": "leica:body:m6:review",
    "b": "leica:feature:meter",
    "count": 3,
@@ -1818,13 +1812,13 @@
    "entity": "leica:feature:meter",
    "word": "LHSA",
    "count": 42,
-   "example": "[위탁] M6 LHSA (Black Paint)"
+   "example": "LEICA MP LHSA grey hammertone sn.2947"
   },
   {
    "entity": "leica:feature:mechanical",
    "word": "LHSA",
    "count": 42,
-   "example": "[위탁] M6 LHSA (Black Paint)"
+   "example": "LEICA MP LHSA grey hammertone sn.2947"
   },
   {
    "entity": "leica:feature:ttl-flash",
@@ -1854,7 +1848,7 @@
    "entity": "leica:feature:frameline-28",
    "word": "LHSA",
    "count": 24,
-   "example": "[위탁] M6 LHSA (Black Paint)"
+   "example": "LEICA MP LHSA grey hammertone sn.2947"
   },
   {
    "entity": "leica:feature:no-meter",
