@@ -40759,25 +40759,92 @@
    }
   },
   {
-   "id": "leica:lens:elmar:135",
-   "name": "Elmar 135mm f/4",
-   "name_ko": "엘마 135",
+   "id": "leica:lens:elmar:135:f4.5",
+   "name": "Elmar 13.5cm f/4.5 (1930s, nickel/M39)",
+   "name_ko": "엘마 135 f/4.5 (1930년대 니켈)",
    "kind": "Lens",
    "mount": null,
-   "parent": null,
+   "parent": "leica:lens:elmar:135",
    "children": [],
    "aliases": [
-    "135 elmar",
-    "135 엘마",
-    "elmar 135",
-    "엘마 135"
+    "135 elmar 13.5cm",
+    "135 elmar f4.5",
+    "135 elmar nickel",
+    "135 엘마 13.5cm",
+    "135 엘마 f4.5",
+    "135 엘마 nickel",
+    "elmar 135 13.5cm",
+    "elmar 135 f4.5",
+    "elmar 135 nickel",
+    "엘마 135 13.5cm",
+    "엘마 135 f4.5",
+    "엘마 135 nickel"
    ],
-   "codes": [
-    "11750",
-    "11850",
-    "11950",
-    "11951"
+   "codes": [],
+   "match": {
+    "category": "Lens",
+    "mount": null,
+    "title_must": [
+     "\\belmar\\b(?!it)|elmar-[mc]\\b",
+     "(?<![\\d./\\-–])135(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
+     "4[.,]5|13[.,]5 ?cm"
+    ],
+    "title_must_not": [
+     "tele",
+     "hektor",
+     "^(?!.*\\b(with|w/)\\s.*\\bhood).*\\bhood\\b",
+     "후드",
+     "\\bcap\\b",
+     "캡",
+     "^(?!.*\\b(with|w/)\\s.*case).*case",
+     "케이스",
+     "부속품",
+     "filter\\b",
+     "필터",
+     "adapter",
+     "어댑터",
+     "finder",
+     "파인더",
+     "box only",
+     "박스만",
+     "manual",
+     "설명서",
+     "ghiera|diaframma",
+     "close[- ]?(?:focus|up) device|\\bSOOKY\\b|\\bADVOO\\b",
+     "^(?:leica\\s+|leitz\\s+)?focus(?:ing)? mount",
+     "^box\\b|\\bbox rossa\\b",
+     "treppiede|tripod|三脚",
+     "front[- ]?rings?|frontringe?",
+     "vario.?elmar|tri.?elmar|super.?elmar|tele.?elmar|macro.?elmar|apo.?elmar|elmar.?c\\b",
+     "leeworks",
+     "light ?lens ?lab",
+     "\\bLLL\\b",
+     "7 ?artisans",
+     "ttartisan",
+     "voigtl",
+     "zeiss",
+     "sigma",
+     "ms-?optics",
+     "kipon",
+     "호환",
+     "\\bcopy\\b",
+     "카피"
+    ]
+   }
+  },
+  {
+   "id": "leica:lens:elmar:135:unspecified",
+   "name": "Elmar 135mm f/4 (generation not stated)",
+   "name_ko": "엘마 135 (세대 미표기)",
+   "kind": "Lens",
+   "mount": null,
+   "parent": "leica:lens:elmar:135",
+   "children": [],
+   "aliases": [
+    "135 elmar 세대 미표기",
+    "135 엘마 세대 미표기"
    ],
+   "codes": [],
    "match": {
     "category": "Lens",
     "mount": null,
@@ -40787,6 +40854,8 @@
     ],
     "title_must_not": [
      "tele",
+     "hektor",
+     "4[.,]5|13[.,]5 ?cm",
      "^(?!.*\\b(with|w/)\\s.*\\bhood).*\\bhood\\b",
      "후드",
      "\\bcap\\b",
@@ -55518,6 +55587,31 @@
     "elang",
     "elang m",
     "elgam"
+   ],
+   "match": null
+  },
+  {
+   "id": "leica:lens:elmar:135",
+   "name": "Elmar 135mm f/4 (all)",
+   "name_ko": "엘마 135 (전체)",
+   "kind": "Lens",
+   "mount": null,
+   "parent": null,
+   "children": [
+    "leica:lens:elmar:135:f4.5",
+    "leica:lens:elmar:135:unspecified"
+   ],
+   "aliases": [
+    "135 elmar",
+    "135 엘마",
+    "elmar 135",
+    "엘마 135"
+   ],
+   "codes": [
+    "11750",
+    "11850",
+    "11950",
+    "11951"
    ],
    "match": null
   },
