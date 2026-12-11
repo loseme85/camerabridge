@@ -434,15 +434,26 @@ def crawl_cafe24_http(site: dict, known_links: set[str], full: bool, keep: Calla
 def wrap_full_run(site_name: str, collect: Callable[[], list[dict]]) -> dict:
     """기존 수집 함수(전체 목록을 돌려주는 것)를 엔진 형식으로."""
     started = time.time()
-    try:
-        got = collect() or []
-        rows = list(got)
-        return {"site": site_name, "ok": bool(rows), "rows": rows, "coverage": "full",
-                "site_counted": bool(getattr(got, "site_counted", False)) and bool(rows),
-                "error": None if rows else "0건", "seconds": round(time.time() - started, 1)}
-    except Exception as e:  # noqa: BLE001
-        return {"site": site_name, "ok": False, "rows": [], "coverage": "full", "error": str(e)[:200],
-                "seconds": round(time.time() - started, 1)}
+    # 2026-12-11 밤샘: 02:03 크롤에서 21개 매장이 한꺼번에 실패(빈 응답·시간 초과)했다가 다음 크롤에서 되살아남 —
+    # 맥에서는 모두 정상. 일시 실패는 5초 뒤 한 번만 다시 시도한다 (403·접속 차단은 우회하지 않으니 다시 시도 안 함)
+    for attempt in (1, 2):
+        try:
+            got = collect() or []
+            rows = list(got)
+            if not rows and attempt == 1:
+                time.sleep(5)
+                continue
+            return {"site": site_name, "ok": bool(rows), "rows": rows, "coverage": "full",
+                    "site_counted": bool(getattr(got, "site_counted", False)) and bool(rows),
+                    "error": None if rows else "0건", "seconds": round(time.time() - started, 1)}
+        except Exception as e:  # noqa: BLE001
+            msg = str(e)
+            blocked = any(k in msg for k in ("403", "Forbidden", "Cloudflare", "429"))
+            if attempt == 1 and not blocked:
+                time.sleep(5)
+                continue
+            return {"site": site_name, "ok": False, "rows": [], "coverage": "full", "error": msg[:200],
+                    "seconds": round(time.time() - started, 1)}
 
 
 # ── 상세 페이지에서 컨디션 채우기 (목록에 없고 상세에만 있는 사이트) ──────────────
