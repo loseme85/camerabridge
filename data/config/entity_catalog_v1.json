@@ -48568,7 +48568,7 @@
     "title_must": [
      "(summicron|\\bcron\\b)",
      "(?<![\\d./\\-–])35(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
-     "\\bL\\b(?!\\s?\\d{2,3}mm)|-L\\b|LTM|L39|M39|screw|스크류|11008"
+     "\\bL\\b|-L\\b|LTM|L39|M39|screw|스크류|11008"
     ],
     "title_must_not": [
      "ASPH",
