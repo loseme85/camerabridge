@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1158,
+   "count": 1160,
    "example": "Leica M2-R Silver"
   },
   {
@@ -21,7 +21,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 827,
+   "count": 828,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -81,7 +81,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:monochrom",
-   "count": 213,
+   "count": 214,
    "example": "[위탁] M10 Monochrom"
   },
   {
@@ -141,7 +141,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:no-meter",
-   "count": 119,
+   "count": 120,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -153,13 +153,13 @@
   {
    "a": "leica:body:m4:standard",
    "b": "leica:feature:no-meter",
-   "count": 110,
+   "count": 111,
    "example": "[중고] M4 (Silver)"
   },
   {
    "a": "leica:body:m4:standard",
    "b": "leica:feature:mechanical",
-   "count": 110,
+   "count": 111,
    "example": "[중고] M4 (Silver)"
   },
   {
@@ -291,8 +291,8 @@
   {
    "a": "leica:body:m10-p:standard",
    "b": "leica:feature:frameline-28",
-   "count": 70,
-   "example": "[중고] M10-P (Black)"
+   "count": 71,
+   "example": "Leica M10-P Silver"
   },
   {
    "a": "leica:body:m3:single-stroke",
@@ -343,12 +343,6 @@
    "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
   },
   {
-   "a": "leica:body:m9:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 61,
-   "example": "[중고] M9"
-  },
-  {
    "a": "leica:body:m10-monochrom:standard",
    "b": "leica:feature:frameline-28",
    "count": 60,
@@ -359,6 +353,12 @@
    "b": "leica:feature:monochrom",
    "count": 60,
    "example": "[위탁] M10 Monochrom"
+  },
+  {
+   "a": "leica:body:m9:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 60,
+   "example": "[중고] M9"
   },
   {
    "a": "leica:body:m-p240:standard",
@@ -367,22 +367,22 @@
    "example": "Leica M-P Black"
   },
   {
+   "a": "leica:body:m-monochrom-246:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 54,
+   "example": "[위탁] M Monochrom TYP 246 (Black)"
+  },
+  {
+   "a": "leica:body:m-monochrom-246:standard",
+   "b": "leica:feature:monochrom",
+   "count": 54,
+   "example": "[위탁] M Monochrom TYP 246 (Black)"
+  },
+  {
    "a": "leica:body:q2-monochrom:standard",
    "b": "leica:feature:monochrom",
    "count": 53,
    "example": "[중고] Leica Q2 Monochrome"
-  },
-  {
-   "a": "leica:body:m-monochrom-246:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 53,
-   "example": "[위탁] M Monochrom TYP 246 (Black)"
-  },
-  {
-   "a": "leica:body:m-monochrom-246:standard",
-   "b": "leica:feature:monochrom",
-   "count": 53,
-   "example": "[위탁] M Monochrom TYP 246 (Black)"
   },
   {
    "a": "leica:feature:eyes",
@@ -393,19 +393,19 @@
   {
    "a": "leica:body:m-a:standard",
    "b": "leica:feature:frameline-28",
-   "count": 49,
+   "count": 50,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
    "a": "leica:body:m-a:standard",
    "b": "leica:feature:no-meter",
-   "count": 49,
+   "count": 50,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
    "a": "leica:body:m-a:standard",
    "b": "leica:feature:mechanical",
-   "count": 49,
+   "count": 50,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -1663,6 +1663,12 @@
    "example": "Leica M5 3 lug black"
   },
   {
+   "a": "leica:body:m9:review",
+   "b": "leica:feature:frameline-28",
+   "count": 3,
+   "example": "Leica M9 Black"
+  },
+  {
    "a": "leica:body:m3:review",
    "b": "leica:feature:no-meter",
    "count": 3,
@@ -1763,7 +1769,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "monochrom",
-   "count": 212,
+   "count": 213,
    "example": "[위탁] M10 Monochrom"
   },
   {
@@ -2049,5 +2055,12 @@
    "example": "Leica 35mm f1.4 Summilux-M ASPH FLE + 50mm f0.95 Noctilux-M Silver Set \"70th Ann"
   }
  ],
- "new": []
+ "new": [
+  {
+   "a": "leica:body:m9:review",
+   "b": "leica:feature:frameline-28",
+   "count": 3,
+   "example": "Leica M9 Black"
+  }
+ ]
 }
