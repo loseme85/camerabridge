@@ -121,7 +121,7 @@ SPECS: dict[str, dict] = {
     L + "summicron-m:35:asph": dict(years="1997–", focal=35, aperture="f/2", mount="M", min_focus_m=0.7,
                                     elements="7/5", filter="E39"),
     L + "summilux-m:35": dict(focal=35, aperture="f/1.4", mount="M"),
-    L + "summilux-m:35:asph-1994": dict(years="1994–2010", min_focus_m=0.7, filter="E46"),
+    L + "summilux-m:35:asph-1994": dict(years="1994–2011", min_focus_m=0.7, filter="E46", note="블랙 11874 1994–2011, 실버 11883 1994–2004"),
     L + "summilux-m:35:asph-fle": dict(years="2010–2022", min_focus_m=0.7, elements="9/5", filter="E46",
                                        note="FLE = 초점 거리에 따라 움직이는 뒷 렌즈 묶음"),
     L + "summilux-m:35:asph-fle2": dict(years="2022–", min_focus_m=0.4, note="최단 40cm 근접"),

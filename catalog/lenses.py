@@ -146,7 +146,8 @@ GEN1, GEN2, GEN3, GEN4 = (_gen(1, r"\b1st\b|\b1th\b|first", "i"), _gen(2, r"\b2n
                           _gen(3, r"\b3rd\b|\b3th\b|third", "iii"), _gen(4, r"\b4th\b|fourth", "iv"))
 # 주미룩스 35 스틸림 복각(2022, 11301): 복각 표기가 없어도 오리지널 근거(M3·11869·11870·고글·1960년대 등) 없이 'Summilux-M … steel rim'이면 복각
 SR_ORIGINAL = r"\bM3\b|1186[89]|11870|goggle|고글|안경|\beyes?\b|original|오리지널|\b1st\b|\bv\.?1\b|first|196\d|ollux|black ?paint|re-?paint"
-SR_REISSUE = (r"re-?issue|복각|리이슈|202[12]|11301"
+# 복각 은색 11301은 2022년 말 발표·2023년 판매, 블랙 아노다이즈 200개 한정(11300)은 2024 (overgaard.dk 2026-12-12) → 2021–2024 연도도 복각
+SR_REISSUE = (r"re-?issue|복각|리이슈|202[1-4]|1130[01]"
               rf"|^(?!.*({SR_ORIGINAL})).*(summilux-m\b.*(steel ?rim|스틸 ?림)|(steel ?rim|스틸 ?림).*summilux-m\b)")
 
 # ───────────── M: Summilux 35 (기존 부모에 세대·에디션 추가) ─────────────

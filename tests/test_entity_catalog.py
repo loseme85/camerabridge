@@ -900,3 +900,12 @@ def test_summicron_35_asph_two_generations() -> None:
     assert leaf("[중고] M 35/2 Summicron ASPH 6bit (Black)") == [a + ":unspecified"]
     assert a in match_entities(_record("[중고] M 35/2 Summicron ASPH 6bit (Black)"))
 
+
+def test_summilux_35_steel_rim_reissue_years() -> None:
+    """스틸림 복각은 2022년 말 발표·2023년 판매(11301), 블랙 한정 2024(11300) (2026-12-12)."""
+    sl = "leica:lens:summilux-m:35:"
+    for t in ("Leica Summilux 35mm f1.4 Steel Rim 2023", "Leica Summilux 35mm f/1.4 Steel Rim Black 11300"):
+        ids = match_entities(_record(t))
+        assert sl + "steel-rim-reissue" in ids and sl + "v1-steel-rim" not in ids, t
+    assert sl + "v1-steel-rim" in match_entities(_record("Leica Summilux 35mm f1.4 Steel Rim 1962 11869"))
+
