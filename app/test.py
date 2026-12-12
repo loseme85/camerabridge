@@ -1219,6 +1219,20 @@ SITES = [
         "통화": "KRW",
     },
     {
+        "name": "효성카메라",
+        "active_first": False,  # 라이카 분류 3곳 합쳐 28점 안팎, 쪽이 하나뿐이라 매번 전체 (2026-12-12)
+        "name_fix": lambda t: _hyosung_name(t),
+        "cond_card": lambda t: _hyosung_grade(t),
+        "base": "https://hscdna.com",
+        "categories": [
+            "https://hscdna.com/product/list.html?cate_no=511",  # 중고 필름 카메라 > LEICA
+            "https://hscdna.com/product/list.html?cate_no=507",  # 중고 디지털 카메라 > LEICA
+            "https://hscdna.com/product/list.html?cate_no=515",  # 중고 MF 렌즈 > LEICA
+            "https://hscdna.com/product/list.html?cate_no=652",  # 중고 AF 렌즈 > LEICA (지금은 비어 있음)
+        ],
+        "통화": "KRW",
+    },
+    {
         "name": "신성카메라",
         "active_first": False,  # 판매된 물건은 목록에서 빠짐 (라이카 분류 3곳 20개 안팎)
         "name_fix": lambda t: _scamera_name(t),
@@ -1309,6 +1323,35 @@ def _ilkwang_name(title):
     t = re.sub(r"\s*(?:필름|디지털)카메라\s*", " ", t)
     t = re.sub(r"\[\d{2,3}%\]", " ", t)  # 상태 %는 카드 글에서 따로 읽음
     return re.sub(r"\s+", " ", t).strip()
+
+
+def _hyosung_name(title):
+    """효성카메라 제목 '[위탁상품] 라이카 Leica MP3 LHSA Special Edition [Silver]' → 'Leica MP3 LHSA Special Edition [Silver]'
+    ('[위탁상품]'·'[희귀]' 같은 머리말과 '라이카' 한글 앞말 빼기, '미니룩스'·'바르낙' 한글 병기는 영어 이름만 남김)"""
+    t = re.sub(r"^\s*(?:\[[^\]]*\]\s*)+", "", title)
+    if not re.search(r"라이카|leica|leitz", t, re.I):
+        return ""
+    t = re.sub(r"\[(?:희귀|위탁상품|중고)\]", " ", t)
+    t = re.sub(r"라이카\s*(?=Leica)", "", t)  # '라이카 Leica M6' → 'Leica M6'
+    t = re.sub(r"라이카\s*미니룩스\s*줌\s*(?=Leica)", "", t)
+    t = re.sub(r"(?i)(minilux(?:\s+zoom)?)\s*미니룩스(?:\s*줌)?", r"\1", t)
+    t = re.sub(r"미니룩스(?:\s*줌)?\s*(?=\[|$)", "", t)
+    t = re.sub(r"바르낙\s*(III|II)\s*([a-z])\b", r"Barnack \1\2", t)  # 바르낙 II d → Barnack IId
+    t = re.sub(r"바르낙", "Barnack", t)
+    t = re.sub(r"\[[^\]]*(?:케이스|후드|필터|포함)[^\]]*\]", " ", t)  # 구성품 안내
+    t = re.sub(r"\s*\+\s*미놀타[^\[\]]*", " ", t)  # 'CL + 미놀타 40mm f2' — 같이 파는 M-Rokkor 렌즈 때문에 바디가 렌즈로 분류되지 않게
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def _hyosung_grade(card_text):
+    """효성카메라 카드 '등급 : A+' → 'HS: A+', '미사용 [전시품]' → 'HS: NEW' (없으면 None)"""
+    m = re.search(r"등급\s*:\s*(\S+)", card_text)
+    if not m:
+        return None
+    g = m.group(1).strip().upper()
+    if g.startswith("미사용"):
+        return "HS: NEW"
+    return "HS: " + g if re.fullmatch(r"(?:S|A|B|C)[+-]?", g) else None
 
 
 def _pelican_name(title):

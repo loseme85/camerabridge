@@ -473,6 +473,15 @@ def test_german_description_first_phrase_wins():
     assert de_condition("Neueingänge") is None
 
 
+def test_hyosung_grade():
+    from condition_grade import grade_of
+    assert grade_of("효성카메라", "HS: NEW", "")[0] == "S"
+    assert grade_of("효성카메라", "HS: A+", "")[0] == "A"
+    assert grade_of("효성카메라", "HS: A", "")[0] == "A"
+    assert grade_of("효성카메라", "HS: A-", "")[0] == "B"
+    assert grade_of("효성카메라", "HS: B+", "")[0] == "B"
+
+
 def test_scamera_grade():
     from condition_grade import grade_of
     assert grade_of("신성카메라", "SC: S", "")[0] == "S"
