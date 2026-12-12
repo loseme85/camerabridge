@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1153,
+   "count": 1145,
    "example": "Leica M2-R Silver"
   },
   {
@@ -39,7 +39,7 @@
   {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:mechanical",
-   "count": 288,
+   "count": 280,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
@@ -133,12 +133,6 @@
    "example": "Leica M7 Black 0.72x [Japan Version]"
   },
   {
-   "a": "leica:feature:black-paint",
-   "b": "leica:feature:no-meter",
-   "count": 122,
-   "example": "Leica M2 BlackPaint"
-  },
-  {
    "a": "leica:body:m7:standard",
    "b": "leica:feature:frameline-28",
    "count": 119,
@@ -149,6 +143,12 @@
    "b": "leica:feature:no-meter",
    "count": 118,
    "example": "Leica M-A Black Chrome x0.72"
+  },
+  {
+   "a": "leica:feature:black-paint",
+   "b": "leica:feature:no-meter",
+   "count": 114,
+   "example": "Leica M2 BlackPaint"
   },
   {
    "a": "leica:body:m4:standard",
@@ -277,24 +277,6 @@
    "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
   },
   {
-   "a": "leica:body:m4:black-paint",
-   "b": "leica:feature:no-meter",
-   "count": 69,
-   "example": "LEICA M4 Black paint sn.1266"
-  },
-  {
-   "a": "leica:body:m4:black-paint",
-   "b": "leica:feature:mechanical",
-   "count": 69,
-   "example": "LEICA M4 Black paint sn.1266"
-  },
-  {
-   "a": "leica:body:m4:black-paint",
-   "b": "leica:feature:black-paint",
-   "count": 69,
-   "example": "LEICA M4 Black paint sn.1266"
-  },
-  {
    "a": "leica:body:m3:single-stroke",
    "b": "leica:feature:no-meter",
    "count": 68,
@@ -335,6 +317,24 @@
    "b": "leica:feature:frameline-28",
    "count": 63,
    "example": "Leica MP Silver x0.72"
+  },
+  {
+   "a": "leica:body:m4:black-paint",
+   "b": "leica:feature:no-meter",
+   "count": 62,
+   "example": "LEICA M4 Black paint sn.1266"
+  },
+  {
+   "a": "leica:body:m4:black-paint",
+   "b": "leica:feature:mechanical",
+   "count": 62,
+   "example": "LEICA M4 Black paint sn.1266"
+  },
+  {
+   "a": "leica:body:m4:black-paint",
+   "b": "leica:feature:black-paint",
+   "count": 62,
+   "example": "LEICA M4 Black paint sn.1266"
   },
   {
    "a": "leica:feature:mechanical",
@@ -385,12 +385,6 @@
    "example": "[위탁] M Monochrom TYP 246 (Black)"
   },
   {
-   "a": "leica:feature:eyes",
-   "b": "leica:lens:summicron-m:35:v1-eyes",
-   "count": 50,
-   "example": "Leica M 35mm f2 Summicron 1st 8elements EYE Black Repaint"
-  },
-  {
    "a": "leica:body:m-monochrom-ccd",
    "b": "leica:feature:frameline-28",
    "count": 50,
@@ -419,6 +413,12 @@
    "b": "leica:feature:mechanical",
    "count": 49,
    "example": "Leica M-A Black Chrome x0.72"
+  },
+  {
+   "a": "leica:feature:eyes",
+   "b": "leica:lens:summicron-m:35:v1-eyes",
+   "count": 48,
+   "example": "Leica M 35mm f2 Summicron 1st 8elements EYE Black Repaint"
   },
   {
    "a": "leica:feature:frameline-28",
@@ -567,19 +567,19 @@
   {
    "a": "leica:body:m2:black-paint",
    "b": "leica:feature:no-meter",
-   "count": 36,
+   "count": 35,
    "example": "Leica M2 BlackPaint"
   },
   {
    "a": "leica:body:m2:black-paint",
    "b": "leica:feature:mechanical",
-   "count": 36,
+   "count": 35,
    "example": "Leica M2 BlackPaint"
   },
   {
    "a": "leica:body:m2:black-paint",
    "b": "leica:feature:black-paint",
-   "count": 36,
+   "count": 35,
    "example": "Leica M2 BlackPaint"
   },
   {
@@ -1147,12 +1147,6 @@
    "example": "Leica M7 + M 50mm f1.4 ASPH Titan Edition M-System 50 Jahre Set"
   },
   {
-   "a": "leica:feature:black-paint",
-   "b": "leica:lens:apo-summicron-m:90:black-paint",
-   "count": 9,
-   "example": "Leica M 90mm f2 APO-Summicron ASPH BlackPaint"
-  },
-  {
    "a": "leica:body:r3:safari",
    "b": "leica:feature:safari",
    "count": 9,
@@ -1223,6 +1217,12 @@
    "b": "leica:acc:hood:12585",
    "count": 9,
    "example": "Leica hood 12585H 35-50MM + cap 14033"
+  },
+  {
+   "a": "leica:feature:black-paint",
+   "b": "leica:lens:apo-summicron-m:90:black-paint",
+   "count": 8,
+   "example": "Leica M 90mm f2 APO-Summicron ASPH BlackPaint"
   },
   {
    "a": "leica:feature:black-paint",
@@ -1739,7 +1739,7 @@
   {
    "entity": "leica:feature:mechanical",
    "word": "black paint",
-   "count": 288,
+   "count": 280,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
@@ -1763,7 +1763,7 @@
   {
    "entity": "leica:feature:no-meter",
    "word": "black paint",
-   "count": 117,
+   "count": 109,
    "example": "Leica M2 BlackPaint"
   },
   {
