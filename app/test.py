@@ -1309,6 +1309,16 @@ SITES = [
         ],
         "통화": "KRW",
     },
+    {
+        "name": "디카친구",
+        "active_first": False,  # 라이카 분류가 없어 사이트 검색 '라이카' 결과(36개 안팎, 새상품 절반, 판매된 물건은 목록에서 빠짐)
+        "name_fix": lambda t: _dika79_name(t),
+        "base": "https://dika79.com",
+        "categories": [
+            "https://dika79.com/product/search.html?keyword=%EB%9D%BC%EC%9D%B4%EC%B9%B4",  # 검색 '라이카'
+        ],
+        "통화": "KRW",
+    },
 ]
 
 def _juncamera_name(title):
@@ -1348,6 +1358,21 @@ def _dcclub_name(title):
     t = re.sub(r"\s*\*[^*]*\*", "", t)
     t = re.sub(r"(?i)^\s*라이카\s*", "Leica ", t)
     t = re.sub(r"\s*\+\s*\d+mm\s*세트", "", t)  # 'CL + 18mm 세트' — 렌즈가 이름에 있으면 바디가 렌즈로 분류돼 바디 이름만 남김
+
+
+def _dika79_name(title):
+    """디카친구(단단컴퍼니) 검색 '라이카' 결과 다듬기: '라이카 Q2 (신동급)' → 'Leica Q2'. 중고(신동급)만 담고
+    '[새상품]·[새제품]' 새 상품은 빈 이름 → 빠짐 (제목이 라이카로 시작하지 않는 '… 라이카 L마운트' 시그마 렌즈도 뺌).
+    '라이카 주미룩스 35mm f1.4 SUMMILUX-M …'처럼 한글 렌즈 이름 뒤에 영어 이름이 또 나오면 한글 부분을 뗌"""
+    t = re.sub(r"^\s*상품명\s*:\s*", "", title)
+    if not re.match(r"\s*(?:라이카|leica)\b", t, re.I) or re.search(r"새\s?(?:제품|상품)|최신제품", t):
+        return ""
+    t = re.sub(r"\s*\((?:신동급|[^)]*제품)\)?", "", t)
+    t = re.sub(r"\s*색상문의\S*", "", t)
+    t = re.sub(r"^\s*라이카\s+[가-힣]+\s+\d+mm\s+f[\d.]+\s+(?=[A-Z])", "라이카 ", t)
+    t = re.sub(r"(?i)\btyp\s?(\d+)", r"Typ \1", t)
+    t = re.sub(r"(?i)^\s*라이카\s*", "Leica ", t)
+    t = re.sub(r"\s*\+\s*[\d-]+mm(?:\s*F[\d.]+)?(?:\s*ASPH)?\s*KIT\b", "", t, flags=re.I)  # 'CL + 18-56mm KIT' — 바디 이름만
     return re.sub(r"\s+", " ", t).strip()
 
 
