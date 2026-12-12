@@ -1289,7 +1289,45 @@ SITES = [
         ],
         "통화": "KRW",
     },
+    {
+        "name": "준카메라",
+        "active_first": False,  # 라이카 분류가 없어 사이트 검색 '라이카' 결과(200개 안팎, 판매된 물건은 목록에서 빠짐)
+        "name_fix": lambda t: _juncamera_name(t),
+        "base": "https://juncamera.co.kr",
+        "categories": [
+            "https://juncamera.co.kr/product/search.html?keyword=%EB%9D%BC%EC%9D%B4%EC%B9%B4",  # 검색 '라이카'
+        ],
+        "통화": "KRW",
+    },
 ]
+
+def _juncamera_name(title):
+    """준카메라 검색 '라이카' 결과 다듬기: 제목이 라이카·라이츠로 시작하는 것만 ('보이그랜더 … 라이카M마운트'·'LIGHT LENS LAB … 라이카 vm 마운트'
+    같은 타사 렌즈는 빈 이름 → 빠짐). '구성품 …'·'상품상태 …'·'(해외배송 가능상품)' 꼬리와 '필름카메라'·'표준렌즈' 같은 종류 말을 떼고
+    한글 렌즈 이름(주미크론·엘마릿 등)은 국민카메라와 같은 변환(_kookmin_name)으로 영어로"""
+    t = re.sub(r"\s*\(해외배송[^)]*\)", "", title)
+    t = re.sub(r"^\s*상품명\s*:\s*", "", t)
+    if not re.match(r"\s*(?:라이카|라이츠|leica|leitz)\b", t, re.I) or re.search(r"파나소닉|panasonic", t, re.I):
+        return ""
+    t = re.sub(r"\s*(?:구성품|상품상태|사진\s*사용감|전면부\s*사용감)\b.*$", "", t)
+    t = re.sub(r"\s*(?:필름|디지털|미러리스)\s*카메라\b|\s*(?:표준|광각|망원|표준줌|수동)\s*렌즈\b", " ", t)
+    t = re.sub(r"스미크론|SUMMCRON", "Summicron", t)  # 오타
+    t = re.sub(r"(?i)\bSUMM[OU]?LUX\b", "Summilux", t)
+    t = re.sub(r"엘마릿", "Elmarit", t)  # 국민카메라 변환이 '엘마'를 먼저 잡아 '엘마릿'이 깨짐
+    t = re.sub(r"\s*\([가-힣\s\d]+\)", "", t)  # '(미니3)'·'(미니줌)' 한글 병기
+    t = re.sub(r"(?i)minilux\s*zoom|미니룩스\s*줌", "Minilux Zoom", t)
+    t = re.sub(r"(?i)\bminilux\b|미니룩스", "Minilux", t)
+    t = re.sub(r"(?i)mini\s*zoom|미니\s*줌", "Mini Zoom", t)
+    t = re.sub(r"(?i)\bmini\s*(?:ll|ii|2)\b|미니\s*(?:2|투)", "Mini II", t)
+    t = re.sub(r"(?i)\bmini\s*3\b|미니\s*3", "Mini 3", t)
+    t = re.sub(r"(?i)(?<![가-힣A-Za-z])mini(?![가-힣A-Za-z0-9 ]*(?:zoom|II|3)\b)(?!\w)|미니(?!\s*삼각대)", "Mini", t)
+    t = re.sub(r"(?i)\b(Minilux(?: Zoom)?|Mini(?: Zoom| II| 3)?)(?:\s*\(?\1\)?)+(?!\w)", r"\1", t)
+    t = re.sub(r"(?i)\bSummicron\s+Summicron\b", "Summicron", t)
+    t = re.sub(r"(?i)\bSummicron\s+R\b", "Summicron-R", t)
+    t = re.sub(r"삼각대", "Tripod", t)
+    t = re.sub(r"\s*세트\s*후드캡\s*없음", "", t)
+    return _kookmin_name(t)
+
 
 def _thecamera_name(title):
     """THE CAMERA(임성재tv) 제목 '[위탁] Leica M10-P + 라이카 엄지그립 [4072]' → 'Leica M10-P + 라이카 엄지그립'
