@@ -253,6 +253,8 @@ def grade_of(site: str | None, condition: str | None, title: str | None = "") ->
         return _MPEX.get(cond[len(MPEX_PREFIX):].strip()), "label"
     if cond.startswith(SC_PREFIX):
         return _SC.get(cond[len(SC_PREFIX):].strip().upper()), "label"
+    if cond.startswith(HS_PREFIX):
+        return _HS.get(cond[len(HS_PREFIX):].strip().upper()), "label"
     if cond.startswith(TIMS_PREFIX):
         return tims_grade(cond[len(TIMS_PREFIX):]), "text"
     if cond.startswith(KM_PREFIX):
@@ -868,6 +870,13 @@ _MPEX = {"like new": "A", "excellent+": "B", "excellent +": "B", "excellent": "B
 # 한국 신성카메라: 제목 끝 '(S)'·'(A+)'·'(A)' (국내 매장 표기 — 국내 매장은 사진보다 엄한 편이라 그대로 맞춤, 2026-11-04)
 SC_PREFIX = "SC: "
 _SC = {"S": "S", "A+": "A", "A": "A", "A-": "B", "B+": "B", "B": "B", "B-": "C", "C+": "C", "C": "C"}
+
+
+# 한국 효성카메라(남대문): 목록 카드 '등급 : A+/A/A-/B+' + '미사용 [전시품]'. 사진 평가(표기 가리고 22점, 사진 최대 10장, 2026-12-12):
+# A+ 3점은 모두 A, A 10점은 A 6·B 4(옛 나사식 렌즈·개조품이 B), A- 8점은 A 4·B 4, B+ 1점은 B → 신성카메라와 같이 A-부터 B로 맞춤.
+# 정확히 일치 14/22 · 한 등급 이내 22/22 (사진이 매장 표기와 거의 같거나 조금 엄함)
+HS_PREFIX = "HS: "
+_HS = {"NEW": "S", "S": "S", "A+": "A", "A": "A", "A-": "B", "B+": "B", "B": "B", "B-": "C", "C+": "C", "C": "C"}
 
 
 KOMEHYO_PREFIX = "Komehyo: "
