@@ -1,0 +1,21 @@
+name: Brand count probe
+on:
+  push:
+    branches: ['site-test/brand-count-20261212']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - run: python scripts/brand_probe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brand-count
+          path: out/
