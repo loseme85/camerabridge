@@ -1,3 +1,4 @@
+import os; os.makedirs('out', exist_ok=True)
 import json,re,time,sys,requests,collections
 from concurrent.futures import ThreadPoolExecutor
 UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
