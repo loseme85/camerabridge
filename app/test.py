@@ -10294,6 +10294,83 @@ def crawl_luckycamera():
     return results
 
 
+def _cscamera_name(title):
+    """디지탈창신 '라이카 관련제품' 분류 제목 '[중고상품]라이카 LEICA R6.2' → 'Leica R6.2', '[0374]라이카 LEICA APO Macro-Elmarit R 100mm F2.8 88%' →
+    'Leica APO Macro-Elmarit R 100mm F2.8' (%는 카드에서 따로 읽음). 타사(보이그랜더·타이포크·7Artisans·파나소닉) 중고는 빈 이름 → 빠짐"""
+    t = re.sub(r"^\s*(?:[\[(](?:중고상품|벌트상품)[\])]\s*|\[\d{3,4}\]\s*|\[중고\]\s*)+", "", title)
+    if re.search(r"파나소닉|panasonic|타이포크|보이그랜더|voigt|7artisans|ttartisan|티티아티산|시그마|sigma|zeiss|자이스", t, re.I):
+        return ""
+    if not re.search(r"라이카|leica|elmarit|summicron|summilux|elmar|noctilux|summaron|hektor", t, re.I):
+        return ""
+    t = re.sub(r"\s*\d{2,3}\s?%\s*$", "", t)
+    t = re.sub(r"라이카|(?i:\bleica\b)", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return "Leica " + t if t else ""
+
+
+def crawl_cscamera():
+    """디지탈창신 (한국) - MakeShop '중고카메라/렌즈 > 라이카 관련제품' 분류(20개 안팎, 타사 중고 섞임). 정적 HTML(UTF-8).
+    가격은 숨은 칸 product_price, 품절은 'SOLD OUT' 표시, 상태는 제목 끝 '88%'뿐이라 거의 없음"""
+    import html as _html
+    import requests
+    import crawl_engine as _ce
+    base = "https://www.cscamera.com"
+    site = "디지탈창신"
+    sess = requests.Session()
+    sess.headers["User-Agent"] = _ce.BROWSER_UA
+    results, seen = [], set()
+    print(f"\n  📂 디지탈창신 크롤링 시작")
+    for page_num in range(1, 10):
+        for attempt in range(3):
+            try:
+                resp = sess.get(f"{base}/shop/shopbrand.html", params={"type": "M", "xcode": "014", "mcode": "009",
+                                                                       "sort": "order", "page": page_num}, timeout=30)
+                resp.raise_for_status()
+                break
+            except Exception as e:
+                if attempt == 2:
+                    raise RuntimeError(f"디지탈창신 {page_num}페이지 못 읽음: {e}")  # 빠진 쪽이 판매완료로 바뀌지 않게
+                time.sleep(2 * (attempt + 1))
+        new = 0
+        for box in resp.text.split('<div class="tb-center">')[1:]:
+            u = re.search(r"/shop/shopdetail\.html\?branduid=(\d+)", box)
+            nm = re.search(r'<li class="dsc">(.*?)</li>', box, re.S)
+            if not u or not nm or u.group(1) in seen:
+                continue
+            seen.add(u.group(1))
+            new += 1
+            raw = _html.unescape(re.sub(r"<[^>]+>|\s+", " ", nm.group(1))).strip()
+            name = _cscamera_name(raw)
+            if not name:
+                continue
+            pr = re.search(r'name="product_price" value="(\d+)"', box)
+            price = f"{int(pr.group(1)):,}원" if pr and int(pr.group(1)) > 0 else "문의요망"
+            img = re.search(r'data-frz-src="([^"]+)"', box)
+            img = img.group(1) if img else ""
+            pct = re.search(r"(\d{2,3})\s?%\s*$", raw)
+            results.append({
+                "site": site,
+                "label": auto_label(name),
+                "상품명": name,
+                "세대": detect_generation(name),
+                "컨디션": pct.group(1) + "%" if pct else "정보없음",
+                "가격": price,
+                "통화": "KRW",
+                "이미지": ("https:" + img) if img.startswith("//") else img,
+                "링크": f"{base}/shop/shopdetail.html?branduid={u.group(1)}",
+                "품절": "SOLD OUT" in box,
+                "예약중": False,
+                "mount": detect_mount(name),
+                "category": detect_category(name, price),
+                "brand": detect_brand(name),
+            })
+        if not new:
+            break
+        time.sleep(random.uniform(0.5, 1.0))
+    print(f"  ✅ 디지탈창신 완료: {len(results)}개")
+    return results
+
+
 def _listed_est(item):
     """매장이 준 게시일(Shopify) 또는 사진 주소에 남은 올린 날짜 → 게시 추정일 ('2024-12'·'2026-10-15'), 모르면 빈 문자열"""
     from listing_date import listed_of
@@ -17839,6 +17916,7 @@ def crawl_all():
         ("2nd BASE (일본)", lambda: ce.wrap_full_run("2nd BASE (일본)", crawl_2ndbase)),
         ("Scandinavian Photo (스웨덴)", lambda: ce.wrap_full_run("Scandinavian Photo (스웨덴)", crawl_scandinavianphoto)),
         ("잇츠카메라", lambda: ce.wrap_full_run("잇츠카메라", crawl_itscamera)),
+        ("디지탈창신", lambda: ce.wrap_full_run("디지탈창신", crawl_cscamera)),
         ("럭키카메라", lambda: ce.wrap_full_run("럭키카메라", crawl_luckycamera)),
         ("Film Camera Tokyo (일본)", lambda: ce.wrap_full_run("Film Camera Tokyo (일본)", crawl_filmcameratokyo)),
         ("Foto Sipkes (네덜란드)", lambda: ce.wrap_full_run("Foto Sipkes (네덜란드)", crawl_fotosipkes)),
