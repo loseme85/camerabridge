@@ -10210,6 +10210,90 @@ def crawl_itscamera():
     return results
 
 
+def _luckycamera_name(title):
+    """럭키카메라 상세 제목 '[중고] 정품 라이카 C (TYP112) 화이트' → 'Leica C (TYP112) 화이트'. '[중고]'만 담고
+    '[신품]·[새제품]'은 빈 이름 → 빠짐. '(중고A급)'·'(정품 케이스 포함)' 괄호, '정품'·'독일명품카메라'·'라이카' 한글 말, 'M6 - 렌즈 …' 세트는 '+'로 잇기"""
+    if not re.match(r"\s*\[중고\]", title):
+        return ""
+    t = re.sub(r"^\s*(?:\[[^\]]*\]\s*)+", "", title)
+    t = re.sub(r"\s*\((?:중고|정품|[^)]*포함)[^)]*\)", "", t)
+    t = re.sub(r"\s+-\s+렌즈\s+", " + ", t)  # 'M6 - 렌즈 Leica Summilux …' 세트는 '+'로 이어 세트로 분류되게
+    t = re.sub(r"정품|독일명품카메라|독일명품", " ", t)
+    t = re.sub(r"라이카", " ", t)
+    t = re.sub(r"(?i)\bleica\b", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"\b(\S+)\s+\1\b", r"\1", t)  # 'Q3 Q3' 중복
+    return ("Leica " + t).strip() if t else ""
+
+
+def crawl_luckycamera():
+    """럭키카메라 (한국, 7camera.kr) - MakeShop 사이트 검색 '라이카' (25개 안팎, 신품 섞임). 목록 제목이 12자에서 잘려서 매물마다 상세 페이지
+    JSON-LD(제목·판매가·사진)를 읽는다. 판매된 물건은 목록에서 빠짐. 등급은 제목 '(중고A급)'뿐이라 거의 없음"""
+    import html as _html
+    import json as _json
+    import requests
+    import crawl_engine as _ce
+    from condition_grade import ITSCAMERA_PREFIX
+    base = "https://www.7camera.kr"
+    site = "럭키카메라"
+    sess = requests.Session()
+    sess.headers["User-Agent"] = _ce.BROWSER_UA
+    results, ids = [], []
+    print(f"\n  📂 럭키카메라 크롤링 시작")
+    for page_num in range(1, 15):
+        try:
+            resp = sess.get(f"{base}/shop/shopbrand.html", params={"type": "Y", "search": "라이카", "sort": "order", "page": page_num}, timeout=30)
+            resp.raise_for_status()
+        except Exception as e:
+            raise RuntimeError(f"럭키카메라 {page_num}페이지 못 읽음: {e}")  # 빠진 쪽이 판매완료로 바뀌지 않게
+        got = [i for i in re.findall(r'<div class="thumb">\s*<a href="/shop/shopdetail\.html\?branduid=(\d+)', resp.text) if i not in ids]
+        if not got:
+            break
+        ids += got
+        time.sleep(random.uniform(0.5, 1.0))
+    for uid in ids:
+        for attempt in range(3):  # 가끔 한 번씩 끊겨서 세 번까지
+            try:
+                resp = sess.get(f"{base}/shop/shopdetail.html", params={"branduid": uid}, timeout=30)
+                resp.raise_for_status()
+                break
+            except Exception as e:
+                if attempt == 2:
+                    raise RuntimeError(f"럭키카메라 상품 {uid} 못 읽음: {e}")
+                time.sleep(2 * (attempt + 1))
+        text = resp.text
+        nm = re.search(r'"name":\s*"((?:[^"\\]|\\.)+)"', text)
+        if not nm:
+            continue
+        raw = _html.unescape(_json.loads('"' + nm.group(1) + '"'))
+        name = _luckycamera_name(raw)
+        if not name:
+            continue
+        pr = re.search(r'"price":\s*"?(\d+)', text)
+        price = f"{int(pr.group(1)):,}원" if pr and int(pr.group(1)) > 0 else "문의요망"
+        img = re.search(r'"image":\s*\[\s*"([^"]+)"', text)
+        g = re.search(r"중고\s*(S{1,2}|A{1,3}|B)\s*급", raw)
+        results.append({
+            "site": site,
+            "label": auto_label(name),
+            "상품명": name,
+            "세대": detect_generation(name),
+            "컨디션": ITSCAMERA_PREFIX + g.group(1) if g else "정보없음",
+            "가격": price,
+            "통화": "KRW",
+            "이미지": img.group(1) if img else "",
+            "링크": f"{base}/shop/shopdetail.html?branduid={uid}",
+            "품절": False,
+            "예약중": False,
+            "mount": detect_mount(name),
+            "category": detect_category(name, price),
+            "brand": detect_brand(name),
+        })
+        time.sleep(random.uniform(0.5, 1.0))
+    print(f"  ✅ 럭키카메라 완료: {len(results)}개")
+    return results
+
+
 def _listed_est(item):
     """매장이 준 게시일(Shopify) 또는 사진 주소에 남은 올린 날짜 → 게시 추정일 ('2024-12'·'2026-10-15'), 모르면 빈 문자열"""
     from listing_date import listed_of
@@ -17755,6 +17839,7 @@ def crawl_all():
         ("2nd BASE (일본)", lambda: ce.wrap_full_run("2nd BASE (일본)", crawl_2ndbase)),
         ("Scandinavian Photo (스웨덴)", lambda: ce.wrap_full_run("Scandinavian Photo (스웨덴)", crawl_scandinavianphoto)),
         ("잇츠카메라", lambda: ce.wrap_full_run("잇츠카메라", crawl_itscamera)),
+        ("럭키카메라", lambda: ce.wrap_full_run("럭키카메라", crawl_luckycamera)),
         ("Film Camera Tokyo (일본)", lambda: ce.wrap_full_run("Film Camera Tokyo (일본)", crawl_filmcameratokyo)),
         ("Foto Sipkes (네덜란드)", lambda: ce.wrap_full_run("Foto Sipkes (네덜란드)", crawl_fotosipkes)),
         ("Foto.no (노르웨이)", lambda: ce.wrap_full_run("Foto.no (노르웨이)", crawl_fotono)),
