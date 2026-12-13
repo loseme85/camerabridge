@@ -949,3 +949,11 @@ def test_fujii_condition_words():
     assert grade_of(site, FUJII_PREFIX + "新同")[0] == "S"
     assert grade_of(site, FUJII_PREFIX + "極上")[0] == "A"
     assert grade_of(site, FUJII_PREFIX + "A")[0] == "B"
+
+
+def test_artcamera_grades():
+    from condition_grade import ARTCAMERA_PREFIX
+    site = "아트카메라"
+    assert grade_of(site, ARTCAMERA_PREFIX + "A+")[0] == "A"
+    assert grade_of(site, ARTCAMERA_PREFIX + "A")[0] == "B"
+    assert grade_of(site, ARTCAMERA_PREFIX + "B")[0] == "C"

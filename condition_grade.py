@@ -198,6 +198,8 @@ def grade_of(site: str | None, condition: str | None, title: str | None = "") ->
         return _FOTONO.get(cond[len(FOTONO_PREFIX):].strip()), "label"
     if cond.startswith(FCT_PREFIX):
         return _FCT.get(cond[len(FCT_PREFIX):].strip().upper()), "label"
+    if cond.startswith(ARTCAMERA_PREFIX):
+        return _ARTCAMERA.get(cond[len(ARTCAMERA_PREFIX):].strip().upper()), "label"
     if cond.startswith(ABC_PREFIX):
         return _ABC.get(cond[len(ABC_PREFIX):].strip().upper()), "label"
     if cond.startswith(ITSCAMERA_PREFIX):
@@ -990,6 +992,10 @@ _ITSCAMERA = {"S": "A", "AAA": "A", "AA": "B", "A": "B", "B": "C"}
 
 # 한국 ABC카메라: 제목 속 'SS급'·'AA급'·'A급' (라이카 5점뿐, 2026-11-27) — 표본이 없어 사진 평가 없이 잇츠카메라와 같은 한국 매장 말투대로
 # SS·S 'A', AA·AAA 'B'(잇츠카메라 AA와 같음), A·B는 한 칸씩 아래, 새제품 미개봉 'S'
+# 한국 아트카메라: 제목 끝 '(A)'·'(A+)' (라이카 9점뿐, 2026-12-14) — 표본이 적어 사진 평가 없이 ABC카메라와 같은 한국 매장 말투대로 한 칸씩 아래
+ARTCAMERA_PREFIX = "아트카메라: "
+_ARTCAMERA = {"S": "A", "A+": "A", "A": "B", "B+": "B", "B": "C", "C": "D"}
+
 ABC_PREFIX = "ABC: "
 _ABC = {"NEW": "S", "SS": "A", "S": "A", "AAA": "A", "AA": "B", "A": "B", "B": "C"}
 
