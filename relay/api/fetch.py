@@ -15,6 +15,8 @@ from urllib.parse import parse_qs, urlparse
 ALLOWED_HOSTS = {
     "shop.kitamura.jp",  # 기타무라 (일본)
     "cameranonaniwa.jp",  # 카메라노나니와 (일본) — 수집기는 직접 받다가 막힐 때만 중계
+    "dc-club.co.kr",  # DC클럽 (한국) — GitHub 서버에서 목록이 비어 와서 중계
+    "www.7camera.kr",  # 럭키카메라 (한국) — GitHub 서버에서 연결이 끊겨서 중계
 }
 DROP_HEADERS = {"host", "connection", "content-length", "transfer-encoding", "cookie", "x-relay-key", "x-relay-headers"}
 MAX_BYTES = 4_000_000  # Vercel 응답 한도(4.5MB) 안쪽

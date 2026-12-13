@@ -394,7 +394,10 @@ def crawl_cafe24_http(site: dict, known_links: set[str], full: bool, keep: Calla
         last = None
         for attempt in range(3):
             try:
-                resp = sess.get(url, timeout=30)
+                if site.get("via_relay"):  # GitHub(미국) 서버에서 막히는 사이트는 도쿄 중계 서버로
+                    resp = http_get(url, {"User-Agent": sess.headers["User-Agent"]}, via_relay=True)
+                else:
+                    resp = sess.get(url, timeout=30)
                 resp.raise_for_status()
                 return resp.text
             except Exception as e:  # noqa: BLE001
