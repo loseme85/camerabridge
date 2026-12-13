@@ -10378,6 +10378,86 @@ def crawl_cscamera():
     return results
 
 
+def _rootcamera_name(title):
+    """루트카메라 '라이카 Leica AF-C1 *BTS 뷔 필름카메라📷' → 'Leica AF-C1', '라이카 미니 3 leica mini 3 제니 안유진 카메라' → 'Leica Mini 3',
+    '라이카 Z2X 블랙바디 Y91-01 *민트급 풀박스' → 'Leica Z2X Black'. 이모지·'*' 뒤 설명·연예인 이름·관리번호(Y91-01) 떼기"""
+    t = re.sub(r"[\U00010000-\U0010ffff\u2600-\u27bf]", " ", title)
+    t = re.sub(r"\*.*$", "", t).replace("Leika", "Leica").replace("leika", "leica")
+    m = re.search(r"(?i)\bleica\s+((?:[A-Za-z0-9][A-Za-z0-9\-]*\s*)+)", t)
+    if m:
+        body = m.group(1)
+    else:
+        body = t.split("/")[-1] if re.search(r"/\s*(?i:leica)", t) else t
+        for k, v in (("미니룩스", "Minilux"), ("미니줌", "Mini Zoom"), ("블랙바디", "Black"), ("블랙", "Black"), ("미니", "Mini")):
+            body = body.replace(k, f" {v} ")
+        body = re.sub(r"[가-힣]+|[+/]", " ", body)
+    body = re.sub(r"\bY\d{2}-\d{2}\b", " ", body)
+    body = re.sub(r"\s+", " ", body).strip()
+    if not body:
+        return ""
+    body = " ".join(w.capitalize() if w.islower() and len(w) > 2 else w for w in body.split())
+    return "Leica " + body
+
+
+def crawl_rootcamera():
+    """루트카메라 (한국 서울, root-camera.com) - 아임웹 쇼핑몰 '라이카' 분류(/689, 11개 안팎, 빈티지 필름 콤팩트 위주). 정적 HTML이라 목록 한 번.
+    판매 끝난 것은 'SOLDOUT' 표시로 남음. 등급은 일부 제목에만 있어('민트급') 넣지 않음"""
+    import html as _html
+    import requests
+    import crawl_engine as _ce
+    base = "https://www.root-camera.com"
+    site = "루트카메라"
+    sess = requests.Session()
+    sess.headers["User-Agent"] = _ce.BROWSER_UA
+    results, seen = [], set()
+    print(f"\n  📂 루트카메라 크롤링 시작")
+    for page_num in range(1, 8):
+        for attempt in range(3):
+            try:
+                resp = sess.get(f"{base}/689/" + (f"?page={page_num}" if page_num > 1 else ""), timeout=30)
+                resp.raise_for_status()
+                break
+            except Exception as e:
+                if attempt == 2:
+                    raise RuntimeError(f"루트카메라 {page_num}페이지 못 읽음: {e}")  # 빠진 쪽이 판매완료로 바뀌지 않게
+                time.sleep(2 * (attempt + 1))
+        new = 0
+        for box in resp.text.split('<div class="item-wrap"')[1:]:
+            u = re.search(r'href="/689/\?idx=(\d+)"', box)
+            nm = re.search(r"<h2>(.*?)</h2>", box, re.S)
+            if not u or not nm or u.group(1) in seen:
+                continue
+            seen.add(u.group(1))
+            new += 1
+            name = _rootcamera_name(_html.unescape(re.sub(r"<[^>]+>|\s+", " ", nm.group(1))).strip())
+            pr = re.search(r'<p class="pay[^>]*>\s*([\d,]+)\s*원', box)
+            if not name:
+                continue
+            price = f"{int(pr.group(1).replace(',', '')):,}원" if pr and int(pr.group(1).replace(",", "") or 0) > 0 else "문의요망"
+            img = re.search(r'<img[^>]*\ssrc="(https://[^"?]+)', box)
+            results.append({
+                "site": site,
+                "label": auto_label(name),
+                "상품명": name,
+                "세대": detect_generation(name),
+                "컨디션": "정보없음",
+                "가격": price,
+                "통화": "KRW",
+                "이미지": img.group(1) if img else "",
+                "링크": f"{base}/689/?idx={u.group(1)}",
+                "품절": "SOLDOUT" in box,
+                "예약중": False,
+                "mount": detect_mount(name),
+                "category": detect_category(name, price),
+                "brand": detect_brand(name),
+            })
+        if not new:
+            break
+        time.sleep(random.uniform(0.5, 1.0))
+    print(f"  ✅ 루트카메라 완료: {len(results)}개")
+    return results
+
+
 def _artcamera_name(title):
     """아트카메라 '라이카 M7 Silver 0.72 (A+)' → ('Leica M7 Silver 0.72', 'A+'). 괄호 속 등급은 따로 돌려줌"""
     g = re.search(r"\(([ABCS][+]?)\)\s*$", title)
@@ -18076,6 +18156,7 @@ def crawl_all():
         ("디지탈창신", lambda: ce.wrap_full_run("디지탈창신", crawl_cscamera)),
         ("대명카메라", lambda: ce.wrap_full_run("대명카메라", crawl_dmcamera)),
         ("아트카메라", lambda: ce.wrap_full_run("아트카메라", crawl_artcamera)),
+        ("루트카메라", lambda: ce.wrap_full_run("루트카메라", crawl_rootcamera)),
         ("럭키카메라", lambda: ce.wrap_full_run("럭키카메라", crawl_luckycamera)),
         ("Film Camera Tokyo (일본)", lambda: ce.wrap_full_run("Film Camera Tokyo (일본)", crawl_filmcameratokyo)),
         ("Foto Sipkes (네덜란드)", lambda: ce.wrap_full_run("Foto Sipkes (네덜란드)", crawl_fotosipkes)),
