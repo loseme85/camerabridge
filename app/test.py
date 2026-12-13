@@ -10378,6 +10378,78 @@ def crawl_cscamera():
     return results
 
 
+def _artcamera_name(title):
+    """아트카메라 '라이카 M7 Silver 0.72 (A+)' → ('Leica M7 Silver 0.72', 'A+'). 괄호 속 등급은 따로 돌려줌"""
+    g = re.search(r"\(([ABCS][+]?)\)\s*$", title)
+    t = re.sub(r"\s*\([ABCS][+]?\)\s*$", "", title)
+    t = re.sub(r"라이카|(?i:\bleica\b)", " ", t)
+    t = re.sub(r"바르낙", "Barnack", t)
+    t = re.sub(r"^\s*CL\b(?!\s*(?:digital|typ))", "CL Film", t, flags=re.I)  # 이 매장 '라이카 CL'은 필름 CL(M 마운트 40mm 렌즈 세트) — 디지털 CL(Typ 7323)과 구분
+    t = re.sub(r"\s+", " ", t).strip()
+    return ("Leica " + t if t else ""), (g.group(1) if g else "")
+
+
+def crawl_artcamera():
+    """아트카메라 (한국, artcamera.co.kr) - 고도몰(퍼스트몰) '라이카' 분류(9개 안팎). 목록은 ajax 주소 /goods/search_list가 주는 정적 HTML.
+    판매 끝난 것은 'SOLD' 표시로 목록에 남음. 등급은 제목 끝 '(A)'·'(A+)'"""
+    import html as _html
+    import requests
+    import crawl_engine as _ce
+    from condition_grade import ARTCAMERA_PREFIX
+    base = "https://artcamera.co.kr"
+    site = "아트카메라"
+    sess = requests.Session()
+    sess.headers["User-Agent"] = _ce.BROWSER_UA
+    results, seen = [], set()
+    print(f"\n  📂 아트카메라 크롤링 시작")
+    for page_num in range(1, 8):
+        for attempt in range(3):
+            try:
+                resp = sess.get(f"{base}/goods/search_list", params={"page": page_num, "searchMode": "catalog", "category": "003500060012",
+                                                                      "per": 40, "sorting": "ranking", "filter_display": "lattice", "auto": 1}, timeout=30)
+                resp.raise_for_status()
+                break
+            except Exception as e:
+                if attempt == 2:
+                    raise RuntimeError(f"아트카메라 {page_num}페이지 못 읽음: {e}")  # 빠진 쪽이 판매완료로 바뀌지 않게
+                time.sleep(2 * (attempt + 1))
+        new = 0
+        for box in resp.text.split('<li class="goods_list_style1">')[1:]:
+            u = re.search(r'href="/goods/view\?no=(\d+)"', box)
+            nm = re.search(r'class="name">(.*?)</span>', box, re.S)
+            if not u or not nm or u.group(1) in seen:
+                continue
+            seen.add(u.group(1))
+            new += 1
+            name, grade = _artcamera_name(_html.unescape(re.sub(r"<[^>]+>|\s+", " ", nm.group(1))).strip())
+            pr = re.search(r'class="num">([\d,]+)', box)
+            if not name:
+                continue
+            price = f"{int(pr.group(1).replace(',', '')):,}원" if pr and int(pr.group(1).replace(",", "") or 0) > 0 else "문의요망"
+            img = re.search(r'<img src="(/data/goods/[^"]+)"', box)
+            results.append({
+                "site": site,
+                "label": auto_label(name),
+                "상품명": name,
+                "세대": detect_generation(name),
+                "컨디션": (ARTCAMERA_PREFIX + grade) if grade else "정보없음",
+                "가격": price,
+                "통화": "KRW",
+                "이미지": base + img.group(1) if img else "",
+                "링크": f"{base}/goods/view?no={u.group(1)}",
+                "품절": "SOLD" in box,
+                "예약중": False,
+                "mount": detect_mount(name),
+                "category": detect_category(name, price),
+                "brand": detect_brand(name),
+            })
+        if not new:
+            break
+        time.sleep(random.uniform(0.5, 1.0))
+    print(f"  ✅ 아트카메라 완료: {len(results)}개")
+    return results
+
+
 def _dmcamera_name(title):
     """대명카메라 검색 제목 '라이카 Q2 중고'·'Leica D-LUX7 정품 중고' → 'Leica Q2'·'Leica D-LUX7'. '중고'가 없는 것(신품)과
     타사(시그마 등 'Leica L용')는 빈 이름 → 빠짐"""
@@ -18003,6 +18075,7 @@ def crawl_all():
         ("잇츠카메라", lambda: ce.wrap_full_run("잇츠카메라", crawl_itscamera)),
         ("디지탈창신", lambda: ce.wrap_full_run("디지탈창신", crawl_cscamera)),
         ("대명카메라", lambda: ce.wrap_full_run("대명카메라", crawl_dmcamera)),
+        ("아트카메라", lambda: ce.wrap_full_run("아트카메라", crawl_artcamera)),
         ("럭키카메라", lambda: ce.wrap_full_run("럭키카메라", crawl_luckycamera)),
         ("Film Camera Tokyo (일본)", lambda: ce.wrap_full_run("Film Camera Tokyo (일본)", crawl_filmcameratokyo)),
         ("Foto Sipkes (네덜란드)", lambda: ce.wrap_full_run("Foto Sipkes (네덜란드)", crawl_fotosipkes)),
