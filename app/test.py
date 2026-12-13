@@ -10378,6 +10378,78 @@ def crawl_cscamera():
     return results
 
 
+def _dmcamera_name(title):
+    """대명카메라 검색 제목 '라이카 Q2 중고'·'Leica D-LUX7 정품 중고' → 'Leica Q2'·'Leica D-LUX7'. '중고'가 없는 것(신품)과
+    타사(시그마 등 'Leica L용')는 빈 이름 → 빠짐"""
+    if "중고" not in title or re.search(r"시그마|sigma|파나소닉|panasonic|보이그랜더|voigt|삼양|sony|소니", title, re.I):
+        return ""
+    t = re.sub(r"정품|중고|라이카|(?i:\bleica\b)", " ", title)
+    t = re.sub(r"\s*\+\s*", " + ", t)
+    t = re.sub(r"\s+", " ", t).strip(" +")
+    return ("Leica " + t).strip() if t else ""
+
+
+def crawl_dmcamera():
+    """대명카메라 (한국 대전, dmcamera.co.kr) - MakeShop 사이트 검색 '라이카'(EUC-KR, 20개 안팎). 제목에 '중고'가 있고 가격이 있는 것만
+    (신품·'전화문의'·타사는 뺌). 목록에 제목·가격·사진이 다 있어 상세는 안 읽음. 등급 표기 없음"""
+    import html as _html
+    import requests
+    import crawl_engine as _ce
+    base = "https://dmcamera.co.kr"
+    site = "대명카메라"
+    sess = requests.Session()
+    sess.headers["User-Agent"] = _ce.BROWSER_UA
+    results, seen = [], set()
+    print(f"\n  📂 대명카메라 크롤링 시작")
+    for page_num in range(1, 8):
+        for attempt in range(3):
+            try:
+                resp = sess.get(f"{base}/shop/shopbrand.html?type=Y&search=%B6%F3%C0%CC%C4%AB&sort=order&page={page_num}", timeout=30)
+                resp.raise_for_status()
+                resp.encoding = "euc-kr"
+                break
+            except Exception as e:
+                if attempt == 2:
+                    raise RuntimeError(f"대명카메라 {page_num}페이지 못 읽음: {e}")  # 빠진 쪽이 판매완료로 바뀌지 않게
+                time.sleep(2 * (attempt + 1))
+        new = 0
+        for row in re.split(r"<td align=center\s+class=woong new_sch_prd>", resp.text)[1:]:
+            u = re.search(r"shopdetail\.html\?branduid=(\d+)", row)
+            nm = re.search(r"brandbrandname>(.*?)</a>", row, re.S)
+            if not u or not nm or u.group(1) in seen:
+                continue
+            seen.add(u.group(1))
+            new += 1
+            name = _dmcamera_name(_html.unescape(re.sub(r"<[^>]+>|\s+", " ", nm.group(1))).strip())
+            pr = re.search(r'mk_price">[^\d<]*([\d,]+)', row)
+            if not name or not pr:
+                continue
+            name = re.sub(r"\s*\+\s*케이스$", "", name)
+            price = f"{int(pr.group(1).replace(',', '')):,}원"
+            img = re.search(r'<img src="(/shopimages/[^"?]+)', row)
+            results.append({
+                "site": site,
+                "label": auto_label(name),
+                "상품명": name,
+                "세대": detect_generation(name),
+                "컨디션": "정보없음",
+                "가격": price,
+                "통화": "KRW",
+                "이미지": base + img.group(1) if img else "",
+                "링크": f"{base}/shop/shopdetail.html?branduid={u.group(1)}",
+                "품절": bool(re.search(r"sold.?out|품절", row, re.I)),
+                "예약중": False,
+                "mount": detect_mount(name),
+                "category": detect_category(name, price),
+                "brand": detect_brand(name),
+            })
+        if not new:
+            break
+        time.sleep(random.uniform(0.5, 1.0))
+    print(f"  ✅ 대명카메라 완료: {len(results)}개")
+    return results
+
+
 def _listed_est(item):
     """매장이 준 게시일(Shopify) 또는 사진 주소에 남은 올린 날짜 → 게시 추정일 ('2024-12'·'2026-10-15'), 모르면 빈 문자열"""
     from listing_date import listed_of
@@ -17930,6 +18002,7 @@ def crawl_all():
         ("Scandinavian Photo (스웨덴)", lambda: ce.wrap_full_run("Scandinavian Photo (스웨덴)", crawl_scandinavianphoto)),
         ("잇츠카메라", lambda: ce.wrap_full_run("잇츠카메라", crawl_itscamera)),
         ("디지탈창신", lambda: ce.wrap_full_run("디지탈창신", crawl_cscamera)),
+        ("대명카메라", lambda: ce.wrap_full_run("대명카메라", crawl_dmcamera)),
         ("럭키카메라", lambda: ce.wrap_full_run("럭키카메라", crawl_luckycamera)),
         ("Film Camera Tokyo (일본)", lambda: ce.wrap_full_run("Film Camera Tokyo (일본)", crawl_filmcameratokyo)),
         ("Foto Sipkes (네덜란드)", lambda: ce.wrap_full_run("Foto Sipkes (네덜란드)", crawl_fotosipkes)),
