@@ -5403,6 +5403,7 @@ def _lecuit_name(title):
 # 수집을 멈추고 화면에서도 매물을 빼는 매장 (사이트가 바뀌어 예전 매물·사진·링크가 깨진 경우).
 # 실패한 매장은 원래 이전 데이터를 계속 보여 주므로, 고칠 때까지 여기에 넣어 숨긴다. 고치면 빼고 수집 목록에 다시 넣는다.
 PAUSED_SITES = {
+    "Leica Store France (프랑스)": "2026-12 사이트가 문을 닫고(첫 화면으로 301) 재고를 Leica Classic으로 옮김 — Leica Classic (프랑스)로 이어서 받음",
     "J-カメラ (일본)": "2026-11-04부터 j-camera.net 접속 시간 초과(GitHub 서버·한국 모두) — 17일 지난 매물 740개가 판매 중으로 남아 있었음, 한국에서는 링크도 안 열림. 막힌 것으로 보고 우회하지 않음",
 }
 
@@ -13483,21 +13484,23 @@ def crawl_cameraelectronic():
 
 
 # Leica Classic (classic.leica-camera.com): 라이카 매장 수십 곳의 중고·빈티지가 한 몰에. 매장 나라마다 다른 사이트로 나눈다.
-# 프랑스 매장(파리·마르세유·릴)은 Leica Store France, 싱가포르는 Leica Store Singapore와 같은 재고라 뺀다.
+# 싱가포르는 Leica Store Singapore와 같은 재고라 뺀다. 프랑스 매장(파리·마르세유·릴)은 Leica Store France 사이트가 2026-12에 문을 닫고
+# "재고는 Leica Classic에서 본다"고 안내해 2026-12-14부터 여기서 받는다.
 LEICA_CLASSIC_COUNTRIES = [  # (매장 이름에 든 말, 나라 코드, 사이트 이름)
     ("Vienna", "AT", "Leica Classic (오스트리아)"),
     ("London", "GB", "Leica Classic (영국)"),
     ("Munich|Stuttgart|Berlin|Nürnberg|Nuernberg|Wetzlar|Hamburg|Frankfurt|Düsseldorf|Dusseldorf", "DE", "Leica Classic (독일)"),
     ("Geneva|Basel|Zurich|Zürich", "CH", "Leica Classic (스위스)"),
-    ("Madrid", "ES", "Leica Classic (스페인)"),
+    ("Madrid|Barcelona", "ES", "Leica Classic (스페인)"),
     ("Porto|Lisbo", "PT", "Leica Classic (포르투갈)"),
     ("Bologna|Milano|Firenze|Torino|Roma", "IT", "Leica Classic (이탈리아)"),
     ("Copenhagen", "DK", "Leica Classic (덴마크)"),
     (r"Los Angeles|Boston|Washington|U\.S\.|Bellevue|New York|Miami|San Francisco|Chicago", "US", "Leica Classic (미국)"),
     ("Dubai", "AE", "Leica Classic (아랍에미리트)"),
     ("Kuala Lumpur", "MY", "Leica Classic (말레이시아)"),
+    ("Paris|Marseille|Lille|Lyon", "FR", "Leica Classic (프랑스)"),
 ]
-LEICA_CLASSIC_SKIP_STORES = re.compile(r"Paris|Marseille|Lille|Lyon|Singapore")
+LEICA_CLASSIC_SKIP_STORES = re.compile(r"Singapore")
 # 분류 경로에 이 말이 있으면 카메라 장비가 아니라 뺀다 (시계·현미경·사진 작품·책·쌍안경·영사기·확대기·시네 카메라)
 LEICA_CLASSIC_SKIP_PATH = re.compile(r"Watches|ZM1|ZM2|Microscop|Photograph|Literature|Sport Optics|Binocular|Monocular|"
                                      r"Projector|Enlarger|Leicina|Other Brands|Gallery|Picture of the Year|Photo Books")
@@ -13582,6 +13585,11 @@ def _leica_classic_all():
                 skip = json.load(f)
         except (OSError, ValueError):
             pass
+        # 예전에 '나라 없음·제외 매장'으로 건너뛴 상품 중 지금은 나라가 생긴 매장(프랑스·바르셀로나 2026-12-14)은 한 번 다시 읽는다.
+        # 경로로 뺀 것(' |경로')은 다시 읽지 않음
+        skip = {u: st for u, st in skip.items()
+                if st.endswith(" |경로") or LEICA_CLASSIC_SKIP_STORES.search(st)
+                or not any(re.search(pat, st) for pat, _, _ in LEICA_CLASSIC_COUNTRIES)}
         todo = [u for u in links if u not in known and u not in skip][:1500]
         seen_before = [u for u in links if u in known]
         recheck = random.sample(seen_before, min(80, len(seen_before)))
@@ -13628,7 +13636,7 @@ def _leica_classic_all():
             cc_site = next(((cc, site) for pat, cc, site in LEICA_CLASSIC_COUNTRIES if re.search(pat, store)), None)
             if (not info["name"] or LEICA_CLASSIC_SKIP_STORES.search(store) or not cc_site
                     or LEICA_CLASSIC_SKIP_PATH.search(info["path"])):
-                skip[link] = store or "?"
+                skip[link] = (store or "?") + (" |경로" if info["name"] and cc_site and LEICA_CLASSIC_SKIP_PATH.search(info["path"]) else "")
                 continue
             if not info["cart"]:  # 장바구니 버튼이 없으면 판매 끝 (사이트맵엔 아직 남은 것)
                 continue
@@ -17791,7 +17799,6 @@ def crawl_all():
         ("Leica Store Miami", lambda: ce.wrap_full_run("Leica Store Miami", crawl_leicamiami)),
         ("Kamerastore (핀란드)", lambda: ce.wrap_full_run("Kamerastore (핀란드)", crawl_kamerastore)),
         ("M & K Kamera (홍콩)", lambda: ce.wrap_full_run("M & K Kamera (홍콩)", crawl_mkkamera)),
-        ("Leica Store France (프랑스)", lambda: ce.wrap_full_run("Leica Store France (프랑스)", crawl_leicafrance)),
         ("Leica Store Singapore (싱가포르)", lambda: ce.wrap_full_run("Leica Store Singapore (싱가포르)", crawl_leicasg)),
         ("Newoldcamera (이탈리아)", lambda: ce.wrap_full_run("Newoldcamera (이탈리아)", crawl_newoldcamera)),
         ("Camtec Photo (캐나다)", lambda: ce.wrap_full_run("Camtec Photo (캐나다)", crawl_camtec)),
