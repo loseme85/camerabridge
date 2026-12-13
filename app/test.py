@@ -1301,6 +1301,7 @@ SITES = [
     },
     {
         "name": "DC클럽",
+        "via_relay": True,  # GitHub 미국 서버에서는 목록이 비어 와서 도쿄 중계 서버로 (relay/)
         "active_first": False,  # 라이카 분류가 없어 사이트 검색 '라이카' 결과(15개 안팎, 판매된 물건은 목록에서 빠짐)
         "name_fix": lambda t: _dcclub_name(t),
         "base": "https://dc-club.co.kr",
@@ -10239,10 +10240,15 @@ def crawl_luckycamera():
     sess = requests.Session()
     sess.headers["User-Agent"] = _ce.BROWSER_UA
     results, ids = [], []
+
+    def _lucky_get(url):
+        # GitHub(미국) 서버에서는 연결이 끊겨서 도쿄 중계 서버(relay/)를 거침. 로컬은 직접.
+        return _ce.http_get(url, {"User-Agent": _ce.BROWSER_UA}, via_relay=True)
+
     print(f"\n  📂 럭키카메라 크롤링 시작")
     for page_num in range(1, 15):
         try:
-            resp = sess.get(f"{base}/shop/shopbrand.html", params={"type": "Y", "search": "라이카", "sort": "order", "page": page_num}, timeout=30)
+            resp = _lucky_get(f"{base}/shop/shopbrand.html?type=Y&search=%EB%9D%BC%EC%9D%B4%EC%B9%B4&sort=order&page={page_num}")
             resp.raise_for_status()
         except Exception as e:
             raise RuntimeError(f"럭키카메라 {page_num}페이지 못 읽음: {e}")  # 빠진 쪽이 판매완료로 바뀌지 않게
@@ -10254,7 +10260,7 @@ def crawl_luckycamera():
     for uid in ids:
         for attempt in range(3):  # 가끔 한 번씩 끊겨서 세 번까지
             try:
-                resp = sess.get(f"{base}/shop/shopdetail.html", params={"branduid": uid}, timeout=30)
+                resp = _lucky_get(f"{base}/shop/shopdetail.html?branduid={uid}")
                 resp.raise_for_status()
                 break
             except Exception as e:
