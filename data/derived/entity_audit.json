@@ -9,19 +9,19 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1012,
+   "count": 1010,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 881,
+   "count": 880,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 833,
+   "count": 832,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -45,13 +45,13 @@
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:meter",
-   "count": 267,
+   "count": 266,
    "example": "[위탁] M6(T) + M50/2.8(S)"
   },
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:mechanical",
-   "count": 267,
+   "count": 266,
    "example": "[위탁] M6(T) + M50/2.8(S)"
   },
   {
@@ -81,7 +81,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:monochrom",
-   "count": 212,
+   "count": 211,
    "example": "[위탁] M10 Monochrom"
   },
   {
@@ -303,19 +303,19 @@
   {
    "a": "leica:body:mp-film:standard",
    "b": "leica:feature:meter",
-   "count": 65,
+   "count": 64,
    "example": "Leica MP Silver x0.72"
   },
   {
    "a": "leica:body:mp-film:standard",
    "b": "leica:feature:mechanical",
-   "count": 65,
+   "count": 64,
    "example": "Leica MP Silver x0.72"
   },
   {
    "a": "leica:body:mp-film:standard",
    "b": "leica:feature:frameline-28",
-   "count": 63,
+   "count": 62,
    "example": "Leica MP Silver x0.72"
   },
   {
@@ -373,18 +373,6 @@
    "example": "[중고] Leica Q2 Monochrome"
   },
   {
-   "a": "leica:body:m-monochrom-246:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 52,
-   "example": "[위탁] M Monochrom TYP 246 (Black)"
-  },
-  {
-   "a": "leica:body:m-monochrom-246:standard",
-   "b": "leica:feature:monochrom",
-   "count": 52,
-   "example": "[위탁] M Monochrom TYP 246 (Black)"
-  },
-  {
    "a": "leica:body:m-monochrom-ccd",
    "b": "leica:feature:frameline-28",
    "count": 51,
@@ -395,6 +383,18 @@
    "b": "leica:feature:monochrom",
    "count": 51,
    "example": "[위탁] M Monochrom CCD"
+  },
+  {
+   "a": "leica:body:m-monochrom-246:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 51,
+   "example": "[위탁] M Monochrom TYP 246 (Black)"
+  },
+  {
+   "a": "leica:body:m-monochrom-246:standard",
+   "b": "leica:feature:monochrom",
+   "count": 51,
+   "example": "[위탁] M Monochrom TYP 246 (Black)"
   },
   {
    "a": "leica:body:m-a:standard",
@@ -1751,7 +1751,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "monochrom",
-   "count": 211,
+   "count": 210,
    "example": "[위탁] M10 Monochrom"
   },
   {
