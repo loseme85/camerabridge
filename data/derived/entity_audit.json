@@ -81,7 +81,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:monochrom",
-   "count": 212,
+   "count": 211,
    "example": "[위탁] M10 Monochrom"
   },
   {
@@ -373,18 +373,6 @@
    "example": "[중고] Leica Q2 Monochrome"
   },
   {
-   "a": "leica:body:m-monochrom-ccd",
-   "b": "leica:feature:frameline-28",
-   "count": 51,
-   "example": "[위탁] M Monochrom CCD"
-  },
-  {
-   "a": "leica:body:m-monochrom-ccd",
-   "b": "leica:feature:monochrom",
-   "count": 51,
-   "example": "[위탁] M Monochrom CCD"
-  },
-  {
    "a": "leica:body:m-monochrom-246:standard",
    "b": "leica:feature:frameline-28",
    "count": 51,
@@ -401,6 +389,18 @@
    "b": "leica:feature:safari",
    "count": 50,
    "example": "[위탁] M10-P Safari Edition"
+  },
+  {
+   "a": "leica:body:m-monochrom-ccd",
+   "b": "leica:feature:frameline-28",
+   "count": 50,
+   "example": "[위탁] M Monochrom CCD"
+  },
+  {
+   "a": "leica:body:m-monochrom-ccd",
+   "b": "leica:feature:monochrom",
+   "count": 50,
+   "example": "[위탁] M Monochrom CCD"
   },
   {
    "a": "leica:body:m-a:standard",
@@ -1751,7 +1751,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "monochrom",
-   "count": 211,
+   "count": 210,
    "example": "[위탁] M10 Monochrom"
   },
   {
