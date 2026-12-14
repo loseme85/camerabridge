@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1143,
+   "count": 1144,
    "example": "Leica M2-R Silver"
   },
   {
@@ -75,7 +75,7 @@
   {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:frameline-28",
-   "count": 227,
+   "count": 228,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
@@ -97,16 +97,16 @@
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
+   "a": "leica:body:m11:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 143,
+   "example": "[중고] M11 (Black)"
+  },
+  {
    "a": "leica:body:m10:standard",
    "b": "leica:feature:frameline-28",
    "count": 142,
    "example": "Leica M10 Silver"
-  },
-  {
-   "a": "leica:body:m11:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 142,
-   "example": "[중고] M11 (Black)"
   },
   {
    "a": "leica:body:m2:standard",
@@ -279,13 +279,13 @@
   {
    "a": "leica:body:m3:single-stroke",
    "b": "leica:feature:no-meter",
-   "count": 68,
+   "count": 69,
    "example": "LEICA M3 Single Stroke sn.1156"
   },
   {
    "a": "leica:body:m3:single-stroke",
    "b": "leica:feature:mechanical",
-   "count": 68,
+   "count": 69,
    "example": "LEICA M3 Single Stroke sn.1156"
   },
   {
@@ -463,22 +463,22 @@
    "example": "[위탁] M11 Monochrom"
   },
   {
-   "a": "leica:feature:black-paint",
-   "b": "leica:feature:ttl-flash",
-   "count": 44,
-   "example": "[중고] M6 TTL 0.72 Millennium (Black paint)"
-  },
-  {
    "a": "leica:body:m11:black-paint",
    "b": "leica:feature:frameline-28",
-   "count": 43,
+   "count": 44,
    "example": "신품 Leica M11 Glossy Black City Edition \"BUSAN\""
   },
   {
    "a": "leica:body:m11:black-paint",
    "b": "leica:feature:black-paint",
-   "count": 43,
+   "count": 44,
    "example": "신품 Leica M11 Glossy Black City Edition \"BUSAN\""
+  },
+  {
+   "a": "leica:feature:black-paint",
+   "b": "leica:feature:ttl-flash",
+   "count": 44,
+   "example": "[중고] M6 TTL 0.72 Millennium (Black paint)"
   },
   {
    "a": "leica:body:m6:ttl-millennium",
@@ -1745,7 +1745,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "black paint",
-   "count": 235,
+   "count": 236,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
