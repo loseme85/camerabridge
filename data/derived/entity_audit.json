@@ -3,13 +3,13 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1140,
+   "count": 1143,
    "example": "Leica M2-R Silver"
   },
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1005,
+   "count": 1006,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
@@ -241,28 +241,40 @@
    "example": "Leica M8 Silver"
   },
   {
+   "a": "leica:body:m5:standard",
+   "b": "leica:feature:meter",
+   "count": 75,
+   "example": "LEICA M5 sn.1362"
+  },
+  {
+   "a": "leica:body:m5:standard",
+   "b": "leica:feature:mechanical",
+   "count": 75,
+   "example": "LEICA M5 sn.1362"
+  },
+  {
    "a": "leica:body:m10-p:standard",
    "b": "leica:feature:frameline-28",
    "count": 74,
    "example": "Leica M10-P Silver"
   },
   {
-   "a": "leica:body:m5:standard",
-   "b": "leica:feature:meter",
-   "count": 74,
-   "example": "LEICA M5 sn.1362"
-  },
-  {
-   "a": "leica:body:m5:standard",
-   "b": "leica:feature:mechanical",
-   "count": 74,
-   "example": "LEICA M5 sn.1362"
-  },
-  {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:titanium",
    "count": 73,
    "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
+  },
+  {
+   "a": "leica:body:m3:single-stroke",
+   "b": "leica:feature:no-meter",
+   "count": 72,
+   "example": "LEICA M3 Single Stroke sn.1156"
+  },
+  {
+   "a": "leica:body:m3:single-stroke",
+   "b": "leica:feature:mechanical",
+   "count": 72,
+   "example": "LEICA M3 Single Stroke sn.1156"
   },
   {
    "a": "leica:body:m6:ttl",
@@ -275,18 +287,6 @@
    "b": "leica:feature:frameline-28",
    "count": 69,
    "example": "[위탁] M10-R (Black)"
-  },
-  {
-   "a": "leica:body:m3:single-stroke",
-   "b": "leica:feature:no-meter",
-   "count": 69,
-   "example": "LEICA M3 Single Stroke sn.1156"
-  },
-  {
-   "a": "leica:body:m3:single-stroke",
-   "b": "leica:feature:mechanical",
-   "count": 69,
-   "example": "LEICA M3 Single Stroke sn.1156"
   },
   {
    "a": "leica:feature:meter",
