@@ -3,19 +3,19 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1142,
+   "count": 1143,
    "example": "Leica M2-R Silver"
   },
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1005,
+   "count": 1004,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 875,
+   "count": 874,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
@@ -45,19 +45,13 @@
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:meter",
-   "count": 266,
+   "count": 265,
    "example": "[위탁] M6(T) + M50/2.8(S)"
   },
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:mechanical",
-   "count": 266,
-   "example": "[위탁] M6(T) + M50/2.8(S)"
-  },
-  {
-   "a": "leica:body:m6:classic",
-   "b": "leica:feature:frameline-28",
-   "count": 254,
+   "count": 265,
    "example": "[위탁] M6(T) + M50/2.8(S)"
   },
   {
@@ -73,6 +67,12 @@
    "example": "Leica M3 Silver"
   },
   {
+   "a": "leica:body:m6:classic",
+   "b": "leica:feature:frameline-28",
+   "count": 253,
+   "example": "[위탁] M6(T) + M50/2.8(S)"
+  },
+  {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:frameline-28",
    "count": 227,
@@ -81,7 +81,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:monochrom",
-   "count": 211,
+   "count": 210,
    "example": "[위탁] M10 Monochrom"
   },
   {
@@ -97,6 +97,18 @@
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
+   "a": "leica:body:m10:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 142,
+   "example": "Leica M10 Silver"
+  },
+  {
+   "a": "leica:body:m11:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 142,
+   "example": "[중고] M11 (Black)"
+  },
+  {
    "a": "leica:body:m2:standard",
    "b": "leica:feature:no-meter",
    "count": 142,
@@ -107,18 +119,6 @@
    "b": "leica:feature:mechanical",
    "count": 142,
    "example": "[위탁] M2 (Silver)"
-  },
-  {
-   "a": "leica:body:m10:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 141,
-   "example": "[중고] M10 (Black)"
-  },
-  {
-   "a": "leica:body:m11:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 141,
-   "example": "[중고] M11 (Black)"
   },
   {
    "a": "leica:body:m7:standard",
@@ -141,7 +141,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:no-meter",
-   "count": 117,
+   "count": 118,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -213,7 +213,7 @@
   {
    "a": "leica:body:m11-p:standard",
    "b": "leica:feature:frameline-28",
-   "count": 93,
+   "count": 94,
    "example": "Leica M11-P Silver"
   },
   {
@@ -327,13 +327,13 @@
   {
    "a": "leica:body:m10-monochrom:standard",
    "b": "leica:feature:frameline-28",
-   "count": 60,
+   "count": 59,
    "example": "[위탁] M10 Monochrom"
   },
   {
    "a": "leica:body:m10-monochrom:standard",
    "b": "leica:feature:monochrom",
-   "count": 60,
+   "count": 59,
    "example": "[위탁] M10 Monochrom"
   },
   {
@@ -355,16 +355,16 @@
    "example": "LEICA M4 Black paint sn.1266"
   },
   {
+   "a": "leica:body:m9:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 58,
+   "example": "[중고] M9"
+  },
+  {
    "a": "leica:body:m-p240:standard",
    "b": "leica:feature:frameline-28",
    "count": 57,
    "example": "Leica M-P Black"
-  },
-  {
-   "a": "leica:body:m9:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 57,
-   "example": "[중고] M9"
   },
   {
    "a": "leica:body:q2-monochrom:standard",
@@ -373,52 +373,52 @@
    "example": "[중고] Leica Q2 Monochrome"
   },
   {
-   "a": "leica:body:m-monochrom-246:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 51,
-   "example": "[위탁] M Monochrom TYP 246 (Black)"
-  },
-  {
-   "a": "leica:body:m-monochrom-246:standard",
-   "b": "leica:feature:monochrom",
-   "count": 51,
-   "example": "[위탁] M Monochrom TYP 246 (Black)"
-  },
-  {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:safari",
-   "count": 50,
+   "count": 51,
    "example": "[위탁] M10-P Safari Edition"
   },
   {
-   "a": "leica:body:m-monochrom-ccd",
+   "a": "leica:body:m-monochrom-246:standard",
    "b": "leica:feature:frameline-28",
-   "count": 50,
-   "example": "[위탁] M Monochrom CCD"
+   "count": 51,
+   "example": "[위탁] M Monochrom TYP 246 (Black)"
   },
   {
-   "a": "leica:body:m-monochrom-ccd",
+   "a": "leica:body:m-monochrom-246:standard",
    "b": "leica:feature:monochrom",
-   "count": 50,
-   "example": "[위탁] M Monochrom CCD"
+   "count": 51,
+   "example": "[위탁] M Monochrom TYP 246 (Black)"
   },
   {
    "a": "leica:body:m-a:standard",
    "b": "leica:feature:frameline-28",
-   "count": 49,
+   "count": 50,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
    "a": "leica:body:m-a:standard",
    "b": "leica:feature:no-meter",
-   "count": 49,
+   "count": 50,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
    "a": "leica:body:m-a:standard",
    "b": "leica:feature:mechanical",
-   "count": 49,
+   "count": 50,
    "example": "Leica M-A Black Chrome x0.72"
+  },
+  {
+   "a": "leica:body:m-monochrom-ccd",
+   "b": "leica:feature:frameline-28",
+   "count": 50,
+   "example": "[위탁] M Monochrom CCD"
+  },
+  {
+   "a": "leica:body:m-monochrom-ccd",
+   "b": "leica:feature:monochrom",
+   "count": 50,
+   "example": "[위탁] M Monochrom CCD"
   },
   {
    "a": "leica:feature:eyes",
@@ -1751,7 +1751,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "monochrom",
-   "count": 210,
+   "count": 209,
    "example": "[위탁] M10 Monochrom"
   },
   {
@@ -1811,7 +1811,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "safari",
-   "count": 39,
+   "count": 40,
    "example": "[위탁] M10-P Safari Edition"
   },
   {
