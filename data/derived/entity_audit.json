@@ -3,13 +3,13 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1143,
+   "count": 1145,
    "example": "Leica M2-R Silver"
   },
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1007,
+   "count": 1008,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
@@ -27,7 +27,7 @@
   {
    "a": "leica:feature:meter",
    "b": "leica:feature:ttl-flash",
-   "count": 337,
+   "count": 338,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
@@ -39,7 +39,7 @@
   {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:mechanical",
-   "count": 274,
+   "count": 275,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
@@ -85,16 +85,16 @@
    "example": "[위탁] M10 Monochrom"
   },
   {
+   "a": "leica:feature:mechanical",
+   "b": "leica:feature:ttl-flash",
+   "count": 164,
+   "example": "Leica M6 TTL Silver 0.85x"
+  },
+  {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:meter",
    "count": 164,
    "example": "Leica MP BlackPaint x0.72"
-  },
-  {
-   "a": "leica:feature:mechanical",
-   "b": "leica:feature:ttl-flash",
-   "count": 163,
-   "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:body:m2:standard",
@@ -147,20 +147,38 @@
   {
    "a": "leica:body:m4:standard",
    "b": "leica:feature:no-meter",
-   "count": 113,
+   "count": 114,
    "example": "[중고] M4 (Silver)"
   },
   {
    "a": "leica:body:m4:standard",
    "b": "leica:feature:mechanical",
-   "count": 113,
+   "count": 114,
    "example": "[중고] M4 (Silver)"
   },
   {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:no-meter",
-   "count": 110,
+   "count": 111,
    "example": "Leica M2 BlackPaint"
+  },
+  {
+   "a": "leica:body:m6:ttl",
+   "b": "leica:feature:ttl-flash",
+   "count": 106,
+   "example": "Leica M6 TTL Silver 0.85x"
+  },
+  {
+   "a": "leica:body:m6:ttl",
+   "b": "leica:feature:meter",
+   "count": 106,
+   "example": "Leica M6 TTL Silver 0.85x"
+  },
+  {
+   "a": "leica:body:m6:ttl",
+   "b": "leica:feature:mechanical",
+   "count": 106,
+   "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:body:mp-film:black-paint",
@@ -179,24 +197,6 @@
    "b": "leica:feature:black-paint",
    "count": 106,
    "example": "Leica MP BlackPaint x0.72"
-  },
-  {
-   "a": "leica:body:m6:ttl",
-   "b": "leica:feature:ttl-flash",
-   "count": 105,
-   "example": "Leica M6 TTL Silver 0.85x"
-  },
-  {
-   "a": "leica:body:m6:ttl",
-   "b": "leica:feature:meter",
-   "count": 105,
-   "example": "Leica M6 TTL Silver 0.85x"
-  },
-  {
-   "a": "leica:body:m6:ttl",
-   "b": "leica:feature:mechanical",
-   "count": 105,
-   "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:body:m240:standard",
@@ -339,25 +339,25 @@
   {
    "a": "leica:body:m4:black-paint",
    "b": "leica:feature:no-meter",
-   "count": 58,
+   "count": 59,
    "example": "LEICA M4 Black paint sn.1266"
   },
   {
    "a": "leica:body:m4:black-paint",
    "b": "leica:feature:mechanical",
-   "count": 58,
+   "count": 59,
    "example": "LEICA M4 Black paint sn.1266"
   },
   {
    "a": "leica:body:m4:black-paint",
    "b": "leica:feature:black-paint",
-   "count": 58,
+   "count": 59,
    "example": "LEICA M4 Black paint sn.1266"
   },
   {
    "a": "leica:body:m9:standard",
    "b": "leica:feature:frameline-28",
-   "count": 57,
+   "count": 58,
    "example": "[중고] M9"
   },
   {
@@ -621,7 +621,7 @@
   {
    "a": "leica:body:q3-monochrom",
    "b": "leica:feature:monochrom",
-   "count": 31,
+   "count": 30,
    "example": "[중고] Q3 Monochrom"
   },
   {
@@ -1739,13 +1739,13 @@
   {
    "entity": "leica:feature:mechanical",
    "word": "black paint",
-   "count": 275,
+   "count": 276,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
    "entity": "leica:feature:frameline-28",
    "word": "black paint",
-   "count": 239,
+   "count": 240,
    "example": "Leica MP BlackPaint x0.72"
   },
   {
@@ -1763,7 +1763,7 @@
   {
    "entity": "leica:feature:no-meter",
    "word": "black paint",
-   "count": 105,
+   "count": 106,
    "example": "Leica M2 BlackPaint"
   },
   {
@@ -1845,6 +1845,12 @@
    "example": "LEICA M4-P \"1913-1983\" 70th Anniversary sn.1619"
   },
   {
+   "entity": "leica:body:m9:standard",
+   "word": "black paint",
+   "count": 12,
+   "example": "Leica M9 (Black Paint, 10704)"
+  },
+  {
    "entity": "leica:feature:mechanical",
    "word": "gold",
    "count": 12,
@@ -1861,12 +1867,6 @@
    "word": "hermes",
    "count": 11,
    "example": "LEICA M7 HERMES EDITION ETOUPE SET 185/200"
-  },
-  {
-   "entity": "leica:body:m9:standard",
-   "word": "black paint",
-   "count": 11,
-   "example": "Leica M9 (Black Paint, 10704)"
   },
   {
    "entity": "leica:feature:no-meter",
