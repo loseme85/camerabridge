@@ -81,7 +81,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:monochrom",
-   "count": 210,
+   "count": 212,
    "example": "[중고] M Monochrom Typ 246 (Black)"
   },
   {
@@ -109,16 +109,16 @@
    "example": "[위탁] M2 (Silver)"
   },
   {
+   "a": "leica:body:m11:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 140,
+   "example": "[중고] M11 (Black)"
+  },
+  {
    "a": "leica:body:m10:standard",
    "b": "leica:feature:frameline-28",
    "count": 139,
    "example": "Leica M10 Silver"
-  },
-  {
-   "a": "leica:body:m11:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 139,
-   "example": "[중고] M11 (Black)"
   },
   {
    "a": "leica:body:m7:standard",
@@ -207,7 +207,7 @@
   {
    "a": "leica:body:m11-p:standard",
    "b": "leica:feature:frameline-28",
-   "count": 102,
+   "count": 103,
    "example": "Leica M11-P Silver"
   },
   {
@@ -219,13 +219,13 @@
   {
    "a": "leica:body:m3:double-stroke",
    "b": "leica:feature:no-meter",
-   "count": 87,
+   "count": 88,
    "example": "LEICA M3 Double Stroke Year 1955 sn.7364"
   },
   {
    "a": "leica:body:m3:double-stroke",
    "b": "leica:feature:mechanical",
-   "count": 87,
+   "count": 88,
    "example": "LEICA M3 Double Stroke Year 1955 sn.7364"
   },
   {
@@ -279,13 +279,13 @@
   {
    "a": "leica:body:m3:single-stroke",
    "b": "leica:feature:no-meter",
-   "count": 71,
+   "count": 70,
    "example": "LEICA M3 Single Stroke sn.1156"
   },
   {
    "a": "leica:body:m3:single-stroke",
    "b": "leica:feature:mechanical",
-   "count": 71,
+   "count": 70,
    "example": "LEICA M3 Single Stroke sn.1156"
   },
   {
@@ -363,25 +363,25 @@
   {
    "a": "leica:body:m-p240:standard",
    "b": "leica:feature:frameline-28",
-   "count": 57,
+   "count": 58,
    "example": "Leica M-P Black"
   },
   {
    "a": "leica:body:q2-monochrom:standard",
    "b": "leica:feature:monochrom",
-   "count": 57,
+   "count": 58,
    "example": "[중고] Leica Q2 Monochrome"
   },
   {
    "a": "leica:body:m-monochrom-246:standard",
    "b": "leica:feature:frameline-28",
-   "count": 51,
+   "count": 52,
    "example": "[중고] M Monochrom Typ 246 (Black)"
   },
   {
    "a": "leica:body:m-monochrom-246:standard",
    "b": "leica:feature:monochrom",
-   "count": 51,
+   "count": 52,
    "example": "[중고] M Monochrom Typ 246 (Black)"
   },
   {
@@ -439,6 +439,18 @@
    "example": "신품 Leica M11 Glossy Black City Edition \"BUSAN\""
   },
   {
+   "a": "leica:body:m11-monochrom",
+   "b": "leica:feature:frameline-28",
+   "count": 46,
+   "example": "[위탁] M11 Monochrom"
+  },
+  {
+   "a": "leica:body:m11-monochrom",
+   "b": "leica:feature:monochrom",
+   "count": 46,
+   "example": "[위탁] M11 Monochrom"
+  },
+  {
    "a": "leica:body:m6:titan",
    "b": "leica:feature:frameline-28",
    "count": 45,
@@ -461,18 +473,6 @@
    "b": "leica:feature:titanium",
    "count": 45,
    "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
-  },
-  {
-   "a": "leica:body:m11-monochrom",
-   "b": "leica:feature:frameline-28",
-   "count": 45,
-   "example": "[위탁] M11 Monochrom"
-  },
-  {
-   "a": "leica:body:m11-monochrom",
-   "b": "leica:feature:monochrom",
-   "count": 45,
-   "example": "[위탁] M11 Monochrom"
   },
   {
    "a": "leica:feature:black-paint",
@@ -627,7 +627,7 @@
   {
    "a": "leica:body:m11-d",
    "b": "leica:feature:frameline-28",
-   "count": 28,
+   "count": 27,
    "example": "Leica M11-D Black"
   },
   {
@@ -769,12 +769,6 @@
    "example": "LEICA M6 LHSA black paint sn.2721"
   },
   {
-   "a": "leica:body:m8-2:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 18,
-   "example": "LEICA M8.2 sn.3556"
-  },
-  {
    "a": "leica:body:mp3",
    "b": "leica:feature:meter",
    "count": 17,
@@ -785,6 +779,12 @@
    "b": "leica:feature:mechanical",
    "count": 17,
    "example": "[위탁] MP3 (Black Paint)"
+  },
+  {
+   "a": "leica:body:m8-2:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 17,
+   "example": "LEICA M8.2 sn.3556"
   },
   {
    "a": "leica:body:m3:black-paint",
@@ -1621,6 +1621,12 @@
    "example": "Leica M2-M chrome Body (10300)"
   },
   {
+   "a": "leica:acc:ball-head:14110",
+   "b": "leica:acc:tripod:14100",
+   "count": 3,
+   "example": "Leica Table-top Tripod #14100 & Leica Ball & Socket Head #14110 W/Box"
+  },
+  {
    "a": "leica:body:m5:review",
    "b": "leica:feature:meter",
    "count": 3,
@@ -1733,13 +1739,13 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "black paint",
-   "count": 242,
+   "count": 241,
    "example": "[중고] M11 (Glossy Black Paint)"
   },
   {
    "entity": "leica:feature:frameline-28",
    "word": "monochrom",
-   "count": 209,
+   "count": 211,
    "example": "[중고] M Monochrom Typ 246 (Black)"
   },
   {
@@ -2013,12 +2019,6 @@
    "example": "Leica A型 Old Elmar付 Gold (後塗り) 8千台"
   },
   {
-   "entity": "leica:body:m8-2:standard",
-   "word": "black paint",
-   "count": 3,
-   "example": "Leica M8.2, Black Paint"
-  },
-  {
    "entity": "leica:body:q3-43",
    "word": "monochrom",
    "count": 3,
@@ -2033,10 +2033,10 @@
  ],
  "new": [
   {
-   "entity": "leica:body:q3-43",
-   "word": "monochrom",
+   "a": "leica:acc:ball-head:14110",
+   "b": "leica:acc:tripod:14100",
    "count": 3,
-   "example": "Leica Q3 43 Q43M Monochrom Daniel Arsham Brand New Sealed"
+   "example": "Leica Table-top Tripod #14100 & Leica Ball & Socket Head #14110 W/Box"
   }
  ]
 }
