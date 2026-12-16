@@ -1,22 +1,42 @@
 {
-"total": 450,
+"total": 447,
 "by_hint": {
-"accessory": 61,
+"accessory": 59,
 "set": 65,
-"check": 283,
+"check": 282,
 "edition": 38,
 "defect": 3
 },
 "new": [
 {
-"url": "https://www.pelicancamera.com/product/라이카-leica-hektor-135mm-f45-l마운트/82/category/42/display/1/",
-"entity": "leica:lens:hektor:135",
-"ratio": 2.5,
-"category": "Lens",
-"title": "Leica Leica Hektor 135mm f4.5 L마운트",
-"price": "500,000원",
-"source": "펠리칸카메라",
-"hint": "check"
+"url": "https://www.newoldcamera.com/Scheda.aspx?Codice=23U2492",
+"entity": "leica:acc:hood-cap:14033",
+"ratio": 3.63,
+"category": "Accessory",
+"title": "Leica hood 12585H 35-50MM + cap 14033",
+"price": "€100",
+"source": "Newoldcamera (이탈리아)",
+"hint": "accessory"
+},
+{
+"url": "https://www.sanpou.ne.jp/shopdetail/000000025051/",
+"entity": "leica:acc:hood-cap:14033",
+"ratio": 4.12,
+"category": "Accessory",
+"title": "Leica Hood 12585 + Cap 14033",
+"price": "¥19,800",
+"source": "三宝カメラ (일본)",
+"hint": "accessory"
+},
+{
+"url": "https://www.newoldcamera.com/Scheda.aspx?Codice=23U2439",
+"entity": "leica:acc:hood-cap:14033",
+"ratio": 4.35,
+"category": "Accessory",
+"title": "Leica hood 12585H 35-50MM + cap 14033",
+"price": "€120",
+"source": "Newoldcamera (이탈리아)",
+"hint": "accessory"
 }
 ],
 "items": [
@@ -91,59 +111,39 @@
 "hint": "check"
 },
 {
-"url": "https://cameranonaniwa.jp/shop/g/g2222240074575/",
+"url": "https://www.newoldcamera.com/Scheda.aspx?Codice=23U2492",
 "entity": "leica:acc:hood-cap:14033",
-"ratio": 0.4,
+"ratio": 3.63,
 "category": "Accessory",
-"title": "Leica 14033 (42mm HoodCap)",
-"price": "¥4,300",
-"source": "카메라노나니와 (일본)",
+"title": "Leica hood 12585H 35-50MM + cap 14033",
+"price": "€100",
+"source": "Newoldcamera (이탈리아)",
 "hint": "accessory"
 },
 {
-"url": "https://www.fujikoshi-camera.com/shopdetail/000000022605/006/X/page3/order/",
+"url": "https://www.sanpou.ne.jp/shopdetail/000000025051/",
 "entity": "leica:acc:hood-cap:14033",
-"ratio": 0.41,
+"ratio": 4.12,
 "category": "Accessory",
-"title": "Leica 12575-12585Hood for HoodCap 「LEITZ」表記 14033",
-"price": "¥4,400",
-"source": "富士越カメラ (일본)",
+"title": "Leica Hood 12585 + Cap 14033",
+"price": "¥19,800",
+"source": "三宝カメラ (일본)",
 "hint": "accessory"
 },
 {
-"url": "https://www.fujikoshi-camera.com/shopdetail/000000022515/006/X/page3/order/",
+"url": "https://www.newoldcamera.com/Scheda.aspx?Codice=23U2439",
 "entity": "leica:acc:hood-cap:14033",
-"ratio": 0.41,
+"ratio": 4.35,
 "category": "Accessory",
-"title": "Leica 12575-12585Hood for HoodCap 「Leica」表記 14033",
-"price": "¥4,400",
-"source": "富士越カメラ (일본)",
-"hint": "accessory"
-},
-{
-"url": "https://oneofmanycameras.com/products/leica-leitz-14033-lens-cap",
-"entity": "leica:acc:hood-cap:14033",
-"ratio": 0.44,
-"category": "Accessory",
-"title": "Leica Leitz 14033 Lens Cap",
-"price": "DKK 200",
-"source": "One Of Many Cameras (덴마크)",
-"hint": "accessory"
-},
-{
-"url": "https://cameranonaniwa.jp/shop/g/g2222240074568/",
-"entity": "leica:acc:hood-cap:14033",
-"ratio": 0.45,
-"category": "Accessory",
-"title": "Leica 14033 (IROOA HoodCap)",
-"price": "¥4,800",
-"source": "카메라노나니와 (일본)",
+"title": "Leica hood 12585H 35-50MM + cap 14033",
+"price": "€120",
+"source": "Newoldcamera (이탈리아)",
 "hint": "accessory"
 },
 {
 "url": "https://oneofmanycameras.com/products/leica-lens-hood-12524-for-35mm-f2-summicron-v4-with-14033-cap",
 "entity": "leica:acc:hood-cap:14033",
-"ratio": 3.27,
+"ratio": 7.27,
 "category": "Accessory",
 "title": "Leica Lens Hood 12524 for 35mm f2 Summicron v4 with 14033 cap",
 "price": "DKK 1,500",
@@ -153,7 +153,7 @@
 {
 "url": "https://shphoto.de/leitz-leica-gegenlichtblende-fuer-leica-m-1-4-35mm-2-0-35mm-12504.html",
 "entity": "leica:acc:hood:12504",
-"ratio": 0.42,
+"ratio": 0.43,
 "category": "Accessory",
 "title": "Leica Lens Hood for Leica M 35mm f1.4 35mm f2.0 12504 accessory",
 "price": "€69",
@@ -163,7 +163,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340455451",
 "entity": "leica:acc:hood:12504",
-"ratio": 2.98,
+"ratio": 3.05,
 "category": "Accessory",
 "title": "Leica Hood 12504 (35Summilux)",
 "price": "¥85,500",
@@ -173,7 +173,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340931481",
 "entity": "leica:acc:hood:12504",
-"ratio": 3.08,
+"ratio": 3.15,
 "category": "Accessory",
 "title": "Leica 12504 真鍮Chrome",
 "price": "¥88,300",
@@ -183,7 +183,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340927682",
 "entity": "leica:acc:hood:12504",
-"ratio": 3.08,
+"ratio": 3.15,
 "category": "Accessory",
 "title": "Leica 12504 真鍮Chrome",
 "price": "¥88,300",
@@ -193,7 +193,7 @@
 {
 "url": "https://www.fotopia.com.hk/#!product/showAjax/1872/Leica%20Lens%20Hood%20-%20Silver%20Chrome%20/%2012504%20Style%20/%20Brass?stock=31769",
 "entity": "leica:acc:hood:12504",
-"ratio": 3.09,
+"ratio": 3.17,
 "category": "Accessory",
 "title": "Leica Lens Hood - Silver Chrome / 12504 Style / Brass",
 "price": "HK$4,300",
@@ -203,7 +203,7 @@
 {
 "url": "https://www.fotopia.com.hk/#!product/showAjax/4815/Leica%2012504%20Lens%20Hood%20-%20Kanto%20Repaint?stock=31538",
 "entity": "leica:acc:hood:12504",
-"ratio": 3.24,
+"ratio": 3.32,
 "category": "Accessory",
 "title": "Leica 12504 Lens Hood - Kanto Repaint",
 "price": "HK$4,500",
@@ -213,7 +213,7 @@
 {
 "url": "https://mkkcamera.com/products/leica-12504-rare-brass-silver-hood-for-m35-1-4-m35-2-0-24009",
 "entity": "leica:acc:hood:12504",
-"ratio": 3.45,
+"ratio": 3.54,
 "category": "Accessory",
 "title": "Leica 12504 Rare Brass Silver Hood for M35/1.4 & M35/2.0",
 "price": "HK$4,800",
@@ -1393,7 +1393,7 @@
 {
 "url": "https://www.fotocuratolo.it/prodotto/8868-usato-garantito-2-anni-usato-leica-m3-ottica-summilux-50mm-f-14-custodia-in-pelle-originale",
 "entity": "leica:body:m3:standard",
-"ratio": 2.64,
+"ratio": 2.63,
 "category": "Body",
 "title": "Leica M3 with SUMMILUX 50mm f1.4 leather case",
 "price": "€4,490",
@@ -1613,7 +1613,7 @@
 {
 "url": "https://www.ffordes.com/p/10844L/leica-sl/sl2-50mm-f2-asph-summicron-sl-black",
 "entity": "leica:body:sl2",
-"ratio": 2.57,
+"ratio": 2.56,
 "category": "Body",
 "title": "Leica SL2 + 50mm F2 Asph Summicron SL - Black",
 "price": "£5,299.00",
@@ -1623,7 +1623,7 @@
 {
 "url": "http://www.itscamera.com/shop/shopdetail.html?branduid=889402",
 "entity": "leica:body:sl2",
-"ratio": 2.68,
+"ratio": 2.67,
 "category": "Body",
 "title": "Leica SL2",
 "price": "9,520,000원",
@@ -1676,7 +1676,7 @@
 "ratio": 0.41,
 "category": "Body",
 "title": "LEITZ LEICA STANDARD BLACK PAINT WITH NICKEL ELEMENTS NO. 102904 ELMAR",
-"price": "HK$2,163",
+"price": "HK$2,162",
 "source": "Artra Lab (홍콩)",
 "hint": "set"
 },
@@ -1723,7 +1723,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Apo-Summicron-M-11701-2-75mm-chrome-Asph.-6-bit-with-full-CLA/35964-1",
 "entity": "leica:lens:apo-summicron-m:75",
-"ratio": 3.51,
+"ratio": 3.5,
 "category": "Lens",
 "title": "Leica Apo-Summicron-M 11701 75mm f2.0 chrome Asph. 6-bit - with full CLA",
 "price": "€9,800",
@@ -2613,7 +2613,7 @@
 {
 "url": "https://www.fujikoshi-camera.com/shopdetail/000000018754/006/X/page2/order/",
 "entity": "leica:lens:elmarit-r:35",
-"ratio": 2.77,
+"ratio": 2.75,
 "category": "Lens",
 "title": "Leica ELMARIT-R 35mm f2.8 (1-CAM) Silver",
 "price": "¥242,000",
@@ -2623,7 +2623,7 @@
 {
 "url": "https://cameranonaniwa.jp/shop/g/g2111012431572/",
 "entity": "leica:lens:elmarit-r:90",
-"ratio": 2.88,
+"ratio": 2.85,
 "category": "Lens",
 "title": "Leica Elmarit-R 90/2.8(3CAM)",
 "price": "¥177,000",
@@ -2633,7 +2633,7 @@
 {
 "url": "https://mkkcamera.com/products/leitz-leica-eliarit-r-90mm-f2-8-ser-vii-rare-lens-yr-1969-germany-21270",
 "entity": "leica:lens:elmarit-r:90",
-"ratio": 5.64,
+"ratio": 5.59,
 "category": "Lens",
 "title": "LEITZ Leica Elmarit-R 90mm/F2.8 Misprint Eliarit Rare Lens Yr.1969 Germany",
 "price": "HK$16,800",
@@ -3113,7 +3113,7 @@
 {
 "url": "https://www.mfcamera.com/products/leica-summaron-m-28mm-f5-6-matte-black-lens-11928-like-new-minus",
 "entity": "leica:lens:summaron-m:28:f5.6:reissue",
-"ratio": 2.89,
+"ratio": 2.99,
 "category": "Lens",
 "title": "Leica Summaron-M 28mm f5.6 Matte Black",
 "price": "$7,000",
@@ -3123,7 +3123,7 @@
 {
 "url": "https://www.apertureuk.com/leica-28mm-f56-summaron-m-black-alc176601.html",
 "entity": "leica:lens:summaron-m:28:f5.6:reissue",
-"ratio": 2.91,
+"ratio": 3.01,
 "category": "Lens",
 "title": "Leica 28mm f5.6 Summaron-M Black",
 "price": "£5,490",
@@ -3133,7 +3133,7 @@
 {
 "url": "https://fotopro24.de/Leica_M/74753-Summaron-M_5_6_28_Black_11928.html",
 "entity": "leica:lens:summaron-m:28:f5.6:reissue",
-"ratio": 3.11,
+"ratio": 3.22,
 "category": "Lens",
 "title": "Leica Summaron-M 28mm f5.6 Black 11928",
 "price": "€6,999",
@@ -3143,7 +3143,7 @@
 {
 "url": "https://leicastore.pl/obiektywy-3/leica-28-f-5-6-summaron-m-matt-black",
 "entity": "leica:lens:summaron-m:28:f5.6:reissue",
-"ratio": 3.49,
+"ratio": 3.61,
 "category": "Lens",
 "title": "Leica Summaron-M 28mm f5.6 Matt Black",
 "price": "35,000 zł",
@@ -3153,7 +3153,7 @@
 {
 "url": "https://schouten-select.com/products/leica-28mm-f5-6-summaron-m-matte-black-paint-box-4",
 "entity": "leica:lens:summaron-m:28:f5.6:reissue",
-"ratio": 3.91,
+"ratio": 4.05,
 "category": "Lens",
 "title": "Leica 28mm f5.6 Summaron-M Matte Black Paint",
 "price": "€8,800",
@@ -3323,7 +3323,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340399205",
 "entity": "leica:lens:summicron-m:35:v1-eyes",
-"ratio": 9.41,
+"ratio": 9.26,
 "category": "Lens",
 "title": "Leica Summicron-M 35mm F2.0 眼鏡付 Black",
 "price": "¥3,850,000",
@@ -3333,7 +3333,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340814203",
 "entity": "leica:lens:summicron-m:35:v1-eyes",
-"ratio": 11.55,
+"ratio": 11.36,
 "category": "Lens",
 "title": "Leica Summicron-M 35mm F2.0 眼鏡付 Black",
 "price": "¥4,725,500",
@@ -3343,7 +3343,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340593184",
 "entity": "leica:lens:summicron-m:35:v1-eyes",
-"ratio": 14.52,
+"ratio": 14.28,
 "category": "Lens",
 "title": "Leica Summicron-M 35mm F2.0 眼鏡付 Black",
 "price": "¥5,940,000",
@@ -3488,16 +3488,6 @@
 "title": "Leica Summicron-M 90/2",
 "price": "¥63,000",
 "source": "카메라노나니와 (일본)",
-"hint": "check"
-},
-{
-"url": "https://www.fotodotti.it/prodotti/leica/obiettivi/usato/leica-m-summicron-90mm-f2-asph-11884.html",
-"entity": "leica:lens:summicron-m:90",
-"ratio": 2.87,
-"category": "Lens",
-"title": "Leica M Summicron 90mm F2 ASPH 11884",
-"price": "€2,400",
-"source": "Foto Dotti (이탈리아)",
 "hint": "check"
 },
 {
@@ -3803,7 +3793,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119341144576",
 "entity": "leica:lens:summicron:50:v3",
-"ratio": 2.98,
+"ratio": 3.0,
 "category": "Lens",
 "title": "Leica Summicron-M 50mm F2.0 3rd コロンボ'92",
 "price": "¥604,000",
@@ -3813,7 +3803,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Summicron-M-2-50mmTransitional-V2-V3/11817SH-2269625",
 "entity": "leica:lens:summicron:50:v3",
-"ratio": 5.06,
+"ratio": 5.1,
 "category": "Lens",
 "title": "Leica Summicron-M 2/50mmTransitional V2/V3 (11817)",
 "price": "€5,890",
@@ -3823,7 +3813,7 @@
 {
 "url": "https://www.roter-punkt-kamera.de/product/leica-objektiv-summicron-50-mm-11817-mit-geraendeltem-fokussierring/",
 "entity": "leica:lens:summicron:50:v3",
-"ratio": 6.66,
+"ratio": 6.71,
 "category": "Lens",
 "title": "Leica Summicron 50mm #11817 3rd with gerändeltem Fokussierring",
 "price": "€7,750",
@@ -3883,7 +3873,7 @@
 {
 "url": "https://www.fotopia.com.hk/#!product/showAjax/3744/Leica%20Summilux-M%2035mm%20F1.4%20ASPH%20-%20Titanium%20/%20FLE%20/%20Leica%20M9%20Titanium?stock=32302",
 "entity": "leica:lens:summilux-m:35:titan",
-"ratio": 2.95,
+"ratio": 2.99,
 "category": "Body",
 "title": "Leica Summilux-M 35mm F1.4 ASPH - Titanium / FLE / Leica M9 Titanium",
 "price": "HK$98,000",
@@ -3893,7 +3883,7 @@
 {
 "url": "https://schouten-select.com/products/leica-35mm-f1-4-summilux-m-asph-fle-50mm-f0-95-noctilux-m-silver-set-70th-anniversary-republic-of-korea-box",
 "entity": "leica:lens:summilux-m:50:asph:silver-chrome",
-"ratio": 14.28,
+"ratio": 14.26,
 "category": "Lens",
 "title": "Leica 35mm f1.4 Summilux-M ASPH FLE + 50mm f0.95 Noctilux-M Silver Set \"70th Anniversary Republic of",
 "price": "€39,500",
