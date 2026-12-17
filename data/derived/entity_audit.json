@@ -3,25 +3,25 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1151,
+   "count": 1152,
    "example": "Leica M2-R Silver"
   },
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1019,
+   "count": 1021,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 887,
+   "count": 889,
    "example": "Leica M6 Re-Issue Black"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 837,
+   "count": 839,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -45,19 +45,19 @@
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:meter",
-   "count": 273,
+   "count": 274,
    "example": "[위탁] M6 non ttl (Silver)"
   },
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:mechanical",
-   "count": 273,
+   "count": 274,
    "example": "[위탁] M6 non ttl (Silver)"
   },
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:frameline-28",
-   "count": 260,
+   "count": 261,
    "example": "[위탁] M6 non ttl (Silver)"
   },
   {
@@ -117,7 +117,7 @@
   {
    "a": "leica:body:m11:standard",
    "b": "leica:feature:frameline-28",
-   "count": 137,
+   "count": 136,
    "example": "[중고] M11 (Black)"
   },
   {
@@ -147,13 +147,13 @@
   {
    "a": "leica:body:m4:standard",
    "b": "leica:feature:no-meter",
-   "count": 116,
+   "count": 117,
    "example": "[중고] M4 (Silver)"
   },
   {
    "a": "leica:body:m4:standard",
    "b": "leica:feature:mechanical",
-   "count": 116,
+   "count": 117,
    "example": "[중고] M4 (Silver)"
   },
   {
@@ -241,12 +241,6 @@
    "example": "Leica M8 Silver"
   },
   {
-   "a": "leica:body:m10-p:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 77,
-   "example": "Leica M10-P Silver"
-  },
-  {
    "a": "leica:body:m5:standard",
    "b": "leica:feature:meter",
    "count": 77,
@@ -257,6 +251,12 @@
    "b": "leica:feature:mechanical",
    "count": 77,
    "example": "[위탁] M5 (Black)"
+  },
+  {
+   "a": "leica:body:m10-p:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 76,
+   "example": "Leica M10-P Silver"
   },
   {
    "a": "leica:body:m6:ttl",
@@ -303,13 +303,13 @@
   {
    "a": "leica:body:mp-film:standard",
    "b": "leica:feature:meter",
-   "count": 62,
+   "count": 63,
    "example": "Leica MP Silver x0.72"
   },
   {
    "a": "leica:body:mp-film:standard",
    "b": "leica:feature:mechanical",
-   "count": 62,
+   "count": 63,
    "example": "Leica MP Silver x0.72"
   },
   {
@@ -321,7 +321,7 @@
   {
    "a": "leica:body:mp-film:standard",
    "b": "leica:feature:frameline-28",
-   "count": 60,
+   "count": 61,
    "example": "Leica MP Silver x0.72"
   },
   {
@@ -369,7 +369,7 @@
   {
    "a": "leica:body:m-p240:standard",
    "b": "leica:feature:frameline-28",
-   "count": 59,
+   "count": 58,
    "example": "Leica M-P Black"
   },
   {
@@ -2031,18 +2031,5 @@
    "example": "Leica 35mm f1.4 Summilux-M ASPH FLE + 50mm f0.95 Noctilux-M Silver Set \"70th Ann"
   }
  ],
- "new": [
-  {
-   "a": "leica:body:m4:repaint",
-   "b": "leica:feature:no-meter",
-   "count": 3,
-   "example": "LEICA M4 Repaint sn.1269"
-  },
-  {
-   "a": "leica:body:m4:repaint",
-   "b": "leica:feature:mechanical",
-   "count": 3,
-   "example": "LEICA M4 Repaint sn.1269"
-  }
- ]
+ "new": []
 }
