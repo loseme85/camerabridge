@@ -1699,6 +1699,11 @@ def crawl_category(page, site):
                     # 가격
                     card_text = card.inner_text()
                     price_match = re.search(r"([\d,]+원)", card_text)
+                    if not price_match:
+                        # THE CAMERA 위탁상품은 '위탁가격3,900,000'처럼 '원' 글자 없이 나옴 (2026-12-17: 가격 문의로 잘못 나오던 것)
+                        price_match = re.search(r"위탁가격\s*([\d,]{5,})", card_text)
+                        if price_match:
+                            price_match = re.match(r"(.*)", price_match.group(1) + "원")
                     price = price_match.group(1) if price_match else "문의요망"
                     price = normalize_price(price)
 
@@ -3713,6 +3718,9 @@ def crawl_naniwa():
             if any(b2 in name.lower() for b2 in THIRD_PARTY_BRANDS):
                 continue
             m_price = re.search(r'class="tax_price">\s*￥\s*([\d,]+)', b)
+            if not m_price:
+                # 할인 중인 상품은 tax_price 대신 price_sale_ 두 개(할인 전·후)가 나옴 → 마지막 '(税込)' 할인 후 가격 (2026-12-17: 144개가 가격 문의로 나오던 것)
+                m_price = re.search(r'class="price_sale_">\s*￥\s*([\d,]+)\s*\(税込\)(?![\s\S]*class="price_sale_">\s*￥[\d,]+\s*\(税込\))', b)
             price = f"¥{int(m_price.group(1).replace(',', '')):,}" if m_price else "문의요망"
             m_cond = re.search(r'/img/filter/2/CND\d+\.png" alt="([^"]+)"', b)
             cond = m_cond.group(1).replace("＋", "+").replace("－", "-").strip() if m_cond else "정보없음"
