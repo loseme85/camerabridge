@@ -131,3 +131,17 @@ def test_model_page_has_big_search_button_under_numbers() -> None:
     source = path.read_text(encoding="utf-8")
     assert source.index('class="cta"') < source.index('t["updated"].format(time=updated_text)\n            if e.get("sold_median_krw")')
     assert "utm_medium=cta" in source
+
+
+def test_every_shop_country_has_a_label():
+    """매장 이름 끝 '(나라)'가 나라 표에 없으면 '한국'으로 잘못 표시된다 (2026-12-09 UNIT Camera Shop 태국이 Korea로 나옴)."""
+    import json
+    from pathlib import Path
+    rules = json.loads((Path(__file__).resolve().parents[1] / "data/config/landed_cost_rules.json").read_text("utf-8"))["sources"]
+    wrong = []
+    for src in rules:
+        if src.endswith(")") and " (" in src:
+            country = src[:-1].rsplit(" (", 1)[1]
+            if country not in mp.COUNTRY and country not in ("국내",):
+                wrong.append(src)
+    assert not wrong, wrong
