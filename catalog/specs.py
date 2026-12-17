@@ -682,3 +682,9 @@ CHECKED.update({
     L + "summarit-m:90:f2.4": "https://wiki.l-camera-forum.com/leica-wiki.en/index.php/90mm_f/2.4_Summarit-M",
     B + "q2-monochrom": "https://leica-camera.com/en-US/node/4259",
 })
+
+# 2026-12-17 밤샘: 라이카 공식 사양서로 2개 모델 확인 (무게는 출처마다 337·377 g, 320·338 g로 달라 비움)
+CHECKED.update({
+    L + "summilux-m:50:asph": "https://leica-camera.com/sites/default/files/pm-107144-EN_Datenblatt-Summilux-M-50---Classic.pdf",
+    L + "summilux-m:35:asph-fle": "https://leica-camera.com/en-US/photography/lenses/m/summilux-m-35mm-f1-4-asph-black/technical-specification",
+})
