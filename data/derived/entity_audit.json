@@ -3,37 +3,37 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1158,
+   "count": 1159,
    "example": "Leica M2-R Silver"
   },
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1027,
+   "count": 1030,
    "example": "Leica M6 TTL \"Die Letzten 999\" Black x0.58"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 893,
+   "count": 895,
    "example": "Leica M6 Re-Issue Black"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 845,
+   "count": 847,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
    "a": "leica:feature:meter",
    "b": "leica:feature:ttl-flash",
-   "count": 344,
+   "count": 345,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:ttl-flash",
-   "count": 300,
+   "count": 301,
    "example": "Leica M7 Black 0.72x [Japan Version]"
   },
   {
@@ -87,7 +87,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:ttl-flash",
-   "count": 167,
+   "count": 168,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
@@ -99,13 +99,13 @@
   {
    "a": "leica:body:m10:standard",
    "b": "leica:feature:frameline-28",
-   "count": 144,
+   "count": 145,
    "example": "Leica M10 Silver"
   },
   {
    "a": "leica:body:m11:standard",
    "b": "leica:feature:frameline-28",
-   "count": 136,
+   "count": 137,
    "example": "[중고] M11 (Black)"
   },
   {
@@ -165,19 +165,19 @@
   {
    "a": "leica:body:m6:ttl",
    "b": "leica:feature:ttl-flash",
-   "count": 110,
+   "count": 111,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:body:m6:ttl",
    "b": "leica:feature:meter",
-   "count": 110,
+   "count": 111,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:body:m6:ttl",
    "b": "leica:feature:mechanical",
-   "count": 110,
+   "count": 111,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
@@ -243,26 +243,26 @@
   {
    "a": "leica:body:m5:standard",
    "b": "leica:feature:meter",
-   "count": 77,
+   "count": 78,
    "example": "[위탁] M5 (Black)"
   },
   {
    "a": "leica:body:m5:standard",
    "b": "leica:feature:mechanical",
-   "count": 77,
+   "count": 78,
    "example": "[위탁] M5 (Black)"
+  },
+  {
+   "a": "leica:body:m6:ttl",
+   "b": "leica:feature:frameline-28",
+   "count": 77,
+   "example": "[중고] M6 TTL (Silver)"
   },
   {
    "a": "leica:body:m10-p:standard",
    "b": "leica:feature:frameline-28",
    "count": 76,
    "example": "Leica M10-P Silver"
-  },
-  {
-   "a": "leica:body:m6:ttl",
-   "b": "leica:feature:frameline-28",
-   "count": 76,
-   "example": "[중고] M6 TTL (Silver)"
   },
   {
    "a": "leica:body:m10-r:standard",
@@ -303,12 +303,18 @@
   {
    "a": "leica:body:mp-film:standard",
    "b": "leica:feature:meter",
-   "count": 62,
+   "count": 64,
    "example": "Leica MP Silver x0.72"
   },
   {
    "a": "leica:body:mp-film:standard",
    "b": "leica:feature:mechanical",
+   "count": 64,
+   "example": "Leica MP Silver x0.72"
+  },
+  {
+   "a": "leica:body:mp-film:standard",
+   "b": "leica:feature:frameline-28",
    "count": 62,
    "example": "Leica MP Silver x0.72"
   },
@@ -329,12 +335,6 @@
    "b": "leica:feature:monochrom",
    "count": 61,
    "example": "[위탁] M10 Monochrom"
-  },
-  {
-   "a": "leica:body:mp-film:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 60,
-   "example": "Leica MP Silver x0.72"
   },
   {
    "a": "leica:body:q2-monochrom:standard",
@@ -747,13 +747,13 @@
   {
    "a": "leica:body:m2:button-rewind",
    "b": "leica:feature:no-meter",
-   "count": 19,
+   "count": 20,
    "example": "Leica M2 Round Button Rewind Silver Film Rangefinder Camera Boxed"
   },
   {
    "a": "leica:body:m2:button-rewind",
    "b": "leica:feature:mechanical",
-   "count": 19,
+   "count": 20,
    "example": "Leica M2 Round Button Rewind Silver Film Rangefinder Camera Boxed"
   },
   {
@@ -1411,24 +1411,6 @@
    "example": "Leica M10-P Edition 'ASC 100"
   },
   {
-   "a": "leica:body:mp-film:review",
-   "b": "leica:feature:frameline-28",
-   "count": 4,
-   "example": "Leica MP 0.72 チタニウム Limited品"
-  },
-  {
-   "a": "leica:body:mp-film:review",
-   "b": "leica:feature:meter",
-   "count": 4,
-   "example": "Leica MP 0.72 チタニウム Limited品"
-  },
-  {
-   "a": "leica:body:mp-film:review",
-   "b": "leica:feature:mechanical",
-   "count": 4,
-   "example": "Leica MP 0.72 チタニウム Limited品"
-  },
-  {
    "a": "leica:body:m3:early",
    "b": "leica:feature:no-meter",
    "count": 4,
@@ -1553,6 +1535,24 @@
    "b": "leica:feature:mechanical",
    "count": 3,
    "example": "LEICA M4 Repaint sn.1269"
+  },
+  {
+   "a": "leica:body:mp-film:review",
+   "b": "leica:feature:frameline-28",
+   "count": 3,
+   "example": "Leica MP 0.72 チタニウム Limited品"
+  },
+  {
+   "a": "leica:body:mp-film:review",
+   "b": "leica:feature:meter",
+   "count": 3,
+   "example": "Leica MP 0.72 チタニウム Limited品"
+  },
+  {
+   "a": "leica:body:mp-film:review",
+   "b": "leica:feature:mechanical",
+   "count": 3,
+   "example": "Leica MP 0.72 チタニウム Limited品"
   },
   {
    "a": "leica:body:m3:first-batch",
