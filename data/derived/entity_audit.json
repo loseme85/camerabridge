@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1152,
+   "count": 1149,
    "example": "Leica M2-R Silver"
   },
   {
@@ -81,7 +81,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:monochrom",
-   "count": 214,
+   "count": 213,
    "example": "Leica M-Monochrom CCD Black [신형센서 교체]"
   },
   {
@@ -103,22 +103,22 @@
    "example": "Leica M10 Silver"
   },
   {
+   "a": "leica:body:m11:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 136,
+   "example": "[중고] M11 (Black)"
+  },
+  {
    "a": "leica:body:m2:standard",
    "b": "leica:feature:no-meter",
-   "count": 138,
+   "count": 136,
    "example": "[위탁] M2 (Silver)"
   },
   {
    "a": "leica:body:m2:standard",
    "b": "leica:feature:mechanical",
-   "count": 138,
-   "example": "[위탁] M2 (Silver)"
-  },
-  {
-   "a": "leica:body:m11:standard",
-   "b": "leica:feature:frameline-28",
    "count": 136,
-   "example": "[중고] M11 (Black)"
+   "example": "[위탁] M2 (Silver)"
   },
   {
    "a": "leica:body:m7:standard",
@@ -373,18 +373,6 @@
    "example": "Leica M-P Black"
   },
   {
-   "a": "leica:body:m-monochrom-246:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 52,
-   "example": "[중고] M Monochrom Typ 246 (Black)"
-  },
-  {
-   "a": "leica:body:m-monochrom-246:standard",
-   "b": "leica:feature:monochrom",
-   "count": 52,
-   "example": "[중고] M Monochrom Typ 246 (Black)"
-  },
-  {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:safari",
    "count": 52,
@@ -401,6 +389,18 @@
    "b": "leica:feature:monochrom",
    "count": 51,
    "example": "Leica M-Monochrom CCD Black [신형센서 교체]"
+  },
+  {
+   "a": "leica:body:m-monochrom-246:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 51,
+   "example": "[중고] M Monochrom Typ 246 (Black)"
+  },
+  {
+   "a": "leica:body:m-monochrom-246:standard",
+   "b": "leica:feature:monochrom",
+   "count": 51,
+   "example": "[중고] M Monochrom Typ 246 (Black)"
   },
   {
    "a": "leica:feature:eyes",
@@ -523,16 +523,16 @@
    "example": "[중고] M6 TTL 0.72 Millennium (Black paint)"
   },
   {
-   "a": "leica:feature:black-paint",
-   "b": "leica:lens:summilux-m:50:black-paint",
-   "count": 41,
-   "example": "Leica M 50mm f1.4 Summilux 4th Black Paint"
-  },
-  {
    "a": "leica:body:m6:ttl-millennium",
    "b": "leica:feature:frameline-28",
    "count": 41,
    "example": "[중고] M6 TTL 0.72 Millennium (Black paint)"
+  },
+  {
+   "a": "leica:feature:black-paint",
+   "b": "leica:lens:summilux-m:50:black-paint",
+   "count": 40,
+   "example": "Leica M 50mm f1.4 Summilux 4th Black Paint"
   },
   {
    "a": "leica:body:m3:repaint",
@@ -655,12 +655,6 @@
    "example": "[위탁] M 35/1.4 Steel Rim EYE (Silver)"
   },
   {
-   "a": "leica:feature:safari",
-   "b": "leica:lens:summicron-m:28:safari",
-   "count": 23,
-   "example": "[중고] M 28/2 Safari"
-  },
-  {
    "a": "leica:feature:titanium",
    "b": "leica:feature:ttl-flash",
    "count": 22,
@@ -671,6 +665,12 @@
    "b": "leica:feature:frameline-28",
    "count": 22,
    "example": "[중고] M11-P (Safari)"
+  },
+  {
+   "a": "leica:feature:safari",
+   "b": "leica:lens:summicron-m:28:safari",
+   "count": 22,
+   "example": "[중고] M 28/2 Safari"
   },
   {
    "a": "leica:body:mp-film:a-la-carte",
@@ -1220,6 +1220,12 @@
   },
   {
    "a": "leica:feature:black-paint",
+   "b": "leica:lens:summilux-m:50:black-paint-reissue",
+   "count": 9,
+   "example": "Leica Summilux-M 50mm f1.4 GlossyBlackPaint[11713]"
+  },
+  {
+   "a": "leica:feature:black-paint",
    "b": "leica:lens:summicron-m:35:black-paint",
    "count": 8,
    "example": "[중고] M 35/2 Summicron (Black Paint)"
@@ -1229,12 +1235,6 @@
    "b": "leica:feature:frameline-28",
    "count": 8,
    "example": "[위탁] M10-D"
-  },
-  {
-   "a": "leica:feature:black-paint",
-   "b": "leica:lens:summilux-m:50:black-paint-reissue",
-   "count": 8,
-   "example": "Leica Summilux-M 50mm f1.4 GlossyBlackPaint[11713]"
   },
   {
    "a": "leica:body:m6:ttl-nsh",
@@ -1481,6 +1481,18 @@
    "b": "leica:lens:apo-summicron-m:90:safari",
    "count": 3,
    "example": "[중고] M 90/2 APO Safari"
+  },
+  {
+   "a": "leica:body:m2:review",
+   "b": "leica:feature:no-meter",
+   "count": 3,
+   "example": "[위탁] M2 (Silver)"
+  },
+  {
+   "a": "leica:body:m2:review",
+   "b": "leica:feature:mechanical",
+   "count": 3,
+   "example": "[위탁] M2 (Silver)"
   },
   {
    "a": "leica:body:m6:ttl-ics",
@@ -1751,7 +1763,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "monochrom",
-   "count": 213,
+   "count": 212,
    "example": "Leica M-Monochrom CCD Black [신형센서 교체]"
   },
   {
@@ -2031,5 +2043,18 @@
    "example": "Leica 35mm f1.4 Summilux-M ASPH FLE + 50mm f0.95 Noctilux-M Silver Set \"70th Ann"
   }
  ],
- "new": []
+ "new": [
+  {
+   "a": "leica:body:m2:review",
+   "b": "leica:feature:no-meter",
+   "count": 3,
+   "example": "[위탁] M2 (Silver)"
+  },
+  {
+   "a": "leica:body:m2:review",
+   "b": "leica:feature:mechanical",
+   "count": 3,
+   "example": "[위탁] M2 (Silver)"
+  }
+ ]
 }
