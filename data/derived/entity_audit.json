@@ -3,25 +3,25 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1149,
+   "count": 1150,
    "example": "Leica M2-R Silver"
   },
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1024,
+   "count": 1023,
    "example": "Leica M6 TTL \"Die Letzten 999\" Black x0.58"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 890,
+   "count": 889,
    "example": "Leica M6 Re-Issue Black"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 842,
+   "count": 841,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -45,31 +45,31 @@
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:meter",
-   "count": 274,
+   "count": 273,
    "example": "[위탁] M6 non ttl (Silver)"
   },
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:mechanical",
-   "count": 274,
+   "count": 273,
    "example": "[위탁] M6 non ttl (Silver)"
   },
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:frameline-28",
-   "count": 261,
+   "count": 260,
    "example": "[위탁] M6 non ttl (Silver)"
   },
   {
    "a": "leica:body:m3:standard",
    "b": "leica:feature:no-meter",
-   "count": 255,
+   "count": 256,
    "example": "Leica M3 + M 50mm f2 Summicron DR Brass SET"
   },
   {
    "a": "leica:body:m3:standard",
    "b": "leica:feature:mechanical",
-   "count": 255,
+   "count": 256,
    "example": "Leica M3 + M 50mm f2 Summicron DR Brass SET"
   },
   {
@@ -81,7 +81,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:monochrom",
-   "count": 213,
+   "count": 214,
    "example": "Leica M-Monochrom CCD Black [신형센서 교체]"
   },
   {
@@ -441,13 +441,13 @@
   {
    "a": "leica:body:m11-monochrom",
    "b": "leica:feature:frameline-28",
-   "count": 46,
+   "count": 47,
    "example": "[위탁] M11 Monochrom"
   },
   {
    "a": "leica:body:m11-monochrom",
    "b": "leica:feature:monochrom",
-   "count": 46,
+   "count": 47,
    "example": "[위탁] M11 Monochrom"
   },
   {
@@ -1021,12 +1021,6 @@
    "example": "LEICA M6 LHSA black paint sn.2721"
   },
   {
-   "a": "leica:body:m262:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 12,
-   "example": "LEICA M 262 sn.4982"
-  },
-  {
    "a": "leica:body:m10-r:black-paint",
    "b": "leica:feature:frameline-28",
    "count": 12,
@@ -1067,6 +1061,12 @@
    "b": "leica:lens:summicron-m:35:millennium",
    "count": 11,
    "example": "Leica M 35mm f2 Summicron ASPH Black Paint Millenium"
+  },
+  {
+   "a": "leica:body:m262:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 11,
+   "example": "LEICA M 262 sn.4982"
   },
   {
    "a": "leica:feature:titanium",
@@ -1775,7 +1775,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "monochrom",
-   "count": 212,
+   "count": 213,
    "example": "Leica M-Monochrom CCD Black [신형센서 교체]"
   },
   {
