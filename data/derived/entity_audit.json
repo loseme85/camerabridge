@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1160,
+   "count": 1161,
    "example": "Leica M2-R Silver"
   },
   {
@@ -63,19 +63,19 @@
   {
    "a": "leica:body:m3:standard",
    "b": "leica:feature:no-meter",
-   "count": 256,
+   "count": 257,
    "example": "Leica M3 + M 50mm f2 Summicron DR Brass SET"
   },
   {
    "a": "leica:body:m3:standard",
    "b": "leica:feature:mechanical",
-   "count": 256,
+   "count": 257,
    "example": "Leica M3 + M 50mm f2 Summicron DR Brass SET"
   },
   {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:frameline-28",
-   "count": 237,
+   "count": 236,
    "example": "신품 Leica M11 Glossy Black City Edition \"BUSAN\""
   },
   {
@@ -105,7 +105,7 @@
   {
    "a": "leica:body:m11:standard",
    "b": "leica:feature:frameline-28",
-   "count": 137,
+   "count": 136,
    "example": "[중고] M11 (Black)"
   },
   {
@@ -199,16 +199,16 @@
    "example": "[위탁] MP 0.72 (Black paint)"
   },
   {
+   "a": "leica:body:m240:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 107,
+   "example": "[위탁] M240 (Black)"
+  },
+  {
    "a": "leica:body:mp-film:black-paint",
    "b": "leica:feature:frameline-28",
    "count": 106,
    "example": "[위탁] MP 0.72 (Black paint)"
-  },
-  {
-   "a": "leica:body:m240:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 105,
-   "example": "[위탁] M240 (Black)"
   },
   {
    "a": "leica:body:m11-p:standard",
@@ -375,20 +375,20 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:safari",
-   "count": 53,
+   "count": 54,
    "example": "[위탁] M10-P Safari Edition"
   },
   {
-   "a": "leica:body:m-monochrom-ccd",
+   "a": "leica:body:m-monochrom-246:standard",
    "b": "leica:feature:frameline-28",
-   "count": 51,
-   "example": "Leica M-Monochrom CCD Black [신형센서 교체]"
+   "count": 52,
+   "example": "[중고] M Monochrom Typ 246 (Black)"
   },
   {
-   "a": "leica:body:m-monochrom-ccd",
+   "a": "leica:body:m-monochrom-246:standard",
    "b": "leica:feature:monochrom",
-   "count": 51,
-   "example": "Leica M-Monochrom CCD Black [신형센서 교체]"
+   "count": 52,
+   "example": "[중고] M Monochrom Typ 246 (Black)"
   },
   {
    "a": "leica:body:m-a:standard",
@@ -409,22 +409,22 @@
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
-   "a": "leica:body:m-monochrom-246:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 51,
-   "example": "[중고] M Monochrom Typ 246 (Black)"
-  },
-  {
-   "a": "leica:body:m-monochrom-246:standard",
-   "b": "leica:feature:monochrom",
-   "count": 51,
-   "example": "[중고] M Monochrom Typ 246 (Black)"
-  },
-  {
    "a": "leica:feature:eyes",
    "b": "leica:lens:summicron-m:35:v1-eyes",
    "count": 50,
    "example": "Leica M 35mm f2 Summicron 1st 8elements EYE Black Repaint"
+  },
+  {
+   "a": "leica:body:m-monochrom-ccd:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 49,
+   "example": "Leica M-Monochrom CCD Black [신형센서 교체]"
+  },
+  {
+   "a": "leica:body:m-monochrom-ccd:standard",
+   "b": "leica:feature:monochrom",
+   "count": 49,
+   "example": "Leica M-Monochrom CCD Black [신형센서 교체]"
   },
   {
    "a": "leica:body:m11:black-paint",
@@ -901,6 +901,18 @@
    "example": "Leica M 35mm f2.8 Summaron EYE Silver"
   },
   {
+   "a": "leica:body:m10-p:safari",
+   "b": "leica:feature:frameline-28",
+   "count": 14,
+   "example": "[위탁] M10-P Safari Edition"
+  },
+  {
+   "a": "leica:body:m10-p:safari",
+   "b": "leica:feature:safari",
+   "count": 14,
+   "example": "[위탁] M10-P Safari Edition"
+  },
+  {
    "a": "leica:body:m-p240:safari",
    "b": "leica:feature:safari",
    "count": 14,
@@ -917,30 +929,6 @@
    "b": "leica:feature:mechanical",
    "count": 14,
    "example": "LEICA M6J 40 Years Edition sn.1963"
-  },
-  {
-   "a": "leica:body:m10-p:safari",
-   "b": "leica:feature:frameline-28",
-   "count": 13,
-   "example": "[위탁] M10-P Safari Edition"
-  },
-  {
-   "a": "leica:body:m10-p:safari",
-   "b": "leica:feature:safari",
-   "count": 13,
-   "example": "[위탁] M10-P Safari Edition"
-  },
-  {
-   "a": "leica:body:m9-p:black-paint",
-   "b": "leica:feature:frameline-28",
-   "count": 13,
-   "example": "[중고] M9-P (Black paint)"
-  },
-  {
-   "a": "leica:body:m9-p:black-paint",
-   "b": "leica:feature:black-paint",
-   "count": 13,
-   "example": "[중고] M9-P (Black paint)"
   },
   {
    "a": "leica:body:mp-film:lhsa",
@@ -1001,6 +989,18 @@
    "b": "leica:feature:titanium",
    "count": 13,
    "example": "LEICA M6 TTL Titan sn.2754"
+  },
+  {
+   "a": "leica:body:m9-p:black-paint",
+   "b": "leica:feature:frameline-28",
+   "count": 12,
+   "example": "[중고] M9-P (Black paint)"
+  },
+  {
+   "a": "leica:body:m9-p:black-paint",
+   "b": "leica:feature:black-paint",
+   "count": 12,
+   "example": "[중고] M9-P (Black paint)"
   },
   {
    "a": "leica:body:iii-black-paint",
@@ -1429,6 +1429,12 @@
    "example": "Leica Summicron-M 50mm F2.0 Rigid Early BlackPaint(Rマーク)"
   },
   {
+   "a": "leica:body:m240:review",
+   "b": "leica:feature:frameline-28",
+   "count": 4,
+   "example": "Leica M60"
+  },
+  {
    "a": "leica:body:m3:canada",
    "b": "leica:feature:no-meter",
    "count": 4,
@@ -1621,12 +1627,6 @@
    "example": "Brand New Leica M-A \"Titan\" Set with APO-Summicron-M 50 f/2 ASPH. Titanium Film "
   },
   {
-   "a": "leica:body:m240:review",
-   "b": "leica:feature:frameline-28",
-   "count": 3,
-   "example": "Leica M Typ 240 with 35mm f2 Summmicron-M ASPH (Mr. Porter Limited Edition 10/10"
-  },
-  {
    "a": "leica:body:q2-monochrom:reporter",
    "b": "leica:feature:monochrom",
    "count": 3,
@@ -1775,13 +1775,13 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "black paint",
-   "count": 245,
+   "count": 244,
    "example": "[중고] M11 (Glossy Black Paint)"
   },
   {
    "entity": "leica:feature:frameline-28",
    "word": "monochrom",
-   "count": 214,
+   "count": 215,
    "example": "Leica M-Monochrom CCD Black [신형센서 교체]"
   },
   {
@@ -1821,6 +1821,12 @@
    "example": "[위탁] MP 광복 70주년 (Black Paint)"
   },
   {
+   "entity": "leica:feature:frameline-28",
+   "word": "safari",
+   "count": 43,
+   "example": "[위탁] M10-P Safari Edition"
+  },
+  {
    "entity": "leica:feature:meter",
    "word": "LHSA",
    "count": 43,
@@ -1837,12 +1843,6 @@
    "word": "anniversary",
    "count": 42,
    "example": "Leica M7 + M 50mm f1.4 ASPH Titan Edition M-System 50 Jahre Set"
-  },
-  {
-   "entity": "leica:feature:frameline-28",
-   "word": "safari",
-   "count": 42,
-   "example": "[위탁] M10-P Safari Edition"
   },
   {
    "entity": "leica:feature:ttl-flash",
@@ -2063,10 +2063,16 @@
  ],
  "new": [
   {
-   "a": "leica:body:m11-p:hammertone",
+   "a": "leica:body:m-monochrom-ccd:standard",
    "b": "leica:feature:frameline-28",
-   "count": 5,
-   "example": "Brand New Leica M11-P Hammertone Digital Rangefinder Camera 20254"
+   "count": 49,
+   "example": "Leica M-Monochrom CCD Black [신형센서 교체]"
+  },
+  {
+   "a": "leica:body:m-monochrom-ccd:standard",
+   "b": "leica:feature:monochrom",
+   "count": 49,
+   "example": "Leica M-Monochrom CCD Black [신형센서 교체]"
   }
  ]
 }
