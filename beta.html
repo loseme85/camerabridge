@@ -222,10 +222,12 @@
     .tl-price{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
     .tl-core:hover .tl-name,.tl-core:focus-visible .tl-name,.tl-var:hover b,.tl-var:focus-visible b{text-decoration:underline;outline:none}
     .tl-variants{display:flex;gap:0;flex:1;min-width:0;overflow-x:auto;padding:1px 0 6px;scrollbar-width:thin}
-    .tl-var{flex:0 0 auto;display:grid;gap:2px;align-content:start;max-width:180px;padding:0 16px;border-left:1px solid var(--border);font-size:12px;color:var(--text-soft);cursor:pointer;outline:none}
+    .tl-var{flex:0 0 auto;display:grid;gap:2px;align-content:start;width:112px;margin-right:16px;font-size:12px;color:var(--text-soft);cursor:pointer;outline:none}
+    .tl-var .tl-thumb{width:112px;height:84px;margin-bottom:4px}
+    .tl-vyear{font-size:11px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
     .tl-var b{color:var(--text);font-weight:600;line-height:1.25}
     .tl-foot{margin:14px 0 0;font-size:12px;color:var(--text-soft)}
-    @media(max-width:720px){.tl-row{grid-template-columns:44px minmax(0,1fr)}.tl-year{font-size:13px;padding-right:10px}.tl-models{padding-left:16px}.tl-model{flex-direction:column;gap:10px}.tl-core{flex-basis:auto;width:auto}.tl-thumb{flex-basis:96px;width:96px;height:72px}.tl-variants{width:100%}.tl-var{padding:0 12px}.tl-var:first-child{border-left:0;padding-left:0}}
+    @media(max-width:720px){.tl-row{grid-template-columns:44px minmax(0,1fr)}.tl-year{font-size:13px;padding-right:10px}.tl-models{padding-left:16px}.tl-model{flex-direction:column;gap:10px}.tl-core{flex-basis:auto;width:auto}.tl-thumb{flex-basis:96px;width:96px;height:72px}.tl-variants{width:100%}.tl-var,.tl-var .tl-thumb{width:96px}.tl-var .tl-thumb{height:72px}.tl-var{margin-right:12px}}
     /* 로딩 표시 (2026-11-09) */
     .cb-loading-dots{color:var(--text-soft);font-size:.8em;font-weight:400;white-space:nowrap}
     .cb-loading-dots::after{content:'';display:inline-block;width:1.2em;text-align:left;animation:cbDots 1.2s steps(4,end) infinite}
@@ -1848,7 +1850,7 @@
             <button type="button" data-tl-kind="digital" aria-pressed="false" data-i18n="home.timeline_digital">Digital</button>
           </div>
           <div id="home-timeline" class="tl-rows"></div>
-          <p class="tl-foot" data-i18n="home.timeline_foot">Photos: Wikimedia Commons (credited under each photo). Release years are checked against sources; special editions are grouped under their model.</p>
+          <p class="tl-foot" data-i18n="home.timeline_foot">Photos: Wikimedia Commons (photographer and license shown) and shop listing photos (shop shown, tap to open the listing). Only release years confirmed by sources are shown.</p>
         </div>
         <!-- 나라별 매장 (2026-11-07 사장님: 113개 매장·29개 나라를 그래프로 강조) — 제목 아래 숫자와 같은 data/status/source_freshness.json -->
         <div id="shops-block" class="shops-block home-extra" hidden>
@@ -2443,7 +2445,8 @@
         timeline_film: { ko: '필름', en: 'Film', ja: 'フィルム', 'zh-Hans': '胶片', 'zh-Hant': '底片', pt: 'Filme', es: 'Película', de: 'Film', it: 'Pellicola', fr: 'Argentique' },
         timeline_digital: { ko: '디지털', en: 'Digital', ja: 'デジタル', 'zh-Hans': '数码', 'zh-Hant': '數位', pt: 'Digital', es: 'Digital', de: 'Digital', it: 'Digitale', fr: 'Numérique' },
         timeline_for_sale: { ko: '판매 중 {n}', en: '{n} for sale', ja: '販売中 {n}', 'zh-Hans': '在售 {n}', 'zh-Hant': '在售 {n}', pt: '{n} à venda', es: '{n} en venta', de: '{n} im Angebot', it: '{n} in vendita', fr: '{n} en vente' },
-        timeline_foot: { ko: '사진: Wikimedia Commons (사진마다 촬영자·라이선스 표시). 출시 연도는 자료로 확인한 것만 넣었고, 특별판·마감은 기본 모델 아래에 묶었습니다.', en: 'Photos: Wikimedia Commons (credited under each photo). Release years are checked against sources; special editions are grouped under their model.', ja: '写真: Wikimedia Commons（各写真に撮影者・ライセンスを表示）。発売年は資料で確認したもののみ。限定版・仕上げ違いは基本モデルにまとめています。', 'zh-Hans': '照片：Wikimedia Commons（每张照片标注作者与许可）。发布年份均经资料核实，特别版与涂装归入基本型号。', 'zh-Hant': '照片：Wikimedia Commons（每張照片標註作者與授權）。發表年份均經資料核實，特別版與塗裝歸入基本型號。', pt: 'Fotos: Wikimedia Commons (créditos em cada foto). Os anos de lançamento são verificados em fontes; edições especiais ficam agrupadas no modelo.', es: 'Fotos: Wikimedia Commons (créditos en cada foto). Los años de lanzamiento se verifican con fuentes; las ediciones especiales se agrupan bajo su modelo.', de: 'Fotos: Wikimedia Commons (Urheber und Lizenz unter jedem Foto). Erscheinungsjahre sind anhand von Quellen geprüft; Sondereditionen sind beim Modell gruppiert.', it: 'Foto: Wikimedia Commons (crediti sotto ogni foto). Gli anni di uscita sono verificati su fonti; le edizioni speciali sono raggruppate sotto il modello.', fr: 'Photos : Wikimedia Commons (crédits sous chaque photo). Les années de sortie sont vérifiées par des sources ; les éditions spéciales sont regroupées sous leur modèle.' },
+        timeline_photo_by: { ko: '사진: {shop}', en: 'Photo: {shop}', ja: '写真: {shop}', 'zh-Hans': '照片：{shop}', 'zh-Hant': '照片：{shop}', pt: 'Foto: {shop}', es: 'Foto: {shop}', de: 'Foto: {shop}', it: 'Foto: {shop}', fr: 'Photo : {shop}' },
+        timeline_foot: { ko: '사진: Wikimedia Commons(촬영자·라이선스 표시)와 매장 매물 사진(매장 이름 표시, 누르면 그 매물). 출시 연도는 자료로 확인한 것만 적었습니다.', en: 'Photos: Wikimedia Commons (photographer and license shown) and shop listing photos (shop shown, tap to open the listing). Only release years confirmed by sources are shown.', ja: '写真: Wikimedia Commons（撮影者・ライセンス表示）と販売店の掲載写真（店名表示、タップで掲載ページ）。発売年は資料で確認したもののみ表示。', 'zh-Hans': '照片：Wikimedia Commons（标注作者与许可）及店铺商品照片（标注店铺，点击打开商品）。仅显示经资料核实的发布年份。', 'zh-Hant': '照片：Wikimedia Commons（標註作者與授權）及店家商品照片（標註店家，點選開啟商品）。僅顯示經資料核實的發表年份。', pt: 'Fotos: Wikimedia Commons (autor e licença indicados) e fotos de anúncios das lojas (loja indicada, toque para abrir). Só mostramos anos de lançamento confirmados por fontes.', es: 'Fotos: Wikimedia Commons (autor y licencia indicados) y fotos de anuncios de tiendas (tienda indicada, toca para abrir). Solo mostramos años de lanzamiento confirmados por fuentes.', de: 'Fotos: Wikimedia Commons (Urheber und Lizenz angegeben) und Angebotsfotos der Händler (Händler angegeben, antippen öffnet das Angebot). Nur durch Quellen bestätigte Erscheinungsjahre.', it: 'Foto: Wikimedia Commons (autore e licenza indicati) e foto degli annunci dei negozi (negozio indicato, tocca per aprire). Mostriamo solo anni di uscita confermati da fonti.', fr: 'Photos : Wikimedia Commons (auteur et licence indiqués) et photos d’annonces des boutiques (boutique indiquée, touchez pour ouvrir). Seules les années de sortie confirmées par des sources sont affichées.' },
         nav_board: { ko: '커뮤니티', en: 'Community', ja: 'コミュニティ', 'zh-Hans': '社区', 'zh-Hant': '社群', pt: 'Comunidade', es: 'Comunidad', de: 'Community', it: 'Community', fr: 'Communauté' },
         showcase_count: { ko: '전 세계 {n}개', en: '{n} for sale worldwide', ja: '世界で{n}点', 'zh-Hans': '全球仅 {n} 件', 'zh-Hant': '全球僅 {n} 件', pt: '{n} à venda no mundo', es: '{n} a la venta en el mundo', de: '{n} weltweit im Angebot', it: '{n} in vendita nel mondo', fr: '{n} en vente dans le monde' },
         more_shops: { ko: '나라별 매장', en: 'Shops by country', ja: '国別の店舗', 'zh-Hans': '各国店铺', 'zh-Hant': '各國店鋪', pt: 'Lojas por país', es: 'Tiendas por país', de: 'Händler nach Land', it: 'Negozi per paese', fr: 'Boutiques par pays' },
@@ -4026,10 +4029,10 @@
     function loadTimeline(){
       if(timelineState.data) return Promise.resolve(timelineState.data);
       if(!timelineState.loading){
-        timelineState.loading = fetch('/data/config/timeline_v1.json', { cache: 'no-cache' })
-          .then(response => response.ok ? response.json() : null)
-          .then(data => { timelineState.data = data; return data; })
-          .catch(() => null);
+        const get = url => fetch(url, { cache: 'no-cache' }).then(response => response.ok ? response.json() : null).catch(() => null);
+        // 연대기(연도·위키미디어 사진) + 매물 사진(크롤할 때마다 새로: 사진 없는 모델·변형용)
+        timelineState.loading = Promise.all([get('/data/config/timeline_v1.json'), get('/data/derived/timeline_photos.json')])
+          .then(([data, photos]) => { if(data) data.listingPhotos = photos || {}; timelineState.data = data; return data; });
       }
       return timelineState.loading;
     }
@@ -4053,24 +4056,36 @@
         const converted = krw ? convertAmount(krw, 'KRW', uiState.currency) : null;
         return converted !== null ? formatMoney(roundEstimate(converted, uiState.currency), uiState.currency) : '';
       };
+      const shopName = source => String(source || '').replace(/\s*\([^()]*\)\s*$/, '');
+      // 사진: 위키미디어(촬영자·라이선스) 먼저, 없으면 매물 사진(매장 이름, 누르면 그 매물) — 출처는 사진 아래쪽 안에
+      const thumbOf = (entity, commons) => {
+        const listing = (data.listingPhotos || {})[entity.id];
+        let img = '', credit = '';
+        if(commons){
+          img = commons.thumb;
+          credit = `<a href="${escapeHtml(commons.page)}" target="_blank" rel="noopener" data-tl-credit>© ${escapeHtml(commons.artist)} · ${escapeHtml(commons.license)}</a>`;
+        }else if(listing){
+          img = listing.img;
+          credit = `<a href="${escapeHtml(listing.url)}" target="_blank" rel="noopener" data-tl-credit>${escapeHtml(ux('home.timeline_photo_by', 'Photo: {shop}').replace('{shop}', shopName(listing.source)))}</a>`;
+        }
+        return `<span class="tl-thumb">${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(timelineName(entity))}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${credit ? `<span class="tl-credit">${credit}</span>` : ''}</span>`;
+      };
+      const vyears = data.variant_years || {};
       const forSale = n => n ? `<span>${escapeHtml(ux('home.timeline_for_sale', '{n} for sale').replace('{n}', nf.format(n)))}</span>` : '';
       box.innerHTML = [...byYear.entries()].sort((a, b) => a[0] - b[0]).map(([year, models]) => {
         const rows = models.map(model => {
           const entity = entityState.byId[model.id] || { id: model.id, name: model.id };
           const price = priceOf(entity);
-          const photo = model.photo;
-          const credit = photo
-            ? `<span class="tl-credit"><a href="${escapeHtml(photo.page)}" target="_blank" rel="noopener" data-tl-credit>© ${escapeHtml(photo.artist)} · ${escapeHtml(photo.license)}</a></span>`
-            : '';
-          const thumb = `<span class="tl-thumb">${photo ? `<img src="${escapeHtml(photo.thumb)}" alt="${escapeHtml(timelineName(entity))}" loading="lazy" referrerpolicy="no-referrer">` : ''}${credit}</span>`;
+          const thumb = thumbOf(entity, model.photo);
           // 변형: 판매 중 많은 순
           const variants = (entity.children || [])
-            .filter(id => !/:(standard|review)$/.test(id))  // 기본형·'확인 필요'(분류 대기) 묶음은 변형이 아님
+            .filter(id => !/:(standard|review|repaint|rare)$/.test(id))  // 기본형·확인 필요·리페인트·시제품 묶음은 출시 모델이 아님
             .map(id => entityState.byId[id]).filter(Boolean)
-            .sort((a, b) => (b.active_count || 0) - (a.active_count || 0) || String(a.name).localeCompare(String(b.name)));
+            .sort((a, b) => ((vyears[a.id] || {}).year || 9999) - ((vyears[b.id] || {}).year || 9999) || (b.active_count || 0) - (a.active_count || 0) || String(a.name).localeCompare(String(b.name)));
           const vhtml = variants.map(v => {
             const vp = priceOf(v);
-            return `<span class="tl-var" role="button" tabindex="0" data-entity="${escapeHtml(v.id)}"><b>${escapeHtml(timelineName(v))}</b>${vp ? `<span class="tl-price">${escapeHtml(vp)}</span>` : ''}${forSale(Number(v.active_count || 0))}</span>`;
+            const vy = (vyears[v.id] || {}).year;
+            return `<span class="tl-var" role="button" tabindex="0" data-entity="${escapeHtml(v.id)}">${thumbOf(v, null)}${vy ? `<span class="tl-vyear">${vy}</span>` : ''}<b>${escapeHtml(timelineName(v))}</b>${vp ? `<span class="tl-price">${escapeHtml(vp)}</span>` : ''}${forSale(Number(v.active_count || 0))}</span>`;
           }).join('');
           return `<div class="tl-model" data-kind="${escapeHtml(model.kind)}">
             <span class="tl-core" role="button" tabindex="0" data-entity="${escapeHtml(model.id)}">${thumb}

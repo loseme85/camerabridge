@@ -1,7 +1,7 @@
 {
  "version": 1,
  "system": "M",
- "note": "라이카 M 바디 연대기. 연도는 출처(year_source)로 확인한 출시·발표 연도만. 사진은 Wikimedia Commons의 CC·퍼블릭 도메인 사진만, 촬영자·라이선스 표시. 변형(특별판·마감)은 카탈로그 children으로 화면이 묶어 보여 줌 — 자기 출시 연도가 확인되면 여기 따로 넣는다.",
+ "note": "라이카 M 바디 연대기. 연도는 출처(year_source)로 확인한 출시·발표 연도만. 사진은 Wikimedia Commons의 CC·퍼블릭 도메인 사진만, 촬영자·라이선스 표시. 변형(특별판·마감)은 카탈로그 children으로 화면이 묶어 보여 줌 — 자기 출시 연도가 확인되면 여기 따로 넣는다. variant_years: 변형 모델 중 출시 연도를 자료로 확인한 것만 (나머지는 연도 없이 표시).",
  "models": [
   {
    "id": "leica:body:m3",
@@ -411,5 +411,55 @@
    "kind": "digital",
    "year_source": "https://leica-camera.com/en-PT/press/leica-m-ev1"
   }
- ]
+ ],
+ "variant_years": {
+  "leica:body:m4:50-jahre": {
+   "year": 1975,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M4"
+  },
+  "leica:body:m6:ttl": {
+   "year": 1998,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M6"
+  },
+  "leica:body:m6:reissue": {
+   "year": 2022,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M6"
+  },
+  "leica:body:m6:platinum": {
+   "year": 1989,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M6"
+  },
+  "leica:body:m6:m6j": {
+   "year": 1994,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M6"
+  },
+  "leica:body:m6:royal": {
+   "year": 1994,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M6"
+  },
+  "leica:body:mp-film:hermes": {
+   "year": 2003,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_MP"
+  },
+  "leica:body:mp-film:lhsa": {
+   "year": 2003,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_MP"
+  },
+  "leica:body:mp-film:terry-oneill": {
+   "year": 2018,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_MP"
+  },
+  "leica:body:mp-film:korea-70": {
+   "year": 2015,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_MP"
+  },
+  "leica:body:m8-2:safari": {
+   "year": 2008,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M8"
+  },
+  "leica:body:m9:titanium": {
+   "year": 2010,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M9"
+  }
+ }
 }

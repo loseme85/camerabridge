@@ -267,6 +267,44 @@ def annotate_price_drops(records: list[dict]) -> int:
     return marked
 
 
+TIMELINE = ROOT / "data" / "config" / "timeline_v1.json"
+TIMELINE_PHOTOS = ROOT / "data" / "derived" / "timeline_photos.json"
+
+
+def _timeline_photos(records: list, catalog: dict, skip: set) -> dict:
+    """라이카 연대기 사진 (2026-12-19 사장님: 관련 모델에도 사진 다) — 연대기 모델과 그 변형마다 매물 사진 한 장과 매장·매물 주소.
+    판매 중 매물 먼저(흰 배경이 많은 일본 매장 먼저, 그중 가운데 가격대), 없으면 판매 끝난 매물 중 최근 것. 사진 출처로 매장 이름을 함께 보여 준다."""
+    if not TIMELINE.exists():
+        return {}
+    entities = catalog["entities"]
+    wanted = set()
+    for model in json.loads(TIMELINE.read_text(encoding="utf-8")).get("models", []):
+        wanted.add(model["id"])
+        wanted.update((entities.get(model["id"]) or {}).get("children") or [])
+    countries = {k: (v or {}).get("country") for k, v in
+                 json.loads((ROOT / "data" / "config" / "landed_cost_rules.json").read_text(encoding="utf-8")).get("sources", {}).items()}
+    rows: dict[str, list] = {}
+    for record in records:
+        final = record.get("final_output") or {}
+        if id(record) in skip or final.get("entity_note") in ("duplicate", "too_cheap", "set", "defect"):
+            continue
+        if not (final.get("image_url") and final.get("source_url") and final.get("source")):
+            continue
+        for eid in record.get("entity_ids") or []:
+            if eid in wanted:
+                rows.setdefault(eid, []).append(final)
+    out = {}
+    for eid, finals in rows.items():
+        asking = sorted((f for f in finals if f.get("sold_quality") == "asking"), key=lambda f: float(f.get("parsed_price_numeric") or 0))
+        if asking:
+            pool = [f for f in asking if countries.get(f.get("source")) == "JP"] or asking
+            pick = pool[len(pool) // 2]
+        else:
+            pick = max(finals, key=lambda f: str(f.get("last_seen") or f.get("sold_at") or f.get("first_seen") or ""))
+        out[eid] = {"img": pick["image_url"], "source": pick["source"], "url": pick["source_url"], "for_sale": bool(asking)}
+    return dict(sorted(out.items()))
+
+
 def main() -> None:
     payload = json.loads(INDEX.read_text(encoding="utf-8"))
     records = payload["records"]
@@ -368,6 +406,7 @@ def main() -> None:
     feed["quiz"] = _home_quiz(records, catalog, dup_ids | too_cheap | sets, to_krw)
     feed["showcase"] = _home_showcase(records, catalog, dup_ids | too_cheap | sets, to_krw, {e["id"]: e.get("b_price_krw") for e in entities})
     HOME_FEED.write_text(json.dumps(feed, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    TIMELINE_PHOTOS.write_text(json.dumps(_timeline_photos(records, catalog, dup_ids | too_cheap | sets), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     linked = sum(1 for r in records if r.get("entity_ids"))
     print(f"✅ 엔티티 연결: 매물 {linked}/{len(records)}, 엔티티 {len(entities)}개 요약 · 가격으로 옮김 {moved} · 시세에서 뺌 {len(too_cheap)} · 세트 {len(sets)} · 같은 물건 중복 {duplicates}")
 
