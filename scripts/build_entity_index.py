@@ -21,6 +21,7 @@ from condition_grade import grade_of  # noqa: E402
 from body_buckets import review_outliers  # noqa: E402
 from entity_catalog import _with_parents, record_title, annotate_records, flag_pricey_set, flag_too_cheap, infer_by_price, is_set, krw_rates, load_catalog, merge_same_item, price_krw  # noqa: E402
 from fx_history import krw_per_unit_on  # noqa: E402
+import photo_background  # noqa: E402
 from listing_date import as_datetime_text  # noqa: E402
 
 INDEX = ROOT / "data" / "derived" / "results_search_index_v1.json"
@@ -269,11 +270,12 @@ def annotate_price_drops(records: list[dict]) -> int:
 
 TIMELINE = ROOT / "data" / "config" / "timeline_v1.json"
 TIMELINE_PHOTOS = ROOT / "data" / "derived" / "timeline_photos.json"
+TIMELINE_PHOTO_SKIP = ROOT / "data" / "config" / "timeline_photo_skip.json"  # 정면이 아니거나 어색한 사진 (사람이 보고 뺌)
 
 
 def _timeline_photos(records: list, catalog: dict, skip: set) -> dict:
     """라이카 연대기 사진 (2026-12-19 사장님: 관련 모델에도 사진 다) — 연대기 모델과 그 변형마다 매물 사진 한 장과 매장·매물 주소.
-    판매 중 매물 먼저(흰 배경이 많은 일본 매장 먼저, 그중 가운데 가격대), 없으면 판매 끝난 매물 중 최근 것. 사진 출처로 매장 이름을 함께 보여 준다."""
+    판매 중 매물 먼저(일본 매장·가운데 가격대 후보 중 바탕이 흰 사진 — 누끼처럼 보이게), 없으면 판매 끝난 매물 중 최근 것. 사진 출처로 매장 이름을 함께 보여 준다."""
     if not TIMELINE.exists():
         return {}
     entities = catalog["entities"]
@@ -294,15 +296,25 @@ def _timeline_photos(records: list, catalog: dict, skip: set) -> dict:
         for eid in record.get("entity_ids") or []:
             if eid in wanted:
                 rows.setdefault(eid, []).append(final)
-    out = {}
+    # 후보: 판매 중이면 가운데 가격대 6장(일본 매장 먼저), 없으면 최근 판매 끝난 4장 → 흰 바탕 점수가 높은 사진 (매물 첫 사진 = 대개 정면)
+    skip_img = set(json.loads(TIMELINE_PHOTO_SKIP.read_text(encoding="utf-8")).get("skip", [])) if TIMELINE_PHOTO_SKIP.exists() else set()
+    cands: dict[str, tuple[list, bool]] = {}
     for eid, finals in rows.items():
+        finals = [f for f in finals if f["image_url"] not in skip_img] or finals
         asking = sorted((f for f in finals if f.get("sold_quality") == "asking"), key=lambda f: float(f.get("parsed_price_numeric") or 0))
         if asking:
-            pool = [f for f in asking if countries.get(f.get("source")) == "JP"] or asking
-            pick = pool[len(pool) // 2]
+            mid = len(asking) / 2
+            pool = sorted(asking, key=lambda f: (countries.get(f.get("source")) != "JP", abs(asking.index(f) - mid)))[:6]
         else:
-            pick = max(finals, key=lambda f: str(f.get("last_seen") or f.get("sold_at") or f.get("first_seen") or ""))
-        out[eid] = {"img": pick["image_url"], "source": pick["source"], "url": pick["source_url"], "for_sale": bool(asking)}
+            pool = sorted(finals, key=lambda f: str(f.get("last_seen") or f.get("sold_at") or f.get("first_seen") or ""), reverse=True)[:4]
+        cands[eid] = (pool, bool(asking))
+    scores = photo_background.scores_for([f["image_url"] for pool, _ in cands.values() for f in pool])
+    out = {}
+    for eid, (pool, for_sale) in cands.items():
+        pick = max(pool, key=lambda f: (scores.get(f["image_url"], 0) >= 60, scores.get(f["image_url"], 0) // 10, -pool.index(f)))
+        out[eid] = {"img": pick["image_url"], "source": pick["source"], "url": pick["source_url"], "for_sale": for_sale}
+        if scores.get(pick["image_url"], 0) >= 60:
+            out[eid]["white"] = True  # 화면: 흰 바탕 매물 사진을 위키미디어 사진보다 먼저 (누끼처럼 보이게)
     return dict(sorted(out.items()))
 
 
