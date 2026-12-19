@@ -307,14 +307,24 @@ def _timeline_photos(records: list, catalog: dict, skip: set) -> dict:
             pool = sorted(asking, key=lambda f: (countries.get(f.get("source")) != "JP", abs(asking.index(f) - mid)))[:6]
         else:
             pool = sorted(finals, key=lambda f: str(f.get("last_seen") or f.get("sold_at") or f.get("first_seen") or ""), reverse=True)[:4]
-        cands[eid] = (pool, bool(asking))
-    scores = photo_background.scores_for([f["image_url"] for pool, _ in cands.values() for f in pool])
+        cands[eid] = (pool, bool(asking), (asking or finals))
+    measured = photo_background.measures_for([f["image_url"] for pool, _, _ in cands.values() for f in pool], prune=False)
+    # 흰 바탕 후보가 없으면 같은 모델 매물에서 최대 20장까지 더 본다
+    more = {}
+    for eid, (pool, for_sale, every) in cands.items():
+        if not any((measured.get(f["image_url"]) or [0])[0] >= 60 for f in pool):
+            more[eid] = pool + [f for f in every if f not in pool][:20 - len(pool)]
+    measured = photo_background.measures_for([f["image_url"] for pool, _, _ in cands.values() for f in pool]
+                                             + [f["image_url"] for pool in more.values() for f in pool])
+    cands = {eid: (more.get(eid, pool), for_sale) for eid, (pool, for_sale, _) in cands.items()}
+    scores = {u: m[0] for u, m in measured.items()}
     out = {}
     for eid, (pool, for_sale) in cands.items():
         pick = max(pool, key=lambda f: (scores.get(f["image_url"], 0) >= 60, scores.get(f["image_url"], 0) // 10, -pool.index(f)))
         out[eid] = {"img": pick["image_url"], "source": pick["source"], "url": pick["source_url"], "for_sale": for_sale}
         if scores.get(pick["image_url"], 0) >= 60:
             out[eid]["white"] = True  # 화면: 흰 바탕 매물 사진을 위키미디어 사진보다 먼저 (누끼처럼 보이게)
+            out[eid]["box"] = measured[pick["image_url"]][1:6]  # 물건 상자(%)와 사진 비율 — 화면에서 물건 크기를 맞춤
     return dict(sorted(out.items()))
 
 
