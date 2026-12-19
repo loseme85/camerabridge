@@ -201,6 +201,26 @@
     .home-item-price{color:var(--text);font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
     .home-item-shop{display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .home-extra:not(.is-open){display:none !important}
+    /* 라이카 연대기 (2026-12-19) — 곡선·그림자 없이 왼쪽 연도, 오른쪽 그해 모델 */
+    .tl-filter{display:flex;gap:6px;margin:0 0 14px}
+    .tl-filter button{padding:5px 12px;border:1px solid var(--border);background:var(--surface);color:var(--text-soft);font:inherit;font-size:13px;cursor:pointer}
+    .tl-filter button[aria-pressed="true"]{border-color:var(--text);color:var(--text);font-weight:700}
+    .tl-rows{border-top:1px solid var(--border)}
+    .tl-row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--border)}
+    .tl-year{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--text);line-height:1.1}
+    .tl-cards{display:flex;flex-wrap:wrap;gap:12px}
+    .tl-card{display:flex;flex-direction:column;width:188px;padding:0;border:1px solid var(--border);border-left:3px solid var(--border-strong);background:var(--surface);color:inherit;text-align:left;cursor:pointer}
+    .tl-card[data-kind="digital"]{border-left-color:var(--text)}
+    .tl-card:hover,.tl-card:focus-visible{border-color:var(--text-soft);outline:none}
+    .tl-photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--surface-soft)}
+    .tl-nophoto{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;background:var(--surface-soft);color:var(--text-soft);font-size:12px}
+    .tl-body{display:grid;gap:2px;padding:7px 9px 9px;font-size:12px;color:var(--text-soft)}
+    .tl-name{color:var(--text);font-size:13px;font-weight:700;line-height:1.3}
+    .tl-price{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+    .tl-credit{font-size:10px;line-height:1.3;color:var(--text-soft);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+    .tl-credit a{color:inherit}
+    .tl-foot{margin:12px 0 0;font-size:12px;color:var(--text-soft)}
+    @media(max-width:720px){.tl-row{grid-template-columns:minmax(0,1fr);gap:8px}.tl-cards{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.tl-card{flex:0 0 150px;width:150px}}
     /* 로딩 표시 (2026-11-09) */
     .cb-loading-dots{color:var(--text-soft);font-size:.8em;font-weight:400;white-space:nowrap}
     .cb-loading-dots::after{content:'';display:inline-block;width:1.2em;text-align:left;animation:cbDots 1.2s steps(4,end) infinite}
@@ -1730,6 +1750,7 @@
       <nav class="topnav" aria-label="Sections">
         <button type="button" data-open="shops-block" data-i18n="home.nav_shops">Shops</button>
         <button type="button" data-open="market-map-block" data-i18n="home.nav_chart">Market</button>
+        <button type="button" data-open="home-timeline-block" data-i18n="home.nav_timeline">Timeline</button>
         <button type="button" data-open="home-quiz-block" data-i18n="home.nav_quiz">Leica level</button>
         <button type="button" data-open="home-latest-block" data-i18n="home.nav_latest">Just listed</button>
         <button type="button" data-open="board-home" data-i18n="home.nav_board">Community</button>
@@ -1813,6 +1834,17 @@
       </section>
 
       <section id="home-feed" class="home-feed">
+        <!-- 2026-12-19 사장님: 라이카 연대기 — 머리줄 메뉴로 여는 묶음. 연도·사진 출처는 data/config/timeline_v1.json, 시세·변형은 entity_summary -->
+        <div id="home-timeline-block" class="home-timeline home-extra">
+          <h2 class="home-heading"><span data-i18n="home.timeline_title">Leica M timeline</span> <small data-i18n="home.timeline_note">by release year · tap a model for prices</small></h2>
+          <div class="tl-filter" role="group">
+            <button type="button" data-tl-kind="" aria-pressed="true" data-i18n="home.timeline_all">All</button>
+            <button type="button" data-tl-kind="film" aria-pressed="false" data-i18n="home.timeline_film">Film</button>
+            <button type="button" data-tl-kind="digital" aria-pressed="false" data-i18n="home.timeline_digital">Digital</button>
+          </div>
+          <div id="home-timeline" class="tl-rows"></div>
+          <p class="tl-foot" data-i18n="home.timeline_foot">Photos: Wikimedia Commons (credited under each photo). Release years are checked against sources; special editions are grouped under their model.</p>
+        </div>
         <!-- 나라별 매장 (2026-11-07 사장님: 113개 매장·29개 나라를 그래프로 강조) — 제목 아래 숫자와 같은 data/status/source_freshness.json -->
         <div id="shops-block" class="shops-block home-extra" hidden>
           <h2 id="shops-title" class="shops-title"></h2>
@@ -2399,6 +2431,15 @@
         nav_chart: { ko: '시장 한눈에', en: 'Market', ja: '市場', 'zh-Hans': '市场', 'zh-Hant': '市場', pt: 'Mercado', es: 'Mercado', de: 'Markt', it: 'Mercato', fr: 'Marché' },
         nav_quiz: { ko: '라이카 레벨', en: 'Leica level', ja: 'ライカレベル', 'zh-Hans': '徕卡等级', 'zh-Hant': '徠卡等級', pt: 'Nível Leica', es: 'Nivel Leica', de: 'Leica-Level', it: 'Livello Leica', fr: 'Niveau Leica' },
         nav_latest: { ko: '새 매물', en: 'Just listed', ja: '新着', 'zh-Hans': '最新上架', 'zh-Hant': '最新上架', pt: 'Novidades', es: 'Novedades', de: 'Neu', it: 'Novità', fr: 'Nouveautés' },
+        nav_timeline: { ko: '라이카 연대기', en: 'Timeline', ja: '年表', 'zh-Hans': '年表', 'zh-Hant': '年表', pt: 'Linha do tempo', es: 'Cronología', de: 'Zeitleiste', it: 'Cronologia', fr: 'Chronologie' },
+        timeline_title: { ko: '라이카 M 연대기', en: 'Leica M timeline', ja: 'ライカM 年表', 'zh-Hans': '徕卡 M 年表', 'zh-Hant': '徠卡 M 年表', pt: 'Linha do tempo Leica M', es: 'Cronología Leica M', de: 'Leica M Zeitleiste', it: 'Cronologia Leica M', fr: 'Chronologie Leica M' },
+        timeline_note: { ko: '출시 연도순 · 누르면 시세', en: 'by release year · tap a model for prices', ja: '発売年順 · タップで相場', 'zh-Hans': '按发布年份 · 点击查看行情', 'zh-Hant': '依發表年份 · 點選看行情', pt: 'por ano de lançamento · toque para ver preços', es: 'por año de lanzamiento · toca para ver precios', de: 'nach Erscheinungsjahr · antippen für Preise', it: 'per anno di uscita · tocca per i prezzi', fr: 'par année de sortie · touchez pour les prix' },
+        timeline_all: { ko: '전체', en: 'All', ja: 'すべて', 'zh-Hans': '全部', 'zh-Hant': '全部', pt: 'Todos', es: 'Todos', de: 'Alle', it: 'Tutti', fr: 'Tous' },
+        timeline_film: { ko: '필름', en: 'Film', ja: 'フィルム', 'zh-Hans': '胶片', 'zh-Hant': '底片', pt: 'Filme', es: 'Película', de: 'Film', it: 'Pellicola', fr: 'Argentique' },
+        timeline_digital: { ko: '디지털', en: 'Digital', ja: 'デジタル', 'zh-Hans': '数码', 'zh-Hant': '數位', pt: 'Digital', es: 'Digital', de: 'Digital', it: 'Digitale', fr: 'Numérique' },
+        timeline_for_sale: { ko: '판매 중 {n}', en: '{n} for sale', ja: '販売中 {n}', 'zh-Hans': '在售 {n}', 'zh-Hant': '在售 {n}', pt: '{n} à venda', es: '{n} en venta', de: '{n} im Angebot', it: '{n} in vendita', fr: '{n} en vente' },
+        timeline_versions: { ko: '특별판·마감 {n}', en: '+{n} editions & finishes', ja: '限定・仕上げ {n}', 'zh-Hans': '特别版·涂装 {n}', 'zh-Hant': '特別版·塗裝 {n}', pt: '+{n} edições e acabamentos', es: '+{n} ediciones y acabados', de: '+{n} Editionen & Finishes', it: '+{n} edizioni e finiture', fr: '+{n} éditions et finitions' },
+        timeline_foot: { ko: '사진: Wikimedia Commons (사진마다 촬영자·라이선스 표시). 출시 연도는 자료로 확인한 것만 넣었고, 특별판·마감은 기본 모델 아래에 묶었습니다.', en: 'Photos: Wikimedia Commons (credited under each photo). Release years are checked against sources; special editions are grouped under their model.', ja: '写真: Wikimedia Commons（各写真に撮影者・ライセンスを表示）。発売年は資料で確認したもののみ。限定版・仕上げ違いは基本モデルにまとめています。', 'zh-Hans': '照片：Wikimedia Commons（每张照片标注作者与许可）。发布年份均经资料核实，特别版与涂装归入基本型号。', 'zh-Hant': '照片：Wikimedia Commons（每張照片標註作者與授權）。發表年份均經資料核實，特別版與塗裝歸入基本型號。', pt: 'Fotos: Wikimedia Commons (créditos em cada foto). Os anos de lançamento são verificados em fontes; edições especiais ficam agrupadas no modelo.', es: 'Fotos: Wikimedia Commons (créditos en cada foto). Los años de lanzamiento se verifican con fuentes; las ediciones especiales se agrupan bajo su modelo.', de: 'Fotos: Wikimedia Commons (Urheber und Lizenz unter jedem Foto). Erscheinungsjahre sind anhand von Quellen geprüft; Sondereditionen sind beim Modell gruppiert.', it: 'Foto: Wikimedia Commons (crediti sotto ogni foto). Gli anni di uscita sono verificati su fonti; le edizioni speciali sono raggruppate sotto il modello.', fr: 'Photos : Wikimedia Commons (crédits sous chaque photo). Les années de sortie sont vérifiées par des sources ; les éditions spéciales sont regroupées sous leur modèle.' },
         nav_board: { ko: '커뮤니티', en: 'Community', ja: 'コミュニティ', 'zh-Hans': '社区', 'zh-Hant': '社群', pt: 'Comunidade', es: 'Comunidad', de: 'Community', it: 'Community', fr: 'Communauté' },
         showcase_count: { ko: '전 세계 {n}개', en: '{n} for sale worldwide', ja: '世界で{n}点', 'zh-Hans': '全球仅 {n} 件', 'zh-Hant': '全球僅 {n} 件', pt: '{n} à venda no mundo', es: '{n} a la venta en el mundo', de: '{n} weltweit im Angebot', it: '{n} in vendita nel mondo', fr: '{n} en vente dans le monde' },
         more_shops: { ko: '나라별 매장', en: 'Shops by country', ja: '国別の店舗', 'zh-Hans': '各国店铺', 'zh-Hant': '各國店鋪', pt: 'Lojas por país', es: 'Tiendas por país', de: 'Händler nach Land', it: 'Negozi per paese', fr: 'Boutiques par pays' },
@@ -3976,8 +4017,80 @@
       box.hidden = false;
     }
 
+    // 라이카 연대기 (2026-12-19): 처음 열 때만 timeline_v1.json을 읽고, 시세·매물 수·변형은 이미 읽은 entity_summary에서
+    const timelineState = { data: null, loading: null, kind: '' };
+    function loadTimeline(){
+      if(timelineState.data) return Promise.resolve(timelineState.data);
+      if(!timelineState.loading){
+        timelineState.loading = fetch('/data/config/timeline_v1.json', { cache: 'no-cache' })
+          .then(response => response.ok ? response.json() : null)
+          .then(data => { timelineState.data = data; return data; })
+          .catch(() => null);
+      }
+      return timelineState.loading;
+    }
+    function timelineName(entity){
+      return homeName(entity).replace(/\s*\((all|전체|[^()]*versions?)\)\s*$/i, '').replace(/\s*\(전체\)\s*$/, '');
+    }
+    async function renderTimeline(){
+      const box = document.getElementById('home-timeline');
+      if(!box) return;
+      const data = await loadTimeline();
+      if(!data){ box.textContent = ''; return; }
+      const nf = new Intl.NumberFormat(uiState.locale);
+      const byYear = new Map();
+      (data.models || []).forEach(model => {
+        if(timelineState.kind && model.kind !== timelineState.kind) return;
+        if(!byYear.has(model.year)) byYear.set(model.year, []);
+        byYear.get(model.year).push(model);
+      });
+      box.innerHTML = [...byYear.entries()].sort((a, b) => a[0] - b[0]).map(([year, models]) => {
+        const cards = models.map(model => {
+          const entity = entityState.byId[model.id] || { id: model.id, name: model.id };
+          const krw = Number(entity.b_price_krw || (entity.active_price_krw || [])[0] || 0);
+          const converted = krw ? convertAmount(krw, 'KRW', uiState.currency) : null;
+          const price = converted !== null ? formatMoney(roundEstimate(converted, uiState.currency), uiState.currency) : '';
+          const count = Number(entity.active_count || 0);
+          const kids = (entity.children || []).filter(id => !/:standard$/.test(id)).length;
+          const photo = model.photo;
+          const img = photo
+            ? `<img class="tl-photo" src="${escapeHtml(photo.thumb)}" alt="${escapeHtml(timelineName(entity))}" loading="lazy" referrerpolicy="no-referrer">`
+            : `<span class="tl-nophoto">${escapeHtml(timelineName(entity))}</span>`;
+          const credit = photo
+            ? `<span class="tl-credit"><a href="${escapeHtml(photo.page)}" target="_blank" rel="noopener" data-tl-credit>${escapeHtml(photo.artist)}</a> · ${photo.license_url ? `<a href="${escapeHtml(photo.license_url)}" target="_blank" rel="noopener license" data-tl-credit>${escapeHtml(photo.license)}</a>` : escapeHtml(photo.license)}</span>`
+            : '';
+          return `<div class="tl-card" role="button" tabindex="0" data-kind="${escapeHtml(model.kind)}" data-entity="${escapeHtml(model.id)}">
+            ${img}
+            <span class="tl-body">
+              <span class="tl-name">${escapeHtml(timelineName(entity))}</span>
+              ${price ? `<span class="tl-price">${escapeHtml(price)}</span>` : ''}
+              ${count ? `<span>${escapeHtml(ux('home.timeline_for_sale', '{n} for sale').replace('{n}', nf.format(count)))}</span>` : ''}
+              ${kids ? `<span>${escapeHtml(ux('home.timeline_versions', '+{n} editions & finishes').replace('{n}', nf.format(kids)))}</span>` : ''}
+              ${credit}
+            </span>
+          </div>`;
+        }).join('');
+        return `<div class="tl-row"><div class="tl-year">${year}</div><div class="tl-cards">${cards}</div></div>`;
+      }).join('');
+      const open = target => {
+        if(target.closest('[data-tl-credit]')) return;
+        const card = target.closest('.tl-card[data-entity]');
+        if(card && entityState.byId[card.dataset.entity]) selectEntity(card.dataset.entity, 'query-input', { usageVia: 'timeline', preserveResultsAnchor: false });
+      };
+      box.onclick = event => open(event.target);
+      box.onkeydown = event => { if(event.key === 'Enter' || event.key === ' '){ event.preventDefault(); open(event.target); } };
+    }
+    document.addEventListener('click', event => {
+      const button = event.target.closest('[data-tl-kind]');
+      if(!button) return;
+      timelineState.kind = button.dataset.tlKind || '';
+      document.querySelectorAll('[data-tl-kind]').forEach(el => el.setAttribute('aria-pressed', el === button ? 'true' : 'false'));
+      renderTimeline();
+    });
+
     function renderHome(){
       renderShowcase();
+      if(document.getElementById('home-timeline-block')?.classList.contains('is-open')) renderTimeline();
       renderRecentModels();
       const section = document.getElementById('home-feed');
       const latestEl = document.getElementById('home-latest');
@@ -4804,6 +4917,7 @@
         block.classList.add('is-open');
         button.setAttribute('aria-pressed', 'true');
         if(block.id === 'market-map-block' && typeof drawMarketMap === 'function') setTimeout(drawMarketMap, 30);
+        if(block.id === 'home-timeline-block') renderTimeline();
         block.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
