@@ -10261,7 +10261,7 @@
     "category": "Body",
     "mount": "M",
     "title_must": [
-     "(\\bM ?240\\b|typ ?240)"
+     "(\\bM ?240\\b|typ ?240|edition ?60|\\bM60\\b)"
     ],
     "title_must_not": [
      "M-?P",
@@ -10334,7 +10334,7 @@
     "category": "Body",
     "mount": "M",
     "title_must": [
-     "(\\bM ?240\\b|typ ?240)",
+     "(\\bM ?240\\b|typ ?240|edition ?60|\\bM60\\b)",
      "edition ?60|에디션 ?60"
     ],
     "title_must_not": [
@@ -10406,7 +10406,7 @@
     "category": "Body",
     "mount": "M",
     "title_must": [
-     "(\\bM ?240\\b|typ ?240)",
+     "(\\bM ?240\\b|typ ?240|edition ?60|\\bM60\\b)",
      "ara ?g[uü]ler"
     ],
     "title_must_not": [
@@ -10482,7 +10482,7 @@
     "category": "Body",
     "mount": "M",
     "title_must": [
-     "(\\bM ?240\\b|typ ?240)",
+     "(\\bM ?240\\b|typ ?240|edition ?60|\\bM60\\b)",
      "100 ?jahre|100 ?years|100주년|100周年|100th ?anniv"
     ],
     "title_must_not": [

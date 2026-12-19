@@ -282,7 +282,8 @@ fam("leica:body:m-monochrom-ccd", "Leica M Monochrom (2012, CCD)", "라이카 M 
 ])
 fam("leica:body:m-e", "Leica M-E (Typ 220)", "라이카 M-E (220)", "M", [r"\bM-?E\b|typ ?220"], [r"M10-?E", r"240"], ["m-e 220", "me typ 220"])
 fam("leica:body:m-e240", "Leica M-E (Typ 240)", "라이카 M-E (240)", "M", [r"\bM-?E\b", r"240"], [], ["m-e 240", "me typ 240"])
-fam("leica:body:m240", "Leica M (Typ 240)", "라이카 M240", "M", [r"(\bM ?240\b|typ ?240)"], [r"M-?P", r"monochrom", r"\bM-?E\b"], ["m typ 240", "m240", "엠240"], [
+# Edition 60은 제목에 240이 없는 경우가 많아('Leica M Edition 60', 'M60') 그 말로도 이 집안에 넣음 (2026-12-19)
+fam("leica:body:m240", "Leica M (Typ 240)", "라이카 M240", "M", [r"(\bM ?240\b|typ ?240|edition ?60|\bM60\b)"], [r"M-?P", r"monochrom", r"\bM-?E\b"], ["m typ 240", "m240", "엠240"], [
     v("edition-60", "Leica M Edition 60", "M 에디션 60", r"edition ?60|에디션 ?60", ["m edition 60"]),
     v("ara-guler", "Leica M (240) Ara Güler", "M240 아라 귈러", r"ara ?g[uü]ler", ["m240 ara guler"]),
     # 2014 라이카 100주년 기념 한정판(사장님 자료 2026-11-22, 500대·실버/블랙). 'M Edition 100'(M-A + 모노크롬 + 렌즈 세트)과 다른 물건이라 그 말은 제외.

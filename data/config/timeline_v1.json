@@ -1,7 +1,7 @@
 {
  "version": 1,
  "system": "M",
- "note": "라이카 M 바디 연대기. 연도는 출처(year_source)로 확인한 출시·발표 연도만. 사진은 Wikimedia Commons의 CC·퍼블릭 도메인 사진만, 촬영자·라이선스 표시. 변형(특별판·마감)은 카탈로그 children으로 화면이 묶어 보여 줌 — 자기 출시 연도가 확인되면 여기 따로 넣는다. variant_years: 변형 모델 중 출시 연도(생산 기간이면 label)를 자료로 확인한 것만 — 나머지는 화면에 \"연도 미확인\".",
+ "note": "라이카 M 바디 연대기. 연도는 출처(year_source)로 확인한 출시·발표 연도만. 사진은 Wikimedia Commons의 CC·퍼블릭 도메인 사진만, 촬영자·라이선스 표시. 변형(특별판·마감)은 카탈로그 children으로 화면이 묶어 보여 줌 — 자기 출시 연도가 확인되면 여기 따로 넣는다. variant_years: 변형 모델 중 출시 연도(생산 기간이면 label)를 자료로 확인한 것만 — 나머지는 화면에 \"연도 미확인\". variant_photos: 매장 사진이 없는 변형에만 쓰는 Commons 사진.",
  "models": [
   {
    "id": "leica:body:m3",
@@ -606,6 +606,16 @@
   "leica:body:m-monochrom-ccd:ralph-gibson": {
    "year": 2013,
    "year_source": "https://www.stevehuffphoto.com/2013/12/12/ralph-gibson-limited-edition-leica-monochrom-announced/"
+  }
+ },
+ "variant_photos": {
+  "leica:body:m10-p:white": {
+   "file": "File:Leica M10-P \"White\" .jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Leica_M10-P_%22White%22_.jpg/500px-Leica_M10-P_%22White%22_.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Leica_M10-P_%22White%22_.jpg",
+   "artist": "Ferencvizi",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
   }
  }
 }
