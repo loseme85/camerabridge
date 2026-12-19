@@ -246,9 +246,10 @@ fam("leica:body:mp3", "Leica MP3 (LHSA)", "라이카 MP3", "M", [r"\bMP ?3\b"], 
 fam("leica:body:mp6", "Leica MP6", "라이카 MP6", "M", [r"\bMP ?6\b"], [], [])  # 확인 필요
 fam("leica:body:m-a", "Leica M-A (Typ 127)", "라이카 M-A", "M", [r"\bM-?A\b"], [], ["ma typ 127", "m-a typ 127", "엠에이"], [
     v("titan", "Leica M-A 'Titan' Set", "M-A 티탄", r"titan|티탄|チタン", ["m-a titan"]),
-    v("hammertone", "Leica M-A Hammertone (LHSA)", "M-A 해머톤", r"hammertone|해머톤|ハンマートーン|LHSA", ["m-a hammertone"]),
-    # 2025 M 시스템 70주년 250세트 한정(사장님 자료 2026-12-02): 플래티넘 도금 M-A + APO-Summicron-M 50 + Leicavit M + 필름 컨테이너 세트
-    v("edition-70", "Leica M Edition 70 (M-A platinum set, 250 sets, 2025)", "M 에디션 70 (M-A 플래티넘 세트, 250세트, 2025)",
+    # LHSA 해머톤은 MP(mp-film:lhsa)라 여기서 LHSA는 뺌. M-A 해머톤은 매장 한정판(2016 빈 등)
+    v("hammertone", "Leica M-A Hammertone", "M-A 해머톤", r"hammertone|해머톤|ハンマートーン", ["m-a hammertone"]),
+    # M 시스템 70주년 250세트 한정(사장님 자료 2026-12-02, 발표는 2024-10 라이카 보도자료 70-years-of-leica-m): 플래티넘 도금 M-A + APO-Summicron-M 50 + Leicavit M + 필름 컨테이너 세트
+    v("edition-70", "Leica M Edition 70 (M-A platinum set, 250 sets, 2024)", "M 에디션 70 (M-A 플래티넘 세트, 250세트, 2024)",
       r"edition ?70|에디션 ?70|エディション ?70|platinum|플래티넘|プラチナ", ["m edition 70", "m-a edition 70", "m 에디션 70"]),
 ])
 
@@ -275,7 +276,10 @@ fam("leica:body:m9-p", "Leica M9-P", "라이카 M9-P", "M", [r"\bM ?9-?P\b"], []
 for _edition in ("hermes", "foto-rahn-grey"):
     MODELS[f"leica:body:m9-p:{_edition}"]["edition"] = True
 fam("leica:body:m-monochrom-ccd", "Leica M Monochrom (2012, CCD)", "라이카 M 모노크롬 (CCD)", "M",
-    [r"(\bM\b|M9)[ -]?monochrom"], [r"M ?1[01]", r"246", r"240", r"M-?P"], ["m monochrom ccd", "m9 monochrom", "mm ccd", "m 모노크롬"])
+    [r"(\bM\b|M9)[ -]?monochrom"], [r"M ?1[01]", r"246", r"240", r"M-?P"], ["m monochrom ccd", "m9 monochrom", "mm ccd", "m 모노크롬"], [
+    # 2013-12 네덜란드 Transcontinenta·라이카 35대 한정 (Steve Huff·Macfilos 2013). 번호(10776)는 판매점 자료뿐이라 번호표에 안 넣음
+    v("ralph-gibson", "Leica M Monochrom Ralph Gibson", "M 모노크롬 랄프 깁슨", r"ralph ?gibson|랄프 ?깁슨", ["m monochrom ralph gibson"]),
+])
 fam("leica:body:m-e", "Leica M-E (Typ 220)", "라이카 M-E (220)", "M", [r"\bM-?E\b|typ ?220"], [r"M10-?E", r"240"], ["m-e 220", "me typ 220"])
 fam("leica:body:m-e240", "Leica M-E (Typ 240)", "라이카 M-E (240)", "M", [r"\bM-?E\b", r"240"], [], ["m-e 240", "me typ 240"])
 fam("leica:body:m240", "Leica M (Typ 240)", "라이카 M240", "M", [r"(\bM ?240\b|typ ?240)"], [r"M-?P", r"monochrom", r"\bM-?E\b"], ["m typ 240", "m240", "엠240"], [
@@ -291,7 +295,8 @@ fam("leica:body:m-p240", "Leica M-P (Typ 240)", "라이카 M-P 240", "M", [r"\bM
     v("safari", "Leica M-P Safari", "M-P 사파리", r"safari|사파리", ["m-p safari"]),
     v("korea-70", "Leica M-P 70th Independence Anniversary (Korea)", "M-P 광복 70주년", r"광복|independence|70th anniv|70주년|\b\d{1,2}/70\b", ["m-p 광복 70주년"]),
     v("black-paint", "Leica M-P (Typ 240) Black Paint", "M-P 240 블랙페인트", BLACK_PAINT[0], ["m-p black paint", "m-p 블랙페인트"], [REPAINT]),  # 확인 필요
-    v("grip", "Leica M-P Grip (Ralph Gibson)", "M-P 그립", r"\bgrip\b|gibson", ["m-p grip"]),  # 확인 필요
+    # 2016 Rolf Sachs 디자인 (라이카 보도자료 Special-edition-Leica-M-P-grip-by-Rolf-Sachs). Ralph Gibson은 M Monochrom(CCD) 한정판
+    v("grip", "Leica M-P Grip (Rolf Sachs)", "M-P 그립 (롤프 작스)", r"\bgrip\b|rolf ?sachs", ["m-p grip", "m-p grip rolf sachs"]),
 ])
 fam("leica:body:m-monochrom-246", "Leica M Monochrom (Typ 246)", "라이카 M 모노크롬 246", "M", [r"typ ?246|\bM ?246\b|monochrom.{0,20}\b246\b|\b246\b.{0,20}monochrom|(M ?240|typ ?240).*monochrom|monochrom.*240"], [], ["m246", "mm 246", "m monochrom 246"], [
     v("drifter", "Leica M Monochrom Drifter (Lenny Kravitz)", "M 모노크롬 드리프터", r"drifter|kravitz", ["monochrom drifter"]),
