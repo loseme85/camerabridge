@@ -241,19 +241,7 @@
     .tl-family{flex:0 0 auto;align-self:flex-start;margin:34px 16px 0 0;padding:0 6px;background:var(--bg);font-size:11px;font-weight:700;color:var(--text-soft);line-height:16px;white-space:nowrap}
     .tl-var b{color:var(--text);font-weight:600;line-height:1.25}
     .tl-foot{margin:14px 0 0;font-size:12px;color:var(--text-soft)}
-    /* 계열 가지 (2026-12-19 사장님: 계열 물건을 자기 연도 줄에, 점선으로 이어서): 기본 모델에서 연도 축 옆 가지 줄(lane)로 내려와 그 연도 줄의 계열 물건에 닿음 */
-    .tl-rows{position:relative}
-    .tl-rows .tl-models{padding-left:calc(22px + var(--tl-lanes, 0) * var(--tl-step, 9px))}
-    .tl-branch{position:relative;display:flex;align-items:flex-start;width:fit-content;max-width:100%}
-    .tl-model + .tl-branch,.tl-branch + .tl-model,.tl-branch + .tl-branch{margin-top:16px}
-    .tl-rows .tl-model::before{left:calc(-26px - var(--tl-lanes, 0) * var(--tl-step, 9px))}
-    .tl-rows .tl-model::after{left:calc(-22px - var(--tl-lanes, 0) * var(--tl-step, 9px))}
-    .tl-branch::before{content:'';position:absolute;left:calc(-26px - var(--tl-lanes, 0) * var(--tl-step, 9px));top:39px;width:5px;height:5px;border:1px solid var(--text);background:var(--bg);z-index:1}
-    .tl-branch::after{content:'';position:absolute;left:calc(-21px - var(--tl-lanes, 0) * var(--tl-step, 9px));width:calc(21px + var(--tl-lanes, 0) * var(--tl-step, 9px));top:42px;border-top:1px dotted var(--text-soft);z-index:0}
-    .tl-branch .tl-variants{flex:0 1 auto}
-    .tl-links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
-    .tl-links path{fill:none;stroke:var(--text-soft);stroke-width:1;stroke-dasharray:1 3;stroke-linecap:round}
-    @media(max-width:720px){.tl-row{grid-template-columns:44px minmax(0,1fr)}.tl-year{font-size:13px;padding:29px 10px 0 0}.tl-model::before{left:-20px;top:32px}.tl-model::after{left:-16px;right:auto;width:16px;top:36px}.tl-rows .tl-models{padding-left:calc(16px + var(--tl-lanes, 0) * var(--tl-step, 7px))}.tl-rows .tl-model::before{left:calc(-20px - var(--tl-lanes, 0) * var(--tl-step, 7px))}.tl-rows .tl-model::after{left:calc(-16px - var(--tl-lanes, 0) * var(--tl-step, 7px));right:auto;width:calc(16px + var(--tl-lanes, 0) * var(--tl-step, 7px))}.tl-branch::before{left:calc(-20px - var(--tl-lanes, 0) * var(--tl-step, 7px));top:33px}.tl-branch::after{left:calc(-15px - var(--tl-lanes, 0) * var(--tl-step, 7px));width:calc(15px + var(--tl-lanes, 0) * var(--tl-step, 7px));top:36px}.tl-model{flex-direction:column;gap:10px}.tl-core{flex-basis:auto;width:auto}.tl-thumb{flex-basis:96px;width:96px}.tl-variants{width:100%}.tl-family{margin-top:28px}.tl-var,.tl-var .tl-thumb{width:96px}.tl-var{margin-right:12px}}
+    @media(max-width:720px){.tl-row{grid-template-columns:44px minmax(0,1fr)}.tl-year{font-size:13px;padding:29px 10px 0 0}.tl-model::before{left:-20px;top:32px}.tl-model::after{left:-16px;right:auto;width:16px;top:36px}.tl-models{padding-left:16px}.tl-model{flex-direction:column;gap:10px}.tl-core{flex-basis:auto;width:auto}.tl-thumb{flex-basis:96px;width:96px}.tl-variants{width:100%}.tl-family{margin-top:28px}.tl-var,.tl-var .tl-thumb{width:96px}.tl-var{margin-right:12px}}
     /* 로딩 표시 (2026-11-09) */
     .cb-loading-dots{color:var(--text-soft);font-size:.8em;font-weight:400;white-space:nowrap}
     .cb-loading-dots::after{content:'';display:inline-block;width:1.2em;text-align:left;animation:cbDots 1.2s steps(4,end) infinite}
@@ -4275,49 +4263,6 @@
     function timelineName(entity){
       return homeName(entity).replace(/\s*\((all|전체|[^()]*versions?)\)\s*$/i, '').replace(/\s*\(전체\)\s*$/, '');
     }
-    // 계열 가지 점선: 기본 모델 줄 → 왼쪽 가지 줄(lane)로 내려와 → 그 연도 줄의 계열 물건 이름표까지
-    function drawTimelineLinks(){
-      const box = document.getElementById('home-timeline');
-      if(!box) return;
-      box.querySelector('.tl-links')?.remove();
-      const branches = [...box.querySelectorAll('.tl-branch[data-family]')];
-      if(!branches.length) return;
-      const origin = box.getBoundingClientRect();
-      const lanes = Number(getComputedStyle(box).getPropertyValue('--tl-lanes')) || 0;
-      const narrow = window.matchMedia('(max-width:720px)').matches;
-      const step = parseFloat(box.style.getPropertyValue('--tl-step')) || (narrow ? 7 : 9), dotY = narrow ? 36 : 42;
-      const paths = [];
-      const byFamily = new Map();
-      branches.forEach(el => { if(!byFamily.has(el.dataset.family)) byFamily.set(el.dataset.family, []); byFamily.get(el.dataset.family).push(el); });
-      byFamily.forEach((els, family) => {
-        const root = box.querySelector(`.tl-model[data-family-root="${CSS.escape(family)}"]`);
-        if(!root) return;
-        const models = root.parentElement.getBoundingClientRect();
-        const lane = (timelineState.laneOf || {})[family] || 0;
-        const x = models.left - origin.left + 6 + (lanes - 1 - lane) * step + step / 2;  // 연도 축 바로 옆부터 안쪽으로
-        const r = root.getBoundingClientRect();
-        const y0 = r.top - origin.top + dotY;
-        let d = `M${(r.left - origin.left).toFixed(1)} ${y0.toFixed(1)}H${x.toFixed(1)}`;
-        let yEnd = y0;
-        els.forEach(el => {
-          const b = el.getBoundingClientRect();
-          const y = b.top - origin.top + dotY;
-          yEnd = Math.max(yEnd, y);
-          d += `M${x.toFixed(1)} ${y.toFixed(1)}H${(b.left - origin.left).toFixed(1)}`;
-        });
-        d += `M${x.toFixed(1)} ${y0.toFixed(1)}V${yEnd.toFixed(1)}`;
-        paths.push(`<path d="${d}"/>`);
-      });
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('class', 'tl-links');
-      svg.setAttribute('width', String(origin.width));
-      svg.setAttribute('height', String(origin.height));
-      svg.setAttribute('aria-hidden', 'true');
-      svg.innerHTML = paths.join('');
-      box.prepend(svg);
-    }
-    let timelineLinksTimer = 0;
-    window.addEventListener('resize', () => { clearTimeout(timelineLinksTimer); timelineLinksTimer = setTimeout(drawTimelineLinks, 120); });
     async function renderTimeline(){
       const box = document.getElementById('home-timeline');
       if(!box) return;
@@ -4364,42 +4309,6 @@
       };
       const vyears = data.variant_years || {};
       const forSale = n => n ? `<span>${escapeHtml(ux('home.timeline_for_sale', '{n} for sale').replace('{n}', nf.format(n)))}</span>` : '';
-      // 계열 물건 중 기본 모델보다 늦게 나온 것(연도 확인됨)은 자기 연도 줄로 내려 가지(branch)로 그림
-      const isRelease = id => !/:(standard|review|repaint|rare|[a-z0-9-]*unspecified)$/.test(id);  // 기본형·확인 필요·리페인트·시제품·'세대 안 적힘' 묶음은 출시 모델이 아님
-      const branchesByYear = new Map(), moved = new Set(), spans = [];
-      [...byYear.values()].flat().forEach(model => {
-        const entity = entityState.byId[model.id];
-        const later = ((entity || {}).children || []).filter(isRelease)
-          .filter(id => entityState.byId[id] && (vyears[id] || {}).year > model.year && !(vyears[id] || {}).label);
-        if(!later.length) return;
-        const years = [...new Set(later.map(id => vyears[id].year))];
-        years.forEach(y => {
-          if(!branchesByYear.has(y)) branchesByYear.set(y, []);
-          branchesByYear.get(y).push({ parent: model, ids: later.filter(id => vyears[id].year === y) });
-          if(!byYear.has(y)) byYear.set(y, []);
-        });
-        later.forEach(id => moved.add(id));
-        spans.push({ id: model.id, from: model.year, to: Math.max(...years) });
-      });
-      // 가지 줄(lane): 연도 구간이 겹치는 계열끼리 다른 줄
-      const laneOf = {}, laneEnd = [];
-      spans.sort((a, b) => a.from - b.from || a.to - b.to).forEach(span => {
-        let lane = laneEnd.findIndex(end => end < span.from);
-        if(lane < 0){ lane = laneEnd.length; laneEnd.push(0); }
-        laneEnd[lane] = span.to; laneOf[span.id] = lane;
-      });
-      box.style.setProperty('--tl-lanes', String(laneEnd.length));
-      // 가지 줄이 많으면 간격을 좁혀 왼쪽 여백이 화면 너비 120px(휴대폰 56px)을 넘지 않게
-      const narrowTl = window.matchMedia('(max-width:720px)').matches;
-      box.style.setProperty('--tl-step', `${Math.min(narrowTl ? 7 : 9, (narrowTl ? 56 : 120) / Math.max(1, laneEnd.length)).toFixed(2)}px`);
-      const familyName = entity => ux('home.timeline_family', '{name} family').replace('{name}', timelineName(entity).replace(/^(Leica|라이카|ライカ|徕卡|徠卡)\s*/i, ''));
-      const varCard = v => {
-        const vp = priceOf(v);
-        const vinfo = vyears[v.id] || {};
-        const vy = vinfo.label || vinfo.year;
-        const ytag = vy ? `<span class="tl-vyear">${escapeHtml(String(vy))}</span>` : `<span class="tl-vyear is-unknown">${escapeHtml(ux('home.timeline_year_unknown', 'Year unconfirmed'))}</span>`;
-        return `<span class="tl-var" role="button" tabindex="0" data-entity="${escapeHtml(v.id)}">${thumbOf(v, (data.listingPhotos || {})[v.id] ? null : (data.variant_photos || {})[v.id])}${ytag}<b>${escapeHtml(timelineName(v))}</b>${vp ? `<span class="tl-price">${escapeHtml(vp)}</span>` : ''}${forSale(Number(v.active_count || 0))}</span>`;
-      };
       const rowsOf = [...byYear.entries()].sort((a, b) => a[0] - b[0]);
       if(pending.length) rowsOf.push([null, pending]);
       box.innerHTML = rowsOf.map(([year, models]) => {
@@ -4409,26 +4318,26 @@
           const thumb = thumbOf(entity, model.photo);
           // 변형: 판매 중 많은 순
           const variants = (entity.children || [])
-            .filter(id => isRelease(id) && !moved.has(id))
+            .filter(id => !/:(standard|review|repaint|rare|[a-z0-9-]*unspecified)$/.test(id))  // 기본형·확인 필요·리페인트·시제품·'세대 안 적힘' 묶음은 출시 모델이 아님
             .map(id => entityState.byId[id]).filter(Boolean)
             .sort((a, b) => ((vyears[a.id] || {}).year || 9999) - ((vyears[b.id] || {}).year || 9999) || (b.active_count || 0) - (a.active_count || 0) || String(a.name).localeCompare(String(b.name)));
-          const vhtml = variants.map(varCard).join('');
-          return `<div class="tl-model" data-group="${escapeHtml(model.group || '')}" data-family-root="${escapeHtml(model.id)}">
+          const vhtml = variants.map(v => {
+            const vp = priceOf(v);
+            const vinfo = vyears[v.id] || {};
+            const vy = vinfo.label || vinfo.year;
+            const ytag = vy ? `<span class="tl-vyear">${escapeHtml(String(vy))}</span>` : `<span class="tl-vyear is-unknown">${escapeHtml(ux('home.timeline_year_unknown', 'Year unconfirmed'))}</span>`;
+            return `<span class="tl-var" role="button" tabindex="0" data-entity="${escapeHtml(v.id)}">${thumbOf(v, (data.listingPhotos || {})[v.id] ? null : (data.variant_photos || {})[v.id])}${ytag}<b>${escapeHtml(timelineName(v))}</b>${vp ? `<span class="tl-price">${escapeHtml(vp)}</span>` : ''}${forSale(Number(v.active_count || 0))}</span>`;
+          }).join('');
+          return `<div class="tl-model" data-group="${escapeHtml(model.group || '')}">
             <span class="tl-core" role="button" tabindex="0" data-entity="${escapeHtml(model.id)}">${thumb}
               <span class="tl-info"><span class="tl-name">${escapeHtml(timelineName(entity))}</span>${price ? `<span class="tl-price">${escapeHtml(price)}</span>` : ''}${forSale(Number(entity.active_count || 0))}</span>
             </span>
-            ${vhtml ? `<div class="tl-variants"><span class="tl-family">${escapeHtml(familyName(entity))}</span>${vhtml}</div>` : ''}
+            ${vhtml ? `<div class="tl-variants"><span class="tl-family">${escapeHtml(ux('home.timeline_family', '{name} family').replace('{name}', timelineName(entity).replace(/^(Leica|라이카|ライカ|徕卡|徠卡)\s*/i, '')))}</span>${vhtml}</div>` : ''}
           </div>`;
-        }).join('') + (branchesByYear.get(year) || []).map(branch => {
-          const parent = entityState.byId[branch.parent.id] || { id: branch.parent.id, name: branch.parent.id };
-          const cards = branch.ids.map(id => entityState.byId[id]).sort((a, b) => (b.active_count || 0) - (a.active_count || 0)).map(varCard).join('');
-          return `<div class="tl-branch" data-family="${escapeHtml(branch.parent.id)}"><div class="tl-variants"><span class="tl-family">${escapeHtml(familyName(parent))}</span>${cards}</div></div>`;
         }).join('');
         const ylabel = year === null ? `<div class="tl-year is-pending">${escapeHtml(ux('home.timeline_year_pending', 'Year being checked'))}</div>` : `<div class="tl-year">${year}</div>`;
         return `<div class="tl-row${year === null ? ' is-pending' : ''}">${ylabel}<div class="tl-models">${rows}</div></div>`;
       }).join('');
-      timelineState.laneOf = laneOf;
-      drawTimelineLinks();
       const open = target => {
         if(target.closest('[data-tl-credit]')) return;
         const card = target.closest('[data-entity]');
