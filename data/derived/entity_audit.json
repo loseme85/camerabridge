@@ -99,7 +99,7 @@
   {
    "a": "leica:body:m10:standard",
    "b": "leica:feature:frameline-28",
-   "count": 142,
+   "count": 141,
    "example": "Leica M10 Silver"
   },
   {
@@ -181,12 +181,6 @@
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
-   "a": "leica:body:m11-p:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 109,
-   "example": "Leica M11-P Silver"
-  },
-  {
    "a": "leica:body:mp-film:black-paint",
    "b": "leica:feature:meter",
    "count": 109,
@@ -215,6 +209,12 @@
    "b": "leica:feature:frameline-28",
    "count": 105,
    "example": "[위탁] M240 (Black)"
+  },
+  {
+   "a": "leica:body:m11-p:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 103,
+   "example": "Leica M11-P Silver"
   },
   {
    "a": "leica:feature:eyes",
@@ -859,6 +859,12 @@
    "example": "Leica M 50mm f2 Summicron BlackPaint [MP Classic Edition Lens]"
   },
   {
+   "a": "leica:body:q:titanium-gray",
+   "b": "leica:feature:titanium",
+   "count": 15,
+   "example": "[위탁] Leica Q (Titan)"
+  },
+  {
    "a": "leica:body:m-p240:black-paint",
    "b": "leica:feature:frameline-28",
    "count": 15,
@@ -893,12 +899,6 @@
    "b": "leica:lens:summaron:35:f2.8-eyes",
    "count": 14,
    "example": "Leica M 35mm f2.8 Summaron EYE Silver"
-  },
-  {
-   "a": "leica:body:q:titanium-gray",
-   "b": "leica:feature:titanium",
-   "count": 14,
-   "example": "[중고] Q (Titan)"
   },
   {
    "a": "leica:body:m-p240:safari",
@@ -1355,6 +1355,12 @@
    "b": "leica:feature:safari",
    "count": 5,
    "example": "LEICA Q \"Ostrich Style\" sn.5149"
+  },
+  {
+   "a": "leica:body:m11-p:hammertone",
+   "b": "leica:feature:frameline-28",
+   "count": 5,
+   "example": "Brand New Leica M11-P Hammertone Digital Rangefinder Camera 20254"
   },
   {
    "a": "leica:acc:hood:12575",
@@ -2055,5 +2061,12 @@
    "example": "Leica 35mm f1.4 Summilux-M ASPH FLE + 50mm f0.95 Noctilux-M Silver Set \"70th Ann"
   }
  ],
- "new": []
+ "new": [
+  {
+   "a": "leica:body:m11-p:hammertone",
+   "b": "leica:feature:frameline-28",
+   "count": 5,
+   "example": "Brand New Leica M11-P Hammertone Digital Rangefinder Camera 20254"
+  }
+ ]
 }
