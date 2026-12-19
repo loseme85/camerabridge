@@ -5808,6 +5808,131 @@ def crawl_kasan():
     print(f"  ✅ 가산카메라 완료: {len(results)}개")
     return results
 
+_LEICANARA_OTHER = _KASAN_OTHER + (r"|페드|\bfed\b|레오탁스|leotax|파나|lumix|panasonic|소니|sony|러시아|조르키|zorki|키에프|kiev|코닥|kodak"
+                                    r"|올림푸스|olympus|삼성|samsung|후지|fuji|야시카|yashica|펜탁스|pentax|핫셀|hasselblad|롤라이|rollei|호환")
+_LEICANARA_SKIP = (r"서적|캐달록|카달록|캐날로그|카탈로그|catalog|잡지|작품|사잔|설명서|사용법|시세표|복사서류|페이지|대형집|인스락숀|매뉴얼|메뉴얼"
+                   r"|현미경|환등기|편집기|센트|진품|미녹스|minox|수필집|자료|카다로그|슬라이드|가이드넘버|^[\d,.백천만원을를판매특가 ]+$")
+_LEICANARA_KO = (  # 바르낙·스쿠르는 'M39'로 ('Barnack'이 들어가면 캡·케이스도 바디로 분류됨, 2026-12-19)
+    (r"바리오\s?엘마줌|엘마줌", "Vario-Elmar "), (r"엘마리트", "Elmarit "), (r"엘마", "Elmar "), (r"헥타|헥토르", "Hektor "),
+    (r"주미크론", "Summicron "), (r"주미룩스", "Summilux "), (r"주마론", "Summaron "), (r"주미타", "Summitar "), (r"즈마릿", "Summarit "),
+    (r"녹티룩스", "Noctilux "), (r"텔리트", "Telyt "), (r"바르낙|스쿠르|수쿠르", " M39 "),
+    (r"아답터\s?링", " adapter ring "), (r"경통\s?아답터|아답터|아답타", " adapter "), (r"경통", " adapter tube "), (r"해일코드|해리코일|헬리코이드", " helicoid "), (r"거리계", " rangefinder "),
+    (r"바디캡|비디쇠캡", " body cap "), (r"렌즈\s?백캡|백캡", " rear cap "), (r"앞캡", " front cap "), (r"쇠캡|양캡|캡", " cap "),
+    (r"렌즈통|특수통|악세사리통", " lens case "), (r"케이스|케스", " case "), (r"파우치|가방", " bag "), (r"스트랩끈|스트랩|가죽끈|끈", " strap "),
+    (r"필타|필터", " filter "), (r"후드", " hood "), (r"아이피스\s?보드|아이피스", " eyepiece plate "), (r"화인다|파인더", " finder "),
+    (r"루빼|루페", " loupe "), (r"암놈|숫놈", ""), (r"(?:대형)?쌍?릴리스", " cable release "), (r"자동\s?셧다", " self timer "),
+    (r"보당|보딩|꼭지", " button "), (r"커버링|카버", " cover "), (r"셧다", " shutter "), (r"하판|상판", " plate "),
+    (r"후랏쉬|후레쉬", " flash "), (r"소케트잭|소켓트잭|잭", " socket "), (r"슈\b", " shoe "), (r"어안", " fisheye "), (r"접사", " macro "),
+    (r"확대기", " enlarger "), (r"노출계", " meter "), (r"와인다", " winder "),
+    (r"불랙|블랙", " black "), (r"실버", " silver "), (r"바디", " body "), (r"렌즈", " lens "),
+    (r"카메라|필카|엔틱|앤틱|명품|콜랙숀|골동품|새것|중고", " "),
+)
+
+
+def _leicanara_name(title):
+    """라이카나라컴 제목 다듬기: '9만을4만/', '250을 139만/', '특가5만/' 같은 앞 가격과 끝의 '/동작굿'·'/12' 같은 메모,
+    '잘몰라서 싸게'·'정품' 같은 판매 문구, 본체 뒤 '+양캡+케스' 같은 딸린 것을 떼고 한글 이름을 영어로 바꿈.
+    '라이카SL2 필카정품 R바디+캡' → 'Leica Leicaflex SL2 body', '135mm f4.5독일정품 라이카M 인물용 헥타렌즈+양캡' → 'Leica 135mm f4.5 M Hektor lens'"""
+    t = title.strip()
+    t = re.sub(r"^\s*(?=[^/]*\d)[\d,.백천만원을를판매특가 ]{1,14}/", "", t)  # '9만을4만/'·'250을 139만/'·'특가5000/'·'15판매를69만/'
+    while True:  # 끝의 '/메모' (영문 이름·mm 없는 것)
+        m = re.search(r"\s*/([^/]*)$", t)
+        if not m or m.start() == 0 or len(m.group(1)) > 14 or re.search(r"[A-Za-z]{2,}|\d\s?mm|[A-Za-z]\d", m.group(1)) \
+                or re.search(r"릴리스|캡|렌즈|바디|케이스|케스|끈|아답|화인다|필타|필터|후드|통|가방|셧다", m.group(1)):
+            break
+        t = t[:m.start()]
+    if re.search(r"렌즈|바디", t.split("+")[0]):  # 렌즈·바디 뒤 '+양캡+케스' 같은 딸린 것만 (소품 자체 이름은 그대로)
+        t = re.sub(r"(?<=\S)\s*\+\s*[^+/]*(?:캡|케스|케이스|필타|필터|후드|끈|스트랩|박스|보호대)[^+/]*", "", t)
+    t = re.sub(r"\s*[을를]?\s*(?:잘\s?몰라서\s*)?(?:부품용으로\s*)?싸게!?|손쉽게구할수없는|한국에 없는|특귀품|인물용|특수품|각종|만능", " ", t)
+    t = re.sub(r"(?:독일|일본)?\s*(?:라이카)?정품|독일", " ", t)
+    if re.search(r"SL\s?2?\b", t) and re.search(r"필카|R\s?바디", t):
+        t = re.sub(r"(?:라이카\s?)?(?<![A-Za-z])SL\s?(2?)(?![A-Za-z0-9])", r" Leicaflex SL\1 ", t)
+        t = re.sub(r"R\s?바디", "바디", t)
+    t = re.sub(r"\bll([A-Ga-g])\b", lambda m: "II" + m.group(1).lower(), t)  # 'llD' → 'IId'
+    t = re.sub(r"(\d)\s?~\s?(\d)", r"\1-\2", t)
+    t = re.sub(r"\bf\s?=\s?(\d+\s?mm)", r"\1", t)
+    t = re.sub(r"(?<=[0-9A-Za-z.])(?=[가-힣])|(?<=[가-힣])(?=[0-9A-Za-z])", " ", t)
+    for ko, en in _LEICANARA_KO:
+        t = re.sub(ko, en, t)
+    t = re.sub(r"\s?라이카\s?", " ", t)
+    t = re.sub(r"([A-Za-z]+\d*[a-z]?)\s?용(?![가-힣])", r" for \1 ", t)  # 'IIIg용' → 'for IIIg' (본체 모델로 잡히지 않게)
+    t = re.sub(r"\bM39(?:\s+M39)+\b", "M39", re.sub(r"\s+", " ", t))
+    t = re.sub(r"[가-힣]+", " ", t) if re.search(r"[A-Za-z]{3,}", t) else t  # 영문 이름이 있으면 남은 한글 설명은 뗌
+    t = re.sub(r"[?!_]+|\s\+\s", " ", t)
+    return _kasan_name(re.sub(r"\s+", " ", t).strip(" ,-./+"))
+
+
+def crawl_leicanara():
+    """라이카나라컴 (한국 서울 용산, 최영카메라박물관, leicanara.com) - 고도몰 '라이카의 모든것' 분류(cateCd=089001, 20개씩 page=N,
+    정적 HTML, 17쪽 330점 안팎). 캡·끈·케이스 같은 소품이 대부분이고 바디·렌즈는 20여 점. 이름·가격·사진, 품절은 <li class="item_soldout">.
+    제목이 '9만을4만/…잘몰라서 싸게' 꼴이라 _leicanara_name으로 다듬고, 캐논·페드 등 다른 브랜드·'라이카 호환'과 책·카탈로그·현미경은 뺌.
+    상태 표기는 없음 (2026-12-19)"""
+    import html as _html
+    import requests
+    base = "https://leicanara.com"
+    site = "라이카나라컴"
+    sess = requests.Session()
+    sess.headers["User-Agent"] = random.choice(USER_AGENTS)
+    print("\n  📂 라이카나라컴 크롤링 시작")
+    results, seen = [], set()
+    for page_num in range(1, 40):
+        try:
+            resp = sess.get(f"{base}/goods/goods_list.php", params={"cateCd": "089001", "page": page_num}, timeout=30)
+            resp.raise_for_status()
+        except Exception as e:
+            raise RuntimeError(f"라이카나라컴 {page_num}쪽 못 읽음: {e}")  # 빠진 쪽이 판매완료로 바뀌지 않게
+        items = re.findall(r'<li\s+(?:class="([^"]*)"\s+)?style="width:[^"]*">\s*<div class="item_cont">(.*?)<!-- //item_cont -->', resp.text, re.S)
+        new = 0
+        for cls, blk in items:
+            g = re.search(r"goodsNo=(\d+)", blk)
+            nm = re.search(r'class="item_name">([^<]*)<', blk)
+            if not g or not nm or g.group(1) in seen:
+                continue
+            seen.add(g.group(1))
+            new += 1
+            title = _html.unescape(nm.group(1)).strip()
+            if re.search(_LEICANARA_OTHER, title, re.I) or re.search(_LEICANARA_SKIP, title, re.I) \
+                    or any(b2 in title.lower() for b2 in THIRD_PARTY_BRANDS):
+                continue
+            pm = re.search(r'class="item_price">(.*?)</strong>', blk, re.S)
+            ptxt = re.sub(r"<[^>]+>", "", pm.group(1)) if pm else ""
+            digits = re.sub(r"[^\d]", "", ptxt)
+            sold = "item_soldout" in (cls or "") or "판매완료" in ptxt
+            price = f"{int(digits):,}원" if digits else "문의요망"
+            cond = "신품" if re.search(r"신품|미사용", title) else "정보없음"
+            name = _leicanara_name(title)
+            img = re.search(r'<img\s+src="([^"]+)"', blk)
+            img_url = img.group(1) if img else ""
+            if img_url.startswith("/"):
+                img_url = base + img_url
+            cat = detect_category(name, price)
+            mount = 'Accessory' if cat == 'Accessory' else detect_mount(name)
+            results.append({
+                "site": site,
+                "label": auto_label(name),
+                "상품명": name,
+                "세대": detect_generation(name),
+                "컨디션": cond,
+                "가격": price,
+                "통화": "KRW",
+                "이미지": img_url,
+                "링크": f"{base}/goods/goods_view.php?goodsNo={g.group(1)}",
+                "품절": sold,
+                "예약중": False,
+                "mount": mount,
+                "category": cat,
+                "brand": detect_brand(name),
+            })
+        print(f"    └─ {page_num}페이지 {len(items)}개")
+        if new == 0 or len(items) < 20:
+            break
+        time.sleep(2)
+    if not results:
+        raise RuntimeError("라이카나라컴 목록이 비어 있음")
+    print(f"  ✅ 라이카나라컴 완료: {len(results)}개")
+    return results
+
+
 def _kcamera_name(title):
     """K-Camera 제목 다듬기: _kasan_name 앞에 '/95%/판매완료' 꼬리, 'Rangefinder Film Camera'('finder'라 액세서리로 갈림)·
     'Film Camera'·'Digital', 바디에 딸린 '.스트렙'·'케이스,스트랩'·'호환충전기'·'(그립.컷수…)', '라이카 코리아정품'을 뗌"""
@@ -18148,6 +18273,7 @@ def crawl_all():
         ("喜久屋カメラ (일본)", lambda: ce.wrap_full_run("喜久屋カメラ (일본)", crawl_kikuya)),
         ("가산카메라", lambda: ce.wrap_full_run("가산카메라", crawl_kasan)),
         ("K-Camera", lambda: ce.wrap_full_run("K-Camera", crawl_kcamera)),
+        ("라이카나라컴", lambda: ce.wrap_full_run("라이카나라컴", crawl_leicanara)),
         ("MF Camera (미국)", lambda: ce.wrap_full_run("MF Camera (미국)", crawl_mfcamera)),
         ("Classic Connection (미국)", lambda: ce.wrap_full_run("Classic Connection (미국)", crawl_classicconnection)),
         ("The Classic Camera (영국)", lambda: ce.wrap_full_run("The Classic Camera (영국)", crawl_classiccamera)),
