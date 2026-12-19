@@ -270,14 +270,18 @@
     .rot-dots button[aria-pressed="true"]{background:var(--text)}
     @media (prefers-reduced-motion: reduce){.rot-slide{transition:none}}
     .home-world{position:relative;margin-top:44px;border-top:1px solid var(--rule,var(--text))}
-    .world-tabs{display:flex;gap:22px;border-bottom:1px solid var(--border);margin-bottom:14px}
-    .world-tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;font:inherit;font-size:15px;color:var(--text-soft);cursor:pointer}
-    .world-tabs button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--text)}
+    .world-heading{margin:0;padding:12px 0 10px;border-bottom:1px solid var(--border);margin-bottom:14px;font-size:15px;font-weight:600}
+    .world-heading-map{margin-top:28px}
+    .world-map-pane{position:relative}
+    .world-zoom{position:absolute;right:0;top:0;display:flex;flex-direction:column;gap:0;z-index:4}
+    .world-zoom button{width:30px;height:30px;border:1px solid var(--text);background:var(--bg,#fff);color:var(--text);font:inherit;font-size:16px;line-height:1;cursor:pointer;margin-top:-1px}
+    #world-map.is-zoomed{cursor:grab}
+    #world-map.is-dragging{cursor:grabbing}
     .home-world .market-map{margin:0}
     section.hero .hero-title{font-size:clamp(30px,3.3vw,48px);word-break:keep-all}
     #world-map{display:block;max-width:100%;height:auto}
-    .world-land path{fill:#e9e6de;stroke:var(--bg,#fff);stroke-width:.5}
-    .world-dot{fill:#1f4a3a;fill-opacity:.72;stroke:var(--bg,#fff);stroke-width:1.2;cursor:default}
+    .world-land path{fill:#e9e6de;stroke:var(--bg,#fff);stroke-width:.5;vector-effect:non-scaling-stroke}
+    .world-dot{fill:#1f4a3a;fill-opacity:.72;stroke:var(--bg,#fff);stroke-width:1.2;vector-effect:non-scaling-stroke;cursor:default}
     .world-dot:hover{fill-opacity:1}
     @media not all{:root:not([data-theme="light"]) .world-land path{fill:#2b2e30}:root:not([data-theme="light"]) .world-dot{fill:#8cc5ad}}
     .world-tip{position:absolute;z-index:5;pointer-events:none;background:var(--bg,#fff);border:1px solid var(--text);padding:6px 10px;font-size:13px;white-space:nowrap}
@@ -1834,16 +1838,20 @@
         <!-- 세계 지도: 매장이 있는 나라마다 원(크기 = 판매 중 매물 수), 마우스를 올리면 나라·매장·매물 수 -->
         <!-- 2026-11-08 사장님: 지도 위에 탭으로 넘기고 전체 매물 그래프로 — [전체 매물 | 매장 지도], 처음엔 전체 매물 -->
         <div id="home-world" class="home-world">
-          <div class="world-tabs" role="tablist">
-            <button type="button" role="tab" data-world-tab="chart" aria-selected="true" data-i18n="home.map_title">Every used Leica for sale right now</button>
-            <button type="button" role="tab" data-world-tab="map" aria-selected="false" data-i18n="home.shops_title">Where the listings come from</button>
-          </div>
+          <!-- 2026-12-19 사장님: 탭으로 나누지 말고 그래프 밑에 지도를 같이 -->
+          <h3 class="world-heading" data-i18n="home.map_title">Every used Leica for sale right now</h3>
           <div id="market-map-block" class="market-map world-pane" data-world-pane="chart" hidden>
             <p id="market-map-note" class="market-map-note"></p>
             <div id="market-map-legend" class="market-map-legend"></div>
             <div class="market-map-frame"><canvas id="market-map" role="img"></canvas><div id="market-map-tip" class="market-map-tip" hidden></div></div>
           </div>
-          <div class="world-pane" data-world-pane="map" hidden>
+          <h3 class="world-heading world-heading-map" data-i18n="home.shops_title">Where the listings come from</h3>
+          <div class="world-pane world-map-pane" data-world-pane="map">
+            <div class="world-zoom" role="group">
+              <button type="button" data-world-zoom="in" aria-label="+">+</button>
+              <button type="button" data-world-zoom="out" aria-label="−">−</button>
+              <button type="button" data-world-zoom="reset" aria-label="1:1">⟲</button>
+            </div>
             <svg id="world-map" role="img"></svg>
             <div id="world-tip" class="world-tip" hidden></div>
           </div>
@@ -3713,27 +3721,20 @@
     }
 
     // 첫 화면 '29개 나라 113개 매장': 나라마다 국기·막대(매장 수)·매장·매물 수, 막대에 올리면 매장 이름 (제목 아래 숫자와 같은 기준)
-    function showWorldTab(tab){
-      document.querySelectorAll('[data-world-tab]').forEach(el => el.setAttribute('aria-selected', el.dataset.worldTab === tab ? 'true' : 'false'));
-      document.querySelectorAll('[data-world-pane]').forEach(el => {
-        const on = el.dataset.worldPane === tab;
-        if(tab === 'chart' && el.id === 'market-map-block') el.hidden = !(on && mapState.data);
-        else el.hidden = !on;
-      });
-      if(tab === 'chart' && typeof drawMarketMap === 'function') setTimeout(drawMarketMap, 30);
-      if(tab === 'map' && worldState.byCountry) setTimeout(() => drawWorldMap(worldState.byCountry), 30);
+    // 2026-12-19: 탭 없이 그래프와 지도를 위아래로 함께 보임. 이름은 머리줄 메뉴가 부르던 그대로 둠
+    function showWorldTab(){
+      const chart = document.getElementById('market-map-block');
+      if(chart) chart.hidden = !mapState.data;
+      if(typeof drawMarketMap === 'function') setTimeout(drawMarketMap, 30);
+      if(worldState.byCountry) setTimeout(() => drawWorldMap(worldState.byCountry), 30);
     }
-    document.addEventListener('click', event => {
-      const tab = event.target.closest && event.target.closest('[data-world-tab]');
-      if(tab) showWorldTab(tab.dataset.worldTab);
-    });
 
     // 세계 지도 (2026-11-08): 바탕은 world-atlas 110m(공개 데이터), 원 위치는 나라 대표 좌표(경도, 위도)
     const COUNTRY_LONLAT = { KR: [127.8, 36.5], JP: [138.3, 36.2], HK: [114.2, 22.3], SG: [103.8, 1.35], MY: [101.7, 3.9], AU: [134, -25.5], NZ: [172.5, -41.5],
       US: [-98.5, 39.5], CA: [-106, 56], CL: [-71, -33.5], GB: [-2, 53.5], FR: [2.3, 46.6], DE: [10.4, 51.2], IT: [12.6, 42.8], NL: [5.3, 52.2], BE: [4.5, 50.6],
       LU: [6.1, 49.8], AT: [14.5, 47.6], CH: [8.2, 46.8], ES: [-3.7, 40.2], PT: [-8.2, 39.6], DK: [9.5, 56], SE: [16, 62], NO: [9, 61], FI: [26, 63],
       PL: [19.4, 52], CZ: [15.5, 49.8], HU: [19.5, 47.2], RO: [25, 45.9], GR: [22, 39.3], AE: [54, 24] };
-    const worldState = { geo: null, loading: null };
+    const worldState = { geo: null, loading: null, geoDetail: null, loadingDetail: null, view: null, base: null };
     function loadScriptOnce(src){
       return new Promise((resolve, reject) => {
         if(document.querySelector(`script[src="${src}"]`)) return resolve();
@@ -3754,6 +3755,47 @@
       })();
       return worldState.loading;
     }
+    // 확대하면 더 자세한 지도(1:5천만, 2026-12-19 사장님 '크게 보면 디테일하게') — 처음 확대할 때만 받음
+    async function loadWorldDetail(){
+      if(worldState.geoDetail) return worldState.geoDetail;
+      if(!worldState.loadingDetail) worldState.loadingDetail = (async () => {
+        await loadWorld();
+        const topo = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json').then(r => r.json());
+        const land = window.topojson.feature(topo, topo.objects.countries);
+        land.features = land.features.filter(f => f.id !== '010');
+        worldState.geoDetail = land;
+        return land;
+      })();
+      return worldState.loadingDetail;
+    }
+    function applyWorldView(){
+      const svg = document.getElementById('world-map');
+      const base = worldState.base, v = worldState.view;
+      if(!svg || !base || !v) return;
+      const k = Math.max(1, Math.min(12, v.k));
+      const w = base.W / k, h = base.H / k;
+      v.k = k; v.x = Math.max(0, Math.min(base.W - w, v.x)); v.y = Math.max(0, Math.min(base.H - h, v.y));
+      svg.setAttribute('viewBox', `${v.x.toFixed(1)} ${v.y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+      svg.querySelectorAll('.world-dot').forEach(dot => dot.setAttribute('r', (Number(dot.dataset.r) / Math.pow(k, 0.8)).toFixed(2)));
+      svg.classList.toggle('is-zoomed', k > 1);
+      if(k > 1 && !worldState.geoDetail) loadWorldDetail().then(() => { if(worldState.byCountry) drawWorldMap(worldState.byCountry); }).catch(() => {});
+    }
+    function zoomWorld(factor, cx, cy){
+      const base = worldState.base, v = worldState.view;
+      if(!base || !v) return;
+      const w = base.W / v.k, h = base.H / v.k;
+      const px = cx == null ? v.x + w / 2 : cx, py = cy == null ? v.y + h / 2 : cy;  // 이 점을 그 자리에 두고 확대
+      const k = Math.max(1, Math.min(12, v.k * factor));
+      v.x = px - (px - v.x) * (v.k / k); v.y = py - (py - v.y) * (v.k / k); v.k = k;
+      applyWorldView();
+    }
+    document.addEventListener('click', event => {
+      const b = event.target.closest && event.target.closest('[data-world-zoom]');
+      if(!b) return;
+      if(b.dataset.worldZoom === 'in') zoomWorld(2);
+      else if(b.dataset.worldZoom === 'out') zoomWorld(0.5);
+      else if(worldState.view){ worldState.view = { k: 1, x: 0, y: 0 }; applyWorldView(); }
+    });
     async function drawWorldMap(byCountry){
       const box = document.getElementById('home-world');
       const svg = document.getElementById('world-map');
@@ -3766,6 +3808,9 @@
       if(pane && pane.hidden) return;  // 탭을 열 때 다시 그림
       const W = Math.max(320, box.clientWidth || 900), H = Math.round(W * 0.46);
       const proj = window.d3.geoNaturalEarth1().fitExtent([[4, 4], [W - 4, H - 4]], land);
+      if(worldState.geoDetail) land = worldState.geoDetail;  // 한 번 확대한 뒤에는 자세한 지도로 (위치 맞춤은 같은 투영)
+      if(!worldState.base || worldState.base.W !== W) worldState.view = { k: 1, x: 0, y: 0 };
+      worldState.base = { W, H };
       const path = window.d3.geoPath(proj);
       const max = Math.max(...Object.values(byCountry).map(r => r.listings || 0), 1);
       const nf = new Intl.NumberFormat(uiState.locale);
@@ -3776,12 +3821,22 @@
           const [x, y] = proj(COUNTRY_LONLAT[cc]);
           const r = 3 + Math.sqrt((row.listings || 0) / max) * (W < 600 ? 16 : 26);
           const tip = `${displayNameOf('region', cc)} · ${ux('home.shops_row', '{n} shops · {m} listings').replace('{n}', String(row.shops.length)).replace('{m}', nf.format(row.listings))}`;
-          return `<circle class="world-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" data-cc="${cc}" data-tip="${escapeHtml(tip)}"></circle>`;
+          return `<circle class="world-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" data-r="${r.toFixed(1)}" data-cc="${cc}" data-tip="${escapeHtml(tip)}"></circle>`;
         }).join('');
-      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
       svg.setAttribute('width', String(W)); svg.setAttribute('height', String(H));
       svg.setAttribute('aria-label', ux('home.shops_title', 'Where the listings come from'));
       svg.innerHTML = `<g class="world-land">${land.features.map(f => `<path d="${path(f)}"></path>`).join('')}</g><g>${dots}</g>`;
+      applyWorldView();
+      // 끌어서 옮기기 (확대했을 때), 두 번 누르면 그 자리 확대
+      const toSvg = event => { const r = svg.getBoundingClientRect(), v = worldState.view, s = (W / v.k) / r.width; return [v.x + (event.clientX - r.left) * s, v.y + (event.clientY - r.top) * s, s]; };
+      svg.ondblclick = event => { const [x, y] = toSvg(event); zoomWorld(2, x, y); };
+      svg.onpointerdown = event => {
+        if(worldState.view.k <= 1) return;
+        const start = [event.clientX, event.clientY, worldState.view.x, worldState.view.y], s = toSvg(event)[2];
+        svg.classList.add('is-dragging'); svg.setPointerCapture(event.pointerId);
+        svg.onpointermove = e => { worldState.view.x = start[2] - (e.clientX - start[0]) * s; worldState.view.y = start[3] - (e.clientY - start[1]) * s; applyWorldView(); };
+        svg.onpointerup = svg.onpointercancel = () => { svg.classList.remove('is-dragging'); svg.onpointermove = null; };
+      };
       const tipEl = document.getElementById('world-tip');
       svg.onmousemove = event => {
         const dot = event.target.closest && event.target.closest('.world-dot');
