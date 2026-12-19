@@ -1,12 +1,237 @@
 {
  "version": 1,
- "system": "M",
- "note": "라이카 M 바디 연대기. 연도는 출처(year_source)로 확인한 출시·발표 연도만. 사진은 Wikimedia Commons의 CC·퍼블릭 도메인 사진만, 촬영자·라이선스 표시. 변형(특별판·마감)은 카탈로그 children으로 화면이 묶어 보여 줌 — 자기 출시 연도가 확인되면 여기 따로 넣는다. variant_years: 변형 모델 중 출시 연도(생산 기간이면 label)를 자료로 확인한 것만 — 나머지는 화면에 \"연도 미확인\". variant_photos: 매장 사진이 없는 변형에만 쓰는 Commons 사진.",
+ "system": "all",
+ "note": "라이카 M 바디 연대기. 연도는 출처(year_source)로 확인한 출시·발표 연도만. 사진은 Wikimedia Commons의 CC·퍼블릭 도메인 사진만, 촬영자·라이선스 표시. 변형(특별판·마감)은 카탈로그 children으로 화면이 묶어 보여 줌 — 자기 출시 연도가 확인되면 여기 따로 넣는다. variant_years: 변형 모델 중 출시 연도(생산 기간이면 label)를 자료로 확인한 것만 — 나머지는 화면에 \"연도 미확인\". variant_photos: 매장 사진이 없는 변형에만 쓰는 Commons 사진. 2026-12-19: M 바디 밖의 바디·렌즈도 전부 — group(m-body·body·m-lens·lens). 출시 연도를 출처로 확인 못 한 모델은 pending(연도 확인 중)에 둔다. 렌즈 연도는 그 이름의 첫 판(계열이면 가장 이른 판).",
  "models": [
+  {
+   "id": "leica:body:i",
+   "year": 1925,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:elmar:50:f3.5",
+   "year": 1925,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:body:i-compur",
+   "year": 1926,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:hektor:50",
+   "year": 1930,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:elmar:35",
+   "year": 1931,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:elmar:90",
+   "year": 1931,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:body:ii",
+   "year": 1932,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:body:standard",
+   "year": 1932,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:hektor:73",
+   "year": 1932,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:elmar:105",
+   "year": 1932,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:body:iii",
+   "year": 1933,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:summar:50",
+   "year": 1933,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:hektor:135",
+   "year": 1933,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:body:250",
+   "year": 1934,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:body:iiia",
+   "year": 1935,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:hektor:28",
+   "year": 1935,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:telyt:visoflex",
+   "year": 1935,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:thambar:90",
+   "year": 1935,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:xenon:50",
+   "year": 1936,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:body:iiib",
+   "year": 1938,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:summitar:50",
+   "year": 1939,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:body:iiic",
+   "year": 1940,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:body:iiid",
+   "year": 1940,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:summarex:85",
+   "year": 1943,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:body:iic",
+   "year": 1948,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:summaron:35",
+   "year": 1948,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://en.wikipedia.org/wiki/Summaron"
+  },
+  {
+   "id": "leica:body:ic",
+   "year": 1949,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:summarit:50:f1.5",
+   "year": 1949,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Summarit"
+  },
+  {
+   "id": "leica:body:iiif",
+   "year": 1950,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:body:iif",
+   "year": 1951,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:body:if",
+   "year": 1952,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:summicron:50",
+   "year": 1953,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://en.wikipedia.org/wiki/Summicron"
+  },
   {
    "id": "leica:body:m3",
    "year": 1954,
    "kind": "film",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/Leica_M_mount",
    "photo": {
     "file": "File:Leica M3 mg 3851.jpg",
@@ -18,9 +243,24 @@
    }
   },
   {
+   "id": "leica:body:72",
+   "year": 1954,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:summaron-m:28:f5.6",
+   "year": 1955,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://en.wikipedia.org/wiki/Summaron"
+  },
+  {
    "id": "leica:body:m2",
    "year": 1957,
    "kind": "film",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
    "photo": {
     "file": "File:Leica M2 vir.jpg",
@@ -32,9 +272,66 @@
    }
   },
   {
+   "id": "leica:body:iiig",
+   "year": 1957,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:body:ig",
+   "year": 1957,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:elmar-m:50:f2.8",
+   "year": 1957,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
+   "id": "leica:lens:summicron-m:90",
+   "year": 1957,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
+   "id": "leica:lens:summicron-l:35",
+   "year": 1958,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:summicron-l:90",
+   "year": 1958,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://de.wikipedia.org/wiki/Schraubleica"
+  },
+  {
+   "id": "leica:lens:summicron-m:35",
+   "year": 1958,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
+   "id": "leica:lens:super-angulon:21",
+   "year": 1958,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
    "id": "leica:body:m1",
    "year": 1959,
    "kind": "film",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/Leica_M1",
    "photo": {
     "file": "File:Leica M1.jpg",
@@ -46,9 +343,45 @@
    }
   },
   {
+   "id": "leica:lens:summilux-m:50",
+   "year": 1959,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
+   "id": "leica:lens:elmarit-m:90",
+   "year": 1959,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
+   "id": "leica:lens:elmar:135",
+   "year": 1960,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
+   "id": "leica:lens:summilux-m:35",
+   "year": 1961,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
+   "id": "leica:lens:elmarit-m:135",
+   "year": 1963,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
    "id": "leica:body:md",
    "year": 1964,
    "kind": "film",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
    "photo": {
     "file": "File:Leica-md-17 hg.jpg",
@@ -60,9 +393,73 @@
    }
   },
   {
+   "id": "leica:body:leicaflex",
+   "year": 1964,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leicaflex"
+  },
+  {
+   "id": "leica:lens:tele-elmarit-m:90",
+   "year": 1964,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
+   "id": "leica:lens:super-angulon-r:21",
+   "year": 1964,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:elmarit-r:35",
+   "year": 1964,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:elmarit-r:90",
+   "year": 1964,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:elmarit-r:135",
+   "year": 1964,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:elmarit-m:28",
+   "year": 1965,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
+   "id": "leica:lens:tele-elmar-m:135",
+   "year": 1965,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
+   "id": "leica:lens:noctilux-m:50",
+   "year": 1966,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://en.wikipedia.org/wiki/Noctilux"
+  },
+  {
    "id": "leica:body:m4",
    "year": 1967,
    "kind": "film",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
    "photo": {
     "file": "File:Leica M4 with 35mm and gogles.jpg",
@@ -74,15 +471,73 @@
    }
   },
   {
+   "id": "leica:body:leicaflex-sl",
+   "year": 1968,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leicaflex"
+  },
+  {
+   "id": "leica:lens:elmarit-r:180",
+   "year": 1968,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:telyt-r:long",
+   "year": 1968,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
    "id": "leica:body:m2-r",
    "year": 1969,
    "kind": "film",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras"
+  },
+  {
+   "id": "leica:lens:summilux-r:50",
+   "year": 1969,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:summicron-r:90",
+   "year": 1969,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:pa-curtagon-r:35",
+   "year": 1969,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:macro-elmar:100:bellows",
+   "year": 1969,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:elmarit-r:28",
+   "year": 1970,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
   },
   {
    "id": "leica:body:m5",
    "year": 1971,
    "kind": "film",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/Leica_M_mount",
    "photo": {
     "file": "File:Leica M5.jpg",
@@ -94,9 +549,31 @@
    }
   },
   {
+   "id": "leica:lens:hologon:15",
+   "year": 1972,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
+   "id": "leica:lens:summicron-r:35",
+   "year": 1972,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:macro-elmarit-r:60",
+   "year": 1972,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
    "id": "leica:body:cl-film",
    "year": 1973,
    "kind": "film",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
    "photo": {
     "file": "File:Leica CL avec Summicron-C.JPG",
@@ -108,9 +585,80 @@
    }
   },
   {
+   "id": "leica:lens:summicron-c:40",
+   "year": 1973,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://de.wikipedia.org/wiki/Leica_M"
+  },
+  {
+   "id": "leica:lens:elmar-c:90",
+   "year": 1973,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://de.wikipedia.org/wiki/Leica_M"
+  },
+  {
+   "id": "leica:body:leicaflex-sl2",
+   "year": 1974,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leicaflex"
+  },
+  {
+   "id": "leica:lens:fisheye-elmarit-r:16",
+   "year": 1974,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:elmarit-r:24",
+   "year": 1974,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:vario-elmar-r:80-200",
+   "year": 1974,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:elmarit-r:19",
+   "year": 1975,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:apo-telyt-r:180",
+   "year": 1975,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:body:r3",
+   "year": 1976,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R3"
+  },
+  {
+   "id": "leica:lens:elmar-r:180",
+   "year": 1976,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
    "id": "leica:body:m4-2",
    "year": 1977,
    "kind": "film",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/Leica_M4",
    "photo": {
     "file": "File:Leica M4-2 img 1870.jpg",
@@ -122,9 +670,59 @@
    }
   },
   {
+   "id": "leica:lens:vario-elmar-r:75-200",
+   "year": 1978,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:elmarit-r:100",
+   "year": 1978,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:body:r4",
+   "year": 1980,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R4–R7"
+  },
+  {
+   "id": "leica:lens:elmarit-m:21",
+   "year": 1980,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://leica-camera.com/sites/default/files/2021-08/6BIT_CODING_LIST_April2015_EN.pdf"
+  },
+  {
+   "id": "leica:lens:summilux-m:75",
+   "year": 1980,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://leica-camera.com/sites/default/files/2021-08/6BIT_CODING_LIST_April2015_EN.pdf"
+  },
+  {
+   "id": "leica:lens:super-elmar-r:15",
+   "year": 1980,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:summilux-r:80",
+   "year": 1980,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
    "id": "leica:body:m4-p",
    "year": 1981,
    "kind": "film",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/Leica_M4",
    "photo": {
     "file": "File:Leica M4 P cropped.jpg",
@@ -136,9 +734,17 @@
    }
   },
   {
+   "id": "leica:lens:vario-elmar-r:35-70",
+   "year": 1983,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
    "id": "leica:body:m6",
    "year": 1984,
    "kind": "film",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/Leica_M4",
    "photo": {
     "file": "File:Leica M6.jpg",
@@ -150,9 +756,241 @@
    }
   },
   {
+   "id": "leica:body:r4s",
+   "year": 1984,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras"
+  },
+  {
+   "id": "leica:lens:summilux-r:35",
+   "year": 1984,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:vario-elmar-r:70-210",
+   "year": 1984,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:apo-telyt-r:280",
+   "year": 1984,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:body:r5",
+   "year": 1987,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R4–R7"
+  },
+  {
+   "id": "leica:lens:apo-macro-elmarit-r:100",
+   "year": 1987,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:body:r6",
+   "year": 1988,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R4–R7"
+  },
+  {
+   "id": "leica:lens:super-angulon-r:28",
+   "year": 1988,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:body:af-c1",
+   "year": 1989,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_Camera_models"
+  },
+  {
+   "id": "leica:body:r-e",
+   "year": 1990,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_Camera_models"
+  },
+  {
+   "id": "leica:lens:vario-elmar-r:28-70",
+   "year": 1990,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:body:mini",
+   "year": 1991,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_Camera_models"
+  },
+  {
+   "id": "leica:body:c2-zoom",
+   "year": 1991,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_Camera_models"
+  },
+  {
+   "id": "leica:body:r6-2",
+   "year": 1992,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R4–R7"
+  },
+  {
+   "id": "leica:body:r7",
+   "year": 1992,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R4–R7"
+  },
+  {
+   "id": "leica:lens:apo-summicron-r:180",
+   "year": 1994,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:body:minilux",
+   "year": 1995,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_Camera_models"
+  },
+  {
+   "id": "leica:lens:apo-vario-elmarit-r:70-180",
+   "year": 1995,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:body:r8",
+   "year": 1996,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R8–R9"
+  },
+  {
+   "id": "leica:body:s1",
+   "year": 1996,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_Camera_models"
+  },
+  {
+   "id": "leica:lens:elmarit-m:24:asph",
+   "year": 1996,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://leica-camera.com/sites/default/files/2021-08/6BIT_CODING_LIST_April2015_EN.pdf"
+  },
+  {
+   "id": "leica:lens:vario-elmar-r:105-280",
+   "year": 1996,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:body:z2x",
+   "year": 1997,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_Camera_models"
+  },
+  {
+   "id": "leica:lens:elmarit-m:21:asph",
+   "year": 1997,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://leica-camera.com/sites/default/files/2021-08/6BIT_CODING_LIST_April2015_EN.pdf"
+  },
+  {
+   "id": "leica:body:minilux-zoom",
+   "year": 1998,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_Camera_models"
+  },
+  {
+   "id": "leica:body:digilux",
+   "year": 1998,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://www.digitalkameramuseum.de/en/cameras/item/leica-digilux"
+  },
+  {
+   "id": "leica:lens:tri-elmar-m:28-35-50",
+   "year": 1998,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://leica-camera.com/sites/default/files/2021-08/6BIT_CODING_LIST_April2015_EN.pdf"
+  },
+  {
+   "id": "leica:lens:apo-summicron-m:90",
+   "year": 1998,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://leica-camera.com/sites/default/files/2021-08/6BIT_CODING_LIST_April2015_EN.pdf"
+  },
+  {
+   "id": "leica:lens:apo-telyt-m:135",
+   "year": 1998,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://leica-camera.com/sites/default/files/2021-08/6BIT_CODING_LIST_April2015_EN.pdf"
+  },
+  {
+   "id": "leica:lens:vario-elmarit-r:35-70",
+   "year": 1998,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:lens:apo-elmarit-r:180",
+   "year": 1998,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+  },
+  {
+   "id": "leica:body:c-series",
+   "year": 2000,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_Camera_models"
+  },
+  {
+   "id": "leica:lens:summicron-m:28:asph",
+   "year": 2000,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://leica-camera.com/sites/default/files/2021-08/6BIT_CODING_LIST_April2015_EN.pdf"
+  },
+  {
    "id": "leica:body:m7",
    "year": 2002,
    "kind": "film",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
    "photo": {
     "file": "File:Leica-M7-p1020464.jpg",
@@ -164,9 +1002,38 @@
    }
   },
   {
+   "id": "leica:body:r9",
+   "year": 2002,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_R8–R9"
+  },
+  {
+   "id": "leica:lens:macro-elmar-m:90",
+   "year": 2002,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://leica-camera.com/sites/default/files/2021-08/6BIT_CODING_LIST_April2015_EN.pdf"
+  },
+  {
+   "id": "leica:lens:vario-elmar-r:21-35",
+   "year": 2002,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Elmar_(lens)"
+  },
+  {
+   "id": "leica:lens:apo-summicron-r:90",
+   "year": 2002,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://en.wikipedia.org/wiki/Summicron"
+  },
+  {
    "id": "leica:body:mp-film",
    "year": 2003,
    "kind": "film",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
    "photo": {
     "file": "File:Leica MP RapidWinder Elmar50mm 01.jpg",
@@ -178,9 +1045,38 @@
    }
   },
   {
+   "id": "leica:body:cm",
+   "year": 2003,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_Camera_models"
+  },
+  {
+   "id": "leica:body:cm-zoom",
+   "year": 2003,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_Camera_models"
+  },
+  {
+   "id": "leica:body:d-lux",
+   "year": 2003,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_Camera_models"
+  },
+  {
+   "id": "leica:lens:apo-summicron-m:75",
+   "year": 2005,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://leica-camera.com/sites/default/files/2021-08/6BIT_CODING_LIST_April2015_EN.pdf"
+  },
+  {
    "id": "leica:body:m8",
    "year": 2006,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
    "photo": {
     "file": "File:Leica M8 with Avenon 21mm f2.8 Limited Millennium Edition in Black.jpg",
@@ -192,15 +1088,94 @@
    }
   },
   {
+   "id": "leica:body:c-lux-old",
+   "year": 2006,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_Camera_models"
+  },
+  {
+   "id": "leica:body:v-lux",
+   "year": 2006,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_Camera_models"
+  },
+  {
+   "id": "leica:lens:tri-elmar-m:16-18-21",
+   "year": 2006,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
+   "id": "leica:lens:summarit-m:35",
+   "year": 2007,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
+   "id": "leica:lens:summarit-m:50",
+   "year": 2007,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
+   "id": "leica:lens:summarit-m:75",
+   "year": 2007,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
+   "id": "leica:lens:summarit-m:90",
+   "year": 2007,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
    "id": "leica:body:m8-2",
    "year": 2008,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras"
+  },
+  {
+   "id": "leica:body:s2",
+   "year": 2008,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_S2"
+  },
+  {
+   "id": "leica:lens:summilux-m:21",
+   "year": 2008,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
+   "id": "leica:lens:summilux-m:24",
+   "year": 2008,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
+   "id": "leica:lens:elmar:24:asph",
+   "year": 2008,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
   },
   {
    "id": "leica:body:m9",
    "year": 2009,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
    "photo": {
     "file": "File:Leica M9 Side.jpg",
@@ -212,9 +1187,24 @@
    }
   },
   {
+   "id": "leica:body:x1",
+   "year": 2009,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_X1"
+  },
+  {
+   "id": "leica:lens:super-elmar-m:18",
+   "year": 2009,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
    "id": "leica:body:m9-p",
    "year": 2011,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
    "photo": {
     "file": "File:Leica M9-P on a neck.jpg",
@@ -226,9 +1216,17 @@
    }
   },
   {
+   "id": "leica:lens:super-elmar-m:21",
+   "year": 2011,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
    "id": "leica:body:m-monochrom-ccd",
    "year": 2012,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
    "photo": {
     "file": "File:Leica M Monochrom.jpeg",
@@ -243,6 +1241,7 @@
    "id": "leica:body:m-e",
    "year": 2012,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
    "photo": {
     "file": "File:Leica M-E Typ 220.jpg",
@@ -257,12 +1256,35 @@
    "id": "leica:body:m240",
    "year": 2012,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/Leica_M_(Typ_240)"
+  },
+  {
+   "id": "leica:body:x2",
+   "year": 2012,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_X2"
+  },
+  {
+   "id": "leica:body:s006",
+   "year": 2012,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_S_(Typ_006)"
+  },
+  {
+   "id": "leica:body:x-vario",
+   "year": 2013,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_X_Vario"
   },
   {
    "id": "leica:body:m-p240",
    "year": 2014,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/Leica_M_(Typ_240)",
    "photo": {
     "file": "File:Leica M-P (Typ 240) with Summicron-M 1-2-35 mm ASPH L1008131.jpg",
@@ -277,12 +1299,70 @@
    "id": "leica:body:m-a",
    "year": 2014,
    "kind": "film",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/Leica_M-A"
+  },
+  {
+   "id": "leica:body:t701",
+   "year": 2014,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_T_(Typ_701)"
+  },
+  {
+   "id": "leica:body:x113",
+   "year": 2014,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_X"
+  },
+  {
+   "id": "leica:body:x-e",
+   "year": 2014,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_X2"
+  },
+  {
+   "id": "leica:lens:summicron-tl:23",
+   "year": 2014,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
+  },
+  {
+   "id": "leica:lens:vario-elmar-tl:18-56",
+   "year": 2014,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
+  },
+  {
+   "id": "leica:lens:super-vario-elmar-tl:11-23",
+   "year": 2014,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
+  },
+  {
+   "id": "leica:lens:apo-vario-elmar-tl:55-135",
+   "year": 2014,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
+  },
+  {
+   "id": "leica:lens:summicron-s:100",
+   "year": 2014,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://leica-camera.com/en-US/Company/Press-Centre/Press-Releases/2014/Press-Release-New-Leica-Summicron-S-100-mm-f-2-ASPH.-fast-portrait-lens"
   },
   {
    "id": "leica:body:m262",
    "year": 2015,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/Leica_M_(Typ_262)",
    "photo": {
     "file": "File:Leica M (Typ 262) front with a Leitz 28mm Elmarit lens.jpg",
@@ -297,12 +1377,56 @@
    "id": "leica:body:m-monochrom-246",
    "year": 2015,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/Leica_M_Monochrom_(Typ_246)"
+  },
+  {
+   "id": "leica:body:sl601",
+   "year": 2015,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_SL_(Typ_601)"
+  },
+  {
+   "id": "leica:body:q",
+   "year": 2015,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_Q"
+  },
+  {
+   "id": "leica:lens:summilux-m:28",
+   "year": 2015,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://apotelyt.com/camera-kit/leica-m-catalog"
+  },
+  {
+   "id": "leica:lens:vario-elmarit-sl:24-90",
+   "year": 2015,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
+  },
+  {
+   "id": "leica:lens:summilux-tl:35",
+   "year": 2015,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
+  },
+  {
+   "id": "leica:lens:apo-macro-elmarit-tl:60",
+   "year": 2015,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
   },
   {
    "id": "leica:body:m-d262",
    "year": 2016,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
    "photo": {
     "file": "File:Leica M-D.jpg",
@@ -314,15 +1438,80 @@
    }
   },
   {
+   "id": "leica:body:sofort",
+   "year": 2016,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_Camera_models"
+  },
+  {
+   "id": "leica:body:tl",
+   "year": 2016,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_TL"
+  },
+  {
+   "id": "leica:body:x-u",
+   "year": 2016,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_X-U"
+  },
+  {
+   "id": "leica:lens:apo-vario-elmarit-sl:90-280",
+   "year": 2016,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
+  },
+  {
+   "id": "leica:lens:summilux-sl:50",
+   "year": 2016,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
+  },
+  {
    "id": "leica:body:m10",
    "year": 2017,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras"
+  },
+  {
+   "id": "leica:body:tl2",
+   "year": 2017,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_TL2"
+  },
+  {
+   "id": "leica:body:cl-digital",
+   "year": 2017,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_CL_(Typ_7323)"
+  },
+  {
+   "id": "leica:lens:noctilux-m:75",
+   "year": 2017,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://en.wikipedia.org/wiki/Noctilux"
+  },
+  {
+   "id": "leica:lens:elmarit-tl:18",
+   "year": 2017,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
   },
   {
    "id": "leica:body:m10-p",
    "year": 2018,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
    "photo": {
     "file": "File:Leica M10-P (Typ 3656) schwarz.jpg",
@@ -337,6 +1526,7 @@
    "id": "leica:body:m10-d",
    "year": 2018,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
    "photo": {
     "file": "File:Leica M10-D (Typ 9217).jpg",
@@ -348,21 +1538,87 @@
    }
   },
   {
+   "id": "leica:body:c-lux",
+   "year": 2018,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_Camera_models"
+  },
+  {
+   "id": "leica:body:q-p",
+   "year": 2018,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_Q"
+  },
+  {
+   "id": "leica:lens:apo-summicron-sl:75",
+   "year": 2018,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
+  },
+  {
+   "id": "leica:lens:apo-summicron-sl:90",
+   "year": 2018,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
+  },
+  {
+   "id": "leica:lens:super-vario-elmar-sl:16-35",
+   "year": 2018,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
+  },
+  {
    "id": "leica:body:m-e240",
    "year": 2019,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/Leica_M-E_(Typ_240)"
+  },
+  {
+   "id": "leica:body:sl2",
+   "year": 2019,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_SL2"
+  },
+  {
+   "id": "leica:body:q2",
+   "year": 2019,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_Q2"
+  },
+  {
+   "id": "leica:lens:apo-summicron-sl:35",
+   "year": 2019,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
+  },
+  {
+   "id": "leica:lens:apo-summicron-sl:50",
+   "year": 2019,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
   },
   {
    "id": "leica:body:m10-r",
    "year": 2020,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/Leica_M_mount"
   },
   {
    "id": "leica:body:m10-monochrom",
    "year": 2020,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
    "photo": {
     "file": "File:Leica M10 Monochrom 01.jpg",
@@ -374,9 +1630,38 @@
    }
   },
   {
+   "id": "leica:body:q2-monochrom",
+   "year": 2020,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://leica-camera.com/en-AT/Company/Press-Centre/Press-Releases/2020/Press-Release-Leica-Q2-Monochrom-The-only-full-frame-compact-camera-with-dedicated-monochrome-sensor"
+  },
+  {
+   "id": "leica:body:sl2-s",
+   "year": 2020,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://leica-camera.com/en-AU/Company/Press-Centre/Press-Releases/2020/Press-Release-Leica-SL2-S-Leica-presents-its-most-versatile-camera-for-photography-and-videography-to-date"
+  },
+  {
+   "id": "leica:lens:apo-summicron-sl:28",
+   "year": 2021,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
+  },
+  {
+   "id": "leica:lens:vario-elmarit-sl:24-70",
+   "year": 2021,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
+  },
+  {
    "id": "leica:body:m11",
    "year": 2022,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
    "photo": {
     "file": "File:Leica M11 with Summicron-M 50mm F2 lens.jpg",
@@ -391,25 +1676,127 @@
    "id": "leica:body:m11-p",
    "year": 2023,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras"
   },
   {
    "id": "leica:body:m11-monochrom",
    "year": 2023,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://leica-camera.com/en-GB/press/new-leica-m11-monochrom"
+  },
+  {
+   "id": "leica:body:sofort-2",
+   "year": 2023,
+   "kind": "film",
+   "group": "body",
+   "year_source": "https://leica-camera.com/en-US/press/new-leica-sofort-2"
+  },
+  {
+   "id": "leica:body:q3",
+   "year": 2023,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_Q3"
+  },
+  {
+   "id": "leica:lens:summicron-sl:35",
+   "year": 2023,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://leica-camera.com/sites/default/files/2023-02/press_release_new_sl-lenses_and_kits_february_2023.pdf"
+  },
+  {
+   "id": "leica:lens:summicron-sl:50",
+   "year": 2023,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://leica-camera.com/sites/default/files/2023-02/press_release_new_sl-lenses_and_kits_february_2023.pdf"
+  },
+  {
+   "id": "leica:lens:vario-elmar-sl:100-400",
+   "year": 2023,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
+  },
+  {
+   "id": "leica:lens:apo-summicron-sl:21",
+   "year": 2023,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
+  },
+  {
+   "id": "leica:lens:super-vario-elmarit-sl:14-24",
+   "year": 2023,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
   },
   {
    "id": "leica:body:m11-d",
    "year": 2024,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://leica-camera.com/en-MY/press/new-leica-m11-d"
+  },
+  {
+   "id": "leica:body:sl3",
+   "year": 2024,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_SL3"
+  },
+  {
+   "id": "leica:body:q3-43",
+   "year": 2024,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_Q3_43"
+  },
+  {
+   "id": "leica:lens:vario-elmarit-sl:70-200",
+   "year": 2024,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
   },
   {
    "id": "leica:body:m-ev1",
    "year": 2025,
    "kind": "digital",
+   "group": "m-body",
    "year_source": "https://leica-camera.com/en-PT/press/leica-m-ev1"
+  },
+  {
+   "id": "leica:body:sl3-s",
+   "year": 2025,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://leica-camera.com/en-DK/press/new-leica-sl3-s"
+  },
+  {
+   "id": "leica:body:q3-monochrom",
+   "year": 2025,
+   "kind": "digital",
+   "group": "body",
+   "year_source": "https://leica-camera.com/en-GB/press/leica-q3-monochrom"
+  },
+  {
+   "id": "leica:lens:vario-elmarit-sl:28-70",
+   "year": 2025,
+   "kind": "lens",
+   "group": "lens",
+   "year_source": "https://shuttermuse.com/a-complete-list-of-leica-sl-l-mount-lenses-and-their-specifications"
+  },
+  {
+   "id": "leica:lens:noctilux-m:35",
+   "year": 2026,
+   "kind": "lens",
+   "group": "m-lens",
+   "year_source": "https://en.wikipedia.org/wiki/Noctilux"
   }
  ],
  "variant_years": {
@@ -617,5 +2004,175 @@
    "license": "CC BY-SA 4.0",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
   }
- }
+ },
+ "pending": [
+  {
+   "id": "leica:body:0-series-2004",
+   "group": "body"
+  },
+  {
+   "id": "leica:body:barnack-military",
+   "group": "body"
+  },
+  {
+   "id": "leica:body:iia",
+   "group": "body"
+  },
+  {
+   "id": "leica:body:iii-black-paint",
+   "group": "body"
+  },
+  {
+   "id": "leica:body:iiia-monte-en-sarre",
+   "group": "body"
+  },
+  {
+   "id": "leica:body:iiig-swedish",
+   "group": "body"
+  },
+  {
+   "id": "leica:body:mifilmca",
+   "group": "body"
+  },
+  {
+   "id": "leica:body:nasa",
+   "group": "body"
+  },
+  {
+   "id": "leica:body:s007",
+   "group": "body"
+  },
+  {
+   "id": "leica:body:s3",
+   "group": "body"
+  },
+  {
+   "id": "leica:body:x-ray",
+   "group": "body"
+  },
+  {
+   "id": "leica:lens:apo-elmar-s:180",
+   "group": "lens"
+  },
+  {
+   "id": "leica:lens:apo-macro-summarit-s:120",
+   "group": "lens"
+  },
+  {
+   "id": "leica:lens:elmar:65",
+   "group": "lens"
+  },
+  {
+   "id": "leica:lens:elmarit-s:30",
+   "group": "lens"
+  },
+  {
+   "id": "leica:lens:elmarit-s:45",
+   "group": "lens"
+  },
+  {
+   "id": "leica:lens:hektor:125",
+   "group": "lens"
+  },
+  {
+   "id": "leica:lens:hektor:135:military",
+   "group": "lens"
+  },
+  {
+   "id": "leica:lens:mr-telyt-r:500",
+   "group": "lens"
+  },
+  {
+   "id": "leica:lens:summar:50:tropen",
+   "group": "lens"
+  },
+  {
+   "id": "leica:lens:summarit-s:35",
+   "group": "lens"
+  },
+  {
+   "id": "leica:lens:summarit-s:70",
+   "group": "lens"
+  },
+  {
+   "id": "leica:lens:summicron-sl:28",
+   "group": "lens"
+  },
+  {
+   "id": "leica:lens:summicron:35:ltm-asph",
+   "group": "lens"
+  },
+  {
+   "id": "leica:lens:summicron:50:compur",
+   "group": "lens"
+  },
+  {
+   "id": "leica:lens:super-elmar-s:24",
+   "group": "lens"
+  },
+  {
+   "id": "leica:lens:ts-apo-elmar-s:120",
+   "group": "lens"
+  },
+  {
+   "id": "leica:lens:vario-elmar-s:30-90",
+   "group": "lens"
+  },
+  {
+   "id": "leica:lens:vario-elmarit-r:28-90",
+   "group": "lens"
+  },
+  {
+   "id": "leica:body:cl-film-50-jahre",
+   "group": "m-body"
+  },
+  {
+   "id": "leica:body:ke-7a",
+   "group": "m-body"
+  },
+  {
+   "id": "leica:body:m10-e",
+   "group": "m-body"
+  },
+  {
+   "id": "leica:body:m3j",
+   "group": "m-body"
+  },
+  {
+   "id": "leica:body:m4-mot",
+   "group": "m-body"
+  },
+  {
+   "id": "leica:body:md-post",
+   "group": "m-body"
+  },
+  {
+   "id": "leica:body:mp3",
+   "group": "m-body"
+  },
+  {
+   "id": "leica:body:mp6",
+   "group": "m-body"
+  },
+  {
+   "id": "leica:lens:apo-summicron-m:90:black-paint",
+   "group": "m-lens"
+  },
+  {
+   "id": "leica:lens:apo-summicron-m:90:safari",
+   "group": "m-lens"
+  },
+  {
+   "id": "leica:lens:apo-summicron-m:90:titan",
+   "group": "m-lens"
+  },
+  {
+   "id": "leica:lens:summicron-m:90:black-paint",
+   "group": "m-lens"
+  },
+  {
+   "id": "leica:lens:summilux-m:90",
+   "group": "m-lens"
+  }
+ ]
 }
