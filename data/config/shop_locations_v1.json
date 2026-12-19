@@ -1,0 +1,1270 @@
+{
+ "_note": "매장 위치 (도시 단위). source는 주소를 확인한 매장 페이지, name은 매장 이름에 든 도시. 없는 매장은 지도에서 나라 중심에 둠. 2026-12-19 매장 페이지(연락처·임프레섬·특정상거래법·JSON-LD) 주소 → OpenStreetMap Nominatim 좌표",
+ "shops": {
+  "ABC카메라": {
+   "lonlat": [
+    127.088,
+    37.536
+   ],
+   "place": {
+    "en": "Gwangjin-gu, Seoul",
+    "ko": "서울 광진구"
+   },
+   "source": "https://adcdica.cafe24.com"
+  },
+  "Ace Photo (미국)": {
+   "lonlat": [
+    -77.474,
+    39.03
+   ],
+   "place": {
+    "en": "Ashburn",
+    "ko": "애시번"
+   },
+   "source": "https://acephoto.net"
+  },
+  "Akasaka Camera (일본)": {
+   "lonlat": [
+    139.78,
+    35.713
+   ],
+   "place": {
+    "en": "Taito, Tokyo",
+    "ko": "도쿄 다이토"
+   },
+   "source": "https://akasaka-camera.com/policies/contact-information"
+  },
+  "Allen's Camera (미국)": {
+   "lonlat": [
+    -74.832,
+    40.158
+   ],
+   "place": {
+    "en": "Levittown",
+    "ko": "레빗타운"
+   },
+   "source": "https://allenscamera.com/contact-us"
+  },
+  "Au Vieux Format (프랑스)": {
+   "lonlat": [
+    1.851,
+    48.908
+   ],
+   "place": {
+    "en": "Maule",
+    "ko": "몰"
+   },
+   "source": "https://auvieuxformat.com/pages/contact"
+  },
+  "Blackdove Cameras (이탈리아)": {
+   "lonlat": [
+    8.852,
+    45.612
+   ],
+   "place": {
+    "en": "Busto Arsizio",
+    "ko": "부스토아르시치오"
+   },
+   "source": "https://blackdove-cameras.it/chi-siamo"
+  },
+  "Cambrian Photography (영국)": {
+   "lonlat": [
+    -3.726,
+    53.295
+   ],
+   "place": {
+    "en": "Colwyn Bay",
+    "ko": "콜윈베이"
+   },
+   "source": "https://cambrianphoto.co.uk/pages/contact-us"
+  },
+  "Camera Boutique Graz (오스트리아)": {
+   "lonlat": [
+    15.438,
+    47.071
+   ],
+   "place": {
+    "en": "Graz",
+    "ko": "그라츠"
+   },
+   "source": "name"
+  },
+  "Camera Obscura Elburg (네덜란드)": {
+   "lonlat": [
+    5.726,
+    52.514
+   ],
+   "place": {
+    "en": "Dronten",
+    "ko": "드론턴"
+   },
+   "source": "https://cameraobscuraelburg.nl/about"
+  },
+  "Camera Tweedehands (네덜란드)": {
+   "lonlat": [
+    5.271,
+    51.883
+   ],
+   "place": {
+    "en": "Geldermalsen",
+    "ko": "헬데르말선"
+   },
+   "source": "https://camera-tweedehands.nl/contact"
+  },
+  "Carmarthen Cameras (영국)": {
+   "lonlat": [
+    -4.312,
+    51.859
+   ],
+   "place": {
+    "en": "Carmarthen",
+    "ko": "카마던"
+   },
+   "source": "name"
+  },
+  "Chiswick Camera Centre (영국)": {
+   "lonlat": [
+    -0.334,
+    51.428
+   ],
+   "place": {
+    "en": "Teddington, London",
+    "ko": "런던 테딩턴"
+   },
+   "source": "https://chiswickcameras.co.uk/pages/contact"
+  },
+  "DC클럽": {
+   "lonlat": [
+    127.088,
+    37.536
+   ],
+   "place": {
+    "en": "Gwangjin-gu, Seoul",
+    "ko": "서울 광진구"
+   },
+   "source": "https://dc-club.co.kr"
+  },
+  "Digital Camera Graz (오스트리아)": {
+   "lonlat": [
+    15.438,
+    47.071
+   ],
+   "place": {
+    "en": "Graz",
+    "ko": "그라츠"
+   },
+   "source": "https://digitalcameragraz.at/impressum"
+  },
+  "Digital Camera Warehouse (호주)": {
+   "lonlat": [
+    151.117,
+    -33.913
+   ],
+   "place": {
+    "en": "Canterbury, Sydney",
+    "ko": "시드니 캔터베리"
+   },
+   "source": "https://digitalcamerawarehouse.com.au/contact-us"
+  },
+  "Digitalstore (오스트리아)": {
+   "lonlat": [
+    16.373,
+    48.208
+   ],
+   "place": {
+    "en": "Vienna",
+    "ko": "빈"
+   },
+   "source": "https://digitalstore.at"
+  },
+  "FCF (이탈리아)": {
+   "lonlat": [
+    9.19,
+    45.464
+   ],
+   "place": {
+    "en": "Milan",
+    "ko": "밀라노"
+   },
+   "source": "https://fcf.it/note-legali"
+  },
+  "FK Second Hand (오스트리아)": {
+   "lonlat": [
+    15.438,
+    47.071
+   ],
+   "place": {
+    "en": "Graz",
+    "ko": "그라츠"
+   },
+   "source": "https://fk-secondhand.com/pages/contact"
+  },
+  "FOTO/C (덴마크)": {
+   "lonlat": [
+    12.57,
+    55.687
+   ],
+   "place": {
+    "en": "Copenhagen",
+    "ko": "코펜하겐"
+   },
+   "source": "https://fotoc.dk"
+  },
+  "Ffordes (영국)": {
+   "lonlat": [
+    -4.46,
+    57.484
+   ],
+   "place": {
+    "en": "Beauly",
+    "ko": "뷸리"
+   },
+   "source": "https://ffordes.com/pages/contact"
+  },
+  "Film Camera Tokyo (일본)": {
+   "lonlat": [
+    139.764,
+    35.677
+   ],
+   "place": {
+    "en": "Tokyo",
+    "ko": "도쿄"
+   },
+   "source": "name"
+  },
+  "Film Lab (라트비아)": {
+   "lonlat": [
+    24.105,
+    56.949
+   ],
+   "place": {
+    "en": "Riga",
+    "ko": "리가"
+   },
+   "source": "https://filmlab.lv"
+  },
+  "Foto Curatolo (이탈리아)": {
+   "lonlat": [
+    14.063,
+    37.49
+   ],
+   "place": {
+    "en": "Caltanissetta",
+    "ko": "칼타니세타"
+   },
+   "source": "https://fotocuratolo.it"
+  },
+  "Foto Erhardt (독일)": {
+   "lonlat": [
+    7.877,
+    52.314
+   ],
+   "place": {
+    "en": "Westerkappeln",
+    "ko": "베스터카펠른"
+   },
+   "source": "https://foto-erhardt.de"
+  },
+  "Foto Görlitz (독일)": {
+   "lonlat": [
+    8.574,
+    52.202
+   ],
+   "place": {
+    "en": "Bünde",
+    "ko": "뷘데"
+   },
+   "source": "https://fotogoerlitz.de/kontakt"
+  },
+  "Foto K (스페인)": {
+   "lonlat": [
+    2.177,
+    41.383
+   ],
+   "place": {
+    "en": "Barcelona",
+    "ko": "바르셀로나"
+   },
+   "source": "https://fotok.es/aviso-legal"
+  },
+  "Foto Köster (독일)": {
+   "lonlat": [
+    7.625,
+    51.963
+   ],
+   "place": {
+    "en": "Münster",
+    "ko": "뮌스터"
+   },
+   "source": "https://foto-koester.de/impressum"
+  },
+  "Foto Meyer (독일)": {
+   "lonlat": [
+    13.395,
+    52.517
+   ],
+   "place": {
+    "en": "Berlin",
+    "ko": "베를린"
+   },
+   "source": "https://fotomeyer.de/impressum"
+  },
+  "Foto Mundus (독일)": {
+   "lonlat": [
+    7.071,
+    52.436
+   ],
+   "place": {
+    "en": "Nordhorn",
+    "ko": "노르트호른"
+   },
+   "source": "https://foto-mundus.de/impressum"
+  },
+  "Foto Pazdera (체코)": {
+   "lonlat": [
+    14.421,
+    50.087
+   ],
+   "place": {
+    "en": "Prague",
+    "ko": "프라하"
+   },
+   "source": "https://fotopazdera.cz/kontakt"
+  },
+  "Foto Prisma (이탈리아)": {
+   "lonlat": [
+    11.343,
+    44.494
+   ],
+   "place": {
+    "en": "Bologna",
+    "ko": "볼로냐"
+   },
+   "source": "https://fotoprisma.bo.it"
+  },
+  "Foto Schneider (오스트리아)": {
+   "lonlat": [
+    16.234,
+    48.008
+   ],
+   "place": {
+    "en": "Baden",
+    "ko": "바덴"
+   },
+   "source": "https://foto-schneider-shop.at"
+  },
+  "Foto-Jørgen (노르웨이)": {
+   "lonlat": [
+    5.326,
+    60.394
+   ],
+   "place": {
+    "en": "Bergen",
+    "ko": "베르겐"
+   },
+   "source": "https://fotojorgen.no/kontakt"
+  },
+  "Fotohandel Delfshaven (네덜란드)": {
+   "lonlat": [
+    4.363,
+    51.999
+   ],
+   "place": {
+    "en": "Delft",
+    "ko": "델프트"
+   },
+   "source": "https://fotohandeldelfshaven.nl"
+  },
+  "Fotoman (핀란드)": {
+   "lonlat": [
+    24.86,
+    60.631
+   ],
+   "place": {
+    "en": "Hyvinkää",
+    "ko": "휘빙캐"
+   },
+   "source": "https://fotoman.fi/about"
+  },
+  "Fotopia (홍콩)": {
+   "lonlat": [
+    114.174,
+    22.299
+   ],
+   "place": {
+    "en": "Tsim Sha Tsui",
+    "ko": "침사추이"
+   },
+   "source": "https://fotopia.com.hk"
+  },
+  "Glazers Camera (미국)": {
+   "lonlat": [
+    -122.33,
+    47.604
+   ],
+   "place": {
+    "en": "Seattle",
+    "ko": "시애틀"
+   },
+   "source": "https://glazerscamera.com/pages/about-us"
+  },
+  "Goecker (덴마크)": {
+   "lonlat": [
+    12.57,
+    55.687
+   ],
+   "place": {
+    "en": "Copenhagen",
+    "ko": "코펜하겐"
+   },
+   "source": "https://goecker.dk"
+  },
+  "Golden Time Camera (홍콩)": {
+   "lonlat": [
+    114.174,
+    22.299
+   ],
+   "place": {
+    "en": "Tsim Sha Tsui",
+    "ko": "침사추이"
+   },
+   "source": "https://goldentimecamera.com/contact"
+  },
+  "Grainlab (독일)": {
+   "lonlat": [
+    7.016,
+    51.458
+   ],
+   "place": {
+    "en": "Essen",
+    "ko": "에센"
+   },
+   "source": "https://grainlab.com"
+  },
+  "JBV Foto (독일)": {
+   "lonlat": [
+    11.077,
+    49.454
+   ],
+   "place": {
+    "en": "Nuremberg",
+    "ko": "뉘른베르크"
+   },
+   "source": "https://jbvfoto.de/impressum"
+  },
+  "Japan Camera Hunter (일본)": {
+   "lonlat": [
+    139.764,
+    35.677
+   ],
+   "place": {
+    "en": "Tokyo",
+    "ko": "도쿄"
+   },
+   "source": "name"
+  },
+  "K-Camera": {
+   "lonlat": [
+    126.994,
+    37.562
+   ],
+   "place": {
+    "en": "Chungmuro, Seoul",
+    "ko": "서울 충무로"
+   },
+   "source": "https://kcamera.co.kr/policies/contact-information"
+  },
+  "Kamera Klinikum (독일)": {
+   "lonlat": [
+    11.077,
+    49.454
+   ],
+   "place": {
+    "en": "Nuremberg",
+    "ko": "뉘른베르크"
+   },
+   "source": "https://kameraklinikum.de"
+  },
+  "Kamera Stockholm (스웨덴)": {
+   "lonlat": [
+    18.071,
+    59.325
+   ],
+   "place": {
+    "en": "Stockholm",
+    "ko": "스톡홀름"
+   },
+   "source": "name"
+  },
+  "Kameradoktorn (스웨덴)": {
+   "lonlat": [
+    18.071,
+    59.325
+   ],
+   "place": {
+    "en": "Stockholm",
+    "ko": "스톡홀름"
+   },
+   "source": "https://kameradoktorn.se/contact"
+  },
+  "Kamerashop Ruser (독일)": {
+   "lonlat": [
+    9.988,
+    54.07
+   ],
+   "place": {
+    "en": "Neumünster",
+    "ko": "노이뮌스터"
+   },
+   "source": "https://photo-ruser.de"
+  },
+  "Kamerastore (핀란드)": {
+   "lonlat": [
+    23.762,
+    61.498
+   ],
+   "place": {
+    "en": "Tampere",
+    "ko": "탐페레"
+   },
+   "source": "https://kamerastore.com/policies/contact-information"
+  },
+  "Kenmore Camera (미국)": {
+   "lonlat": [
+    -122.25,
+    47.76
+   ],
+   "place": {
+    "en": "Kenmore, WA",
+    "ko": "켄모어"
+   },
+   "source": "https://kenmorecamera.com/sitemap"
+  },
+  "LBPN (프랑스)": {
+   "lonlat": [
+    2.348,
+    48.853
+   ],
+   "place": {
+    "en": "Paris",
+    "ko": "파리"
+   },
+   "source": "https://lbpn.fr"
+  },
+  "Lampersky (헝가리)": {
+   "lonlat": [
+    19.145,
+    47.482
+   ],
+   "place": {
+    "en": "Budapest",
+    "ko": "부다페스트"
+   },
+   "source": "https://lampersky.com"
+  },
+  "Lecuit (룩셈부르크)": {
+   "lonlat": [
+    6.132,
+    49.581
+   ],
+   "place": {
+    "en": "Howald, Luxembourg",
+    "ko": "룩셈부르크 호발트"
+   },
+   "source": "https://lecuit.lu/policies/contact-information"
+  },
+  "Leica Boutique Cape Town (남아공)": {
+   "lonlat": [
+    18.417,
+    -33.929
+   ],
+   "place": {
+    "en": "Cape Town",
+    "ko": "케이프타운"
+   },
+   "source": "https://leicaboutique.co.za"
+  },
+  "Leica Store Amsterdam (네덜란드)": {
+   "lonlat": [
+    4.892,
+    52.373
+   ],
+   "place": {
+    "en": "Amsterdam",
+    "ko": "암스테르담"
+   },
+   "source": "https://leicastoreamsterdam.nl"
+  },
+  "Leica Store Australia (호주)": {
+   "lonlat": [
+    151.208,
+    -33.87
+   ],
+   "place": {
+    "en": "Sydney",
+    "ko": "시드니"
+   },
+   "source": "https://leica-store.com.au/contact-us"
+  },
+  "Leica Store Heidelberg (독일)": {
+   "lonlat": [
+    8.695,
+    49.409
+   ],
+   "place": {
+    "en": "Heidelberg",
+    "ko": "하이델베르크"
+   },
+   "source": "name"
+  },
+  "Leica Store Konstanz (독일)": {
+   "lonlat": [
+    9.175,
+    47.659
+   ],
+   "place": {
+    "en": "Konstanz",
+    "ko": "콘스탄츠"
+   },
+   "source": "https://leica-store-konstanz.de/impressum"
+  },
+  "Leica Store Manchester (영국)": {
+   "lonlat": [
+    -2.232,
+    53.442
+   ],
+   "place": {
+    "en": "Manchester",
+    "ko": "맨체스터"
+   },
+   "source": "name"
+  },
+  "Leica Store Miami": {
+   "lonlat": [
+    -80.259,
+    25.733
+   ],
+   "place": {
+    "en": "Coral Gables, Miami",
+    "ko": "마이애미 코럴게이블스"
+   },
+   "source": "https://leicastoremiami.com/pages/contact-us"
+  },
+  "Leica Store Singapore (싱가포르)": {
+   "lonlat": [
+    103.819,
+    1.357
+   ],
+   "place": {
+    "en": "Singapore",
+    "ko": "싱가포르"
+   },
+   "source": "name"
+  },
+  "Lensrentals (미국)": {
+   "lonlat": [
+    -90.052,
+    35.146
+   ],
+   "place": {
+    "en": "Memphis",
+    "ko": "멤피스"
+   },
+   "source": "https://lensrentals.com/contact"
+  },
+  "Loja Portssar (브라질)": {
+   "lonlat": [
+    -46.633,
+    -23.551
+   ],
+   "place": {
+    "en": "São Paulo",
+    "ko": "상파울루"
+   },
+   "source": "https://lojaportssar.com.br/contact"
+  },
+  "Lucky Camera (일본)": {
+   "lonlat": [
+    139.704,
+    35.694
+   ],
+   "place": {
+    "en": "Shinjuku, Tokyo",
+    "ko": "도쿄 신주쿠"
+   },
+   "source": "https://lucky-camera.com/pages/contact"
+  },
+  "M&S Materiale Fotografico (이탈리아)": {
+   "lonlat": [
+    12.483,
+    41.893
+   ],
+   "place": {
+    "en": "Rome",
+    "ko": "로마"
+   },
+   "source": "https://msmaterialefotografico.it"
+  },
+  "MF Camera (미국)": {
+   "lonlat": [
+    -121.176,
+    38.678
+   ],
+   "place": {
+    "en": "Folsom",
+    "ko": "폴섬"
+   },
+   "source": "https://mfcamera.com"
+  },
+  "Midwest Photo (미국)": {
+   "lonlat": [
+    -83.001,
+    39.962
+   ],
+   "place": {
+    "en": "Columbus, OH",
+    "ko": "콜럼버스"
+   },
+   "source": "https://mpex.com/store"
+  },
+  "NEBO (네덜란드)": {
+   "lonlat": [
+    4.311,
+    52.08
+   ],
+   "place": {
+    "en": "The Hague",
+    "ko": "헤이그"
+   },
+   "source": "https://neboweb.nl/contact"
+  },
+  "Nivo Schweitzer (네덜란드)": {
+   "lonlat": [
+    4.892,
+    52.373
+   ],
+   "place": {
+    "en": "Amsterdam",
+    "ko": "암스테르담"
+   },
+   "source": "https://nivo-schweitzer.nl"
+  },
+  "PROCAM (미국)": {
+   "lonlat": [
+    -83.353,
+    42.368
+   ],
+   "place": {
+    "en": "Livonia",
+    "ko": "리보니아"
+   },
+   "source": "https://procam.com/policies/contact-information"
+  },
+  "Panajou (프랑스)": {
+   "lonlat": [
+    2.348,
+    48.853
+   ],
+   "place": {
+    "en": "Paris",
+    "ko": "파리"
+   },
+   "source": "https://panajou.fr/contact"
+  },
+  "Peter Loy (영국)": {
+   "lonlat": [
+    -0.128,
+    51.507
+   ],
+   "place": {
+    "en": "London",
+    "ko": "런던"
+   },
+   "source": "https://peterloy.com/pages/contact"
+  },
+  "Photo40 (이탈리아)": {
+   "lonlat": [
+    9.19,
+    45.464
+   ],
+   "place": {
+    "en": "Milan",
+    "ko": "밀라노"
+   },
+   "source": "https://photo40.it/pages/contact-us"
+  },
+  "Photohaus Clickpic (독일)": {
+   "lonlat": [
+    12.375,
+    51.341
+   ],
+   "place": {
+    "en": "Leipzig",
+    "ko": "라이프치히"
+   },
+   "source": "https://photohaus-clickpic.de/impressum"
+  },
+  "Pro Photo DC (미국)": {
+   "lonlat": [
+    -77.036,
+    38.895
+   ],
+   "place": {
+    "en": "Washington, DC",
+    "ko": "워싱턴 DC"
+   },
+   "source": "https://prophotodc.com"
+  },
+  "SHphoto (독일)": {
+   "lonlat": [
+    11.077,
+    49.454
+   ],
+   "place": {
+    "en": "Nuremberg",
+    "ko": "뉘른베르크"
+   },
+   "source": "https://shphoto.de"
+  },
+  "Soper Photographic (영국)": {
+   "lonlat": [
+    -4.142,
+    50.371
+   ],
+   "place": {
+    "en": "Plymouth",
+    "ko": "플리머스"
+   },
+   "source": "https://soperphotographic.co.uk/contact"
+  },
+  "THE CAMERA": {
+   "lonlat": [
+    126.994,
+    37.562
+   ],
+   "place": {
+    "en": "Chungmuro, Seoul",
+    "ko": "서울 충무로"
+   },
+   "source": "https://thecamera.co.kr"
+  },
+  "Tamarkin Camera (미국)": {
+   "lonlat": [
+    -87.624,
+    41.876
+   ],
+   "place": {
+    "en": "Chicago",
+    "ko": "시카고"
+   },
+   "source": "https://tamarkin.com/contact"
+  },
+  "Ted's Camera (호주)": {
+   "lonlat": [
+    145.081,
+    -37.852
+   ],
+   "place": {
+    "en": "Burwood, Melbourne",
+    "ko": "멜버른 버우드"
+   },
+   "source": "https://teds.com.au/policies/contact-information"
+  },
+  "The Classic Camera (영국)": {
+   "lonlat": [
+    -0.128,
+    51.507
+   ],
+   "place": {
+    "en": "London",
+    "ko": "런던"
+   },
+   "source": "https://theclassiccamera.com/pages/contact"
+  },
+  "The Real Camera Company (영국)": {
+   "lonlat": [
+    -2.232,
+    53.442
+   ],
+   "place": {
+    "en": "Manchester",
+    "ko": "맨체스터"
+   },
+   "source": "https://realcamera.co.uk/contact"
+  },
+  "UA카메라": {
+   "lonlat": [
+    127.088,
+    37.536
+   ],
+   "place": {
+    "en": "Gwangjin-gu, Seoul",
+    "ko": "서울 광진구"
+   },
+   "source": "https://uacamera.co.kr"
+  },
+  "UNIT Camera Shop (태국)": {
+   "lonlat": [
+    100.517,
+    13.739
+   ],
+   "place": {
+    "en": "Bangkok",
+    "ko": "방콕"
+   },
+   "source": "https://unit-filmcamera.com/pages/contact"
+  },
+  "Used.cl (칠레)": {
+   "lonlat": [
+    -70.651,
+    -33.438
+   ],
+   "place": {
+    "en": "Santiago",
+    "ko": "산티아고"
+   },
+   "source": "https://used.cl/contact"
+  },
+  "Vintage Camera Gear (독일)": {
+   "lonlat": [
+    8.242,
+    50.082
+   ],
+   "place": {
+    "en": "Wiesbaden",
+    "ko": "비스바덴"
+   },
+   "source": "https://vintagecameragear.com/impressum"
+  },
+  "Wex Photo Video (영국)": {
+   "lonlat": [
+    1.292,
+    52.629
+   ],
+   "place": {
+    "en": "Norwich",
+    "ko": "노리치"
+   },
+   "source": "https://wexphotovideo.com"
+  },
+  "camera31 (오스트리아)": {
+   "lonlat": [
+    16.373,
+    48.208
+   ],
+   "place": {
+    "en": "Vienna",
+    "ko": "빈"
+   },
+   "source": "https://camera31.com"
+  },
+  "fotohandel.de (독일)": {
+   "lonlat": [
+    9.268,
+    48.82
+   ],
+   "place": {
+    "en": "Fellbach",
+    "ko": "펠바흐"
+   },
+   "source": "https://fotohandel.de"
+  },
+  "カメラの大林 (일본)": {
+   "lonlat": [
+    135.501,
+    34.694
+   ],
+   "place": {
+    "en": "Osaka",
+    "ko": "오사카"
+   },
+   "source": "https://camera-no-ohbayashi.co.jp"
+  },
+  "カメラの大貫 (일본)": {
+   "lonlat": [
+    139.642,
+    35.445
+   ],
+   "place": {
+    "en": "Yokohama",
+    "ko": "요코하마"
+   },
+   "source": "https://camera-ohnuki.com/policies/legal-notice"
+  },
+  "メディアジョイカメラ (일본)": {
+   "lonlat": [
+    135.768,
+    35.012
+   ],
+   "place": {
+    "en": "Kyoto",
+    "ko": "교토"
+   },
+   "source": "https://mediajoycamera.com/law"
+  },
+  "三宝カメラ (일본)": {
+   "lonlat": [
+    139.653,
+    35.647
+   ],
+   "place": {
+    "en": "Setagaya, Tokyo",
+    "ko": "도쿄 세타가야"
+   },
+   "source": "https://sanpou.ne.jp"
+  },
+  "伊藤カメラ (일본)": {
+   "lonlat": [
+    139.636,
+    35.699
+   ],
+   "place": {
+    "en": "Suginami, Tokyo",
+    "ko": "도쿄 스기나미"
+   },
+   "source": "https://itocamera.co.jp"
+  },
+  "喜久屋カメラ (일본)": {
+   "lonlat": [
+    139.78,
+    35.713
+   ],
+   "place": {
+    "en": "Taito, Tokyo",
+    "ko": "도쿄 다이토"
+   },
+   "source": "https://kikuya-camera.shop-pro.jp"
+  },
+  "大塚商会 (일본)": {
+   "lonlat": [
+    136.9,
+    35.185
+   ],
+   "place": {
+    "en": "Nagoya",
+    "ko": "나고야"
+   },
+   "source": "https://otsukashokai.co.jp/about"
+  },
+  "富士越カメラ (일본)": {
+   "lonlat": [
+    139.752,
+    35.658
+   ],
+   "place": {
+    "en": "Minato, Tokyo",
+    "ko": "도쿄 미나토"
+   },
+   "source": "https://fujikoshi-camera.com"
+  },
+  "銀座カツミ堂 (일본)": {
+   "lonlat": [
+    139.772,
+    35.671
+   ],
+   "place": {
+    "en": "Ginza, Tokyo",
+    "ko": "도쿄 긴자"
+   },
+   "source": "https://katsumido-camera.com"
+  },
+  "강산 중고샵": {
+   "lonlat": [
+    126.994,
+    37.562
+   ],
+   "place": {
+    "en": "Chungmuro, Seoul",
+    "ko": "서울 충무로"
+   },
+   "source": "https://ekangsan.com"
+  },
+  "국민카메라": {
+   "lonlat": [
+    126.994,
+    37.562
+   ],
+   "place": {
+    "en": "Chungmuro, Seoul",
+    "ko": "서울 충무로"
+   },
+   "source": "https://kookmincamera.co.kr"
+  },
+  "디지탈창신": {
+   "lonlat": [
+    126.994,
+    37.562
+   ],
+   "place": {
+    "en": "Chungmuro, Seoul",
+    "ko": "서울 충무로"
+   },
+   "source": "https://cscamera.com"
+  },
+  "디카친구": {
+   "lonlat": [
+    127.088,
+    37.536
+   ],
+   "place": {
+    "en": "Gwangjin-gu, Seoul",
+    "ko": "서울 광진구"
+   },
+   "source": "https://dika79.com"
+  },
+  "라이카스토어 충무로": {
+   "lonlat": [
+    126.994,
+    37.562
+   ],
+   "place": {
+    "en": "Chungmuro, Seoul",
+    "ko": "서울 충무로"
+   },
+   "source": "https://leica-storebando.co.kr/pages/contact"
+  },
+  "럭키카메라": {
+   "lonlat": [
+    127.088,
+    37.536
+   ],
+   "place": {
+    "en": "Gwangjin-gu, Seoul",
+    "ko": "서울 광진구"
+   },
+   "source": "https://7camera.kr"
+  },
+  "루트카메라": {
+   "lonlat": [
+    126.679,
+    37.41
+   ],
+   "place": {
+    "en": "Yeonsu-gu, Incheon",
+    "ko": "인천 연수구"
+   },
+   "source": "https://root-camera.com/contact"
+  },
+  "무한카메라": {
+   "lonlat": [
+    126.994,
+    37.562
+   ],
+   "place": {
+    "en": "Chungmuro, Seoul",
+    "ko": "서울 충무로"
+   },
+   "source": "https://muhan8.co.kr"
+  },
+  "사진집": {
+   "lonlat": [
+    126.994,
+    37.562
+   ],
+   "place": {
+    "en": "Chungmuro, Seoul",
+    "ko": "서울 충무로"
+   },
+   "source": "https://sazinzibb.com"
+  },
+  "신성카메라": {
+   "lonlat": [
+    126.994,
+    37.562
+   ],
+   "place": {
+    "en": "Chungmuro, Seoul",
+    "ko": "서울 충무로"
+   },
+   "source": "https://scamera.co.kr"
+  },
+  "아트카메라": {
+   "lonlat": [
+    126.994,
+    37.562
+   ],
+   "place": {
+    "en": "Chungmuro, Seoul",
+    "ko": "서울 충무로"
+   },
+   "source": "https://artcamera.co.kr"
+  },
+  "엘리카메라": {
+   "lonlat": [
+    126.902,
+    37.567
+   ],
+   "place": {
+    "en": "Mapo-gu, Seoul",
+    "ko": "서울 마포구"
+   },
+   "source": "https://allycamera.com/about"
+  },
+  "일광카메라": {
+   "lonlat": [
+    129.033,
+    35.107
+   ],
+   "place": {
+    "en": "Jung-gu, Busan",
+    "ko": "부산 중구"
+   },
+   "source": "https://ilkwang.co.kr"
+  },
+  "잇츠카메라": {
+   "lonlat": [
+    127.088,
+    37.536
+   ],
+   "place": {
+    "en": "Gwangjin-gu, Seoul",
+    "ko": "서울 광진구"
+   },
+   "source": "https://itscamera.com"
+  },
+  "장씨카메라": {
+   "lonlat": [
+    126.994,
+    37.562
+   ],
+   "place": {
+    "en": "Chungmuro, Seoul",
+    "ko": "서울 충무로"
+   },
+   "source": "https://j-camera.com"
+  },
+  "준카메라": {
+   "lonlat": [
+    129.033,
+    35.107
+   ],
+   "place": {
+    "en": "Jung-gu, Busan",
+    "ko": "부산 중구"
+   },
+   "source": "https://juncamera.co.kr"
+  },
+  "카메라노나니와 (일본)": {
+   "lonlat": [
+    135.501,
+    34.694
+   ],
+   "place": {
+    "en": "Osaka",
+    "ko": "오사카"
+   },
+   "source": "https://cameranonaniwa.jp/shop/pages/legal.aspx"
+  },
+  "효성카메라": {
+   "lonlat": [
+    126.994,
+    37.562
+   ],
+   "place": {
+    "en": "Chungmuro, Seoul",
+    "ko": "서울 충무로"
+   },
+   "source": "https://hscdna.com"
+  }
+ }
+}
