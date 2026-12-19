@@ -232,9 +232,12 @@
     .tl-var .tl-thumb{width:112px;height:84px;margin-bottom:4px}
     .tl-var:last-child{margin-right:0}
     .tl-vyear{font-size:11px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+    .tl-vyear.is-unknown{font-weight:400;color:var(--text-soft)}
+    /* 변형 줄 앞 이름표 "M3 계열" — 점선 위에 얹힘 (변형 연도는 기본 모델 출시 연도와 다를 수 있음) */
+    .tl-family{flex:0 0 auto;align-self:flex-start;margin:34px 16px 0 0;padding:0 6px;background:var(--bg);font-size:11px;font-weight:700;color:var(--text-soft);line-height:16px;white-space:nowrap}
     .tl-var b{color:var(--text);font-weight:600;line-height:1.25}
     .tl-foot{margin:14px 0 0;font-size:12px;color:var(--text-soft)}
-    @media(max-width:720px){.tl-row{grid-template-columns:44px minmax(0,1fr)}.tl-year{font-size:13px;padding:29px 10px 0 0}.tl-model::before{left:-20px;top:32px}.tl-model::after{left:-16px;right:auto;width:16px;top:36px}.tl-models{padding-left:16px}.tl-model{flex-direction:column;gap:10px}.tl-core{flex-basis:auto;width:auto}.tl-thumb{flex-basis:96px;width:96px;height:72px}.tl-variants{width:100%}.tl-var,.tl-var .tl-thumb{width:96px}.tl-var .tl-thumb{height:72px}.tl-var{margin-right:12px}}
+    @media(max-width:720px){.tl-row{grid-template-columns:44px minmax(0,1fr)}.tl-year{font-size:13px;padding:29px 10px 0 0}.tl-model::before{left:-20px;top:32px}.tl-model::after{left:-16px;right:auto;width:16px;top:36px}.tl-models{padding-left:16px}.tl-model{flex-direction:column;gap:10px}.tl-core{flex-basis:auto;width:auto}.tl-thumb{flex-basis:96px;width:96px;height:72px}.tl-variants{width:100%}.tl-family{margin-top:28px}.tl-var,.tl-var .tl-thumb{width:96px}.tl-var .tl-thumb{height:72px}.tl-var{margin-right:12px}}
     /* 로딩 표시 (2026-11-09) */
     .cb-loading-dots{color:var(--text-soft);font-size:.8em;font-weight:400;white-space:nowrap}
     .cb-loading-dots::after{content:'';display:inline-block;width:1.2em;text-align:left;animation:cbDots 1.2s steps(4,end) infinite}
@@ -2452,6 +2455,8 @@
         timeline_film: { ko: '필름', en: 'Film', ja: 'フィルム', 'zh-Hans': '胶片', 'zh-Hant': '底片', pt: 'Filme', es: 'Película', de: 'Film', it: 'Pellicola', fr: 'Argentique' },
         timeline_digital: { ko: '디지털', en: 'Digital', ja: 'デジタル', 'zh-Hans': '数码', 'zh-Hant': '數位', pt: 'Digital', es: 'Digital', de: 'Digital', it: 'Digitale', fr: 'Numérique' },
         timeline_for_sale: { ko: '판매 중 {n}', en: '{n} for sale', ja: '販売中 {n}', 'zh-Hans': '在售 {n}', 'zh-Hant': '在售 {n}', pt: '{n} à venda', es: '{n} en venta', de: '{n} im Angebot', it: '{n} in vendita', fr: '{n} en vente' },
+        timeline_family: { ko: '{name} 계열', en: '{name} family', ja: '{name} 系列', 'zh-Hans': '{name} 系列', 'zh-Hant': '{name} 系列', pt: 'Família {name}', es: 'Familia {name}', de: '{name}-Familie', it: 'Famiglia {name}', fr: 'Famille {name}' },
+        timeline_year_unknown: { ko: '연도 미확인', en: 'Year unconfirmed', ja: '年 未確認', 'zh-Hans': '年份未确认', 'zh-Hant': '年份未確認', pt: 'Ano não confirmado', es: 'Año sin confirmar', de: 'Jahr unbestätigt', it: 'Anno non confermato', fr: 'Année non confirmée' },
         timeline_photo_by: { ko: '사진: {shop}', en: 'Photo: {shop}', ja: '写真: {shop}', 'zh-Hans': '照片：{shop}', 'zh-Hant': '照片：{shop}', pt: 'Foto: {shop}', es: 'Foto: {shop}', de: 'Foto: {shop}', it: 'Foto: {shop}', fr: 'Photo : {shop}' },
         timeline_foot: { ko: '사진: Wikimedia Commons(촬영자·라이선스 표시)와 매장 매물 사진(매장 이름 표시, 누르면 그 매물). 출시 연도는 자료로 확인한 것만 적었습니다.', en: 'Photos: Wikimedia Commons (photographer and license shown) and shop listing photos (shop shown, tap to open the listing). Only release years confirmed by sources are shown.', ja: '写真: Wikimedia Commons（撮影者・ライセンス表示）と販売店の掲載写真（店名表示、タップで掲載ページ）。発売年は資料で確認したもののみ表示。', 'zh-Hans': '照片：Wikimedia Commons（标注作者与许可）及店铺商品照片（标注店铺，点击打开商品）。仅显示经资料核实的发布年份。', 'zh-Hant': '照片：Wikimedia Commons（標註作者與授權）及店家商品照片（標註店家，點選開啟商品）。僅顯示經資料核實的發表年份。', pt: 'Fotos: Wikimedia Commons (autor e licença indicados) e fotos de anúncios das lojas (loja indicada, toque para abrir). Só mostramos anos de lançamento confirmados por fontes.', es: 'Fotos: Wikimedia Commons (autor y licencia indicados) y fotos de anuncios de tiendas (tienda indicada, toca para abrir). Solo mostramos años de lanzamiento confirmados por fuentes.', de: 'Fotos: Wikimedia Commons (Urheber und Lizenz angegeben) und Angebotsfotos der Händler (Händler angegeben, antippen öffnet das Angebot). Nur durch Quellen bestätigte Erscheinungsjahre.', it: 'Foto: Wikimedia Commons (autore e licenza indicati) e foto degli annunci dei negozi (negozio indicato, tocca per aprire). Mostriamo solo anni di uscita confermati da fonti.', fr: 'Photos : Wikimedia Commons (auteur et licence indiqués) et photos d’annonces des boutiques (boutique indiquée, touchez pour ouvrir). Seules les années de sortie confirmées par des sources sont affichées.' },
         nav_board: { ko: '커뮤니티', en: 'Community', ja: 'コミュニティ', 'zh-Hans': '社区', 'zh-Hant': '社群', pt: 'Comunidade', es: 'Comunidad', de: 'Community', it: 'Community', fr: 'Communauté' },
@@ -4091,14 +4096,16 @@
             .sort((a, b) => ((vyears[a.id] || {}).year || 9999) - ((vyears[b.id] || {}).year || 9999) || (b.active_count || 0) - (a.active_count || 0) || String(a.name).localeCompare(String(b.name)));
           const vhtml = variants.map(v => {
             const vp = priceOf(v);
-            const vy = (vyears[v.id] || {}).year;
-            return `<span class="tl-var" role="button" tabindex="0" data-entity="${escapeHtml(v.id)}">${thumbOf(v, null)}${vy ? `<span class="tl-vyear">${vy}</span>` : ''}<b>${escapeHtml(timelineName(v))}</b>${vp ? `<span class="tl-price">${escapeHtml(vp)}</span>` : ''}${forSale(Number(v.active_count || 0))}</span>`;
+            const vinfo = vyears[v.id] || {};
+            const vy = vinfo.label || vinfo.year;
+            const ytag = vy ? `<span class="tl-vyear">${escapeHtml(String(vy))}</span>` : `<span class="tl-vyear is-unknown">${escapeHtml(ux('home.timeline_year_unknown', 'Year unconfirmed'))}</span>`;
+            return `<span class="tl-var" role="button" tabindex="0" data-entity="${escapeHtml(v.id)}">${thumbOf(v, null)}${ytag}<b>${escapeHtml(timelineName(v))}</b>${vp ? `<span class="tl-price">${escapeHtml(vp)}</span>` : ''}${forSale(Number(v.active_count || 0))}</span>`;
           }).join('');
           return `<div class="tl-model" data-kind="${escapeHtml(model.kind)}">
             <span class="tl-core" role="button" tabindex="0" data-entity="${escapeHtml(model.id)}">${thumb}
               <span class="tl-info"><span class="tl-name">${escapeHtml(timelineName(entity))}</span>${price ? `<span class="tl-price">${escapeHtml(price)}</span>` : ''}${forSale(Number(entity.active_count || 0))}</span>
             </span>
-            ${vhtml ? `<div class="tl-variants">${vhtml}</div>` : ''}
+            ${vhtml ? `<div class="tl-variants"><span class="tl-family">${escapeHtml(ux('home.timeline_family', '{name} family').replace('{name}', timelineName(entity).replace(/^(Leica|라이카|ライカ|徕卡|徠卡)\s*/i, '')))}</span>${vhtml}</div>` : ''}
           </div>`;
         }).join('');
         return `<div class="tl-row"><div class="tl-year">${year}</div><div class="tl-models">${rows}</div></div>`;
