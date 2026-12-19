@@ -276,7 +276,8 @@
     .world-map-pane{position:relative}
     .world-zoom{position:absolute;right:0;top:0;display:flex;flex-direction:column;gap:0;z-index:4}
     .world-zoom button{width:30px;height:30px;border:1px solid var(--text);background:var(--bg,#fff);color:var(--text);font:inherit;font-size:16px;line-height:1;cursor:pointer;margin-top:-1px}
-    #world-map.is-zoomed{cursor:grab}
+    #world-map{touch-action:pan-y}
+    #world-map.is-zoomed{cursor:grab;touch-action:none}
     #world-map.is-dragging{cursor:grabbing}
     .home-world .market-map{margin:0}
     section.hero .hero-title{font-size:clamp(30px,3.3vw,48px);word-break:keep-all}
@@ -284,6 +285,14 @@
     .world-land path{fill:#e9e6de;stroke:var(--bg,#fff);stroke-width:.5;vector-effect:non-scaling-stroke}
     .world-dot{fill:#1f4a3a;fill-opacity:.72;stroke:var(--bg,#fff);stroke-width:1.2;vector-effect:non-scaling-stroke;cursor:default}
     .world-dot:hover{fill-opacity:1}
+    #world-map.is-zoomed .world-dot{fill-opacity:.45}
+    .world-borders path{fill:none;stroke:#b9b3a4;stroke-width:.7;stroke-dasharray:3 2;vector-effect:non-scaling-stroke}
+    .world-labels{pointer-events:none;font-family:inherit}
+    .world-labels text{fill:var(--text);paint-order:stroke;stroke:var(--bg,#fff);stroke-linejoin:round}
+    .world-labels .lb-country{font-weight:700;letter-spacing:.03em}
+    .world-labels .lb-region{fill:#6f6a5f;font-style:italic}
+    .world-labels .lb-city{font-weight:500}
+    .world-labels circle{fill:var(--text)}
     @media not all{:root:not([data-theme="light"]) .world-land path{fill:#2b2e30}:root:not([data-theme="light"]) .world-dot{fill:#8cc5ad}}
     .world-tip{position:absolute;z-index:5;pointer-events:none;background:var(--bg,#fff);border:1px solid var(--text);padding:6px 10px;font-size:13px;white-space:nowrap}
     body.cb-searched .home-rotator,body.cb-searched .home-world{display:none !important}
@@ -3740,8 +3749,10 @@
     const COUNTRY_LONLAT = { KR: [127.8, 36.5], JP: [138.3, 36.2], HK: [114.2, 22.3], SG: [103.8, 1.35], MY: [101.7, 3.9], AU: [134, -25.5], NZ: [172.5, -41.5],
       US: [-98.5, 39.5], CA: [-106, 56], CL: [-71, -33.5], GB: [-2, 53.5], FR: [2.3, 46.6], DE: [10.4, 51.2], IT: [12.6, 42.8], NL: [5.3, 52.2], BE: [4.5, 50.6],
       LU: [6.1, 49.8], AT: [14.5, 47.6], CH: [8.2, 46.8], ES: [-3.7, 40.2], PT: [-8.2, 39.6], DK: [9.5, 56], SE: [16, 62], NO: [9, 61], FI: [26, 63],
-      PL: [19.4, 52], CZ: [15.5, 49.8], HU: [19.5, 47.2], RO: [25, 45.9], GR: [22, 39.3], AE: [54, 24] };
-    const worldState = { geo: null, loading: null, geoDetail: null, loadingDetail: null, view: null, base: null };
+      PL: [19.4, 52], CZ: [15.5, 49.8], HU: [19.5, 47.2], RO: [25, 45.9], GR: [22, 39.3], AE: [54, 24],
+      BR: [-51.9, -14.2], IE: [-8, 53.2], LV: [24.9, 56.9], TH: [101, 15.5], ZA: [24.7, -29] };
+    const worldState = { geo: null, loading: null, geoDetail: null, loadingDetail: null, view: null, base: null, labels: null, loadingLabels: null };
+    const WORLD_MAX_ZOOM = 40;
     function loadScriptOnce(src){
       return new Promise((resolve, reject) => {
         if(document.querySelector(`script[src="${src}"]`)) return resolve();
@@ -3775,24 +3786,65 @@
       })();
       return worldState.loadingDetail;
     }
+    // 확대하면 지역도 (2026-12-19 사장님 '스크롤 확대하면 구글 지도처럼 지역도') — 나라·주·도시 이름, 주 경계. Natural Earth(퍼블릭 도메인)에서
+    // scripts/build_world_labels.py로 만든 data/config/world_labels_v1.json, 처음 확대할 때만 받음
+    async function loadWorldLabels(){
+      if(worldState.labels) return worldState.labels;
+      if(!worldState.loadingLabels) worldState.loadingLabels = fetch('/data/config/world_labels_v1.json').then(r => r.ok ? r.json() : null)
+        .then(data => { worldState.labels = data; return data; });
+      return worldState.loadingLabels;
+    }
+    function worldLabelName(names){
+      const loc = uiState.locale || 'en';
+      return names[loc] || names[loc.split('-')[0]] || names.en || '';
+    }
+    // 지금 보이는 이름만: 확대 단계(웹 지도 눈금) 이하 + 화면 안 + 앞 이름과 겹치지 않는 것 (나라 → 지역 → 도시 순)
+    function placeWorldLabels(k){
+      const svg = document.getElementById('world-map');
+      const group = svg && svg.querySelector('.world-labels');
+      const base = worldState.base, v = worldState.view;
+      if(!group || !base || !v) return;
+      const zoom = Math.log2(base.W * k / 256) + 0.4;
+      const fs = 11 / k, w = base.W / k, h = base.H / k;
+      group.style.fontSize = `${fs.toFixed(3)}px`;
+      group.style.strokeWidth = `${(3 / k).toFixed(3)}px`;
+      const boxes = [];
+      let shown = 0;
+      group.querySelectorAll('[data-min]').forEach(el => {
+        const x = Number(el.dataset.x), y = Number(el.dataset.y);
+        let ok = Number(el.dataset.min) <= zoom && shown < 160 && x > v.x && x < v.x + w && y > v.y && y < v.y + h;
+        if(ok){
+          const tw = (el.dataset.len * 0.62 + (el.dataset.dot ? 1 : 0)) * fs, half = fs * 0.62;
+          const box = [x - tw / 2 - fs * 0.2, y - half - fs * 0.2, x + tw / 2 + fs * 0.2, y + half + fs * 0.2];
+          ok = !boxes.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]);
+          if(ok){ boxes.push(box); shown++; }
+        }
+        el.style.display = ok ? '' : 'none';
+        if(ok && el.dataset.dot) el.querySelector('circle').setAttribute('r', (1.6 / k).toFixed(3));
+      });
+      const bz = svg.querySelector('.world-borders');
+      if(bz) bz.querySelectorAll('path').forEach(el => { el.style.display = Number(el.dataset.min) <= zoom ? '' : 'none'; });
+    }
     function applyWorldView(){
       const svg = document.getElementById('world-map');
       const base = worldState.base, v = worldState.view;
       if(!svg || !base || !v) return;
-      const k = Math.max(1, Math.min(12, v.k));
+      const k = Math.max(1, Math.min(WORLD_MAX_ZOOM, v.k));
       const w = base.W / k, h = base.H / k;
       v.k = k; v.x = Math.max(0, Math.min(base.W - w, v.x)); v.y = Math.max(0, Math.min(base.H - h, v.y));
       svg.setAttribute('viewBox', `${v.x.toFixed(1)} ${v.y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
-      svg.querySelectorAll('.world-dot').forEach(dot => dot.setAttribute('r', (Number(dot.dataset.r) / Math.pow(k, 0.8)).toFixed(2)));
+      svg.querySelectorAll('.world-dot').forEach(dot => dot.setAttribute('r', (Number(dot.dataset.r) / Math.pow(k, 0.95)).toFixed(2)));
       svg.classList.toggle('is-zoomed', k > 1);
-      if(k > 1 && !worldState.geoDetail) loadWorldDetail().then(() => { if(worldState.byCountry) drawWorldMap(worldState.byCountry); }).catch(() => {});
+      placeWorldLabels(k);
+      if(k > 1 && (!worldState.geoDetail || !worldState.labels)) Promise.all([loadWorldDetail(), loadWorldLabels()])
+        .then(() => { if(worldState.byCountry && !svg.querySelector('.world-labels')) drawWorldMap(worldState.byCountry); }).catch(() => {});
     }
     function zoomWorld(factor, cx, cy){
       const base = worldState.base, v = worldState.view;
       if(!base || !v) return;
       const w = base.W / v.k, h = base.H / v.k;
       const px = cx == null ? v.x + w / 2 : cx, py = cy == null ? v.y + h / 2 : cy;  // 이 점을 그 자리에 두고 확대
-      const k = Math.max(1, Math.min(12, v.k * factor));
+      const k = Math.max(1, Math.min(WORLD_MAX_ZOOM, v.k * factor));
       v.x = px - (px - v.x) * (v.k / k); v.y = py - (py - v.y) * (v.k / k); v.k = k;
       applyWorldView();
     }
@@ -3832,17 +3884,77 @@
         }).join('');
       svg.setAttribute('width', String(W)); svg.setAttribute('height', String(H));
       svg.setAttribute('aria-label', ux('home.shops_title', 'Where the listings come from'));
-      svg.innerHTML = `<g class="world-land">${land.features.map(f => `<path d="${path(f)}"></path>`).join('')}</g><g>${dots}</g>`;
+      // 지역 자료를 받았으면 주 경계와 이름 (나라 → 지역 → 도시 순으로 넣어 겹치면 앞의 것이 남음)
+      let borders = '', labels = '';
+      const L = worldState.labels;
+      if(L){
+        const at = (lon, lat) => proj([lon, lat]);
+        borders = `<g class="world-borders">${(L.borders || []).map(([min, flat]) => {
+          let d = '';
+          for(let i = 0; i < flat.length; i += 2){ const pt = at(flat[i], flat[i + 1]); if(!pt) continue; d += `${i ? 'L' : 'M'}${pt[0].toFixed(2)} ${pt[1].toFixed(2)}`; }
+          return d ? `<path data-min="${min}" d="${d}"></path>` : '';
+        }).join('')}</g>`;
+        const label = (cls, lon, lat, min, name, dot) => {
+          const pt = at(lon, lat);
+          if(!pt || !name) return '';
+          const [x, y] = pt;
+          const len = [...name].reduce((n, ch) => n + (ch.charCodeAt(0) > 0x2e80 ? 1.6 : 1), 0);
+          return dot
+            ? `<g class="${cls}" data-min="${min}" data-x="${x.toFixed(2)}" data-y="${y.toFixed(2)}" data-len="${len.toFixed(1)}" data-dot="1" style="display:none"><circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="0"></circle><text x="${x.toFixed(2)}" y="${y.toFixed(2)}" dx="0.5em" dy="0.35em">${escapeHtml(name)}</text></g>`
+            : `<text class="${cls}" data-min="${min}" data-x="${x.toFixed(2)}" data-y="${y.toFixed(2)}" data-len="${len.toFixed(1)}" x="${x.toFixed(2)}" y="${y.toFixed(2)}" text-anchor="middle" dy="0.35em" style="display:none">${escapeHtml(name)}</text>`;
+        };
+        // 겹치면 앞의 것이 남음: 나라 → 큰 도시 → 주·도·현 → 작은 도시 (주·도·현 이름은 자료 눈금보다 일찍)
+        const items = [
+          ...Object.entries(L.countries || {}).map(([cc, [lon, lat, min]]) => [min - 20, 'lb-country', lon, lat, min, displayNameOf('region', cc) || '', false]),
+          ...(L.regions || []).map(([lon, lat, min, names]) => { const m = Math.max(2.5, min - 1.5); return [m + 0.8, 'lb-region', lon, lat, m, worldLabelName(names), false]; }),
+          ...(L.cities || []).map(([lon, lat, min, names]) => [min, 'lb-city', lon, lat, min, worldLabelName(names), true]),
+        ].sort((a, b) => a[0] - b[0]);
+        labels = `<g class="world-labels">${items.map(([, cls, lon, lat, min, name, dot]) => label(cls, lon, lat, min, name, dot)).join('')}</g>`;
+      }
+      svg.innerHTML = `<g class="world-land">${land.features.map(f => `<path d="${path(f)}"></path>`).join('')}</g>${borders}<g>${dots}</g>${labels}`;
       applyWorldView();
       // 끌어서 옮기기 (확대했을 때), 두 번 누르면 그 자리 확대
       const toSvg = event => { const r = svg.getBoundingClientRect(), v = worldState.view, s = (W / v.k) / r.width; return [v.x + (event.clientX - r.left) * s, v.y + (event.clientY - r.top) * s, s]; };
       svg.ondblclick = event => { const [x, y] = toSvg(event); zoomWorld(2, x, y); };
+      // 마우스 휠·트랙패드로 그 자리 확대 (구글 지도처럼). 전체 화면에서 아래로 굴리면 페이지가 내려감
+      svg.onwheel = event => {
+        if(worldState.view.k <= 1 && event.deltaY > 0) return;
+        event.preventDefault();
+        const [x, y] = toSvg(event);
+        const unit = event.deltaMode === 1 ? 33 : event.deltaMode === 2 ? 400 : 1;
+        zoomWorld(Math.exp(Math.max(-1, Math.min(1, -event.deltaY * unit * (event.ctrlKey ? 0.01 : 0.0025)))), x, y);
+      };
+      // 끌어서 옮기기, 두 손가락으로 벌려 확대
+      const pointers = new Map();
+      let drag = null, pinch = null;
       svg.onpointerdown = event => {
+        pointers.set(event.pointerId, [event.clientX, event.clientY]);
+        if(pointers.size === 2){
+          const [a, b] = [...pointers.values()];
+          pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), k: worldState.view.k };
+          drag = null;
+          return;
+        }
         if(worldState.view.k <= 1) return;
-        const start = [event.clientX, event.clientY, worldState.view.x, worldState.view.y], s = toSvg(event)[2];
+        drag = [event.clientX, event.clientY, worldState.view.x, worldState.view.y, toSvg(event)[2]];
         svg.classList.add('is-dragging'); svg.setPointerCapture(event.pointerId);
-        svg.onpointermove = e => { worldState.view.x = start[2] - (e.clientX - start[0]) * s; worldState.view.y = start[3] - (e.clientY - start[1]) * s; applyWorldView(); };
-        svg.onpointerup = svg.onpointercancel = () => { svg.classList.remove('is-dragging'); svg.onpointermove = null; };
+      };
+      svg.onpointermove = event => {
+        if(!pointers.has(event.pointerId)) return;
+        pointers.set(event.pointerId, [event.clientX, event.clientY]);
+        if(pinch && pointers.size === 2){
+          const [a, b] = [...pointers.values()];
+          const mid = toSvg({ clientX: (a[0] + b[0]) / 2, clientY: (a[1] + b[1]) / 2 });
+          zoomWorld(pinch.k * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d / worldState.view.k, mid[0], mid[1]);
+          return;
+        }
+        if(!drag) return;
+        worldState.view.x = drag[2] - (event.clientX - drag[0]) * drag[4]; worldState.view.y = drag[3] - (event.clientY - drag[1]) * drag[4]; applyWorldView();
+      };
+      svg.onpointerup = svg.onpointercancel = event => {
+        pointers.delete(event.pointerId);
+        if(pointers.size < 2) pinch = null;
+        drag = null; svg.classList.remove('is-dragging');
       };
       const tipEl = document.getElementById('world-tip');
       svg.onmousemove = event => {
