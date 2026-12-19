@@ -62,3 +62,19 @@ def test_other_systems_years():
     assert years["leica:lens:summilux-m:35"] == 1961
     assert years["leica:lens:telyt-r:long"] == 1968  # 계열의 가장 이른 판 (Telyt-R 400)
     assert years["leica:lens:summicron-sl:50"] == 2023  # 2023-02 보도자료 (카탈로그 이름의 2024 아님)
+
+
+def test_edition_years():
+    """특별판·시리즈 연도 (2026-12-19 더 찾음: MIR M6 자료실, 위키백과 모델 목록, 라이카 보도자료)"""
+    vy = TIMELINE["variant_years"]
+    for vid, year in {
+        "leica:body:m6:columbus": 1992, "leica:body:m6:gold-dragon": 1995, "leica:body:m6:last-999": 2002,
+        "leica:body:d-lux-1": 2003, "leica:body:v-lux-typ-114": 2014, "leica:body:digilux-1": 2002,
+        "leica:body:q2:ghost": 2022, "leica:body:q:titanium-gray": 2016,
+        "leica:lens:summicron-m:28:asph:v3": 2023,
+    }.items():
+        assert vy[vid]["year"] == year, vid
+        assert vy[vid]["year_source"].startswith("http")
+    ids = {e["id"] for e in ENTITIES}
+    for vid in vy:  # 카탈로그에 있는 변형만
+        assert vid in ids, vid
