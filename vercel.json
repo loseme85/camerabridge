@@ -7,7 +7,7 @@
   },
   "functions": {
     "api/*.py": {
-      "excludeFiles": "{data/normalized/normalized_latest.json,data/raw/results.json,results.json,??/**,zh-*/**,impressum/**,img/**,data/dealer/price_weekly.json,data/derived/results_*_v2.json,data/admin/**,data/history/**,data/config/world_*}"
+      "excludeFiles": "{data/normalized/normalized_latest.json,data/raw/results.json,results.json,??/**,zh-*/**,impressum/**,img/**,data/dealer/price_weekly.json,data/derived/results_*_v2.json,data/admin/**,data/history/**,data/config/world_*,data/derived/photo_bg*}"
     }
   },
   "rewrites": [

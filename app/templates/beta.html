@@ -4258,11 +4258,11 @@
         return converted !== null ? formatMoney(roundEstimate(converted, uiState.currency), uiState.currency) : '';
       };
       const shopName = source => String(source || '').replace(/\s*\([^()]*\)\s*$/, '');
-      // 사진: 위키미디어(촬영자·라이선스) 먼저, 없으면 매물 사진(매장 이름, 누르면 그 매물) — 출처는 사진 아래쪽 안에
+      // 사진: 흰 바탕 매물 정면 사진(누끼처럼 보임) 먼저, 다음 위키미디어(촬영자·라이선스), 다음 다른 매물 사진 — 출처는 사진 아래
       const thumbOf = (entity, commons) => {
         const listing = (data.listingPhotos || {})[entity.id];
         let img = '', credit = '';
-        if(commons){
+        if(commons && !(listing && listing.white)){
           img = commons.thumb;
           credit = `<a href="${escapeHtml(commons.page)}" target="_blank" rel="noopener" data-tl-credit>© ${escapeHtml(commons.artist)} · ${escapeHtml(commons.license)}</a>`;
         }else if(listing){

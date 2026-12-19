@@ -67,6 +67,7 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
+          pip install pillow  # 연대기 사진 흰 바탕 점수 (scripts/photo_background.py) — Vercel 함수에는 안 넣음
           playwright install chromium
           # 우분투 서버 주소를 잠깐 못 찾는 일이 있어(2026-11-11 밤 4번 실패) 쉬었다가 3번까지 다시 시도
           for i in 1 2 3; do
