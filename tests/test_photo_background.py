@@ -35,3 +35,10 @@ def test_grey_or_dark_background_scores_low():
 def test_skip_list_shape():
     data = json.loads((ROOT / "data/config/timeline_photo_skip.json").read_text(encoding="utf-8"))
     assert all(isinstance(u, str) and u.startswith("http") for u in data["skip"])
+
+
+def test_measure_finds_object_box():
+    score, x0, y0, x1, y1, aspect = photo_background.measure(_jpeg((255, 255, 255)))
+    assert score >= 90
+    assert (x0, y0, x1, y1) == pytest.approx((20, 23, 80, 77), abs=3)  # 200×150 중 (40,35)~(160,115)
+    assert aspect == 133
