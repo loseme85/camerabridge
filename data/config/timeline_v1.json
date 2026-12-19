@@ -1,0 +1,607 @@
+{
+ "version": 1,
+ "system": "M",
+ "note": "라이카 M 바디 연대기. 연도는 출처(year_source)로 확인한 출시·발표 연도만. 사진은 Wikimedia Commons의 CC·퍼블릭 도메인 사진만, 촬영자·라이선스 표시. 변형(특별판·마감)은 카탈로그 children으로 화면이 묶어 보여 줌 — 자기 출시 연도가 확인되면 여기 따로 넣는다. variant_years: 변형 모델 중 출시 연도(생산 기간이면 label)를 자료로 확인한 것만 — 나머지는 화면에 \"연도 미확인\".",
+ "models": [
+  {
+   "id": "leica:body:m3",
+   "year": 1954,
+   "kind": "film",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M_mount",
+   "photo": {
+    "file": "File:Leica M3 mg 3851.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Leica_M3_mg_3851.jpg/500px-Leica_M3_mg_3851.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M3_mg_3851.jpg",
+    "artist": "Rama",
+    "license": "CC BY-SA 2.0 fr",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en"
+   }
+  },
+  {
+   "id": "leica:body:m2",
+   "year": 1957,
+   "kind": "film",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
+   "photo": {
+    "file": "File:Leica M2 vir.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Leica_M2_vir.jpg/500px-Leica_M2_vir.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M2_vir.jpg",
+    "artist": "Les Meloures at Luxembourgish Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+   }
+  },
+  {
+   "id": "leica:body:m1",
+   "year": 1959,
+   "kind": "film",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M1",
+   "photo": {
+    "file": "File:Leica M1.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Leica_M1.jpg/500px-Leica_M1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M1.jpg",
+    "artist": "pjt56",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+   }
+  },
+  {
+   "id": "leica:body:md",
+   "year": 1964,
+   "kind": "film",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
+   "photo": {
+    "file": "File:Leica-md-17 hg.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Leica-md-17_hg.jpg/500px-Leica-md-17_hg.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica-md-17_hg.jpg",
+    "artist": "Hannes Grobe",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  },
+  {
+   "id": "leica:body:m4",
+   "year": 1967,
+   "kind": "film",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
+   "photo": {
+    "file": "File:Leica M4 with 35mm and gogles.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Leica_M4_with_35mm_and_gogles.jpg/500px-Leica_M4_with_35mm_and_gogles.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M4_with_35mm_and_gogles.jpg",
+    "artist": "Christopher Robin Roberts",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+   }
+  },
+  {
+   "id": "leica:body:m2-r",
+   "year": 1969,
+   "kind": "film",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras"
+  },
+  {
+   "id": "leica:body:m5",
+   "year": 1971,
+   "kind": "film",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M_mount",
+   "photo": {
+    "file": "File:Leica M5.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Leica_M5.jpg/500px-Leica_M5.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M5.jpg",
+    "artist": "Adam Rose",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   }
+  },
+  {
+   "id": "leica:body:cl-film",
+   "year": 1973,
+   "kind": "film",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
+   "photo": {
+    "file": "File:Leica CL avec Summicron-C.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Leica_CL_avec_Summicron-C.JPG/500px-Leica_CL_avec_Summicron-C.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_CL_avec_Summicron-C.JPG",
+    "artist": "Daniel*D",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  },
+  {
+   "id": "leica:body:m4-2",
+   "year": 1977,
+   "kind": "film",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M4",
+   "photo": {
+    "file": "File:Leica M4-2 img 1870.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Leica_M4-2_img_1870.jpg/500px-Leica_M4-2_img_1870.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M4-2_img_1870.jpg",
+    "artist": "Rama",
+    "license": "CC BY-SA 2.0 fr",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en"
+   }
+  },
+  {
+   "id": "leica:body:m4-p",
+   "year": 1981,
+   "kind": "film",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M4",
+   "photo": {
+    "file": "File:Leica M4 P cropped.jpg",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Leica_M4_P_cropped.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M4_P_cropped.jpg",
+    "artist": "Daniel Petrzelka, Daniel P",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   }
+  },
+  {
+   "id": "leica:body:m6",
+   "year": 1984,
+   "kind": "film",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M4",
+   "photo": {
+    "file": "File:Leica M6.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Leica_M6.jpg/500px-Leica_M6.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M6.jpg",
+    "artist": "Noqqe",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   }
+  },
+  {
+   "id": "leica:body:m7",
+   "year": 2002,
+   "kind": "film",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
+   "photo": {
+    "file": "File:Leica-M7-p1020464.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Leica-M7-p1020464.jpg/500px-Leica-M7-p1020464.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica-M7-p1020464.jpg",
+    "artist": "Rama",
+    "license": "CC BY-SA 2.0 fr",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en"
+   }
+  },
+  {
+   "id": "leica:body:mp-film",
+   "year": 2003,
+   "kind": "film",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
+   "photo": {
+    "file": "File:Leica MP RapidWinder Elmar50mm 01.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Leica_MP_RapidWinder_Elmar50mm_01.jpg/500px-Leica_MP_RapidWinder_Elmar50mm_01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_MP_RapidWinder_Elmar50mm_01.jpg",
+    "artist": "Wolfgang Thanner",
+    "license": "Public domain",
+    "license_url": ""
+   }
+  },
+  {
+   "id": "leica:body:m8",
+   "year": 2006,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
+   "photo": {
+    "file": "File:Leica M8 with Avenon 21mm f2.8 Limited Millennium Edition in Black.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Leica_M8_with_Avenon_21mm_f2.8_Limited_Millennium_Edition_in_Black.jpg/500px-Leica_M8_with_Avenon_21mm_f2.8_Limited_Millennium_Edition_in_Black.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M8_with_Avenon_21mm_f2.8_Limited_Millennium_Edition_in_Black.jpg",
+    "artist": "Zebrio from Tokyo, Japan",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   }
+  },
+  {
+   "id": "leica:body:m8-2",
+   "year": 2008,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras"
+  },
+  {
+   "id": "leica:body:m9",
+   "year": 2009,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
+   "photo": {
+    "file": "File:Leica M9 Side.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Leica_M9_Side.jpg/500px-Leica_M9_Side.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M9_Side.jpg",
+    "artist": "Julien Min GONG",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+   }
+  },
+  {
+   "id": "leica:body:m9-p",
+   "year": 2011,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
+   "photo": {
+    "file": "File:Leica M9-P on a neck.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Leica_M9-P_on_a_neck.jpg/500px-Leica_M9-P_on_a_neck.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M9-P_on_a_neck.jpg",
+    "artist": "Ernst Vikne",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   }
+  },
+  {
+   "id": "leica:body:m-monochrom-ccd",
+   "year": 2012,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
+   "photo": {
+    "file": "File:Leica M Monochrom.jpeg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Leica_M_Monochrom.jpeg/500px-Leica_M_Monochrom.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M_Monochrom.jpeg",
+    "artist": "JamesPFisherIII",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+   }
+  },
+  {
+   "id": "leica:body:m-e",
+   "year": 2012,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
+   "photo": {
+    "file": "File:Leica M-E Typ 220.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Leica_M-E_Typ_220.jpg/500px-Leica_M-E_Typ_220.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M-E_Typ_220.jpg",
+    "artist": "Ben Fredericson",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+   }
+  },
+  {
+   "id": "leica:body:m240",
+   "year": 2012,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M_(Typ_240)"
+  },
+  {
+   "id": "leica:body:m-p240",
+   "year": 2014,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M_(Typ_240)",
+   "photo": {
+    "file": "File:Leica M-P (Typ 240) with Summicron-M 1-2-35 mm ASPH L1008131.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Leica_M-P_%28Typ_240%29_with_Summicron-M_1-2-35_mm_ASPH_L1008131.jpg/500px-Leica_M-P_%28Typ_240%29_with_Summicron-M_1-2-35_mm_ASPH_L1008131.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M-P_(Typ_240)_with_Summicron-M_1-2-35_mm_ASPH_L1008131.jpg",
+    "artist": "Ferencvizi",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  },
+  {
+   "id": "leica:body:m-a",
+   "year": 2014,
+   "kind": "film",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M-A"
+  },
+  {
+   "id": "leica:body:m262",
+   "year": 2015,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M_(Typ_262)",
+   "photo": {
+    "file": "File:Leica M (Typ 262) front with a Leitz 28mm Elmarit lens.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Leica_M_%28Typ_262%29_front_with_a_Leitz_28mm_Elmarit_lens.jpg/500px-Leica_M_%28Typ_262%29_front_with_a_Leitz_28mm_Elmarit_lens.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M_(Typ_262)_front_with_a_Leitz_28mm_Elmarit_lens.jpg",
+    "artist": "Matthew T Rader",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  },
+  {
+   "id": "leica:body:m-monochrom-246",
+   "year": 2015,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M_Monochrom_(Typ_246)"
+  },
+  {
+   "id": "leica:body:m-d262",
+   "year": 2016,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
+   "photo": {
+    "file": "File:Leica M-D.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Leica_M-D.jpg/500px-Leica_M-D.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M-D.jpg",
+    "artist": "Guido van Nispen",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+   }
+  },
+  {
+   "id": "leica:body:m10",
+   "year": 2017,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras"
+  },
+  {
+   "id": "leica:body:m10-p",
+   "year": 2018,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
+   "photo": {
+    "file": "File:Leica M10-P (Typ 3656) schwarz.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Leica_M10-P_%28Typ_3656%29_schwarz.jpg/500px-Leica_M10-P_%28Typ_3656%29_schwarz.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M10-P_(Typ_3656)_schwarz.jpg",
+    "artist": "Ferencvizi",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  },
+  {
+   "id": "leica:body:m10-d",
+   "year": 2018,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
+   "photo": {
+    "file": "File:Leica M10-D (Typ 9217).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Leica_M10-D_%28Typ_9217%29.jpg/500px-Leica_M10-D_%28Typ_9217%29.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M10-D_(Typ_9217).jpg",
+    "artist": "Ferencvizi",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  },
+  {
+   "id": "leica:body:m-e240",
+   "year": 2019,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M-E_(Typ_240)"
+  },
+  {
+   "id": "leica:body:m10-r",
+   "year": 2020,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M_mount"
+  },
+  {
+   "id": "leica:body:m10-monochrom",
+   "year": 2020,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
+   "photo": {
+    "file": "File:Leica M10 Monochrom 01.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Leica_M10_Monochrom_01.jpg/500px-Leica_M10_Monochrom_01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M10_Monochrom_01.jpg",
+    "artist": "Burkhard Mücke",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  },
+  {
+   "id": "leica:body:m11",
+   "year": 2022,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras",
+   "photo": {
+    "file": "File:Leica M11 with Summicron-M 50mm F2 lens.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Leica_M11_with_Summicron-M_50mm_F2_lens.jpg/500px-Leica_M11_with_Summicron-M_50mm_F2_lens.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Leica_M11_with_Summicron-M_50mm_F2_lens.jpg",
+    "artist": "Peachyeung316",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  },
+  {
+   "id": "leica:body:m11-p",
+   "year": 2023,
+   "kind": "digital",
+   "year_source": "https://en.wikipedia.org/wiki/List_of_Leica_cameras"
+  },
+  {
+   "id": "leica:body:m11-monochrom",
+   "year": 2023,
+   "kind": "digital",
+   "year_source": "https://leica-camera.com/en-GB/press/new-leica-m11-monochrom"
+  },
+  {
+   "id": "leica:body:m11-d",
+   "year": 2024,
+   "kind": "digital",
+   "year_source": "https://leica-camera.com/en-MY/press/new-leica-m11-d"
+  },
+  {
+   "id": "leica:body:m-ev1",
+   "year": 2025,
+   "kind": "digital",
+   "year_source": "https://leica-camera.com/en-PT/press/leica-m-ev1"
+  }
+ ],
+ "variant_years": {
+  "leica:body:m4:50-jahre": {
+   "year": 1975,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M4"
+  },
+  "leica:body:m6:ttl": {
+   "year": 1998,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M6"
+  },
+  "leica:body:m6:reissue": {
+   "year": 2022,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M6"
+  },
+  "leica:body:m6:platinum": {
+   "year": 1989,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M6"
+  },
+  "leica:body:m6:m6j": {
+   "year": 1994,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M6"
+  },
+  "leica:body:m6:royal": {
+   "year": 1994,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M6"
+  },
+  "leica:body:mp-film:hermes": {
+   "year": 2003,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_MP"
+  },
+  "leica:body:mp-film:lhsa": {
+   "year": 2003,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_MP"
+  },
+  "leica:body:mp-film:terry-oneill": {
+   "year": 2018,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_MP"
+  },
+  "leica:body:mp-film:korea-70": {
+   "year": 2015,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_MP"
+  },
+  "leica:body:m8-2:safari": {
+   "year": 2008,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M8"
+  },
+  "leica:body:m9:titanium": {
+   "year": 2010,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M9"
+  },
+  "leica:body:m3:double-stroke": {
+   "year": 1954,
+   "label": "1954–1958",
+   "year_source": "https://kenrockwell.com/leica/m3/buyers-guide.htm"
+  },
+  "leica:body:m3:single-stroke": {
+   "year": 1958,
+   "label": "1958–",
+   "year_source": "https://kenrockwell.com/leica/m3/buyers-guide.htm"
+  },
+  "leica:body:m3:first-batch": {
+   "year": 1954,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M_mount"
+  },
+  "leica:body:m7:hermes": {
+   "year": 2009,
+   "year_source": "https://hypebeast.com/2009/11/hermes-leica-m7-official-unveiling"
+  },
+  "leica:body:m7:titan": {
+   "year": 2004,
+   "year_source": "https://lfi-online.de/en/stories/m7-titanium-2004-18977.html"
+  },
+  "leica:body:m10:zagato": {
+   "year": 2018,
+   "year_source": "https://petapixel.com/2018/06/15/this-leica-m10-zagato-features-metal-grooves-instead-of-leather/"
+  },
+  "leica:body:m10-p:reporter": {
+   "year": 2021,
+   "year_source": "https://leica-camera.com/en-AE/photography/cameras/m/m10-p-reporter"
+  },
+  "leica:body:m10-p:safari": {
+   "year": 2019,
+   "year_source": "https://leica-camera.com/en-AU/Company/Press-Centre/Press-Releases/2019-not-urgent-translatable/Press-Release-Leica-Camera-AG-presents-the-Leica-M10-P-and-the-Leica-Summicron-M-50-mm-f-2-as-limited-%E2%80%98Safari%E2%80%99-editions"
+  },
+  "leica:body:m10-p:ghost": {
+   "year": 2019,
+   "year_source": "https://lfi-online.de/en/stories/leica-m10-p-ghost-edition-for-hodinkee-16433.html"
+  },
+  "leica:body:m10-p:asc-100": {
+   "year": 2019,
+   "year_source": "https://petapixel.com/2019/02/11/leica-m10-p-asc-100-edition-is-a-still-camera-for-cinematographers"
+  },
+  "leica:body:m10-p:white": {
+   "year": 2019,
+   "year_source": "https://petapixel.com/2019/12/19/leica-unveils-m10-p-white-limited-edition-camera-for-14500/"
+  },
+  "leica:body:m-p240:correspondent": {
+   "year": 2015,
+   "year_source": "https://petapixel.com/2015/02/24/this-leica-m-p-correspondent-edition-was-designed-by-lenny-kravitz"
+  },
+  "leica:body:m-p240:safari": {
+   "year": 2015,
+   "year_source": "https://leica-camera.com/it-IT/Company/Press-Centre/Press-Releases/2015/Press-Release-New-LEICA-M-P-%E2%80%98Safari%E2%80%99-special-edition-set-in-olive-green"
+  },
+  "leica:body:m-p240:grip": {
+   "year": 2016,
+   "year_source": "https://leica-camera.com/en-AE/Company/Press-Centre/Press-Releases/Press-Releases-2016/Press-Release-Special-edition-Leica-M-P-%E2%80%98grip%E2%80%98-by-Rolf-Sachs-legendary-rangefinder-technology-meets-creative-design"
+  },
+  "leica:body:m-p240:korea-70": {
+   "year": 2015,
+   "year_source": "https://leicarumors.com/2015/05/20/two-new-leica-special-edition-cameras-for-republic-of-koreas-70th-independence-anniversary.aspx/amp"
+  },
+  "leica:body:m11-p:safari": {
+   "year": 2025,
+   "year_source": "https://leica-camera.com/en-PT/press/new-leica-m11-p-safari"
+  },
+  "leica:body:m-monochrom-246:drifter": {
+   "year": 2019,
+   "year_source": "https://petapixel.com/2019/05/23/lenny-kravitz-designed-a-24k-leica-with-faux-python-skin"
+  },
+  "leica:body:m-monochrom-246:your-mark": {
+   "year": 2019,
+   "year_source": "https://luxatic.com/leicas-new-m-246-monochrom-helps-you-leave-your-mark-with-mirrorless-cameras"
+  },
+  "leica:body:m10-r:black-paint": {
+   "year": 2021,
+   "year_source": "https://petapixel.com/2021/06/24/leica-unveils-the-limited-edition-m10-r-black-paint/"
+  },
+  "leica:body:m11:black-paint": {
+   "year": 2024,
+   "year_source": "https://petapixel.com/2024/11/21/leicas-new-glossy-black-paint-m11-and-noctilux-m-50mm-f-1-2-asph-age-with-style"
+  },
+  "leica:body:m10-monochrom:leitz-wetzlar": {
+   "year": 2020,
+   "year_source": "https://leicarumors.com/2020/02/21/leica-m10-monochrom-and-summilux-m-35mm-f-1-4-asph-leitz-wetzlar-limited-edition-announced.aspx/amp"
+  },
+  "leica:body:m-a:titan": {
+   "year": 2022,
+   "year_source": "https://leica-camera.com/en-US/press/leica-m-titan-set"
+  },
+  "leica:body:m6:ttl-titan": {
+   "year": 2001,
+   "year_source": "https://leica-camera.com/en-US/press/leica-m-titan-set"
+  },
+  "leica:body:m6:titan": {
+   "year": 1992,
+   "year_source": "https://bluemooncamera.com/shop/product/SLC0725|1918199/leica-m6-titanium-10412-camera"
+  },
+  "leica:body:m6:ein-stueck": {
+   "year": 1996,
+   "year_source": "https://www.cameraquest.com/LM6Ein.htm"
+  },
+  "leica:body:m6:ttl-millennium": {
+   "year": 2000,
+   "year_source": "https://lens-db.com/camera/leica-m6-ttl-millennium-2000"
+  },
+  "leica:body:m8:white": {
+   "year": 2009,
+   "year_source": "https://petapixel.com/2019/12/19/leica-unveils-m10-p-white-limited-edition-camera-for-14500/"
+  },
+  "leica:body:m9:neiman-marcus": {
+   "year": 2010,
+   "year_source": "https://lens-db.com/camera/leica-m9-neiman-marcus-2010"
+  },
+  "leica:body:m9-p:hermes": {
+   "year": 2012,
+   "year_source": "https://petapixel.com/2012/05/11/the-making-of-the-limited-edition-leica-m9-p-edition-hermes"
+  },
+  "leica:body:m240:edition-60": {
+   "year": 2014,
+   "year_source": "https://leica-camera.com/en-AT/Company/Press-Centre/Press-Releases/Photokina-2014/Press-Release-The-essence-of-photography-the-LEICA-M-Edition-60-Special-edition-for-the-60th-anniversary-of-the-Leica-M-rangefinder-system"
+  },
+  "leica:body:m240:100-years": {
+   "year": 2014,
+   "year_source": "https://leica-camera.com/en-AT/Company/Press-Centre/Press-Releases/2014/Press-Release-Leica-M-Edition-100"
+  },
+  "leica:body:m-a:edition-70": {
+   "year": 2024,
+   "year_source": "https://leica-camera.com/en-AT/press/70-years-of-leica-m"
+  },
+  "leica:body:m4-2:gold": {
+   "year": 1979,
+   "year_source": "https://lfi-online.de/en/stories/m4-2-gold-edition-19101.html"
+  },
+  "leica:body:m4-p:70-jahre": {
+   "year": 1983,
+   "year_source": "https://lens-db.com/camera/leica-m4-p-leica-1913-1983-1983"
+  },
+  "leica:body:m5:50-jahre": {
+   "year": 1975,
+   "year_source": "https://en.wikipedia.org/wiki/Leica_M5"
+  }
+ }
+}
