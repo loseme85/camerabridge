@@ -3918,12 +3918,23 @@
       svg.ondblclick = event => { const [x, y] = toSvg(event); zoomWorld(2, x, y); };
       // 마우스 휠·트랙패드로 그 자리 확대 (구글 지도처럼). 전체 화면에서 아래로 굴리면 페이지가 내려감
       svg.onwheel = event => {
+        if(event.ctrlKey) event.preventDefault();  // 트랙패드 두 손가락 벌리기·오므리기 (크롬·엣지·파이어폭스): 브라우저 화면 확대 대신 지도
         if(worldState.view.k <= 1 && event.deltaY > 0) return;
         event.preventDefault();
         const [x, y] = toSvg(event);
         const unit = event.deltaMode === 1 ? 33 : event.deltaMode === 2 ? 400 : 1;
         zoomWorld(Math.exp(Math.max(-1, Math.min(1, -event.deltaY * unit * (event.ctrlKey ? 0.01 : 0.0025)))), x, y);
       };
+      // 사파리 맥 트랙패드 두 손가락 벌리기 (wheel 대신 gesture 이벤트)
+      let gesture = null;
+      if(!svg.dataset.gesture){ svg.dataset.gesture = '1';
+      svg.addEventListener('gesturestart', event => { event.preventDefault(); gesture = { k: worldState.view.k, p: toSvg(event) }; });
+      svg.addEventListener('gesturechange', event => {
+        event.preventDefault();
+        if(gesture) zoomWorld(gesture.k * event.scale / worldState.view.k, gesture.p[0], gesture.p[1]);
+      });
+      svg.addEventListener('gestureend', event => { event.preventDefault(); gesture = null; });
+      }
       // 끌어서 옮기기, 두 손가락으로 벌려 확대
       const pointers = new Map();
       let drag = null, pinch = null;
