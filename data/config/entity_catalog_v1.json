@@ -12337,6 +12337,7 @@
     "title_must_not": [
      "safari|사파리",
      "kevlar|케블라|ケブラー|aramid|아라미드",
+     "hammertone|hammerschlag|해머톤|ハンマートーン|finition martel|\\b20254\\b",
      "leeworks",
      "light ?lens ?lab",
      "\\bLLL\\b",
@@ -12478,6 +12479,79 @@
     "title_must": [
      "\\bM ?11-?P\\b",
      "kevlar|케블라|ケブラー|aramid|아라미드"
+    ],
+    "title_must_not": [
+     "leeworks",
+     "light ?lens ?lab",
+     "\\bLLL\\b",
+     "7 ?artisans",
+     "ttartisan",
+     "voigtl",
+     "zeiss",
+     "sigma",
+     "ms-?optics",
+     "kipon",
+     "호환",
+     "\\bcopy\\b",
+     "카피",
+     "^(?!.*\\b(with|w/)\\s.*\\bhood).*\\bhood\\b",
+     "후드",
+     "\\bcap\\b",
+     "캡",
+     "^(?!.*\\b(with|w/)\\s.*case).*case",
+     "케이스",
+     "strap",
+     "스트랩",
+     "holster",
+     "홀스터",
+     "grip",
+     "그립",
+     "battery",
+     "배터리",
+     "charger",
+     "충전기",
+     "protector",
+     "cover\\b",
+     "부속품",
+     "adapter",
+     "어댑터",
+     "plate",
+     "플레이트",
+     "thumb",
+     "썸",
+     "manual",
+     "설명서",
+     "box only",
+     "박스만"
+    ]
+   }
+  },
+  {
+   "id": "leica:body:m11-p:hammertone",
+   "name": "Leica M11-P Hammertone",
+   "name_ko": "M11-P 해머톤",
+   "kind": "Body",
+   "mount": "M",
+   "parent": "leica:body:m11-p",
+   "children": [],
+   "aliases": [
+    "hammertone",
+    "leica m11-p hammertone",
+    "m11-p hammertone",
+    "m11-p 해머톤",
+    "m11p hammertone",
+    "m11phammertone",
+    "라이카 m11-p hammertone"
+   ],
+   "codes": [
+    "20254"
+   ],
+   "match": {
+    "category": "Body",
+    "mount": "M",
+    "title_must": [
+     "\\bM ?11-?P\\b",
+     "hammertone|hammerschlag|해머톤|ハンマートーン|finition martel|\\b20254\\b"
     ],
     "title_must_not": [
      "leeworks",
@@ -54439,6 +54513,7 @@
     "leica:body:m11-p:standard",
     "leica:body:m11-p:safari",
     "leica:body:m11-p:kevlar",
+    "leica:body:m11-p:hammertone",
     "leica:body:m11-p:repaint",
     "leica:body:m11-p:rare",
     "leica:body:m11-p:review"

@@ -909,3 +909,14 @@ def test_summilux_35_steel_rim_reissue_years() -> None:
         assert sl + "steel-rim-reissue" in ids and sl + "v1-steel-rim" not in ids, t
     assert sl + "v1-steel-rim" in match_entities(_record("Leica Summilux 35mm f1.4 Steel Rim 1962 11869"))
 
+
+
+def test_m11p_hammertone_split_by_code():
+    # 제품 번호가 다르면 다른 모델 (20254 = M11-P 해머톤, 2026-11 특별판)
+    for title in ["Brand New Leica M11-P Hammertone Digital Rangefinder Camera 20254",
+                  "Leica M11-P Hammerschlag", "라이카 M11-P 해머톤", "Leica M11-P 20254"]:
+        ids = match_entities(_record(title))
+        assert "leica:body:m11-p:hammertone" in ids and "leica:body:m11-p:standard" not in ids, (title, ids)
+    ids = match_entities(_record("Leica M11-P 20211 Black Digital Rangefinder Camera"))
+    assert "leica:body:m11-p:standard" in ids and "leica:body:m11-p:hammertone" not in ids
+    assert "leica:body:m-a:hammertone" not in match_entities(_record("Leica M11-P Hammertone"))
