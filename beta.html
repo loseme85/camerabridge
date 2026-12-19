@@ -3797,6 +3797,12 @@
         .then(data => { worldState.labels = data; return data; });
       return worldState.loadingLabels;
     }
+    // 매장 위치(도시) — data/config/shop_locations_v1.json, 못 받으면 빈 표(나라 중심)
+    function loadShopLocations(){
+      if(!worldState.loadingShops) worldState.loadingShops = fetch('/data/config/shop_locations_v1.json').then(r => r.ok ? r.json() : null)
+        .then(data => (data && data.shops) || {}).catch(() => ({}));
+      return worldState.loadingShops;
+    }
     function worldLabelName(names){
       const loc = uiState.locale || 'en';
       return names[loc] || names[loc.split('-')[0]] || names.en || '';
@@ -3874,16 +3880,33 @@
       if(!worldState.base || worldState.base.W !== W) worldState.view = { k: 1, x: 0, y: 0 };
       worldState.base = { W, H };
       const path = window.d3.geoPath(proj);
-      const max = Math.max(...Object.values(byCountry).map(r => r.listings || 0), 1);
+      // 2026-12-19 사장님 '매장 주소 파악해서 그 위치에서': 매장마다 주소의 도시에 원, 같은 도시 매장은 한 원으로 합침.
+      // 주소를 못 찾은 매장(마켓·주소 안 밝힌 곳)은 전처럼 나라 중심에
+      const locs = await loadShopLocations();
+      const points = {};
+      Object.entries(byCountry).forEach(([cc, row]) => (row.sites || []).forEach(([site, active]) => {
+        const loc = locs[site];
+        const ll = loc ? loc.lonlat : COUNTRY_LONLAT[cc];
+        if(!ll) return;
+        const key = loc ? ll.join(',') : `cc:${cc}`;
+        const p = points[key] || (points[key] = { cc, ll, place: loc ? loc.place : null, shops: [], listings: 0 });
+        p.shops.push(localizeSourceName(site)); p.listings += active;
+      }));
+      const max = Math.max(...Object.values(points).map(p => p.listings || 0), 1);
       const nf = new Intl.NumberFormat(uiState.locale);
-      const dots = Object.entries(byCountry)
-        .filter(([cc]) => COUNTRY_LONLAT[cc])
-        .sort((a, b) => b[1].listings - a[1].listings)  // 큰 원 먼저 → 작은 원이 위에
-        .map(([cc, row]) => {
-          const [x, y] = proj(COUNTRY_LONLAT[cc]);
-          const r = 3 + Math.sqrt((row.listings || 0) / max) * (W < 600 ? 16 : 26);
-          const tip = `${displayNameOf('region', cc)} · ${ux('home.shops_row', '{n} shops · {m} listings').replace('{n}', String(row.shops.length)).replace('{m}', nf.format(row.listings))}`;
-          return `<circle class="world-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" data-r="${r.toFixed(1)}" data-cc="${cc}" data-tip="${escapeHtml(tip)}"></circle>`;
+      const placeName = place => place ? (place[(uiState.locale || 'en').split('-')[0]] || place.en) : '';
+      const dots = Object.values(points)
+        .sort((a, b) => b.listings - a.listings)  // 큰 원 먼저 → 작은 원이 위에
+        .map(p => {
+          const pt = proj(p.ll);
+          if(!pt) return '';
+          const [x, y] = pt;
+          const r = 2.5 + Math.sqrt((p.listings || 0) / max) * (W < 600 ? 14 : 22);
+          const count = p.shops.length === 1 ? ux('home.shops_row_one', '1 shop · {m} listings').replace('{m}', nf.format(p.listings))
+            : ux('home.shops_row', '{n} shops · {m} listings').replace('{n}', String(p.shops.length)).replace('{m}', nf.format(p.listings));
+          const where = [placeName(p.place), displayNameOf('region', p.cc) || p.cc].filter(Boolean).join(', ');
+          const names = p.shops.sort().slice(0, 6).join(', ') + (p.shops.length > 6 ? ' …' : '');
+          return `<circle class="world-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" data-r="${r.toFixed(1)}" data-cc="${p.cc}" data-tip="${escapeHtml(`${where} · ${count}`)}" data-shops="${escapeHtml(names)}"></circle>`;
         }).join('');
       svg.setAttribute('width', String(W)); svg.setAttribute('height', String(H));
       svg.setAttribute('aria-label', ux('home.shops_title', 'Where the listings come from'));
@@ -3974,7 +3997,7 @@
       svg.onmousemove = event => {
         const dot = event.target.closest && event.target.closest('.world-dot');
         if(!dot){ tipEl.hidden = true; return; }
-        tipEl.innerHTML = `${countryFlagHtml(dot.dataset.cc)} ${escapeHtml(dot.dataset.tip)}`;
+        tipEl.innerHTML = `${countryFlagHtml(dot.dataset.cc)} ${escapeHtml(dot.dataset.tip)}${dot.dataset.shops ? `<br><small>${escapeHtml(dot.dataset.shops)}</small>` : ''}`;
         tipEl.hidden = false;
         const b = box.getBoundingClientRect();
         tipEl.style.left = `${Math.min(event.clientX - b.left + 12, b.width - tipEl.offsetWidth - 4)}px`;
@@ -3990,8 +4013,9 @@
       Object.keys(fresh).forEach(site => {
         const cc = (rules[site] || {}).country;
         if(!cc) return;
-        const row = byCountry[cc] || (byCountry[cc] = { shops: [], listings: 0 });
+        const row = byCountry[cc] || (byCountry[cc] = { shops: [], sites: [], listings: 0 });
         row.shops.push(localizeSourceName(site));
+        row.sites.push([site, Number((fresh[site] || {}).active || 0)]);
         row.listings += Number((fresh[site] || {}).active || 0);
       });
       const rows = Object.entries(byCountry).sort((a, b) => b[1].shops.length - a[1].shops.length || b[1].listings - a[1].listings);
