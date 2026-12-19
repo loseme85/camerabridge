@@ -202,7 +202,7 @@
     .home-item-shop{display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .home-extra:not(.is-open){display:none !important}
     /* 라이카 연대기 (2026-12-19) — 세로 연도선, 기본 모델(작은 사진 + 오른쪽 글) 옆으로 변형 모델이 가로로 이어짐. 테두리 칸 없음 */
-    .tl-filter{display:flex;gap:6px;margin:0 0 18px}
+    .tl-filter{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
     .tl-filter button{padding:5px 12px;border:1px solid var(--border);background:var(--surface);color:var(--text-soft);font:inherit;font-size:13px;cursor:pointer}
     .tl-filter button[aria-pressed="true"]{border-color:var(--text);color:var(--text);font-weight:700}
     .tl-row{display:grid;grid-template-columns:56px minmax(0,1fr)}
@@ -233,6 +233,7 @@
     .tl-var:last-child{margin-right:0}
     .tl-vyear{font-size:11px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
     .tl-vyear.is-unknown{font-weight:400;color:var(--text-soft)}
+    .tl-year.is-pending{font-size:11px;font-weight:700;line-height:1.3;color:var(--text-soft);word-break:keep-all}
     /* 변형 줄 앞 이름표 "M3 계열" — 점선 위에 얹힘 (변형 연도는 기본 모델 출시 연도와 다를 수 있음) */
     .tl-family{flex:0 0 auto;align-self:flex-start;margin:34px 16px 0 0;padding:0 6px;background:var(--bg);font-size:11px;font-weight:700;color:var(--text-soft);line-height:16px;white-space:nowrap}
     .tl-var b{color:var(--text);font-weight:600;line-height:1.25}
@@ -1859,13 +1860,16 @@
       </section>
 
       <section id="home-feed" class="home-feed">
-        <!-- 2026-12-19 사장님: 라이카 연대기 — 머리줄 메뉴로 여는 묶음. 연도·사진 출처는 data/config/timeline_v1.json, 시세·변형은 entity_summary -->
+        <!-- 2026-12-19 사장님: 라이카 연대기 — 머리줄 메뉴로 여는 묶음. 연도·사진 출처는 data/config/timeline_v1.json, 시세·변형은 entity_summary.
+             M 바디만이 아니라 바디·렌즈 전부(사장님: 전부다 넣어야지) — 갈래 버튼으로 나눠 보고, 연도를 출처로 확인 못 한 모델은 맨 아래 '연도 확인 중' -->
         <div id="home-timeline-block" class="home-timeline home-extra">
-          <h2 class="home-heading"><span data-i18n="home.timeline_title">Leica M timeline</span> <small data-i18n="home.timeline_note">by release year · tap a model for prices</small></h2>
+          <h2 class="home-heading"><span data-i18n="home.timeline_title">Leica timeline</span> <small data-i18n="home.timeline_note">by release year · tap a model for prices</small></h2>
           <div class="tl-filter" role="group">
-            <button type="button" data-tl-kind="" aria-pressed="true" data-i18n="home.timeline_all">All</button>
-            <button type="button" data-tl-kind="film" aria-pressed="false" data-i18n="home.timeline_film">Film</button>
-            <button type="button" data-tl-kind="digital" aria-pressed="false" data-i18n="home.timeline_digital">Digital</button>
+            <button type="button" data-tl-group="m-body" aria-pressed="true" data-i18n="home.timeline_m_body">M bodies</button>
+            <button type="button" data-tl-group="body" aria-pressed="false" data-i18n="home.timeline_body">Other bodies</button>
+            <button type="button" data-tl-group="m-lens" aria-pressed="false" data-i18n="home.timeline_m_lens">M lenses</button>
+            <button type="button" data-tl-group="lens" aria-pressed="false" data-i18n="home.timeline_lens">Other lenses</button>
+            <button type="button" data-tl-group="" aria-pressed="false" data-i18n="home.timeline_all">All</button>
           </div>
           <div id="home-timeline" class="tl-rows"></div>
           <p class="tl-foot" data-i18n="home.timeline_foot">Photos: Wikimedia Commons (photographer and license shown) and shop listing photos (shop shown, tap to open the listing). Only release years confirmed by sources are shown.</p>
@@ -2457,11 +2461,14 @@
         nav_quiz: { ko: '라이카 레벨', en: 'Leica level', ja: 'ライカレベル', 'zh-Hans': '徕卡等级', 'zh-Hant': '徠卡等級', pt: 'Nível Leica', es: 'Nivel Leica', de: 'Leica-Level', it: 'Livello Leica', fr: 'Niveau Leica' },
         nav_latest: { ko: '새 매물', en: 'Just listed', ja: '新着', 'zh-Hans': '最新上架', 'zh-Hant': '最新上架', pt: 'Novidades', es: 'Novedades', de: 'Neu', it: 'Novità', fr: 'Nouveautés' },
         nav_timeline: { ko: '라이카 연대기', en: 'Timeline', ja: '年表', 'zh-Hans': '年表', 'zh-Hant': '年表', pt: 'Linha do tempo', es: 'Cronología', de: 'Zeitleiste', it: 'Cronologia', fr: 'Chronologie' },
-        timeline_title: { ko: '라이카 M 연대기', en: 'Leica M timeline', ja: 'ライカM 年表', 'zh-Hans': '徕卡 M 年表', 'zh-Hant': '徠卡 M 年表', pt: 'Linha do tempo Leica M', es: 'Cronología Leica M', de: 'Leica M Zeitleiste', it: 'Cronologia Leica M', fr: 'Chronologie Leica M' },
+        timeline_title: { ko: '라이카 연대기', en: 'Leica timeline', ja: 'ライカ 年表', 'zh-Hans': '徕卡年表', 'zh-Hant': '徠卡年表', pt: 'Linha do tempo Leica', es: 'Cronología Leica', de: 'Leica Zeitleiste', it: 'Cronologia Leica', fr: 'Chronologie Leica' },
         timeline_note: { ko: '출시 연도순 · 누르면 시세', en: 'by release year · tap a model for prices', ja: '発売年順 · タップで相場', 'zh-Hans': '按发布年份 · 点击查看行情', 'zh-Hant': '依發表年份 · 點選看行情', pt: 'por ano de lançamento · toque para ver preços', es: 'por año de lanzamiento · toca para ver precios', de: 'nach Erscheinungsjahr · antippen für Preise', it: 'per anno di uscita · tocca per i prezzi', fr: 'par année de sortie · touchez pour les prix' },
         timeline_all: { ko: '전체', en: 'All', ja: 'すべて', 'zh-Hans': '全部', 'zh-Hant': '全部', pt: 'Todos', es: 'Todos', de: 'Alle', it: 'Tutti', fr: 'Tous' },
-        timeline_film: { ko: '필름', en: 'Film', ja: 'フィルム', 'zh-Hans': '胶片', 'zh-Hant': '底片', pt: 'Filme', es: 'Película', de: 'Film', it: 'Pellicola', fr: 'Argentique' },
-        timeline_digital: { ko: '디지털', en: 'Digital', ja: 'デジタル', 'zh-Hans': '数码', 'zh-Hant': '數位', pt: 'Digital', es: 'Digital', de: 'Digital', it: 'Digitale', fr: 'Numérique' },
+        timeline_m_body: { ko: 'M 바디', en: 'M bodies', ja: 'M ボディ', 'zh-Hans': 'M 机身', 'zh-Hant': 'M 機身', pt: 'Corpos M', es: 'Cuerpos M', de: 'M-Gehäuse', it: 'Corpi M', fr: 'Boîtiers M' },
+        timeline_body: { ko: '다른 바디', en: 'Other bodies', ja: 'その他のボディ', 'zh-Hans': '其他机身', 'zh-Hant': '其他機身', pt: 'Outros corpos', es: 'Otros cuerpos', de: 'Andere Gehäuse', it: 'Altri corpi', fr: 'Autres boîtiers' },
+        timeline_m_lens: { ko: 'M 렌즈', en: 'M lenses', ja: 'M レンズ', 'zh-Hans': 'M 镜头', 'zh-Hant': 'M 鏡頭', pt: 'Objetivas M', es: 'Objetivos M', de: 'M-Objektive', it: 'Obiettivi M', fr: 'Objectifs M' },
+        timeline_lens: { ko: '다른 렌즈', en: 'Other lenses', ja: 'その他のレンズ', 'zh-Hans': '其他镜头', 'zh-Hant': '其他鏡頭', pt: 'Outras objetivas', es: 'Otros objetivos', de: 'Andere Objektive', it: 'Altri obiettivi', fr: 'Autres objectifs' },
+        timeline_year_pending: { ko: '연도 확인 중', en: 'Year being checked', ja: '発売年 確認中', 'zh-Hans': '年份核实中', 'zh-Hant': '年份核實中', pt: 'Ano em verificação', es: 'Año en verificación', de: 'Jahr wird geprüft', it: 'Anno in verifica', fr: 'Année en vérification' },
         timeline_for_sale: { ko: '판매 중 {n}', en: '{n} for sale', ja: '販売中 {n}', 'zh-Hans': '在售 {n}', 'zh-Hant': '在售 {n}', pt: '{n} à venda', es: '{n} en venta', de: '{n} im Angebot', it: '{n} in vendita', fr: '{n} en vente' },
         timeline_family: { ko: '{name} 계열', en: '{name} family', ja: '{name} 系列', 'zh-Hans': '{name} 系列', 'zh-Hant': '{name} 系列', pt: 'Família {name}', es: 'Familia {name}', de: '{name}-Familie', it: 'Famiglia {name}', fr: 'Famille {name}' },
         timeline_year_unknown: { ko: '연도 미확인', en: 'Year unconfirmed', ja: '年 未確認', 'zh-Hans': '年份未确认', 'zh-Hant': '年份未確認', pt: 'Ano não confirmado', es: 'Año sin confirmar', de: 'Jahr unbestätigt', it: 'Anno non confermato', fr: 'Année non confirmée' },
@@ -4092,7 +4099,7 @@
     }
 
     // 라이카 연대기 (2026-12-19): 처음 열 때만 timeline_v1.json을 읽고, 시세·매물 수·변형은 이미 읽은 entity_summary에서
-    const timelineState = { data: null, loading: null, kind: '' };
+    const timelineState = { data: null, loading: null, group: 'm-body' };
     function loadTimeline(){
       if(timelineState.data) return Promise.resolve(timelineState.data);
       if(!timelineState.loading){
@@ -4113,11 +4120,14 @@
       if(!data){ box.textContent = ''; return; }
       const nf = new Intl.NumberFormat(uiState.locale);
       const byYear = new Map();
-      (data.models || []).forEach(model => {
-        if(timelineState.kind && model.kind !== timelineState.kind) return;
+      const inGroup = model => !timelineState.group || model.group === timelineState.group;
+      (data.models || []).filter(inGroup).forEach(model => {
         if(!byYear.has(model.year)) byYear.set(model.year, []);
         byYear.get(model.year).push(model);
       });
+      // 출시 연도를 출처로 아직 확인 못 한 모델: 맨 아래 '연도 확인 중' 한 줄 (판매 중 많은 순)
+      const pending = (data.pending || []).filter(inGroup)
+        .sort((a, b) => ((entityState.byId[b.id] || {}).active_count || 0) - ((entityState.byId[a.id] || {}).active_count || 0));
       const priceOf = entity => {
         const krw = Number(entity.b_price_krw || (entity.active_price_krw || [])[0] || 0);
         const converted = krw ? convertAmount(krw, 'KRW', uiState.currency) : null;
@@ -4139,7 +4149,9 @@
       };
       const vyears = data.variant_years || {};
       const forSale = n => n ? `<span>${escapeHtml(ux('home.timeline_for_sale', '{n} for sale').replace('{n}', nf.format(n)))}</span>` : '';
-      box.innerHTML = [...byYear.entries()].sort((a, b) => a[0] - b[0]).map(([year, models]) => {
+      const rowsOf = [...byYear.entries()].sort((a, b) => a[0] - b[0]);
+      if(pending.length) rowsOf.push([null, pending]);
+      box.innerHTML = rowsOf.map(([year, models]) => {
         const rows = models.map(model => {
           const entity = entityState.byId[model.id] || { id: model.id, name: model.id };
           const price = priceOf(entity);
@@ -4156,14 +4168,15 @@
             const ytag = vy ? `<span class="tl-vyear">${escapeHtml(String(vy))}</span>` : `<span class="tl-vyear is-unknown">${escapeHtml(ux('home.timeline_year_unknown', 'Year unconfirmed'))}</span>`;
             return `<span class="tl-var" role="button" tabindex="0" data-entity="${escapeHtml(v.id)}">${thumbOf(v, (data.listingPhotos || {})[v.id] ? null : (data.variant_photos || {})[v.id])}${ytag}<b>${escapeHtml(timelineName(v))}</b>${vp ? `<span class="tl-price">${escapeHtml(vp)}</span>` : ''}${forSale(Number(v.active_count || 0))}</span>`;
           }).join('');
-          return `<div class="tl-model" data-kind="${escapeHtml(model.kind)}">
+          return `<div class="tl-model" data-group="${escapeHtml(model.group || '')}">
             <span class="tl-core" role="button" tabindex="0" data-entity="${escapeHtml(model.id)}">${thumb}
               <span class="tl-info"><span class="tl-name">${escapeHtml(timelineName(entity))}</span>${price ? `<span class="tl-price">${escapeHtml(price)}</span>` : ''}${forSale(Number(entity.active_count || 0))}</span>
             </span>
             ${vhtml ? `<div class="tl-variants"><span class="tl-family">${escapeHtml(ux('home.timeline_family', '{name} family').replace('{name}', timelineName(entity).replace(/^(Leica|라이카|ライカ|徕卡|徠卡)\s*/i, '')))}</span>${vhtml}</div>` : ''}
           </div>`;
         }).join('');
-        return `<div class="tl-row"><div class="tl-year">${year}</div><div class="tl-models">${rows}</div></div>`;
+        const ylabel = year === null ? `<div class="tl-year is-pending">${escapeHtml(ux('home.timeline_year_pending', 'Year being checked'))}</div>` : `<div class="tl-year">${year}</div>`;
+        return `<div class="tl-row${year === null ? ' is-pending' : ''}">${ylabel}<div class="tl-models">${rows}</div></div>`;
       }).join('');
       const open = target => {
         if(target.closest('[data-tl-credit]')) return;
@@ -4174,10 +4187,10 @@
       box.onkeydown = event => { if(event.key === 'Enter' || event.key === ' '){ event.preventDefault(); open(event.target); } };
     }
     document.addEventListener('click', event => {
-      const button = event.target.closest('[data-tl-kind]');
+      const button = event.target.closest('[data-tl-group]');
       if(!button) return;
-      timelineState.kind = button.dataset.tlKind || '';
-      document.querySelectorAll('[data-tl-kind]').forEach(el => el.setAttribute('aria-pressed', el === button ? 'true' : 'false'));
+      timelineState.group = button.dataset.tlGroup || '';
+      document.querySelectorAll('[data-tl-group]').forEach(el => el.setAttribute('aria-pressed', el === button ? 'true' : 'false'));
       renderTimeline();
     });
 

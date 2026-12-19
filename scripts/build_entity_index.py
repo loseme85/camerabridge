@@ -278,7 +278,8 @@ def _timeline_photos(records: list, catalog: dict, skip: set) -> dict:
         return {}
     entities = catalog["entities"]
     wanted = set()
-    for model in json.loads(TIMELINE.read_text(encoding="utf-8")).get("models", []):
+    timeline = json.loads(TIMELINE.read_text(encoding="utf-8"))
+    for model in timeline.get("models", []) + timeline.get("pending", []):  # 연도 확인 중 모델도 사진은 보여 줌
         wanted.add(model["id"])
         wanted.update((entities.get(model["id"]) or {}).get("children") or [])
     countries = {k: (v or {}).get("country") for k, v in
