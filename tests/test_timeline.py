@@ -21,13 +21,13 @@ def test_models_exist_and_have_sourced_years():
 
 
 def test_photos_are_free_licensed_and_credited():
-    for m in TIMELINE["models"]:
-        p = m.get("photo")
+    photos = [(m["id"], m.get("photo")) for m in TIMELINE["models"]] + list(TIMELINE.get("variant_photos", {}).items())
+    for mid, p in photos:
         if not p:
             continue
-        assert p["license"].startswith(FREE_LICENSES), (m["id"], p["license"])
-        assert p["artist"] and p["page"].startswith("https://commons.wikimedia.org/"), m["id"]
-        assert p["thumb"].startswith(("https://upload.wikimedia.org/", "https://thumb.wikimedia.org/")) and "?" not in p["thumb"], m["id"]
+        assert p["license"].startswith(FREE_LICENSES), (mid, p["license"])
+        assert p["artist"] and p["page"].startswith("https://commons.wikimedia.org/"), mid
+        assert p["thumb"].startswith(("https://upload.wikimedia.org/", "https://thumb.wikimedia.org/")) and "?" not in p["thumb"], mid
 
 
 def test_known_years():

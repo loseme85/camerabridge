@@ -4099,7 +4099,7 @@
             const vinfo = vyears[v.id] || {};
             const vy = vinfo.label || vinfo.year;
             const ytag = vy ? `<span class="tl-vyear">${escapeHtml(String(vy))}</span>` : `<span class="tl-vyear is-unknown">${escapeHtml(ux('home.timeline_year_unknown', 'Year unconfirmed'))}</span>`;
-            return `<span class="tl-var" role="button" tabindex="0" data-entity="${escapeHtml(v.id)}">${thumbOf(v, null)}${ytag}<b>${escapeHtml(timelineName(v))}</b>${vp ? `<span class="tl-price">${escapeHtml(vp)}</span>` : ''}${forSale(Number(v.active_count || 0))}</span>`;
+            return `<span class="tl-var" role="button" tabindex="0" data-entity="${escapeHtml(v.id)}">${thumbOf(v, (data.listingPhotos || {})[v.id] ? null : (data.variant_photos || {})[v.id])}${ytag}<b>${escapeHtml(timelineName(v))}</b>${vp ? `<span class="tl-price">${escapeHtml(vp)}</span>` : ''}${forSale(Number(v.active_count || 0))}</span>`;
           }).join('');
           return `<div class="tl-model" data-kind="${escapeHtml(model.kind)}">
             <span class="tl-core" role="button" tabindex="0" data-entity="${escapeHtml(model.id)}">${thumb}

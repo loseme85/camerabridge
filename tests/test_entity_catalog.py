@@ -920,3 +920,16 @@ def test_m11p_hammertone_split_by_code():
     ids = match_entities(_record("Leica M11-P 20211 Black Digital Rangefinder Camera"))
     assert "leica:body:m11-p:standard" in ids and "leica:body:m11-p:hammertone" not in ids
     assert "leica:body:m-a:hammertone" not in match_entities(_record("Leica M11-P Hammertone"))
+
+
+def test_special_edition_names_fixed_2026_12_19():
+    # M-P 그립은 Rolf Sachs 디자인, Ralph Gibson은 M Monochrom(CCD) 한정판 (2013)
+    ids = match_entities(_record("Leica M Monochrom Ralph Gibson", "Body"))
+    assert "leica:body:m-monochrom-ccd:ralph-gibson" in ids and "leica:body:m-monochrom-ccd:standard" not in ids, ids
+    ids = match_entities(_record("Leica M Monochrom CCD", "Body"))
+    assert "leica:body:m-monochrom-ccd:standard" in ids and "leica:body:m-monochrom-ccd:ralph-gibson" not in ids, ids
+    # LHSA 해머톤은 MP — M-A 해머톤으로 가지 않음
+    assert "leica:body:m-a:hammertone" not in match_entities(_record("Leica M-A LHSA 2016", "Body"))
+    # Edition 60은 제목에 240이 없어도 연결 (Leica Classic 'Leica M Edition 60 Set', AGF 'Leica M60')
+    for title in ["Leica M Edition 60 Set with Summilux-M 35mm f1.4 10779", "Leica M60 'Edition 60' Camera Kit"]:
+        assert "leica:body:m240:edition-60" in match_entities(_record(title, "Body")), title

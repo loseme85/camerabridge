@@ -8851,7 +8851,7 @@
     ],
     "title_must_not": [
      "titan|티탄|チタン",
-     "hammertone|해머톤|ハンマートーン|LHSA",
+     "hammertone|해머톤|ハンマートーン",
      "edition ?70|에디션 ?70|エディション ?70|platinum|플래티넘|プラチナ",
      "leeworks",
      "light ?lens ?lab",
@@ -8969,18 +8969,17 @@
   },
   {
    "id": "leica:body:m-a:hammertone",
-   "name": "Leica M-A Hammertone (LHSA)",
+   "name": "Leica M-A Hammertone",
    "name_ko": "M-A 해머톤",
    "kind": "Body",
    "mount": "M",
    "parent": "leica:body:m-a",
    "children": [],
    "aliases": [
-    "leica m-a hammertone (lhsa)",
+    "leica m-a hammertone",
     "m-a hammertone",
-    "m-a hammertone (lhsa)",
-    "mahammertone(lhsa)",
-    "라이카 m-a hammertone (lhsa)"
+    "mahammertone",
+    "라이카 m-a hammertone"
    ],
    "codes": [],
    "match": {
@@ -8988,7 +8987,7 @@
     "mount": "M",
     "title_must": [
      "\\bM-?A\\b",
-     "hammertone|해머톤|ハンマートーン|LHSA"
+     "hammertone|해머톤|ハンマートーン"
     ],
     "title_must_not": [
      "leeworks",
@@ -9038,20 +9037,20 @@
   },
   {
    "id": "leica:body:m-a:edition-70",
-   "name": "Leica M Edition 70 (M-A platinum set, 250 sets, 2025)",
-   "name_ko": "M 에디션 70 (M-A 플래티넘 세트, 250세트, 2025)",
+   "name": "Leica M Edition 70 (M-A platinum set, 250 sets, 2024)",
+   "name_ko": "M 에디션 70 (M-A 플래티넘 세트, 250세트, 2024)",
    "kind": "Body",
    "mount": "M",
    "parent": "leica:body:m-a",
    "children": [],
    "aliases": [
-    "leica m edition 70 (m-a platinum set, 250 sets, 2025)",
+    "leica m edition 70 (m-a platinum set, 250 sets, 2024)",
     "m edition 70",
-    "m edition 70 (m-a platinum set, 250 sets, 2025)",
+    "m edition 70 (m-a platinum set, 250 sets, 2024)",
     "m 에디션 70",
     "m-a edition 70",
-    "medition70(maplatinumset,250sets,2025)",
-    "라이카 m edition 70 (m-a platinum set, 250 sets, 2025)"
+    "medition70(maplatinumset,250sets,2024)",
+    "라이카 m edition 70 (m-a platinum set, 250 sets, 2024)"
    ],
    "codes": [],
    "match": {
@@ -9958,31 +9957,96 @@
    }
   },
   {
-   "id": "leica:body:m-monochrom-ccd",
-   "name": "Leica M Monochrom (2012, CCD)",
-   "name_ko": "라이카 M 모노크롬 (CCD)",
+   "id": "leica:body:m-monochrom-ccd:standard",
+   "name": "Leica M Monochrom (2012, CCD) (standard)",
+   "name_ko": "라이카 M 모노크롬 (CCD) 기본형",
    "kind": "Body",
    "mount": "M",
-   "parent": null,
+   "parent": "leica:body:m-monochrom-ccd",
    "children": [],
    "aliases": [
-    "leica m monochrom (2012, ccd)",
-    "m monochrom (2012, ccd)",
-    "m monochrom ccd",
-    "m 모노크롬",
-    "m9 monochrom",
-    "mm ccd",
-    "mmonochrom(2012,ccd)",
-    "라이카 m monochrom (2012, ccd)"
+    "m monochrom (2012, ccd) standard",
+    "m monochrom (2012, ccd) 기본"
    ],
-   "codes": [
-    "10760"
-   ],
+   "codes": [],
    "match": {
     "category": "Body",
     "mount": "M",
     "title_must": [
      "(\\bM\\b|M9)[ -]?monochrom"
+    ],
+    "title_must_not": [
+     "M ?1[01]",
+     "246",
+     "240",
+     "M-?P",
+     "ralph ?gibson|랄프 ?깁슨",
+     "leeworks",
+     "light ?lens ?lab",
+     "\\bLLL\\b",
+     "7 ?artisans",
+     "ttartisan",
+     "voigtl",
+     "zeiss",
+     "sigma",
+     "ms-?optics",
+     "kipon",
+     "호환",
+     "\\bcopy\\b",
+     "카피",
+     "^(?!.*\\b(with|w/)\\s.*\\bhood).*\\bhood\\b",
+     "후드",
+     "\\bcap\\b",
+     "캡",
+     "^(?!.*\\b(with|w/)\\s.*case).*case",
+     "케이스",
+     "strap",
+     "스트랩",
+     "holster",
+     "홀스터",
+     "grip",
+     "그립",
+     "battery",
+     "배터리",
+     "charger",
+     "충전기",
+     "protector",
+     "cover\\b",
+     "부속품",
+     "adapter",
+     "어댑터",
+     "plate",
+     "플레이트",
+     "thumb",
+     "썸",
+     "manual",
+     "설명서",
+     "box only",
+     "박스만"
+    ]
+   }
+  },
+  {
+   "id": "leica:body:m-monochrom-ccd:ralph-gibson",
+   "name": "Leica M Monochrom Ralph Gibson",
+   "name_ko": "M 모노크롬 랄프 깁슨",
+   "kind": "Body",
+   "mount": "M",
+   "parent": "leica:body:m-monochrom-ccd",
+   "children": [],
+   "aliases": [
+    "leica m monochrom ralph gibson",
+    "m monochrom ralph gibson",
+    "mmonochromralphgibson",
+    "라이카 m monochrom ralph gibson"
+   ],
+   "codes": [],
+   "match": {
+    "category": "Body",
+    "mount": "M",
+    "title_must": [
+     "(\\bM\\b|M9)[ -]?monochrom",
+     "ralph ?gibson|랄프 ?깁슨"
     ],
     "title_must_not": [
      "M ?1[01]",
@@ -10197,7 +10261,7 @@
     "category": "Body",
     "mount": "M",
     "title_must": [
-     "(\\bM ?240\\b|typ ?240)"
+     "(\\bM ?240\\b|typ ?240|edition ?60|\\bM60\\b)"
     ],
     "title_must_not": [
      "M-?P",
@@ -10270,7 +10334,7 @@
     "category": "Body",
     "mount": "M",
     "title_must": [
-     "(\\bM ?240\\b|typ ?240)",
+     "(\\bM ?240\\b|typ ?240|edition ?60|\\bM60\\b)",
      "edition ?60|에디션 ?60"
     ],
     "title_must_not": [
@@ -10342,7 +10406,7 @@
     "category": "Body",
     "mount": "M",
     "title_must": [
-     "(\\bM ?240\\b|typ ?240)",
+     "(\\bM ?240\\b|typ ?240|edition ?60|\\bM60\\b)",
      "ara ?g[uü]ler"
     ],
     "title_must_not": [
@@ -10418,7 +10482,7 @@
     "category": "Body",
     "mount": "M",
     "title_must": [
-     "(\\bM ?240\\b|typ ?240)",
+     "(\\bM ?240\\b|typ ?240|edition ?60|\\bM60\\b)",
      "100 ?jahre|100 ?years|100주년|100周年|100th ?anniv"
     ],
     "title_must_not": [
@@ -10504,7 +10568,7 @@
      "safari|사파리",
      "광복|independence|70th anniv|70주년|\\b\\d{1,2}/70\\b",
      "bl(?:ac|ca)k ?paint|black ?lacquer(?:ed)?|schwarz ?lackiert|블랙 ?페인트|블페|ブラックペイント",
-     "\\bgrip\\b|gibson",
+     "\\bgrip\\b|rolf ?sachs",
      "leeworks",
      "light ?lens ?lab",
      "\\bLLL\\b",
@@ -10844,18 +10908,19 @@
   },
   {
    "id": "leica:body:m-p240:grip",
-   "name": "Leica M-P Grip (Ralph Gibson)",
-   "name_ko": "M-P 그립",
+   "name": "Leica M-P Grip (Rolf Sachs)",
+   "name_ko": "M-P 그립 (롤프 작스)",
    "kind": "Body",
    "mount": "M",
    "parent": "leica:body:m-p240",
    "children": [],
    "aliases": [
-    "leica m-p grip (ralph gibson)",
+    "leica m-p grip (rolf sachs)",
     "m-p grip",
-    "m-p grip (ralph gibson)",
-    "mpgrip(ralphgibson)",
-    "라이카 m-p grip (ralph gibson)"
+    "m-p grip (rolf sachs)",
+    "m-p grip rolf sachs",
+    "mpgrip(rolfsachs)",
+    "라이카 m-p grip (rolf sachs)"
    ],
    "codes": [],
    "match": {
@@ -10863,7 +10928,7 @@
     "mount": "M",
     "title_must": [
      "\\bM-P\\b|\\bM-?P ?(240|typ ?240)",
-     "\\bgrip\\b|gibson"
+     "\\bgrip\\b|rolf ?sachs"
     ],
     "title_must_not": [
      "M10|M11|M9",
@@ -54305,6 +54370,32 @@
    "match": null
   },
   {
+   "id": "leica:body:m-monochrom-ccd",
+   "name": "Leica M Monochrom (2012, CCD) (all)",
+   "name_ko": "라이카 M 모노크롬 (CCD) (전체)",
+   "kind": "Body",
+   "mount": "M",
+   "parent": null,
+   "children": [
+    "leica:body:m-monochrom-ccd:standard",
+    "leica:body:m-monochrom-ccd:ralph-gibson"
+   ],
+   "aliases": [
+    "leica m monochrom (2012, ccd)",
+    "m monochrom (2012, ccd)",
+    "m monochrom ccd",
+    "m 모노크롬",
+    "m9 monochrom",
+    "mm ccd",
+    "mmonochrom(2012,ccd)",
+    "라이카 m monochrom (2012, ccd)"
+   ],
+   "codes": [
+    "10760"
+   ],
+   "match": null
+  },
+  {
    "id": "leica:body:m240",
    "name": "Leica M (Typ 240) (all)",
    "name_ko": "라이카 M240 (전체)",
@@ -56652,7 +56743,8 @@
    "match": null,
    "feature": {
     "members": [
-     "leica:body:m-monochrom-ccd",
+     "leica:body:m-monochrom-ccd:standard",
+     "leica:body:m-monochrom-ccd:ralph-gibson",
      "leica:body:m-monochrom-246:standard",
      "leica:body:m-monochrom-246:drifter",
      "leica:body:m-monochrom-246:your-mark",
