@@ -4158,7 +4158,7 @@
           const thumb = thumbOf(entity, model.photo);
           // 변형: 판매 중 많은 순
           const variants = (entity.children || [])
-            .filter(id => !/:(standard|review|repaint|rare)$/.test(id))  // 기본형·확인 필요·리페인트·시제품 묶음은 출시 모델이 아님
+            .filter(id => !/:(standard|review|repaint|rare|[a-z0-9-]*unspecified)$/.test(id))  // 기본형·확인 필요·리페인트·시제품·'세대 안 적힘' 묶음은 출시 모델이 아님
             .map(id => entityState.byId[id]).filter(Boolean)
             .sort((a, b) => ((vyears[a.id] || {}).year || 9999) - ((vyears[b.id] || {}).year || 9999) || (b.active_count || 0) - (a.active_count || 0) || String(a.name).localeCompare(String(b.name)));
           const vhtml = variants.map(v => {
