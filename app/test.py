@@ -1320,7 +1320,41 @@ SITES = [
         ],
         "통화": "KRW",
     },
+    {
+        "name": "즐거운카메라",
+        "active_first": False,  # 라이카 분류가 없어 사이트 검색 '라이카' 결과(13개 안팎, 타사 M마운트 새 렌즈·소품 섞임, 판매된 물건은 목록에서 빠짐)
+        "name_fix": lambda t: _fugall_name(t),
+        "base": "https://fu-gall.com",
+        "categories": [
+            "https://fu-gall.com/product/search.html?keyword=%EB%9D%BC%EC%9D%B4%EC%B9%B4",  # 검색 '라이카'
+        ],
+        "통화": "KRW",
+    },
 ]
+
+
+def _fugall_name(title):
+    """즐거운카메라(서울 용산 전자랜드) 검색 '라이카' 결과 다듬기.
+    '라이카 주미크론-M 50mm f2 3세대 블랙 (Leica Summicron-M 50mm f2 3rd)'처럼 괄호 속 영어 이름이 있으면 그것을 쓰고,
+    없으면 앞 '라이카' → 'Leica'. '[런칭이벤트]'가 붙은 'M 마운트 광각 수동 렌즈'(타사 새 렌즈)·'미사용 신품'은 빈 이름 → 빠짐"""
+    t = re.sub(r"^\s*상품명\s*:\s*", "", title).strip()
+    t = re.sub(r"^(?:\[(?:위탁|중고|판매완료|예약중)\]\s*)+", "", t)  # '[위탁]'·'[판매완료]' 머리말 (품절은 카드 글로 따로 봄)
+    if not re.match(r"(?:라이카|라이츠|leica|leitz)\b", t, re.I) or re.search(r"런칭\s*이벤트|미사용\s*신품|새\s?(?:제품|상품)", t):
+        return ""
+    t = re.sub(r"\s*-\s+.*?이미지\s*$", "", t)  # 이미지 대체 글 꼬리
+    m = re.search(r"\(((?:Leica|Leitz)\b[^()]*)\)", t, re.I)
+    if m:
+        t = m.group(1)
+    else:
+        t = re.sub(r"\s*\([^)]*\)", "", t)  # '(박스 풀, …)'·'(점검완료 상태최상)' 같은 덧말
+        t = re.sub(r"^\s*(?:라이카|라이츠)\s*(?:정품\s*)?", "Leica ", t)
+    t = re.sub(r"\s+\d{2,3}\s*%\s*", " ", t)  # '블랙  99%' 상태 퍼센트는 이름에서 뺌
+    t = re.sub(r"(?i)^(Leica|Leitz)\s+(?:Leica|Leitz)\b", r"\1", t)  # 'Leica LEICA E39 …'
+    t = re.sub(r"블랙\s*리페인트", "Black Repaint", t)
+    t = re.sub(r"블랙\s*크롬", "Black Chrome", t)
+    t = re.sub(r"블랙", "Black", t)
+    t = re.sub(r"실버", "Silver", t)
+    return re.sub(r"\s+", " ", t).strip()
 
 def _juncamera_name(title):
     """준카메라 검색 '라이카' 결과 다듬기: 제목이 라이카·라이츠로 시작하는 것만 ('보이그랜더 … 라이카M마운트'·'LIGHT LENS LAB … 라이카 vm 마운트'
