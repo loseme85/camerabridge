@@ -9,7 +9,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1012,
+   "count": 1011,
    "example": "Leica M6 TTL \"Die Letzten 999\" Black x0.58"
   },
   {
@@ -45,13 +45,13 @@
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:meter",
-   "count": 274,
+   "count": 273,
    "example": "[위탁] M6 non TTL (Silver)"
   },
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:mechanical",
-   "count": 274,
+   "count": 273,
    "example": "[위탁] M6 non TTL (Silver)"
   },
   {
@@ -63,13 +63,13 @@
   {
    "a": "leica:body:m3:standard",
    "b": "leica:feature:no-meter",
-   "count": 248,
+   "count": 249,
    "example": "Leica M3 + M 50mm f2 Summicron DR Brass SET"
   },
   {
    "a": "leica:body:m3:standard",
    "b": "leica:feature:mechanical",
-   "count": 248,
+   "count": 249,
    "example": "Leica M3 + M 50mm f2 Summicron DR Brass SET"
   },
   {
@@ -111,13 +111,13 @@
   {
    "a": "leica:body:m2:standard",
    "b": "leica:feature:no-meter",
-   "count": 133,
+   "count": 134,
    "example": "[위탁] M2 (Silver)"
   },
   {
    "a": "leica:body:m2:standard",
    "b": "leica:feature:mechanical",
-   "count": 133,
+   "count": 134,
    "example": "[위탁] M2 (Silver)"
   },
   {
@@ -147,13 +147,13 @@
   {
    "a": "leica:body:m4:standard",
    "b": "leica:feature:no-meter",
-   "count": 118,
+   "count": 117,
    "example": "[중고] M4 (Silver)"
   },
   {
    "a": "leica:body:m4:standard",
    "b": "leica:feature:mechanical",
-   "count": 118,
+   "count": 117,
    "example": "[중고] M4 (Silver)"
   },
   {
@@ -205,16 +205,16 @@
    "example": "Leica M11-P Silver"
   },
   {
+   "a": "leica:body:m240:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 105,
+   "example": "[위탁] M240 (Black)"
+  },
+  {
    "a": "leica:body:mp-film:black-paint",
    "b": "leica:feature:frameline-28",
    "count": 104,
    "example": "[위탁] MP 0.72 (Black paint)"
-  },
-  {
-   "a": "leica:body:m240:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 104,
-   "example": "[위탁] M240 (Black)"
   },
   {
    "a": "leica:feature:eyes",
@@ -243,7 +243,7 @@
   {
    "a": "leica:body:m10-p:standard",
    "b": "leica:feature:frameline-28",
-   "count": 77,
+   "count": 78,
    "example": "Leica M10-P Silver"
   },
   {
@@ -739,22 +739,22 @@
    "example": "LEICA M1 sn.1060"
   },
   {
+   "a": "leica:body:mp-film:a-la-carte",
+   "b": "leica:feature:frameline-28",
+   "count": 19,
+   "example": "[중고] MP A la carte 0.72 (Silver)"
+  },
+  {
    "a": "leica:body:m2:button-rewind",
    "b": "leica:feature:no-meter",
-   "count": 20,
+   "count": 19,
    "example": "Leica M2 Round Button Rewind Silver Film Rangefinder Camera Boxed"
   },
   {
    "a": "leica:body:m2:button-rewind",
    "b": "leica:feature:mechanical",
-   "count": 20,
-   "example": "Leica M2 Round Button Rewind Silver Film Rangefinder Camera Boxed"
-  },
-  {
-   "a": "leica:body:mp-film:a-la-carte",
-   "b": "leica:feature:frameline-28",
    "count": 19,
-   "example": "[중고] MP A la carte 0.72 (Silver)"
+   "example": "Leica M2 Round Button Rewind Silver Film Rangefinder Camera Boxed"
   },
   {
    "a": "leica:body:m8-2:standard",
@@ -1429,6 +1429,12 @@
    "example": "Leica Summicron-M 50mm F2.0 Rigid Early BlackPaint(Rマーク)"
   },
   {
+   "a": "leica:acc:hood-cap:14033",
+   "b": "leica:acc:hood:12575",
+   "count": 4,
+   "example": "Leica 12575 Hood with 14033 cap for M90, M135"
+  },
+  {
    "a": "leica:body:m240:review",
    "b": "leica:feature:frameline-28",
    "count": 4,
@@ -1709,12 +1715,6 @@
    "b": "leica:feature:mechanical",
    "count": 3,
    "example": "Leica M6 “Colombo ’92” + Summicron 50mm f2 “Colombo ’92”"
-  },
-  {
-   "a": "leica:acc:hood-cap:14033",
-   "b": "leica:acc:hood:12575",
-   "count": 3,
-   "example": "Leica 12575-12585Hood for HoodCap 「LEITZ」表記 14033"
   },
   {
    "a": "leica:body:m9-p:hermes",
