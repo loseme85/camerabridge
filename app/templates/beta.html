@@ -1872,9 +1872,9 @@
       </section>
 
       <section id="home-feed" class="home-feed">
-        <!-- 2026-12-19 사장님: 라이카 연대기 — 머리줄 메뉴로 여는 묶음. 연도·사진 출처는 data/config/timeline_v1.json, 시세·변형은 entity_summary.
+        <!-- 2026-12-19 사장님: 라이카 연대기. 2026-12-20 사장님: 메뉴로 열지 않고 첫 화면에 항상 보이게 (화면에 가까워지면 그때 읽음). 연도·사진 출처는 data/config/timeline_v1.json, 시세·변형은 entity_summary.
              M 바디만이 아니라 바디·렌즈 전부(사장님: 전부다 넣어야지) — 갈래 버튼으로 나눠 보고, 연도를 출처로 확인 못 한 모델은 맨 아래 '연도 확인 중' -->
-        <div id="home-timeline-block" class="home-timeline home-extra">
+        <div id="home-timeline-block" class="home-timeline">
           <h2 class="home-heading"><span data-i18n="home.timeline_title">Leica timeline</span> <small data-i18n="home.timeline_note">by release year · tap a model for prices</small></h2>
           <div class="tl-filter" role="group">
             <button type="button" data-tl-group="m-body" aria-pressed="true" data-i18n="home.timeline_m_body">M bodies</button>
@@ -4346,6 +4346,20 @@
       box.onclick = event => open(event.target);
       box.onkeydown = event => { if(event.key === 'Enter' || event.key === ' '){ event.preventDefault(); open(event.target); } };
     }
+    // 첫 화면에 항상 있는 연대기: 화면 가까이 오면 그때 timeline_v1.json을 읽음 (첫 화면 속도 유지)
+    function showTimelineWhenNear(){
+      const block = document.getElementById('home-timeline-block');
+      if(!block) return;
+      if(timelineState.data || !('IntersectionObserver' in window)){ renderTimeline(); return; }
+      if(timelineState.observer) return;
+      timelineState.observer = new IntersectionObserver(entries => {
+        if(!entries.some(entry => entry.isIntersecting)) return;
+        timelineState.observer.disconnect();
+        timelineState.observer = null;
+        renderTimeline();
+      }, { rootMargin: '800px 0px' });
+      timelineState.observer.observe(block);
+    }
     document.addEventListener('click', event => {
       const button = event.target.closest('[data-tl-group]');
       if(!button) return;
@@ -4356,7 +4370,7 @@
 
     function renderHome(){
       renderShowcase();
-      if(document.getElementById('home-timeline-block')?.classList.contains('is-open')) renderTimeline();
+      showTimelineWhenNear();
       renderRecentModels();
       const section = document.getElementById('home-feed');
       const latestEl = document.getElementById('home-latest');
@@ -5174,6 +5188,11 @@
         document.getElementById('home-world')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
+      if(button.dataset.open === 'home-timeline-block'){  // 연대기는 첫 화면에 항상 있음 → 그 자리로만
+        document.getElementById('home-timeline-block')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        renderTimeline();
+        return;
+      }
       const block = document.getElementById(button.dataset.open);
       if(!block) return;
       const open = !block.classList.contains('is-open');
@@ -5183,7 +5202,6 @@
         block.classList.add('is-open');
         button.setAttribute('aria-pressed', 'true');
         if(block.id === 'market-map-block' && typeof drawMarketMap === 'function') setTimeout(drawMarketMap, 30);
-        if(block.id === 'home-timeline-block') renderTimeline();
         block.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
