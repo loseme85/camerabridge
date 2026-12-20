@@ -303,6 +303,8 @@ CAFE24_SOLD_MARKERS = {
     # 2026-12-02 스킨 변경: 모든 카드에 숨은 "SOLD OUT" 버튼(.prd-sold-btn)이 들어가 글자로는 못 가림 → 품절 아이콘만 봄
     "라이카스토어 충무로": lambda html: "icon_202209171535309800.gif" in html,
     "강산 중고샵": lambda html: "icon_sellout.gif" in html or "품절" in html or "판매완료" in html,
+    # 판 물건은 제목 앞에 '[판매완료]'를 붙여 목록에 남겨 둠
+    "즐거운카메라": lambda html: "[판매완료]" in html or "icon_sellout" in html,
 }
 
 
@@ -335,6 +337,9 @@ def parse_cafe24_cards(html: str, site: dict, keep: Callable[[str], bool], fix_i
             continue
         link_el = card.select_one("a")
         href = (link_el.get("href") or "") if link_el else ""
+        if not href.split("#")[0]:  # 첫 링크가 비어 있는 스킨(즐거운카메라: 찜·확대 버튼) → 상품 링크를 찾음
+            prod_el = card.select_one('a[href*="/product/"]')
+            href = (prod_el.get("href") or "") if prod_el else href
         if href and not href.startswith("http"):
             href = base + href
         href = href.split("#")[0]
