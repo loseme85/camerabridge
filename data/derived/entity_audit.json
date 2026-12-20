@@ -81,7 +81,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:monochrom",
-   "count": 213,
+   "count": 212,
    "example": "Leica M-Monochrom CCD Black [신형센서 교체]"
   },
   {
@@ -325,18 +325,6 @@
    "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
   },
   {
-   "a": "leica:body:m10-monochrom:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 60,
-   "example": "[중고] M10 MONOCHROM (Black)"
-  },
-  {
-   "a": "leica:body:m10-monochrom:standard",
-   "b": "leica:feature:monochrom",
-   "count": 60,
-   "example": "[중고] M10 MONOCHROM (Black)"
-  },
-  {
    "a": "leica:body:m4:black-paint",
    "b": "leica:feature:no-meter",
    "count": 60,
@@ -353,6 +341,18 @@
    "b": "leica:feature:black-paint",
    "count": 60,
    "example": "LEICA M4 Black paint sn.1266"
+  },
+  {
+   "a": "leica:body:m10-monochrom:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 59,
+   "example": "[중고] M10 MONOCHROM (Black)"
+  },
+  {
+   "a": "leica:body:m10-monochrom:standard",
+   "b": "leica:feature:monochrom",
+   "count": 59,
+   "example": "[중고] M10 MONOCHROM (Black)"
   },
   {
    "a": "leica:body:q2-monochrom:standard",
@@ -373,22 +373,22 @@
    "example": "Leica M-P Black"
   },
   {
+   "a": "leica:feature:frameline-28",
+   "b": "leica:feature:safari",
+   "count": 52,
+   "example": "[위탁] M10-P Safari Edition"
+  },
+  {
    "a": "leica:body:m-monochrom-246:standard",
    "b": "leica:feature:frameline-28",
-   "count": 52,
+   "count": 51,
    "example": "[위탁] M Monochrom TYP 246 (Black)"
   },
   {
    "a": "leica:body:m-monochrom-246:standard",
    "b": "leica:feature:monochrom",
-   "count": 52,
+   "count": 51,
    "example": "[위탁] M Monochrom TYP 246 (Black)"
-  },
-  {
-   "a": "leica:feature:frameline-28",
-   "b": "leica:feature:safari",
-   "count": 52,
-   "example": "[위탁] M10-P Safari Edition"
   },
   {
    "a": "leica:feature:eyes",
@@ -1763,7 +1763,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "monochrom",
-   "count": 213,
+   "count": 212,
    "example": "Leica M-Monochrom CCD Black [신형센서 교체]"
   },
   {
