@@ -1,32 +1,52 @@
 {
-"total": 447,
+"total": 451,
 "by_hint": {
-"accessory": 61,
-"set": 66,
+"accessory": 64,
+"set": 67,
 "check": 279,
 "edition": 37,
 "defect": 4
 },
 "new": [
 {
-"url": "https://www.fotopia.com.hk/#!product/showAjax/223/Leica%20Summar%2050mm%20F2%20LTM%20-%20Nickel%20/%20Collapsible?stock=32338",
-"entity": "leica:lens:summar:50",
-"ratio": 2.74,
-"category": "Lens",
-"title": "Leica Summar 50mm F2 LTM - Nickel / Collapsible",
-"price": "HK$8,800",
-"source": "Fotopia (홍콩)",
-"hint": "check"
+"url": "https://www.fujikoshi-camera.com/shopdetail/000000021107/006/X/page4/order/",
+"entity": "leica:acc:strap:14253",
+"ratio": 0.32,
+"category": "Accessory",
+"title": "Leica キャ Ring-Strap(標準) 14253 「L E I C A」表記",
+"price": "¥3,300",
+"source": "富士越カメラ (일본)",
+"hint": "accessory"
 },
 {
-"url": "https://leica-store-heidelberg.de/products/leica-vario-elmar-75-200mm-f4-5-defekt",
-"entity": "leica:lens:vario-elmar-r:75-200",
-"ratio": 0.45,
+"url": "https://www.foto-mundus.de/p/leica-14253-tragegurt-trageriemen-neu-x41683-1058656",
+"entity": "leica:acc:strap:14253",
+"ratio": 0.37,
+"category": "Accessory",
+"title": "Leica 14253 Tragegurt, Trageriemen neu",
+"price": "€22",
+"source": "Foto Mundus (독일)",
+"hint": "accessory"
+},
+{
+"url": "https://cameranonaniwa.jp/shop/g/g2221000155745/",
+"entity": "leica:acc:strap:14253",
+"ratio": 0.39,
+"category": "Accessory",
+"title": "Leica 14253 キャ RingStrap",
+"price": "¥4,000",
+"source": "카메라노나니와 (일본)",
+"hint": "accessory"
+},
+{
+"url": "https://leica-store-heidelberg.de/products/leica-cl-paul-smith-leica-vario-elmar-tl-f3-5-5-6-18-56mm-asph",
+"entity": "leica:lens:vario-elmar-tl:18-56",
+"ratio": 3.13,
 "category": "Lens",
-"title": "Leica Vario-Elmar-R 75-200mm f4.5 Defekt",
-"price": "€90",
+"title": "Leica CL Paul Smith with Leica Vario-Elmar-TL 18-56mm f3.5-5.6 ASPH",
+"price": "€2,000",
 "source": "Leica Store Heidelberg (독일)",
-"hint": "defect"
+"hint": "set"
 }
 ],
 "items": [
@@ -578,6 +598,36 @@
 "title": "Leica Macro-Adapter-R - 14256",
 "price": "39,00 EUR",
 "source": "Grainlab (독일)",
+"hint": "accessory"
+},
+{
+"url": "https://www.fujikoshi-camera.com/shopdetail/000000021107/006/X/page4/order/",
+"entity": "leica:acc:strap:14253",
+"ratio": 0.32,
+"category": "Accessory",
+"title": "Leica キャ Ring-Strap(標準) 14253 「L E I C A」表記",
+"price": "¥3,300",
+"source": "富士越カメラ (일본)",
+"hint": "accessory"
+},
+{
+"url": "https://www.foto-mundus.de/p/leica-14253-tragegurt-trageriemen-neu-x41683-1058656",
+"entity": "leica:acc:strap:14253",
+"ratio": 0.37,
+"category": "Accessory",
+"title": "Leica 14253 Tragegurt, Trageriemen neu",
+"price": "€22",
+"source": "Foto Mundus (독일)",
+"hint": "accessory"
+},
+{
+"url": "https://cameranonaniwa.jp/shop/g/g2221000155745/",
+"entity": "leica:acc:strap:14253",
+"ratio": 0.39,
+"category": "Accessory",
+"title": "Leica 14253 キャ RingStrap",
+"price": "¥4,000",
+"source": "카메라노나니와 (일본)",
 "hint": "accessory"
 },
 {
@@ -1403,7 +1453,7 @@
 {
 "url": "https://www.fotocuratolo.it/prodotto/8868-usato-garantito-2-anni-usato-leica-m3-ottica-summilux-50mm-f-14-custodia-in-pelle-originale",
 "entity": "leica:body:m3:standard",
-"ratio": 2.71,
+"ratio": 2.67,
 "category": "Body",
 "title": "Leica M3 with SUMMILUX 50mm f1.4 leather case",
 "price": "€4,490",
@@ -1413,7 +1463,7 @@
 {
 "url": "https://www.sazinzibb.com/product/leica-m3-m-50mm-f2-summicron-dr-brass-set/17028/category/28/display/1/",
 "entity": "leica:body:m3:standard",
-"ratio": 2.95,
+"ratio": 2.91,
 "category": "Body",
 "title": "Leica M3 + M 50mm f2 Summicron DR Brass SET",
 "price": "7,000,000원",
@@ -1423,7 +1473,7 @@
 {
 "url": "https://leicastore.pl/aparaty-6/leica-m3-wunderbares-set",
 "entity": "leica:body:m3:standard",
-"ratio": 4.49,
+"ratio": 4.43,
 "category": "Body",
 "title": "Leica M3 - wunderbares Set",
 "price": "33,000 zł",
@@ -1553,7 +1603,7 @@
 {
 "url": "https://five-star-camera.com/products/f0046664",
 "entity": "leica:body:r3:safari",
-"ratio": 3.13,
+"ratio": 3.8,
 "category": "Body",
 "title": "Leica R3 Electronic Safari + ELMARIT-R 28/2.8 + SUMMICRON-R 50/2",
 "price": "$2,834",
@@ -1666,7 +1716,7 @@
 "ratio": 0.4,
 "category": "Body",
 "title": "LEITZ LEICA STANDARD BLACK PAINT WITH NICKEL ELEMENTS NO. 102904 ELMAR",
-"price": "HK$2,155",
+"price": "HK$2,154",
 "source": "Artra Lab (홍콩)",
 "hint": "set"
 },
@@ -2843,7 +2893,7 @@
 {
 "url": "https://www.newoldcamera.com/Scheda.aspx?Codice=26C2176",
 "entity": "leica:lens:noctilux-m:50:f0.95",
-"ratio": 3.12,
+"ratio": 3.15,
 "category": "Lens",
 "title": "Leica 50mm f/0.95 NOCTILUX-M ASPH. PROTOTYP-B",
 "price": "€24,000",
@@ -2853,7 +2903,7 @@
 {
 "url": "https://schouten-select.com/products/leica-50mm-f0-95-noctilux-m-asph-silver-70th-anniversary-republic-of-korea-box",
 "entity": "leica:lens:noctilux-m:50:f0.95",
-"ratio": 3.51,
+"ratio": 3.54,
 "category": "Lens",
 "title": "Leica 50mm f0.95 Noctilux-M ASPH Silver \"70th Anniversary Republic of Korea\"",
 "price": "€27,000",
@@ -2863,7 +2913,7 @@
 {
 "url": "https://schouten-select.com/products/leica-50mm-f0-95-noctilux-m-asph-titan-box-1",
 "entity": "leica:lens:noctilux-m:50:f0.95",
-"ratio": 6.43,
+"ratio": 6.49,
 "category": "Lens",
 "title": "Leica 50mm f0.95 Noctilux-M ASPH Titan",
 "price": "€49,500",
@@ -2873,7 +2923,7 @@
 {
 "url": "https://www.cameraobscuraelburg.nl/product/leica-noctilux-0-95-50mm-asph-11612-edition-titan/",
 "entity": "leica:lens:noctilux-m:50:f0.95",
-"ratio": 6.5,
+"ratio": 6.56,
 "category": "Lens",
 "title": "Leica Noctilux 0.95/50mm ASPH. 11612 Edition ‘Titan’",
 "price": "€49,999",
@@ -4443,7 +4493,7 @@
 {
 "url": "https://www.fotootticacavour.com/products/leica-cl-vario-elmar-tl-18-56mm-asph",
 "entity": "leica:lens:vario-elmar-tl:18-56",
-"ratio": 2.95,
+"ratio": 2.9,
 "category": "Lens",
 "title": "Leica CL + Vario-Elmar-TL 18-56mm ASPH.",
 "price": "€1,850",
@@ -4453,11 +4503,21 @@
 {
 "url": "https://camera-collection.jp/?p=135204",
 "entity": "leica:lens:vario-elmar-tl:18-56",
-"ratio": 3.04,
+"ratio": 2.99,
 "category": "Lens",
 "title": "Leica CL Vario-KIT(Vario-Elmar-TL 18-56mm f3.5-5.6",
 "price": "¥330,000",
 "source": "カメラコレクション (일본)",
+"hint": "set"
+},
+{
+"url": "https://leica-store-heidelberg.de/products/leica-cl-paul-smith-leica-vario-elmar-tl-f3-5-5-6-18-56mm-asph",
+"entity": "leica:lens:vario-elmar-tl:18-56",
+"ratio": 3.13,
+"category": "Lens",
+"title": "Leica CL Paul Smith with Leica Vario-Elmar-TL 18-56mm f3.5-5.6 ASPH",
+"price": "€2,000",
+"source": "Leica Store Heidelberg (독일)",
 "hint": "set"
 },
 {
