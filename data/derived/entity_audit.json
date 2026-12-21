@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1145,
+   "count": 1147,
    "example": "Leica M2-R Silver"
   },
   {
@@ -21,7 +21,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 838,
+   "count": 839,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -141,7 +141,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:no-meter",
-   "count": 116,
+   "count": 117,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -361,16 +361,16 @@
    "example": "[중고] Leica Q2 Monochrome"
   },
   {
+   "a": "leica:body:m-p240:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 57,
+   "example": "Leica M-P Black"
+  },
+  {
    "a": "leica:body:m9:standard",
    "b": "leica:feature:frameline-28",
    "count": 57,
    "example": "[중고] M9"
-  },
-  {
-   "a": "leica:body:m-p240:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 56,
-   "example": "Leica M-P Black"
   },
   {
    "a": "leica:feature:frameline-28",
@@ -483,19 +483,19 @@
   {
    "a": "leica:body:m4-p:standard",
    "b": "leica:feature:frameline-28",
-   "count": 43,
+   "count": 44,
    "example": "[위탁] Leica M4-P (Black)"
   },
   {
    "a": "leica:body:m4-p:standard",
    "b": "leica:feature:no-meter",
-   "count": 43,
+   "count": 44,
    "example": "[위탁] Leica M4-P (Black)"
   },
   {
    "a": "leica:body:m4-p:standard",
    "b": "leica:feature:mechanical",
-   "count": 43,
+   "count": 44,
    "example": "[위탁] Leica M4-P (Black)"
   },
   {
@@ -639,13 +639,13 @@
   {
    "a": "leica:body:m2-r",
    "b": "leica:feature:no-meter",
-   "count": 24,
+   "count": 25,
    "example": "Leica M2-R Silver"
   },
   {
    "a": "leica:body:m2-r",
    "b": "leica:feature:mechanical",
-   "count": 24,
+   "count": 25,
    "example": "Leica M2-R Silver"
   },
   {
@@ -1039,12 +1039,6 @@
    "example": "LEITZ Leica Summilux M 35mm/F1.4 Pre-Asph Black Lens Yr.1979 Canada"
   },
   {
-   "a": "leica:body:m-d262",
-   "b": "leica:feature:frameline-28",
-   "count": 11,
-   "example": "Leica M-D Black"
-  },
-  {
    "a": "leica:feature:black-paint",
    "b": "leica:lens:summicron-m:35:millennium",
    "count": 11,
@@ -1091,6 +1085,12 @@
    "b": "leica:lens:apo-summicron-m:90:titan",
    "count": 11,
    "example": "LEICA 90mm F2 ASPH APO-SUMMICRON-M TITANIUM sn.3926"
+  },
+  {
+   "a": "leica:body:m-d262",
+   "b": "leica:feature:frameline-28",
+   "count": 10,
+   "example": "Leica M-D Black"
   },
   {
    "a": "leica:feature:safari",
