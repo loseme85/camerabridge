@@ -1,31 +1,41 @@
 {
-"total": 452,
+"total": 455,
 "by_hint": {
 "accessory": 63,
 "set": 68,
-"check": 280,
+"check": 283,
 "edition": 37,
 "defect": 4
 },
 "new": [
 {
-"url": "https://classicconnection.com/products/leica-table-top-tripod-14100-leica-small-ball-socket-head-14119-w-box-mint-ln",
-"entity": "leica:acc:tripod:14100",
-"ratio": 2.5,
-"category": "Accessory",
-"title": "Leica Table-top Tripod #14100 & Leica Small Ball & Socket Head #14119 W/Box",
-"price": "$249",
-"source": "Classic Connection (미국)",
-"hint": "set"
+"url": "https://fk-secondhand.com/shop/leica-z2x-sucherkamera-2375877/",
+"entity": "leica:body:z2x:standard",
+"ratio": 0.44,
+"category": "Body",
+"title": "Leica Z2X Sucherkamera",
+"price": "EUR 149",
+"source": "FK Second Hand (오스트리아)",
+"hint": "check"
 },
 {
-"url": "https://cameranonaniwa.jp/shop/g/g2221140344252/",
-"entity": "leica:lens:summitar:50",
+"url": "https://fk-secondhand.com/shop/leica-elmarit-r-180mm-f-40-2989735/",
+"entity": "leica:lens:elmarit-r:180",
 "ratio": 0.45,
 "category": "Lens",
-"title": "Leica Summitar L 50/F2.0 コーティングナシ(Early)",
-"price": "¥35,800",
-"source": "카메라노나니와 (일본)",
+"title": "Leica Elmarit-R 180mm f/4.0",
+"price": "EUR 159",
+"source": "FK Second Hand (오스트리아)",
+"hint": "check"
+},
+{
+"url": "https://www.fotodotti.it/prodotti/leica/obiettivi/usato/leica-m-summicron-90mm-f2-asph-11884.html",
+"entity": "leica:lens:summicron-m:90",
+"ratio": 2.85,
+"category": "Lens",
+"title": "Leica M Summicron 90mm F2 ASPH 11884",
+"price": "€2,400",
+"source": "Foto Dotti (이탈리아)",
 "hint": "check"
 }
 ],
@@ -1423,7 +1433,7 @@
 {
 "url": "https://www.roter-punkt-kamera.de/product/leica-m3-silber-single-stroke-ss-werkstatt-geprueft-mit-seriennummer-top/",
 "entity": "leica:body:m3:single-stroke",
-"ratio": 3.17,
+"ratio": 3.2,
 "category": "Body",
 "title": "Leica M3 silver Single Stroke SS with Seriennummer Top Body",
 "price": "€4,850",
@@ -1696,7 +1706,7 @@
 "ratio": 0.4,
 "category": "Body",
 "title": "LEITZ LEICA STANDARD BLACK PAINT WITH NICKEL ELEMENTS NO. 102904 ELMAR",
-"price": "HK$2,154",
+"price": "HK$2,158",
 "source": "Artra Lab (홍콩)",
 "hint": "set"
 },
@@ -1729,6 +1739,16 @@
 "price": "€2,490",
 "source": "Profotica (네덜란드)",
 "hint": "set"
+},
+{
+"url": "https://fk-secondhand.com/shop/leica-z2x-sucherkamera-2375877/",
+"entity": "leica:body:z2x:standard",
+"ratio": 0.44,
+"category": "Body",
+"title": "Leica Z2X Sucherkamera",
+"price": "EUR 149",
+"source": "FK Second Hand (오스트리아)",
+"hint": "check"
 },
 {
 "url": "https://schouten-select.com/products/leica-180mm-f3-5-apo-tele-elmar-s-box",
@@ -2451,9 +2471,19 @@
 "hint": "check"
 },
 {
+"url": "https://fk-secondhand.com/shop/leica-elmarit-r-180mm-f-40-2989735/",
+"entity": "leica:lens:elmarit-r:180",
+"ratio": 0.45,
+"category": "Lens",
+"title": "Leica Elmarit-R 180mm f/4.0",
+"price": "EUR 159",
+"source": "FK Second Hand (오스트리아)",
+"hint": "check"
+},
+{
 "url": "https://leica-storebando.co.kr/product/위탁-r-18028-elmarit-black/20322/category/442/display/1/",
 "entity": "leica:lens:elmarit-r:180",
-"ratio": 4.38,
+"ratio": 4.32,
 "category": "Lens",
 "title": "[위탁] R 180/2.8 Elmarit (Black)",
 "price": "2,200,000원",
@@ -3501,6 +3531,16 @@
 "hint": "check"
 },
 {
+"url": "https://www.fotodotti.it/prodotti/leica/obiettivi/usato/leica-m-summicron-90mm-f2-asph-11884.html",
+"entity": "leica:lens:summicron-m:90",
+"ratio": 2.85,
+"category": "Lens",
+"title": "Leica M Summicron 90mm F2 ASPH 11884",
+"price": "€2,400",
+"source": "Foto Dotti (이탈리아)",
+"hint": "check"
+},
+{
 "url": "https://classic.leica-camera.com/en/Leica-Summicron-90mm-f-2-Silver-Chrome-11137/11137SH-3616246",
 "entity": "leica:lens:summicron-m:90",
 "ratio": 3.13,
@@ -3903,7 +3943,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Summilux-M-1.4-35mm-black/11300SH-4879863",
 "entity": "leica:lens:summilux-m:35:pre-asph-unspecified",
-"ratio": 8.15,
+"ratio": 7.93,
 "category": "Lens",
 "title": "Leica Summilux-M 35mm f1.4 black (11300)",
 "price": "CHF 22,650",

@@ -3,13 +3,13 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1147,
+   "count": 1146,
    "example": "Leica M2-R Silver"
   },
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1023,
+   "count": 1024,
    "example": "Leica M6J + M-50mm f2.8 Elmar M40주년 Silver Set"
   },
   {
@@ -253,22 +253,22 @@
    "example": "[중고] M6 TTL 0.72 (Silver)"
   },
   {
-   "a": "leica:feature:frameline-28",
-   "b": "leica:feature:titanium",
-   "count": 73,
-   "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
-  },
-  {
    "a": "leica:body:m5:standard",
    "b": "leica:feature:meter",
-   "count": 73,
+   "count": 74,
    "example": "[위탁] M5 (Black)"
   },
   {
    "a": "leica:body:m5:standard",
    "b": "leica:feature:mechanical",
-   "count": 73,
+   "count": 74,
    "example": "[위탁] M5 (Black)"
+  },
+  {
+   "a": "leica:feature:frameline-28",
+   "b": "leica:feature:titanium",
+   "count": 73,
+   "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
   },
   {
    "a": "leica:body:m10-r:standard",
@@ -727,18 +727,6 @@
    "example": "LEICA 50mm F1.4 SUMMILUX-M Titan sn.3661"
   },
   {
-   "a": "leica:body:m1:standard",
-   "b": "leica:feature:no-meter",
-   "count": 20,
-   "example": "LEICA M1 sn.1060"
-  },
-  {
-   "a": "leica:body:m1:standard",
-   "b": "leica:feature:mechanical",
-   "count": 20,
-   "example": "LEICA M1 sn.1060"
-  },
-  {
    "a": "leica:body:mp-film:a-la-carte",
    "b": "leica:feature:frameline-28",
    "count": 19,
@@ -755,6 +743,18 @@
    "b": "leica:feature:mechanical",
    "count": 19,
    "example": "LEICA M4 Black chrome sn.1380"
+  },
+  {
+   "a": "leica:body:m1:standard",
+   "b": "leica:feature:no-meter",
+   "count": 19,
+   "example": "LEICA M1 sn.1060"
+  },
+  {
+   "a": "leica:body:m1:standard",
+   "b": "leica:feature:mechanical",
+   "count": 19,
+   "example": "LEICA M1 sn.1060"
   },
   {
    "a": "leica:body:m2:button-rewind",
@@ -2037,18 +2037,5 @@
    "example": "Leica II (Model D) Black Paint with Elmar 5cm f/3.5 Nickel"
   }
  ],
- "new": [
-  {
-   "entity": "leica:feature:frameline-28",
-   "word": "reporter",
-   "count": 3,
-   "example": "Leica M10-P Reporter Body"
-  },
-  {
-   "a": "leica:body:m10-p:reporter",
-   "b": "leica:feature:frameline-28",
-   "count": 3,
-   "example": "Leica M10-P Reporter Body"
-  }
- ]
+ "new": []
 }
