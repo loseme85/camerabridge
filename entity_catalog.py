@@ -35,6 +35,9 @@ PRICE_SPLIT = {
 # 오리지널·복각처럼 가격대가 뚜렷이 갈리는 쌍: 제목에 어느 쪽 근거도 없으면(또는 둘 다 있으면) 가격으로 정한다 (2026-10-30).
 # 가격대는 제목 근거가 확실한 매물로만 잡고, 한쪽 가격대 안이면서 다른 쪽 중앙값과 2배 이상 차이 날 때만 옮긴다.
 # (오리지널 쪽, 복각 쪽, 오리지널 근거, 복각 근거)
+NX12_ID = "leica:lens:noctilux-m:50:f1.2-asph"
+NX12_GLOSSY_ID = NX12_ID + ":glossy-black-paint"
+
 PRICE_PAIRS = [
     ("leica:lens:summilux-m:35:v1-steel-rim", "leica:lens:summilux-m:35:steel-rim-reissue",
      re.compile(r"\bM3\b|1186[89]|11870|goggle|고글|안경|\beyes?\b|original|오리지널|\b1st\b|first|196\d", re.I),
@@ -330,6 +333,9 @@ def match_entities(record: dict[str, Any], catalog: dict[str, Any] | None = None
             krw = price_krw(final)
             if krw and krw < limit and not marked.search(title):
                 hits[i] = cheaper
+    # 녹티 1.2 복각: 글로시 블랙페인트(11731)가 잡혔으면 가격으로 옮겨 온 일반 복각 칸에서는 뺀다 (ASPH 표기 없는 제목)
+    if NX12_GLOSSY_ID in hits and NX12_ID in hits:
+        hits.remove(NX12_ID)
     return _with_parents(list(dict.fromkeys(hits)), catalog, title)
 
 

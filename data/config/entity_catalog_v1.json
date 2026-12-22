@@ -1105,8 +1105,7 @@
    ],
    "codes": [
     "11686",
-    "11702",
-    "11731"
+    "11702"
    ],
    "match": {
     "category": "Lens",
@@ -1150,6 +1149,7 @@
      "설명서",
      "box only",
      "박스만",
+     "11731|glossy|グロッシー|グロツシー|글로시|black ?paint|블랙 ?페인트|ブラックペイント|黒ペイント",
      "leeworks",
      "light ?lens ?lab",
      "\\bLLL\\b",
@@ -52138,6 +52138,86 @@
    }
   },
   {
+   "id": "leica:lens:noctilux-m:50:f1.2-asph:glossy-black-paint",
+   "name": "Noctilux-M 50mm f/1.2 ASPH Glossy Black Paint (11731, 2021)",
+   "name_ko": "녹티룩스 50 f/1.2 ASPH 글로시 블랙페인트 (11731)",
+   "kind": "Lens",
+   "mount": "M",
+   "parent": "leica:lens:noctilux-m:50",
+   "children": [],
+   "aliases": [
+    "11731",
+    "asph glossy black paint",
+    "asph glossy black paint (11731, 2021)",
+    "f/1.2 asph glossy black paint",
+    "f/1.2 asph glossy black paint (11731, 2021)",
+    "noctilux 1.2 11731",
+    "noctilux 1.2 glossy black paint",
+    "녹티 1.2 블페",
+    "녹티룩스 1.2 글로시",
+    "녹티룩스 1.2 블랙페인트"
+   ],
+   "codes": [
+    "11731"
+   ],
+   "match": {
+    "category": "Lens",
+    "mount": "M",
+    "title_must": [
+     "nocti",
+     "1\\.2\\b",
+     "11731|glossy|グロッシー|グロツシー|글로시|black ?paint|블랙 ?페인트|ブラックペイント|黒ペイント"
+    ],
+    "title_must_not": [
+     "오리지널|original|double ?aspherical|\\bAA\\b|re-?paint|repainted|리페인트",
+     "\\b75\\b",
+     "(?<![\\d./\\-–])35(?!\\s?/\\s?\\d{3})(?![\\-–]\\d)(?:\\s?mm|/|\\b)",
+     "/35\\b|11635",
+     "\\bSL\\b|-SL\\b",
+     "\\bTL\\b|-TL?\\b",
+     "-R\\b|\\bR ?\\d{2}|\\bR\\b ?\\d",
+     "-S\\b",
+     "\\bL ?\\d{2}/|LTM|M39|screw",
+     "^(?!.*\\b(with|w/)\\s.*\\bhood).*\\bhood\\b",
+     "후드",
+     "\\bcap\\b",
+     "캡",
+     "^(?!.*\\b(with|w/)\\s.*case).*case",
+     "케이스",
+     "부속품",
+     "filter\\b",
+     "필터",
+     "adapter",
+     "어댑터",
+     "finder",
+     "파인더",
+     "box only",
+     "박스만",
+     "manual",
+     "설명서",
+     "ghiera|diaframma",
+     "close[- ]?(?:focus|up) device|\\bSOOKY\\b|\\bADVOO\\b",
+     "^(?:leica\\s+|leitz\\s+)?focus(?:ing)? mount",
+     "^box\\b|\\bbox rossa\\b",
+     "treppiede|tripod|三脚",
+     "front[- ]?rings?|frontringe?",
+     "leeworks",
+     "light ?lens ?lab",
+     "\\bLLL\\b",
+     "7 ?artisans",
+     "ttartisan",
+     "voigtl",
+     "zeiss",
+     "sigma",
+     "ms-?optics",
+     "kipon",
+     "호환",
+     "\\bcopy\\b",
+     "카피"
+    ]
+   }
+  },
+  {
    "id": "leica:acc:hood:12575",
    "name": "Lens hood 12575 IUFOO (90mm f/2.8–4 · 135mm f/4)",
    "name_ko": "렌즈 후드 12575 (90·135mm)",
@@ -53811,7 +53891,8 @@
     "leica:lens:noctilux-m:50:f1.0",
     "leica:lens:noctilux:50:f1.2-original",
     "leica:lens:noctilux-m:50:f1.2-asph",
-    "leica:lens:noctilux-m:50:f0.95-korea-70"
+    "leica:lens:noctilux-m:50:f0.95-korea-70",
+    "leica:lens:noctilux-m:50:f1.2-asph:glossy-black-paint"
    ],
    "aliases": [
     "nocti",
@@ -56622,7 +56703,8 @@
      "leica:lens:summicron:50:black-paint",
      "leica:lens:summicron:50:rigid-black-paint",
      "leica:lens:summicron-m:90:black-paint",
-     "leica:lens:apo-summicron-m:90:black-paint"
+     "leica:lens:apo-summicron-m:90:black-paint",
+     "leica:lens:noctilux-m:50:f1.2-asph:glossy-black-paint"
     ],
     "exclude": []
    }

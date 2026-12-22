@@ -755,3 +755,11 @@ group(SC35A, "Summicron-M 35mm f/2 ASPH", "주미크론 35 ASPH", "M", "summicro
    parent_aliases=["summicron-m 35 asph", "summicron 35 asph", "35 cron asph", "주미크론 35 asph", "35 크론 asph"])
 CHILD_ORDER[SC35A] = ["v1", "v2", "unspecified"]
 
+# Noctilux-M 50 f/1.2 ASPH 2021 복각: 일반 블랙 아노다이즈(11686, 중고 약 600~900만 원)와 글로시 블랙페인트(11731, 약 1,000~1,300만 원)는 값이 달라 따로 (2026-12-22)
+NX12 = "leica:lens:noctilux-m:50:f1.2-asph"
+NX12_GLOSSY = r"11731|glossy|グロッシー|グロツシー|글로시|black ?paint|블랙 ?페인트|ブラックペイント|黒ペイント"
+_add(f"{NX12}:glossy-black-paint", "Noctilux-M 50mm f/1.2 ASPH Glossy Black Paint (11731, 2021)", "녹티룩스 50 f/1.2 ASPH 글로시 블랙페인트 (11731)", "M",
+     [r"nocti", r"1\.2\b", NX12_GLOSSY], [r"오리지널|original|double ?aspherical|\bAA\b|re-?paint|repainted|리페인트", r"\b75\b", f("35"), r"/35\b|11635"],
+     ["noctilux 1.2 glossy black paint", "noctilux 1.2 11731", "11731", "녹티룩스 1.2 글로시", "녹티룩스 1.2 블랙페인트", "녹티 1.2 블페"])
+EXTEND_PARENTS.setdefault("leica:lens:noctilux-m:50", []).append(f"{NX12}:glossy-black-paint")
+TIGHTEN[NX12] = TIGHTEN.get(NX12, []) + [NX12_GLOSSY]
