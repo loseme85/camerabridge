@@ -9,19 +9,19 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1032,
+   "count": 1031,
    "example": "Leica M6J + M-50mm f2.8 Elmar M40주년 Silver Set"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 897,
+   "count": 896,
    "example": "Leica M6 Re-Issue Black"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 845,
+   "count": 844,
    "example": "Leica M-A Black Chrome x0.72"
   },
   {
@@ -307,18 +307,6 @@
    "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
   },
   {
-   "a": "leica:body:mp-film:standard",
-   "b": "leica:feature:meter",
-   "count": 63,
-   "example": "Leica MP Silver x0.72"
-  },
-  {
-   "a": "leica:body:mp-film:standard",
-   "b": "leica:feature:mechanical",
-   "count": 63,
-   "example": "Leica MP Silver x0.72"
-  },
-  {
    "a": "leica:body:m4:black-paint",
    "b": "leica:feature:no-meter",
    "count": 63,
@@ -338,8 +326,20 @@
   },
   {
    "a": "leica:body:mp-film:standard",
+   "b": "leica:feature:meter",
+   "count": 62,
+   "example": "Leica MP Silver x0.72"
+  },
+  {
+   "a": "leica:body:mp-film:standard",
+   "b": "leica:feature:mechanical",
+   "count": 62,
+   "example": "Leica MP Silver x0.72"
+  },
+  {
+   "a": "leica:body:mp-film:standard",
    "b": "leica:feature:frameline-28",
-   "count": 61,
+   "count": 60,
    "example": "Leica MP Silver x0.72"
   },
   {
@@ -2061,30 +2061,5 @@
    "example": "Leica II (Model D) Black Paint with Elmar 5cm f/3.5 Nickel"
   }
  ],
- "new": [
-  {
-   "a": "leica:body:m6:royal-wedding",
-   "b": "leica:feature:meter",
-   "count": 3,
-   "example": "Leica M6 with 35mm f2 Summicron-M Danish Royal Wedding (028/200)"
-  },
-  {
-   "a": "leica:body:m6:royal-wedding",
-   "b": "leica:feature:mechanical",
-   "count": 3,
-   "example": "Leica M6 with 35mm f2 Summicron-M Danish Royal Wedding (028/200)"
-  },
-  {
-   "a": "leica:acc:ball-head:14110",
-   "b": "leica:acc:tripod:14100",
-   "count": 3,
-   "example": "Leica Table-top Tripod #14100 & Leica Ball & Socket Head #14110 W/Box"
-  },
-  {
-   "a": "leica:lens:summicron-m:35:asph:unspecified",
-   "b": "leica:lens:summicron:35:ltm-asph",
-   "count": 3,
-   "example": "Leica SUMMICRON-L 35mmF2 ASPH Limited品 11608"
-  }
- ]
+ "new": []
 }
