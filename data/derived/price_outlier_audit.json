@@ -1,22 +1,32 @@
 {
-"total": 457,
+"total": 458,
 "by_hint": {
 "accessory": 66,
-"set": 67,
-"check": 284,
+"set": 66,
+"check": 286,
 "edition": 36,
 "defect": 4
 },
 "new": [
 {
-"url": "https://fotopro24.de/Leica_R/39909-Telyt-R_5_6_560_+_5_6_400_+_Televit-R_Mount.html",
-"entity": "leica:lens:telyt-r:long:560",
-"ratio": 2.67,
+"url": "https://fotohandeldelfshaven.nl/product/leica-summilux-50mm-f-1-4-version-2-issues-worn/",
+"entity": "leica:lens:summilux-m:50:v2",
+"ratio": 0.45,
 "category": "Lens",
-"title": "Leica Telyt-R 560mm f5.6 + 400mm f5.6 + Televit-R Mount",
-"price": "€1,599",
-"source": "fotopro24 (독일)",
-"hint": "set"
+"title": "Leica Summilux 50mm f1.4 version 2, issues/worn",
+"price": "€1,000",
+"source": "Fotohandel Delfshaven (네덜란드)",
+"hint": "check"
+},
+{
+"url": "https://www.leica-store-konstanz.de/leicastore_sh/leitz-vario-elmar-r-70-210-4-0/",
+"entity": "leica:lens:vario-elmar-r:70-210",
+"ratio": 0.45,
+"category": "Lens",
+"title": "Leitz Vario-Elmar-R 70-210mm f4.0",
+"price": "€130",
+"source": "Leica Store Konstanz (독일)",
+"hint": "check"
 }
 ],
 "items": [
@@ -73,7 +83,7 @@
 {
 "url": "https://www.fotopia.com.hk/#!product/showAjax/636/Leica%20E39%20UVa%20Filter%20-%20Black%20/%2013131?stock=30119",
 "entity": "leica:acc:filter:13131",
-"ratio": 3.38,
+"ratio": 3.34,
 "category": "Accessory",
 "title": "Leica E39 UVa Filter - Black / 13131",
 "price": "HK$1,800",
@@ -853,7 +863,7 @@
 {
 "url": "https://kamerastore.com/products/leica-d-lux-3-t157365",
 "entity": "leica:body:d-lux-3",
-"ratio": 0.38,
+"ratio": 0.35,
 "category": "Body",
 "title": "Leica D-Lux 3",
 "price": "€133",
@@ -863,7 +873,7 @@
 {
 "url": "https://districtcamera.com/products/used-leica-d-lux-3-w-original-case-for-parts",
 "entity": "leica:body:d-lux-3",
-"ratio": 0.38,
+"ratio": 0.35,
 "category": "Body",
 "title": "Leica D-Lux 3 - FOR PARTS",
 "price": "$142",
@@ -1716,7 +1726,7 @@
 "ratio": 0.4,
 "category": "Body",
 "title": "LEITZ LEICA STANDARD BLACK PAINT WITH NICKEL ELEMENTS NO. 102904 ELMAR",
-"price": "HK$2,155",
+"price": "HK$2,154",
 "source": "Artra Lab (홍콩)",
 "hint": "set"
 },
@@ -2691,16 +2701,6 @@
 "hint": "check"
 },
 {
-"url": "https://cameranonaniwa.jp/shop/g/g2221070473589/",
-"entity": "leica:lens:hektor:135",
-"ratio": 0.36,
-"category": "Lens",
-"title": "Leica Hektor 13.5cm/4.5 M",
-"price": "¥8,800",
-"source": "카메라노나니와 (일본)",
-"hint": "check"
-},
-{
 "url": "https://jbvfoto.de/leica-leitz-wetzlar-hektor-45-135mm-m39-fungus-nottested",
 "entity": "leica:lens:hektor:135",
 "ratio": 0.36,
@@ -2708,6 +2708,16 @@
 "title": "Leitz Hektor 135mm f4.5 (L39)",
 "price": "€50",
 "source": "JBV Foto (독일)",
+"hint": "check"
+},
+{
+"url": "https://cameranonaniwa.jp/shop/g/g2221070473589/",
+"entity": "leica:lens:hektor:135",
+"ratio": 0.37,
+"category": "Lens",
+"title": "Leica Hektor 13.5cm/4.5 M",
+"price": "¥8,800",
+"source": "카메라노나니와 (일본)",
 "hint": "check"
 },
 {
@@ -2731,16 +2741,6 @@
 "hint": "check"
 },
 {
-"url": "https://www.used.cl/leica-hektor-135mm-f45-usado-copiar",
-"entity": "leica:lens:hektor:135",
-"ratio": 2.51,
-"category": "Lens",
-"title": "Leica Hektor 135mm f4.5",
-"price": "CLP 380,000",
-"source": "Used.cl (칠레)",
-"hint": "check"
-},
-{
 "url": "https://www.ilcontattostore.it/usato-obiettivi-manuali/obiettivo-leica-m-13545-hektor/",
 "entity": "leica:lens:hektor:135",
 "ratio": 2.51,
@@ -2751,9 +2751,19 @@
 "hint": "check"
 },
 {
+"url": "https://www.used.cl/leica-hektor-135mm-f45-usado-copiar",
+"entity": "leica:lens:hektor:135",
+"ratio": 2.52,
+"category": "Lens",
+"title": "Leica Hektor 135mm f4.5",
+"price": "CLP 380,000",
+"source": "Used.cl (칠레)",
+"hint": "check"
+},
+{
 "url": "https://www.pelicancamera.com/product/라이카-leica-hektor-135mm-f45-l마운트/82/category/42/display/1/",
 "entity": "leica:lens:hektor:135",
-"ratio": 2.51,
+"ratio": 2.52,
 "category": "Lens",
 "title": "Leica Leica Hektor 135mm f4.5 L마운트",
 "price": "500,000원",
@@ -2763,7 +2773,7 @@
 {
 "url": "https://www.kasancamera.co.kr/goods/goods_view.php?goodsNo=79484",
 "entity": "leica:lens:hektor:135",
-"ratio": 2.61,
+"ratio": 2.62,
 "category": "Lens",
 "title": "Leica Hektor 135mm f4.5 Screw L mount",
 "price": "520,000원",
@@ -2773,7 +2783,7 @@
 {
 "url": "https://www.kcamera.co.kr/goods/goods_view.php?goodsNo=1000001266",
 "entity": "leica:lens:hektor:135",
-"ratio": 2.61,
+"ratio": 2.62,
 "category": "Lens",
 "title": "Leica Hektor 135mm f4.5 Screw L mount",
 "price": "520,000원",
@@ -2783,7 +2793,7 @@
 {
 "url": "https://mediajoycamera.com/item-detail/1366915",
 "entity": "leica:lens:hektor:135",
-"ratio": 4.55,
+"ratio": 4.57,
 "category": "Lens",
 "title": "Leica Hektor 135mm f4.5 M",
 "price": "¥110,000",
@@ -2793,7 +2803,7 @@
 {
 "url": "https://fotopro24.de/Winkelsucher/72835-Leitz_Winkel_Repro_Sucher_mit_Hektor_4_5_135_Objektiv.html",
 "entity": "leica:lens:hektor:135",
-"ratio": 5.01,
+"ratio": 5.02,
 "category": "Lens",
 "title": "Leitz Winkel Repro Sucher mit Hektor 135mm f4.5 Objektiv",
 "price": "€699",
@@ -2803,7 +2813,7 @@
 {
 "url": "https://www.ilcontattostore.it/usato-obiettivi-manuali/leica-hektor-13-5cm4-5-stapo-karlsruhe-39x1-ghestapo-xx-guerra-mondiale/",
 "entity": "leica:lens:hektor:135",
-"ratio": 10.53,
+"ratio": 10.56,
 "category": "Lens",
 "title": "Leica Hektor 13.5cm f/4.5 Stapo Karlsruhe (L39) Gestapo II Guerra Mondiale",
 "price": "€1,470",
@@ -3143,7 +3153,7 @@
 {
 "url": "https://www.kasancamera.co.kr/goods/goods_view.php?goodsNo=83543",
 "entity": "leica:lens:summaron-m:28:f5.6:original",
-"ratio": 15.6,
+"ratio": 15.45,
 "category": "Lens",
 "title": "Leica Summaron-L 28mm f5.6",
 "price": "42,500,000원",
@@ -3553,7 +3563,7 @@
 {
 "url": "https://www.fotodotti.it/prodotti/leica/obiettivi/usato/leica-m-summicron-90mm-f2-asph-11884.html",
 "entity": "leica:lens:summicron-m:90",
-"ratio": 2.85,
+"ratio": 2.86,
 "category": "Lens",
 "title": "Leica M Summicron 90mm F2 ASPH 11884",
 "price": "€2,400",
@@ -3643,7 +3653,7 @@
 {
 "url": "https://leica-store.my/products/pre-owned-leica-elmarit-m-21mm-f2-8-black-copy-1",
 "entity": "leica:lens:summicron-r:90",
-"ratio": 3.32,
+"ratio": 3.29,
 "category": "Lens",
 "title": "Leica Summicron-R 90mm f/2, Black",
 "price": "MYR 8,280",
@@ -3793,7 +3803,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Summicron-M39-11619-2-50mm/33896-10",
 "entity": "leica:lens:summicron:50:collapsible",
-"ratio": 3.43,
+"ratio": 3.42,
 "category": "Lens",
 "title": "Leica Summicron M39 11619 50mm f2.0",
 "price": "€2,880",
@@ -4058,6 +4068,16 @@
 "title": "Leica Summilux-M 50mm f/1.4 Ver.1 Silver Reverse Scallop",
 "price": "HK$59,800",
 "source": "LS Kamera (홍콩)",
+"hint": "check"
+},
+{
+"url": "https://fotohandeldelfshaven.nl/product/leica-summilux-50mm-f-1-4-version-2-issues-worn/",
+"entity": "leica:lens:summilux-m:50:v2",
+"ratio": 0.45,
+"category": "Lens",
+"title": "Leica Summilux 50mm f1.4 version 2, issues/worn",
+"price": "€1,000",
+"source": "Fotohandel Delfshaven (네덜란드)",
 "hint": "check"
 },
 {
@@ -4393,7 +4413,7 @@
 {
 "url": "https://cameranonaniwa.jp/shop/g/g2221140376093/",
 "entity": "leica:lens:vario-elmar-r:70-210",
-"ratio": 0.38,
+"ratio": 0.35,
 "category": "Lens",
 "title": "Leica Vario-Elmar-R 70-210/4 (3CAM)",
 "price": "¥17,800",
@@ -4403,11 +4423,21 @@
 {
 "url": "https://cameranonaniwa.jp/shop/g/g2221070549345/",
 "entity": "leica:lens:vario-elmar-r:70-210",
-"ratio": 0.4,
+"ratio": 0.37,
 "category": "Lens",
 "title": "Leica Vario Elmar R 70-210/F4.0 3CAM",
 "price": "¥18,800",
 "source": "카메라노나니와 (일본)",
+"hint": "check"
+},
+{
+"url": "https://www.leica-store-konstanz.de/leicastore_sh/leitz-vario-elmar-r-70-210-4-0/",
+"entity": "leica:lens:vario-elmar-r:70-210",
+"ratio": 0.45,
+"category": "Lens",
+"title": "Leitz Vario-Elmar-R 70-210mm f4.0",
+"price": "€130",
+"source": "Leica Store Konstanz (독일)",
 "hint": "check"
 },
 {
@@ -4529,16 +4559,6 @@
 "price": "€9,700",
 "source": "Schouten Select (네덜란드)",
 "hint": "check"
-},
-{
-"url": "https://www.fotootticacavour.com/products/leica-cl-vario-elmar-tl-18-56mm-asph",
-"entity": "leica:lens:vario-elmar-tl:18-56",
-"ratio": 2.93,
-"category": "Lens",
-"title": "Leica CL + Vario-Elmar-TL 18-56mm ASPH.",
-"price": "€1,850",
-"source": "Foto Ottica Cavour (이탈리아)",
-"hint": "set"
 },
 {
 "url": "https://leica-store-heidelberg.de/products/leica-cl-paul-smith-leica-vario-elmar-tl-f3-5-5-6-18-56mm-asph",
