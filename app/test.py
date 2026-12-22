@@ -6631,9 +6631,9 @@ def _photoco_name(title):
 
 
 # J-カメラ에서 담는 매장: 이미 따로 수집하는 곳(기타무라·나니와·대원·키쿠야·코메효·삼보·톱카메라·파이브스타·아카사카)과
-# 봇 수집을 막은 곳(맵카메라·후지야)은 뺀다
+# 봇 수집을 막은 곳(맵카메라·후지야)은 뺀다. 斎藤カメラ(saito)는 2026-12-21부터 따로 수집
 JCAMERA_SHOPS = ["aikoudou", "esakura", "irohas", "Inherit", "otsuka", "ogisaku", "camerasb", "sanwa0", "yamagen", "yamagen2",
-                 "rokko", "cross", "comphoto", "saito", "j2", "suginami", "sukiya", "suzuki", "takanashi", "tokyocam", "nissin",
+                 "rokko", "cross", "comphoto", "j2", "suginami", "sukiya", "suzuki", "takanashi", "tokyocam", "nissin",
                  "nisshindo", "nitto", "kitsunedou", "fotoborse", "fujii", "fujikoshi", "penguin", "matsuo", "ricoh"]
 
 
@@ -9353,6 +9353,81 @@ def _fujii_name(name):
         n = re.sub(r"\bMDA\b", "MDA Body", n, count=1)
     if re.match(r"(?i)(?:Leica )?Visoflex\b", n):  # 비소플렉스 하우징 — 뒤에 렌즈 이름이 있어도 렌즈가 아님 ('adapter'가 있으면 부속품)
         n = re.sub(r"(?i)\bVisoflex\b", "Visoflex Adapter", n, count=1)
+    return re.sub(r"\s+", " ", n).strip()
+
+
+def crawl_saito():
+    """斎藤カメラ (일본 도쿄 京橋, 중고점, 2026-12-21) - 메이커 'ライカ'(mk=610)·중고(cd=2) 목록을 표시 개수 100(POST max=100)으로
+    한 번에 받음 (98개 안팎, 한 쪽). robots.txt 'Crawl-delay: 300'이라 요청은 이 한 번뿐 — 상세 화면은 읽지 않음.
+    목록 칸: 사진·메이커·이름·가격·'中古美品'(新品同様·未使用品·中古美品·中古良上品·中古良品·中古並品). 판매된 상품은 목록에서 사라짐.
+    같은 매장 매물이 J-カメラ에도 실려서 J-カメラ 매장 목록(JCAMERA_SHOPS)에서는 뺌"""
+    import html as _html
+    import requests
+    from ja_normalize import ja_to_en
+    from condition_grade import JCAMERA_PREFIX
+    results = []
+    sess = requests.Session()
+    sess.headers["User-Agent"] = random.choice(USER_AGENTS)
+    base = "https://www.saito-camera.com"
+    print(f"\n  📂 斎藤カメラ 크롤링 시작")
+    resp = sess.post(f"{base}/list.php?mk=610&ct=&sh=0&cd=2&pl=0&ph=0&w=&sr=-12&re=0&p=0", data={"max": "100"}, timeout=60)
+    resp.raise_for_status()
+    text = resp.content.decode("euc-jp", "ignore")
+    rows = re.findall(r'<a href="det\.php\?id=(\d+)"><img src="([^"]+)"[^>]*/></a>\s*</td>\s*<td><pre>(.*?)</pre></td>\s*'
+                      r'<td><pre>(.*?)</pre></td>\s*<td class="ot">(.*?)</td>\s*<td><pre><span class="i_\w+">(.*?)</span></pre></td>', text, re.S)
+    if not rows:
+        raise RuntimeError("斎藤カメラ Leica 목록 0개 — 구조 확인 필요")  # 빠진 쪽이 판매완료로 바뀌지 않게
+    total = re.search(r"(\d+)件", text)
+    print(f"    └─ Leica {len(rows)}개" + (f" (사이트 표시 {total.group(1)}건)" if total else ""))
+    for pid, img, maker, nm, pr, grade in rows:
+        if "ライカ" not in maker and "leica" not in maker.lower():
+            continue
+        name = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", "", nm))).strip()
+        name = _saito_name(_fujii_name(ja_to_en(name if re.match(r"(?i)ライカ|leica|leitz", name) else "ライカ " + name)))
+        pm = re.search(r"([\d,]+)", _html.unescape(pr))
+        price = f"¥{pm.group(1)}" if pm else "문의요망"
+        grade = re.sub(r"\s+", "", _html.unescape(grade))
+        cat = detect_category(name, price)
+        results.append({
+            "site": "斎藤カメラ (일본)",
+            "label": auto_label(name),
+            "상품명": name,
+            "세대": detect_generation(name),
+            "컨디션": JCAMERA_PREFIX + grade if grade else "정보없음",
+            "가격": price,
+            "통화": "JPY",
+            "이미지": f"{base}/dat/img/{pid}_0m.jpg",
+            "링크": f"{base}/det.php?id={pid}",
+            "품절": False,
+            "예약중": False,
+            "mount": 'Accessory' if cat == 'Accessory' else detect_mount(name),
+            "category": cat,
+            "brand": detect_brand(name),
+        })
+    print(f"  ✅ 斎藤カメラ 완료: {len(results)}개")
+    return results
+
+
+def _saito_name(name):
+    """斎藤カメラ 이름 정리: '代引き不可'(대금상환 불가) 같은 판매 조건 빼기, '後塗り'(나중 도색)=Repaint, 'Leica Leitz' 겹침"""
+    n = re.sub(r"代引き不可|代引不可", "", name)
+    n = re.sub(r"後塗り\s?Black\s?Paint|後塗り\s?Black|Repaint\s?黒|後塗り\s?黒", "Black Repaint", n)
+    n = re.sub(r"パリオ\s?(?=Elmar)", "Vario-", n)  # 'パリオエルマーR' (バリオ 오타)
+    n = re.sub(r"(Elmarit-R\s?)(16mm\s?F?2\.8)\s?フィッシュアイ", r"Fisheye-\1\2", n)
+    n = re.sub(r"ユニバーサルフォーカシングスクリーン|フォーカシングスクリーン", "Focusing Screen", n)  # 부속품이 렌즈로 읽힘
+    n = re.sub(r"^Leica (I+[a-gA-G]?|M\d)\s*フラッシュガン\s?Adapter", r"Leica Flash Gun Adapter for \1", n)  # 'IIIf フラッシュガンアダプター' — 바디가 아님
+    n = re.sub(r"\bM6TTL\b", "M6 TTL", n)
+    n = re.sub(r"Titanium(?=0\.\d)", "Titanium ", n)
+    n = re.sub(r"\b(Elmar|Elmarit|Summicron|Summilux|Summaron|Summarit|Noctilux|Hektor)(\d)", r"\1 \2", n)  # 'Elmar90mm'
+    n = re.sub(r"後塗り", "Repaint ", n)
+    n = re.sub(r"(?i)^Leica\s+(Leica|Leitz)\b", r"\1", n)
+    n = re.sub(r"(?i)\bLeica(?=M\d)", "Leica ", n)
+    n = re.sub(r"Lマウント", "L-Mount", n)
+    n = re.sub(r"ビュー\s?Finder", "Viewfinder", n)
+    n = re.sub(r"^(Leica )(?:R|SL) for (?=\S+-R\b|APO|Super|Vario|Elmarit|Summilux|Summicron)", r"\1", n)  # 'R用アポテリートR' → 'Leica APO-Telyt-R'
+    n = re.sub(r"0型\s?復刻", "0-Series Replica", n)  # 0형 복각판 (바디)
+    n = re.sub(r"2ストローク", "Double Stroke", n)
+    n = re.sub(r"(?i)\bminilux( zoom)?\b", lambda m: "Minilux" + (" Zoom" if m.group(1) else ""), n)
     return re.sub(r"\s+", " ", n).strip()
 
 
@@ -18392,6 +18467,7 @@ def crawl_all():
         ("camera31 (오스트리아)", lambda: ce.wrap_full_run("camera31 (오스트리아)", crawl_camera31)),
         ("Kamerashop Ruser (독일)", lambda: ce.wrap_full_run("Kamerashop Ruser (독일)", crawl_photoruser)),
         ("藤井商店 (일본)", lambda: ce.wrap_full_run("藤井商店 (일본)", crawl_fujiicamera)),
+        ("斎藤カメラ (일본)", lambda: ce.wrap_full_run("斎藤カメラ (일본)", crawl_saito)),
         ("Kücher (오스트리아)", lambda: ce.wrap_full_run("Kücher (오스트리아)", crawl_kuecher)),
         ("Blackdove Cameras (이탈리아)", lambda: ce.wrap_full_run("Blackdove Cameras (이탈리아)", crawl_blackdove)),
         ("Romana Photo (이탈리아)", lambda: ce.wrap_full_run("Romana Photo (이탈리아)", crawl_romanaphoto)),
