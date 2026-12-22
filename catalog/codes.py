@@ -91,7 +91,8 @@ CODES: dict[str, list[str]] = {
     # ── 녹티룩스 ──
     L + "noctilux-m:35": ["11635"],
     L + "noctilux:50:f1.2-original": ["11820"],
-    L + "noctilux-m:50:f1.2-asph": ["11686", "11702", "11731"],
+    L + "noctilux-m:50:f1.2-asph": ["11686", "11702"],
+    L + "noctilux-m:50:f1.2-asph:glossy-black-paint": ["11731"],
     L + "noctilux-m:50:f1.0": ["11821"],  # 1~3세대가 같은 번호
     L + "noctilux-m:50:f1.0:v4-builtin-hood": ["11822", "11603"],
     L + "noctilux-m:50:f0.95": ["11602", "11667"],

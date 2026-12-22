@@ -86,3 +86,21 @@ def test_summilux_50_black_paint_reissue_is_separate() -> None:
     assert "leica:lens:summilux-m:50:black-paint" in ids("Leica Summilux-M 50mm F1.4 OriginalBlackPaint 真鍮マウント", 40_000_000)
     assert "leica:lens:summilux-m:50:black-paint-reissue" in ids("Leica Summilux-M 50mm f1.4 black paint", 7_000_000)
     assert "leica:lens:summilux-m:50:black-paint" in ids("Leica M 50mm f1.4 Summilux 4th Black Paint", 11_500_000)
+
+
+def test_noctilux_f12_asph_glossy_split() -> None:
+    from entity_catalog import load_catalog, match_entities
+
+    catalog = load_catalog()
+
+    def ids(title: str, price: float) -> list[str]:
+        return match_entities({"final_output": {"title_raw": title, "category": "Lens", "currency": "KRW", "parsed_price_numeric": price}}, catalog)
+
+    asph, gl = "leica:lens:noctilux-m:50:f1.2-asph", "leica:lens:noctilux-m:50:f1.2-asph:glossy-black-paint"
+    for t in ("Leica Noctilux-M 50mm F1.2 ASPH - Glossy Black Paint / 11731", "Leica Noctilux-M 50mm f1.2 ASPH. GlossyBlack", "Leitz Noctilux 50mm f1.2, glossy, #11731"):
+        r = ids(t, 12_000_000)
+        assert gl in r and asph not in r, t
+    for t in ("Leica Noctilux-M 50mm f1.2 ASPH., black (11686)", "Leica Noctilux-M 50/1.2ASPHBlackアルマイト 11686"):
+        r = ids(t, 7_000_000)
+        assert asph in r and gl not in r, t
+    assert gl not in ids("Leica Noctilux-M 50mm f/1.2 AA Double ASPH Kanto Repainted Black Paint", 50_000_000)
