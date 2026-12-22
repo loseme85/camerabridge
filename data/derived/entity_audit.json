@@ -3,13 +3,13 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1149,
+   "count": 1150,
    "example": "Leica M2-R Silver"
   },
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1031,
+   "count": 1029,
    "example": "Leica M6J + M-50mm f2.8 Elmar M40주년 Silver Set"
   },
   {
@@ -27,7 +27,7 @@
   {
    "a": "leica:feature:meter",
    "b": "leica:feature:ttl-flash",
-   "count": 348,
+   "count": 347,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
@@ -87,7 +87,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:ttl-flash",
-   "count": 172,
+   "count": 171,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
@@ -165,19 +165,19 @@
   {
    "a": "leica:body:m6:ttl",
    "b": "leica:feature:ttl-flash",
-   "count": 113,
+   "count": 112,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:body:m6:ttl",
    "b": "leica:feature:meter",
-   "count": 113,
+   "count": 112,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:body:m6:ttl",
    "b": "leica:feature:mechanical",
-   "count": 113,
+   "count": 112,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
@@ -261,13 +261,13 @@
   {
    "a": "leica:body:m5:standard",
    "b": "leica:feature:meter",
-   "count": 74,
+   "count": 73,
    "example": "[위탁] M5 (Black)"
   },
   {
    "a": "leica:body:m5:standard",
    "b": "leica:feature:mechanical",
-   "count": 74,
+   "count": 73,
    "example": "[위탁] M5 (Black)"
   },
   {
@@ -391,6 +391,12 @@
    "example": "신품 Leica M11 Glossy Black City Edition \"BUSAN\""
   },
   {
+   "a": "leica:feature:eyes",
+   "b": "leica:lens:summicron-m:35:v1-eyes",
+   "count": 50,
+   "example": "Leica M 35mm f2 Summicron 1st 8elements EYE Black Repaint"
+  },
+  {
    "a": "leica:body:m-monochrom-246:standard",
    "b": "leica:feature:frameline-28",
    "count": 50,
@@ -401,12 +407,6 @@
    "b": "leica:feature:monochrom",
    "count": 50,
    "example": "[위탁] M Monochrom TYP 246 (Black)"
-  },
-  {
-   "a": "leica:feature:eyes",
-   "b": "leica:lens:summicron-m:35:v1-eyes",
-   "count": 49,
-   "example": "Leica M 35mm f2 Summicron 1st 8elements EYE Black Repaint"
   },
   {
    "a": "leica:body:m11-monochrom",
@@ -727,6 +727,18 @@
    "example": "[중고] MP A la carte 0.72 (Silver)"
   },
   {
+   "a": "leica:body:m1:standard",
+   "b": "leica:feature:no-meter",
+   "count": 20,
+   "example": "LEICA M1 sn.1060"
+  },
+  {
+   "a": "leica:body:m1:standard",
+   "b": "leica:feature:mechanical",
+   "count": 20,
+   "example": "LEICA M1 sn.1060"
+  },
+  {
    "a": "leica:body:mp-film:a-la-carte",
    "b": "leica:feature:frameline-28",
    "count": 19,
@@ -743,18 +755,6 @@
    "b": "leica:feature:mechanical",
    "count": 19,
    "example": "LEICA M4 Black chrome sn.1380"
-  },
-  {
-   "a": "leica:body:m1:standard",
-   "b": "leica:feature:no-meter",
-   "count": 19,
-   "example": "LEICA M1 sn.1060"
-  },
-  {
-   "a": "leica:body:m1:standard",
-   "b": "leica:feature:mechanical",
-   "count": 19,
-   "example": "LEICA M1 sn.1060"
   },
   {
    "a": "leica:body:m2:button-rewind",
@@ -2031,16 +2031,16 @@
    "example": "Leica M2 -S Gold 4Frames Vit장착가능"
   },
   {
+   "entity": "leica:body:minilux:review",
+   "word": "titan",
+   "count": 3,
+   "example": "Leica Minilux Titanium 18006 - like new in box"
+  },
+  {
    "entity": "leica:body:q3-43",
    "word": "black paint",
    "count": 3,
    "example": "Leica Q3 43 - Black Paint Digital (19084) Summicron 43/f2"
-  },
-  {
-   "entity": "leica:body:i:repaint",
-   "word": "gold",
-   "count": 3,
-   "example": "Leica A型 Old Elmar付 Gold (後塗り) 8千台"
   },
   {
    "entity": "leica:body:q3-43",
@@ -2061,5 +2061,12 @@
    "example": "Leica II (Model D) Black Paint with Elmar 5cm f/3.5 Nickel"
   }
  ],
- "new": []
+ "new": [
+  {
+   "entity": "leica:body:minilux:review",
+   "word": "titan",
+   "count": 3,
+   "example": "Leica Minilux Titanium 18006 - like new in box"
+  }
+ ]
 }
