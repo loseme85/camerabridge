@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1151,
+   "count": 1150,
    "example": "Leica M2-R Silver"
   },
   {
@@ -15,7 +15,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 900,
+   "count": 899,
    "example": "Leica M6 Re-Issue Black"
   },
   {
@@ -27,13 +27,13 @@
   {
    "a": "leica:feature:meter",
    "b": "leica:feature:ttl-flash",
-   "count": 347,
+   "count": 346,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:ttl-flash",
-   "count": 302,
+   "count": 301,
    "example": "Leica M7 Black 0.72x [Japan Version]"
   },
   {
@@ -123,38 +123,38 @@
   {
    "a": "leica:body:m7:standard",
    "b": "leica:feature:ttl-flash",
-   "count": 130,
+   "count": 128,
    "example": "Leica M7 Black 0.72x [Japan Version]"
   },
   {
    "a": "leica:body:m7:standard",
    "b": "leica:feature:meter",
-   "count": 130,
+   "count": 128,
    "example": "Leica M7 Black 0.72x [Japan Version]"
   },
   {
    "a": "leica:body:m7:standard",
    "b": "leica:feature:frameline-28",
-   "count": 123,
+   "count": 121,
    "example": "Leica M7 Black 0.72x [Japan Version]"
-  },
-  {
-   "a": "leica:body:m4:standard",
-   "b": "leica:feature:no-meter",
-   "count": 117,
-   "example": "[중고] M4 (Silver)"
-  },
-  {
-   "a": "leica:body:m4:standard",
-   "b": "leica:feature:mechanical",
-   "count": 117,
-   "example": "[중고] M4 (Silver)"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:no-meter",
    "count": 116,
    "example": "Leica M-A Black Chrome x0.72"
+  },
+  {
+   "a": "leica:body:m4:standard",
+   "b": "leica:feature:no-meter",
+   "count": 116,
+   "example": "[중고] M4 (Silver)"
+  },
+  {
+   "a": "leica:body:m4:standard",
+   "b": "leica:feature:mechanical",
+   "count": 116,
+   "example": "[중고] M4 (Silver)"
   },
   {
    "a": "leica:feature:black-paint",
@@ -361,16 +361,16 @@
    "example": "[중고] Leica Q2 Monochrome"
   },
   {
-   "a": "leica:body:m-p240:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 57,
-   "example": "Leica M-P Black"
-  },
-  {
    "a": "leica:body:m9:standard",
    "b": "leica:feature:frameline-28",
    "count": 57,
    "example": "[중고] M9"
+  },
+  {
+   "a": "leica:body:m-p240:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 56,
+   "example": "Leica M-P Black"
   },
   {
    "a": "leica:feature:frameline-28",
@@ -2029,12 +2029,6 @@
    "word": "gold",
    "count": 3,
    "example": "Leica M2 -S Gold 4Frames Vit장착가능"
-  },
-  {
-   "entity": "leica:body:minilux:review",
-   "word": "titan",
-   "count": 3,
-   "example": "Leica Minilux Titanium 18006 - like new in box"
   },
   {
    "entity": "leica:body:q3-43",
