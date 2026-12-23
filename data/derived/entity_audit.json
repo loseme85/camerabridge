@@ -3,13 +3,13 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1152,
+   "count": 1154,
    "example": "Leica M2-R Silver"
   },
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1025,
+   "count": 1028,
    "example": "Leica M6J + M-50mm f2.8 Elmar M40주년 Silver Set"
   },
   {
@@ -99,19 +99,19 @@
   {
    "a": "leica:body:m10:standard",
    "b": "leica:feature:frameline-28",
-   "count": 139,
+   "count": 141,
    "example": "Leica M10 Silver"
   },
   {
    "a": "leica:body:m2:standard",
    "b": "leica:feature:no-meter",
-   "count": 133,
+   "count": 135,
    "example": "[위탁] M2 (Silver)"
   },
   {
    "a": "leica:body:m2:standard",
    "b": "leica:feature:mechanical",
-   "count": 133,
+   "count": 135,
    "example": "[위탁] M2 (Silver)"
   },
   {
@@ -181,6 +181,12 @@
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
+   "a": "leica:body:m11-p:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 106,
+   "example": "Leica M11-P Silver"
+  },
+  {
    "a": "leica:body:mp-film:black-paint",
    "b": "leica:feature:meter",
    "count": 106,
@@ -197,12 +203,6 @@
    "b": "leica:feature:black-paint",
    "count": 106,
    "example": "[위탁] MP 0.72 (Black paint)"
-  },
-  {
-   "a": "leica:body:m11-p:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 105,
-   "example": "Leica M11-P Silver"
   },
   {
    "a": "leica:body:mp-film:black-paint",
@@ -381,7 +381,7 @@
   {
    "a": "leica:feature:eyes",
    "b": "leica:lens:summicron-m:35:v1-eyes",
-   "count": 51,
+   "count": 52,
    "example": "Leica M 35mm f2 Summicron 1st 8elements EYE Silver"
   },
   {
@@ -601,6 +601,12 @@
    "example": "Leica M 35mm f1.4 Summilux 1st Silver [Steel Rim]"
   },
   {
+   "a": "leica:feature:black-paint",
+   "b": "leica:lens:summicron-m:35:asph-black-paint",
+   "count": 30,
+   "example": "[중고] M 35/2 Summicron ASPH (Black paint)"
+  },
+  {
    "a": "leica:body:q3-monochrom",
    "b": "leica:feature:monochrom",
    "count": 30,
@@ -619,12 +625,6 @@
    "example": "[중고] M7 A La Carte - Black Paint"
   },
   {
-   "a": "leica:feature:black-paint",
-   "b": "leica:lens:summicron-m:35:asph-black-paint",
-   "count": 29,
-   "example": "[중고] M 35/2 Summicron ASPH (Black paint)"
-  },
-  {
    "a": "leica:body:m7:a-la-carte",
    "b": "leica:feature:frameline-28",
    "count": 29,
@@ -639,13 +639,13 @@
   {
    "a": "leica:body:cl-film",
    "b": "leica:feature:meter",
-   "count": 26,
+   "count": 27,
    "example": "Leica CL Body"
   },
   {
    "a": "leica:body:cl-film",
    "b": "leica:feature:mechanical",
-   "count": 26,
+   "count": 27,
    "example": "Leica CL Body"
   },
   {
@@ -1123,6 +1123,18 @@
    "example": "LEICA 35mm F3.5 eye SUMMARON sn.1552"
   },
   {
+   "a": "leica:body:m6:leitz-wetzlar",
+   "b": "leica:feature:meter",
+   "count": 10,
+   "example": "LEICA M6 Classic LEITZ WETZLAR sn.1712"
+  },
+  {
+   "a": "leica:body:m6:leitz-wetzlar",
+   "b": "leica:feature:mechanical",
+   "count": 10,
+   "example": "LEICA M6 Classic LEITZ WETZLAR sn.1712"
+  },
+  {
    "a": "leica:feature:black-paint",
    "b": "leica:lens:summilux-m:50:black-paint-reissue",
    "count": 10,
@@ -1187,18 +1199,6 @@
    "b": "leica:feature:frameline-28",
    "count": 9,
    "example": "LEICA M-P sn.4913"
-  },
-  {
-   "a": "leica:body:m6:leitz-wetzlar",
-   "b": "leica:feature:meter",
-   "count": 9,
-   "example": "LEICA M6 Classic LEITZ WETZLAR sn.1712"
-  },
-  {
-   "a": "leica:body:m6:leitz-wetzlar",
-   "b": "leica:feature:mechanical",
-   "count": 9,
-   "example": "LEICA M6 Classic LEITZ WETZLAR sn.1712"
   },
   {
    "a": "leica:feature:black-paint",
@@ -1687,6 +1687,18 @@
    "example": "Leica Table-top Tripod #14100 & Leica Ball & Socket Head #14110 W/Box"
   },
   {
+   "a": "leica:body:m5:review",
+   "b": "leica:feature:meter",
+   "count": 3,
+   "example": "Leica M5 3 lug black"
+  },
+  {
+   "a": "leica:body:m5:review",
+   "b": "leica:feature:mechanical",
+   "count": 3,
+   "example": "Leica M5 3 lug black"
+  },
+  {
    "a": "leica:body:m9:review",
    "b": "leica:feature:frameline-28",
    "count": 3,
@@ -2049,5 +2061,18 @@
    "example": "Leica II (Model D) Black Paint with Elmar 5cm f/3.5 Nickel"
   }
  ],
- "new": []
+ "new": [
+  {
+   "a": "leica:body:m5:review",
+   "b": "leica:feature:meter",
+   "count": 3,
+   "example": "Leica M5 3 lug black"
+  },
+  {
+   "a": "leica:body:m5:review",
+   "b": "leica:feature:mechanical",
+   "count": 3,
+   "example": "Leica M5 3 lug black"
+  }
+ ]
 }
