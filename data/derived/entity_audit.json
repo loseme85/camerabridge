@@ -181,12 +181,6 @@
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
-   "a": "leica:body:m11-p:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 106,
-   "example": "Leica M11-P Silver"
-  },
-  {
    "a": "leica:body:mp-film:black-paint",
    "b": "leica:feature:meter",
    "count": 106,
@@ -203,6 +197,12 @@
    "b": "leica:feature:black-paint",
    "count": 106,
    "example": "[위탁] MP 0.72 (Black paint)"
+  },
+  {
+   "a": "leica:body:m11-p:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 105,
+   "example": "Leica M11-P Silver"
   },
   {
    "a": "leica:body:mp-film:black-paint",
@@ -259,22 +259,22 @@
    "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
   },
   {
-   "a": "leica:body:m10-r:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 72,
-   "example": "[위탁] M10-R (Silver)"
-  },
-  {
    "a": "leica:body:m5:standard",
    "b": "leica:feature:meter",
-   "count": 72,
+   "count": 73,
    "example": "[위탁] M5 (Black)"
   },
   {
    "a": "leica:body:m5:standard",
    "b": "leica:feature:mechanical",
-   "count": 72,
+   "count": 73,
    "example": "[위탁] M5 (Black)"
+  },
+  {
+   "a": "leica:body:m10-r:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 72,
+   "example": "[위탁] M10-R (Silver)"
   },
   {
    "a": "leica:body:m3:single-stroke",
@@ -1703,18 +1703,6 @@
    "b": "leica:acc:tripod:14100",
    "count": 3,
    "example": "Leica Table-top Tripod #14100 & Leica Ball & Socket Head #14110 W/Box"
-  },
-  {
-   "a": "leica:body:m5:review",
-   "b": "leica:feature:meter",
-   "count": 3,
-   "example": "Leica M5 3 lug black"
-  },
-  {
-   "a": "leica:body:m5:review",
-   "b": "leica:feature:mechanical",
-   "count": 3,
-   "example": "Leica M5 3 lug black"
   },
   {
    "a": "leica:body:m9:review",
