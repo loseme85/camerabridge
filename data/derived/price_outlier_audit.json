@@ -1,21 +1,31 @@
 {
-"total": 469,
+"total": 468,
 "by_hint": {
 "accessory": 63,
-"set": 65,
-"check": 300,
-"edition": 37,
+"set": 64,
+"check": 301,
+"edition": 36,
 "defect": 4
 },
 "new": [
 {
-"url": "https://www.fotootticacavour.com/products/leitz-elmarit-28mm-f-2-8-i-yellow-scale2543900",
-"entity": "leica:lens:elmarit-m:28:v1",
-"ratio": 0.18,
+"url": "https://m-camera.com/c-item-detail?ic=A000001019-2",
+"entity": "leica:acc:visoflex-mount:16462",
+"ratio": 2.5,
+"category": "Accessory",
+"title": "Leica Visoflex for Ring 16462 (OUEPO) 90/2、135/2.8 for accessory",
+"price": "¥45,000",
+"source": "マツバラ光機 (일본)",
+"hint": "check"
+},
+{
+"url": "https://www.saito-camera.com/det.php?id=40300",
+"entity": "leica:lens:telyt-r:long:560",
+"ratio": 0.44,
 "category": "Lens",
-"title": "Leitz ELMARIT 28mm f2.8 v1 Yellow Scale",
-"price": "€1,100",
-"source": "Foto Ottica Cavour (이탈리아)",
+"title": "Leica Telyt R 560mm F6.8",
+"price": "¥49,800",
+"source": "斎藤カメラ (일본)",
 "hint": "check"
 }
 ],
@@ -53,7 +63,7 @@
 {
 "url": "https://www.fotodotti.it/prodotti/leica/accessori/usato/leica-14161-con-serie-vii-uva.html",
 "entity": "leica:acc:filter-ring:14161",
-"ratio": 3.68,
+"ratio": 3.67,
 "category": "Accessory",
 "title": "Leica 14161 con serie VII Uva",
 "price": "€79",
@@ -173,7 +183,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340931481",
 "entity": "leica:acc:hood:12504",
-"ratio": 3.07,
+"ratio": 3.08,
 "category": "Accessory",
 "title": "Leica 12504 真鍮Chrome",
 "price": "¥88,000",
@@ -183,7 +193,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340927682",
 "entity": "leica:acc:hood:12504",
-"ratio": 3.07,
+"ratio": 3.08,
 "category": "Accessory",
 "title": "Leica 12504 真鍮Chrome",
 "price": "¥88,000",
@@ -203,7 +213,7 @@
 {
 "url": "https://www.fotopia.com.hk/#!product/showAjax/4815/Leica%2012504%20Lens%20Hood%20-%20Kanto%20Repaint?stock=31538",
 "entity": "leica:acc:hood:12504",
-"ratio": 3.24,
+"ratio": 3.25,
 "category": "Accessory",
 "title": "Leica 12504 Lens Hood - Kanto Repaint",
 "price": "HK$4,500",
@@ -213,7 +223,7 @@
 {
 "url": "https://mkkcamera.com/products/leica-12504-rare-brass-silver-hood-for-m35-1-4-m35-2-0-24009",
 "entity": "leica:acc:hood:12504",
-"ratio": 3.46,
+"ratio": 3.47,
 "category": "Accessory",
 "title": "Leica 12504 Rare Brass Silver Hood for M35/1.4 & M35/2.0",
 "price": "HK$4,800",
@@ -333,7 +343,7 @@
 {
 "url": "https://www.peterloy.com/?p=23464",
 "entity": "leica:acc:hood:12564",
-"ratio": 0.41,
+"ratio": 0.4,
 "category": "Accessory",
 "title": "Leitz 12564 lens hood for 35mm f2.8 R & 50mm f2 R",
 "price": "£19",
@@ -343,7 +353,7 @@
 {
 "url": "https://mkkcamera.com/products/leica-irooa-12571-hood-for-m35-50mm-87680",
 "entity": "leica:acc:hood:12571",
-"ratio": 2.9,
+"ratio": 2.91,
 "category": "Accessory",
 "title": "Leica IROOA / 12571 Hood for M35, 50mm",
 "price": "HK$3,380",
@@ -503,7 +513,7 @@
 {
 "url": "https://www.newoldcamera.com/Scheda.aspx?Codice=25C2896",
 "entity": "leica:acc:hood:12585",
-"ratio": 4.02,
+"ratio": 4.01,
 "category": "Accessory",
 "title": "Leica 12585 LENS HOOD 50 JAHRE SUMMICRON",
 "price": "€390",
@@ -701,6 +711,16 @@
 "hint": "check"
 },
 {
+"url": "https://m-camera.com/c-item-detail?ic=A000001019-2",
+"entity": "leica:acc:visoflex-mount:16462",
+"ratio": 2.5,
+"category": "Accessory",
+"title": "Leica Visoflex for Ring 16462 (OUEPO) 90/2、135/2.8 for accessory",
+"price": "¥45,000",
+"source": "マツバラ光機 (일본)",
+"hint": "check"
+},
+{
 "url": "https://classic.leica-camera.com/en/Leica-OTZFO-16465-Prototype-Focusing-Mount/25225-290",
 "entity": "leica:acc:visoflex-mount:16464",
 "ratio": 3.9,
@@ -743,7 +763,7 @@
 {
 "url": "https://cardinalcameraused.com/products/leica-leitz-16471-j-and-16472-k-otrpo-extension-tube-set-for-visoflex",
 "entity": "leica:acc:visoflex-tube:16471",
-"ratio": 3.74,
+"ratio": 3.75,
 "category": "Accessory",
 "title": "Leica 16556 Leitz M Bellows II Manual Focus Close Up Adapter w/ 16471 J and 16472 K tubes",
 "price": "$100",
@@ -753,7 +773,7 @@
 {
 "url": "https://www.pelicancamera.com/product/라이카-leica-16471-비조플렉스-visoflex시스템용-매크로-연장-튜브/104/category/42/display/1/",
 "entity": "leica:acc:visoflex-tube:16471",
-"ratio": 6.99,
+"ratio": 7.0,
 "category": "Accessory",
 "title": "Leica Leica 16471 비조플렉스 Visoflex시스템용 매크로 연장 튜브",
 "price": "250,000원",
@@ -773,7 +793,7 @@
 {
 "url": "https://schouten-select.com/products/leica-m-edition-leica-60-null-series-box",
 "entity": "leica:body:0-series-2004",
-"ratio": 7.15,
+"ratio": 7.14,
 "category": "Body",
 "title": "Leica M Edition \"Leica 60\" Null Series",
 "price": "€12,500",
@@ -826,7 +846,7 @@
 "ratio": 0.01,
 "category": "Body",
 "title": "Leica C1 Black",
-"price": "¥971",
+"price": "¥972",
 "source": "Film Camera Tokyo (일본)",
 "hint": "check"
 },
@@ -973,7 +993,7 @@
 {
 "url": "https://acephoto.net/holding/pre-owned-leica-ii-1933-w-50mm-f-3-5-lens-batch-created-1-600/",
 "entity": "leica:body:ii:standard",
-"ratio": 3.68,
+"ratio": 3.69,
 "category": "Body",
 "title": "Leica II BLACK (1933) (Total Made:1,600). W/ Lens (SN:157609) Elmar 50mm(~5cm) f/3.5, built in 1933.",
 "price": "$3,330.89",
@@ -1041,6 +1061,16 @@
 "hint": "check"
 },
 {
+"url": "https://www.fotootticacavour.com/products/leica-iii-model-f-chrome-finish-con-elmar-50mm-f-3-5316618-500957",
+"entity": "leica:body:iii:standard",
+"ratio": 2.53,
+"category": "Body",
+"title": "Leica III (Model F) + Elmar 50mm f3.5 + Elmar 90mm f4",
+"price": "€1,000",
+"source": "Foto Ottica Cavour (이탈리아)",
+"hint": "set"
+},
+{
 "url": "https://fotopro24.de/Analog/72215-III_DRP_Ernst_Leitz_Wetzlar_mit_Leitz_Elmar_3_5___5_cm_Objektiv.html",
 "entity": "leica:body:iii:standard",
 "ratio": 2.53,
@@ -1048,16 +1078,6 @@
 "title": "Leica III DRP Ernst Leitz Wetzlar mit Leitz Elmar 50mm f3.5 Objektiv",
 "price": "€999",
 "source": "fotopro24 (독일)",
-"hint": "set"
-},
-{
-"url": "https://www.fotootticacavour.com/products/leica-iii-model-f-chrome-finish-con-elmar-50mm-f-3-5316618-500957",
-"entity": "leica:body:iii:standard",
-"ratio": 2.54,
-"category": "Body",
-"title": "Leica III (Model F) + Elmar 50mm f3.5 + Elmar 90mm f4",
-"price": "€1,000",
-"source": "Foto Ottica Cavour (이탈리아)",
 "hint": "set"
 },
 {
@@ -1153,7 +1173,7 @@
 {
 "url": "https://www.newoldcamera.com/Scheda.aspx?Codice=19U4537",
 "entity": "leica:body:iiic:standard",
-"ratio": 3.01,
+"ratio": 3.0,
 "category": "Body",
 "title": "Leica IIIC + 50mm f/3.5 ELMAR \"FEDERICO GAROLLA\"",
 "price": "€1,390",
@@ -1163,7 +1183,7 @@
 {
 "url": "https://www.vintagecameragear.com/produkt/leica-iiic-summitar-5cm-50mm-special-number-660000-leitz-top-condition-93300/",
 "entity": "leica:body:iiic:standard",
-"ratio": 3.2,
+"ratio": 3.19,
 "category": "Body",
 "title": "Leica IIIc Summitar 5cm 50mm special number 660000 Leitz top condition",
 "price": "€1,480",
@@ -1173,7 +1193,7 @@
 {
 "url": "https://www.fujiicamera.com/item.php?i=2698",
 "entity": "leica:body:iiic:standard",
-"ratio": 9.81,
+"ratio": 9.8,
 "category": "Body",
 "title": "Leica IIIc Summitar50mm f 2 空軍 ルフトワッフェン アイゲンチューム刻印",
 "price": "¥785,000",
@@ -1213,7 +1233,7 @@
 {
 "url": "https://muhan8.co.kr/product/leica-iiif-l-28mm-f63-hektor-silvernbsp외부93-내부93바디-캡-렌즈-캡뒷위탁제품/1185/category/105/display/1/",
 "entity": "leica:body:iiif:standard",
-"ratio": 3.4,
+"ratio": 3.41,
 "category": "Body",
 "title": "Leica IIIf + L 28mm f6.3 Hektor Silver",
 "price": "2,380,000원",
@@ -1223,7 +1243,7 @@
 {
 "url": "https://www.japancamerahunter.com/product/leica-iiif-red-dial-w-elmar-5cm-f2-syoom-winder-sbooi-finder/",
 "entity": "leica:body:iiif:standard",
-"ratio": 4.78,
+"ratio": 4.79,
 "category": "Body",
 "title": "Leica IIIf Red Dial w/Elmar 50mm f3.5",
 "price": "$2,500",
@@ -1233,7 +1253,7 @@
 {
 "url": "https://acephoto.net/holding/pre-owned-leica-iiif-1951-52-w-50mm-f-1-5-lens-batch-created-30-000/",
 "entity": "leica:body:iiif:standard",
-"ratio": 4.99,
+"ratio": 5.0,
 "category": "Body",
 "title": "Leica IIIF (1951-52) SN#: 588420, 891997 w/ 50mm F/1.5 lens (Total Made: 30,000)",
 "price": "$2,609.99",
@@ -1263,7 +1283,7 @@
 {
 "url": "https://kamerahaus.com/products/pre-owned-leica-leicaflex-sl-navy-edition-1257188",
 "entity": "leica:body:leicaflex-sl:review",
-"ratio": 6.91,
+"ratio": 6.93,
 "category": "Body",
 "title": "Leica Leicaflex SL \"Navy Edition\"",
 "price": "$4,995",
@@ -1273,7 +1293,7 @@
 {
 "url": "https://fk-secondhand.com/shop/leica-leicaflex-sl-mod-olympia-72-mit-summicron-50mm-f-20-1335888/",
 "entity": "leica:body:leicaflex-sl:standard",
-"ratio": 3.93,
+"ratio": 3.92,
 "category": "Body",
 "title": "Leica Leicaflex SL / Mod. Olympia 72 mit Summicron 50mm f/2.0",
 "price": "EUR 1,299",
@@ -1333,7 +1353,7 @@
 {
 "url": "https://schouten-select.com/products/leica-m-monochrom-signature-by-andy-summers-box-1",
 "entity": "leica:body:m-monochrom-ccd:standard",
-"ratio": 5.83,
+"ratio": 5.82,
 "category": "Body",
 "title": "Leica M Monochrom \"Signature\" by Andy Summers",
 "price": "€22,500",
@@ -1403,7 +1423,7 @@
 {
 "url": "https://www.roter-punkt-kamera.de/product/leica-m3-silber-single-stroke-ss-werkstatt-geprueft-mit-seriennummer-top/",
 "entity": "leica:body:m3:single-stroke",
-"ratio": 2.91,
+"ratio": 2.9,
 "category": "Body",
 "title": "Leica M3 silver Single Stroke SS with Seriennummer Top Body",
 "price": "€4,365",
@@ -1413,7 +1433,7 @@
 {
 "url": "https://www.fotocuratolo.it/prodotto/8868-usato-garantito-2-anni-usato-leica-m3-ottica-summilux-50mm-f-14-custodia-in-pelle-originale",
 "entity": "leica:body:m3:standard",
-"ratio": 2.63,
+"ratio": 2.62,
 "category": "Body",
 "title": "Leica M3 with SUMMILUX 50mm f1.4 leather case",
 "price": "€4,490",
@@ -1423,7 +1443,7 @@
 {
 "url": "https://www.sazinzibb.com/product/leica-m3-m-50mm-f2-summicron-dr-brass-set/17028/category/28/display/1/",
 "entity": "leica:body:m3:standard",
-"ratio": 2.87,
+"ratio": 2.86,
 "category": "Body",
 "title": "Leica M3 + M 50mm f2 Summicron DR Brass SET",
 "price": "7,000,000원",
@@ -1433,7 +1453,7 @@
 {
 "url": "https://leicastore.pl/aparaty-6/leica-m3-wunderbares-set",
 "entity": "leica:body:m3:standard",
-"ratio": 4.36,
+"ratio": 4.35,
 "category": "Body",
 "title": "Leica M3 - wunderbares Set",
 "price": "33,000 zł",
@@ -1443,7 +1463,7 @@
 {
 "url": "https://www.japancamerahunter.com/product/leica-m4-p-35-2-asph-maizaru-naval-arsenal/",
 "entity": "leica:body:m4-p:standard",
-"ratio": 4.1,
+"ratio": 4.11,
 "category": "Body",
 "title": "Leica M4-P & 35mm f2.0 ASPH Maizaru Naval Arsenal",
 "price": "$10,500",
@@ -1463,7 +1483,7 @@
 {
 "url": "https://five-star-camera.com/products/f0032540",
 "entity": "leica:body:m4:black-paint",
-"ratio": 3.17,
+"ratio": 3.18,
 "category": "Body",
 "title": "Leica M4 Black Paint Seriai# 1181xxxx 1967 Years Model Rangefinder Film Camera",
 "price": "$27,747",
@@ -1473,7 +1493,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340488336",
 "entity": "leica:body:m4:black-paint",
-"ratio": 3.61,
+"ratio": 3.62,
 "category": "Body",
 "title": "Leica M4 Body BlackPaint (シリアルナンバー1181501-1182000)",
 "price": "¥5,110,000",
@@ -1483,7 +1503,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340572967",
 "entity": "leica:body:m4:black-paint",
-"ratio": 3.69,
+"ratio": 3.7,
 "category": "Body",
 "title": "Leica M4 Body BlackPaint (シリアルナンバー1181501-1182000)",
 "price": "¥5,225,000",
@@ -1513,7 +1533,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340504951",
 "entity": "leica:body:m4:black-paint",
-"ratio": 5.16,
+"ratio": 5.17,
 "category": "Body",
 "title": "Leica M4 Body BlackPaint (シリアルナンバー1181501-1182000)",
 "price": "¥7,300,000",
@@ -1521,19 +1541,9 @@
 "hint": "edition"
 },
 {
-"url": "https://www.used-photo.de/product/leica-m6-traveller-edtion-sehr-selten/",
-"entity": "leica:body:m6:traveller",
-"ratio": 2.5,
-"category": "Body",
-"title": "Leica M6 Traveller Edtion",
-"price": "€8,990",
-"source": "used-photo.de (독일)",
-"hint": "check"
-},
-{
 "url": "https://www.robertwhite.co.uk/products/pre-owned-leica-m6-0-72-ttl-millennium-camera-set-with-35mm-f2-50mm-f1-4-black-paint",
 "entity": "leica:body:m6:ttl-millennium",
-"ratio": 3.23,
+"ratio": 3.22,
 "category": "Body",
 "title": "Leica M6 0.72 TTL Millennium Camera Set with 35mm f2 & 50mm f1.4 Black Paint",
 "price": "£24,499",
@@ -1583,7 +1593,7 @@
 {
 "url": "https://mkkcamera.com/products/leica-mp-classic-black-paint-film-rangefinder-camera-10317-10317-22551",
 "entity": "leica:body:mp-film:black-paint",
-"ratio": 5.67,
+"ratio": 5.68,
 "category": "Body",
 "title": "Leica MP Classic Black Paint Film Rangefinder Camera 10317 10317",
 "price": "HK$268,000",
@@ -1613,7 +1623,7 @@
 {
 "url": "https://five-star-camera.com/products/f0046664",
 "entity": "leica:body:r3:safari",
-"ratio": 3.79,
+"ratio": 3.8,
 "category": "Body",
 "title": "Leica R3 Electronic Safari + ELMARIT-R 28/2.8 + SUMMICRON-R 50/2",
 "price": "$2,834",
@@ -1663,7 +1673,7 @@
 {
 "url": "https://www.ffordes.com/p/10844L/leica-sl/sl2-50mm-f2-asph-summicron-sl-black",
 "entity": "leica:body:sl2",
-"ratio": 2.59,
+"ratio": 2.58,
 "category": "Body",
 "title": "Leica SL2 + 50mm F2 Asph Summicron SL - Black",
 "price": "£5,299.00",
@@ -1736,7 +1746,7 @@
 "ratio": 0.4,
 "category": "Body",
 "title": "LEITZ LEICA STANDARD BLACK PAINT WITH NICKEL ELEMENTS NO. 102904 ELMAR",
-"price": "HK$2,161",
+"price": "HK$2,159",
 "source": "Artra Lab (홍콩)",
 "hint": "set"
 },
@@ -1753,7 +1763,7 @@
 {
 "url": "https://www.japancamerahunter.com/product/leica-standard-model-e-nickel-elmar-5cm-3-5/",
 "entity": "leica:body:standard:standard",
-"ratio": 3.59,
+"ratio": 3.6,
 "category": "Body",
 "title": "Leica Standard Model E + Nickel Elmar 50mm f3.5",
 "price": "$2,500",
@@ -1793,7 +1803,7 @@
 {
 "url": "https://www.pelicancamera.com/product/라이카-leica-cl-summicron-c-40mm-f2-elmar-c-90mm-f4/611/category/42/display/1/",
 "entity": "leica:lens:elmar-c:90",
-"ratio": 5.76,
+"ratio": 5.77,
 "category": "Lens",
 "title": "Leica Leica CL SUMMICRON-C 40mm f2.0 Elmar-C 90mm f4.0",
 "price": "2,350,000원",
@@ -1913,7 +1923,7 @@
 {
 "url": "https://www.japancamerahunter.com/product/leica-elmar-r-4-180-safari/",
 "entity": "leica:lens:elmar-r:180",
-"ratio": 3.01,
+"ratio": 3.02,
 "category": "Lens",
 "title": "Leica Elmar R 180mm f4.0 Safari",
 "price": "$900",
@@ -1923,7 +1933,7 @@
 {
 "url": "https://lskamera.com/leica-mountain-elmar-105cm-f63-black-paintnickel",
 "entity": "leica:lens:elmar:105",
-"ratio": 3.16,
+"ratio": 3.17,
 "category": "Lens",
 "title": "Leica Mountain Elmar 10.5cm f/6.3 Black Paint/Nickel",
 "price": "HK$19,800",
@@ -1933,7 +1943,7 @@
 {
 "url": "https://shphoto.de/ernst-leitz-wezlar-elmar-4-5-135-leica-m39-screw-mount-nickel.html",
 "entity": "leica:lens:elmar:135:f4.5",
-"ratio": 3.53,
+"ratio": 3.52,
 "category": "Lens",
 "title": "Leica Elmar 135mm f4.5 M39 Screw Mount nickel",
 "price": "€659",
@@ -1943,7 +1953,7 @@
 {
 "url": "https://cameraboutique.at/products/leica-elmar-m-39-gewinde-4-5-135-mm-chrom-raritat-aussergewohnlich-guter-zustand",
 "entity": "leica:lens:elmar:135:f4.5",
-"ratio": 3.74,
+"ratio": 3.73,
 "category": "Lens",
 "title": "Leica Elmar M39 135mm f4.5 nickel",
 "price": "€699",
@@ -1963,7 +1973,7 @@
 {
 "url": "https://cameranonaniwa.jp/shop/g/g2221070502159/",
 "entity": "leica:lens:elmar:135:unspecified",
-"ratio": 0.44,
+"ratio": 0.45,
 "category": "Lens",
 "title": "Leica Elmar 135/4",
 "price": "¥20,800",
@@ -2193,7 +2203,7 @@
 {
 "url": "https://www.fotopazdera.cz/katalog/bazar/podkategorie-bazar/objektivy/s-pevnym-ohniskem_403/produkt/objektiv-leica-bajonet-m-elmar-90mm-1-4f",
 "entity": "leica:lens:elmar:90:unspecified",
-"ratio": 3.04,
+"ratio": 3.03,
 "category": "Lens",
 "title": "Leica M-mount Elmar 90mm f4",
 "price": "Kč 15,000",
@@ -2203,7 +2213,7 @@
 {
 "url": "https://www.ffordes.com/p/SOR-28-087349/leica-m/90mm-f4-elmar",
 "entity": "leica:lens:elmar:90:unspecified",
-"ratio": 3.25,
+"ratio": 3.24,
 "category": "Lens",
 "title": "Leica 90mm F4 Elmar",
 "price": "£549.00",
@@ -2213,7 +2223,7 @@
 {
 "url": "https://www.leica-store-konstanz.de/leicastore_sh/elmar-9cm-4-0-676053/",
 "entity": "leica:lens:elmar:90:unspecified",
-"ratio": 3.37,
+"ratio": 3.36,
 "category": "Lens",
 "title": "Leica Elmar 90mm f4.0 L39",
 "price": "€680",
@@ -2293,7 +2303,7 @@
 {
 "url": "https://leica-storebando.co.kr/product/위탁-m-904-elmar/21838/category/442/display/1/",
 "entity": "leica:lens:elmar:90:unspecified",
-"ratio": 7.02,
+"ratio": 7.03,
 "category": "Lens",
 "title": "[위탁] M 90/4 Elmar",
 "price": "2,030,000원",
@@ -2343,7 +2353,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Elmarit-M-28mm-f-2.8-Transitional-11801/11801SH-2315133",
 "entity": "leica:lens:elmarit-m:28:unspecified",
-"ratio": 4.9,
+"ratio": 4.89,
 "category": "Lens",
 "title": "Leica Elmarit-M 28mm f2.8 Transitional 11801",
 "price": "£4,500",
@@ -2353,7 +2363,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Elmarit-2.8-28mm-11801/35621-1",
 "entity": "leica:lens:elmarit-m:28:unspecified",
-"ratio": 4.92,
+"ratio": 4.91,
 "category": "Lens",
 "title": "Leica Elmarit 28mm f2.8 11801",
 "price": "€5,400",
@@ -2363,7 +2373,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Elmarit-M-28-f-2.8-11801/11801SH-2062307",
 "entity": "leica:lens:elmarit-m:28:unspecified",
-"ratio": 5.1,
+"ratio": 5.11,
 "category": "Lens",
 "title": "Leica Elmarit-M 28 f2.8 11801",
 "price": "$6,000",
@@ -2401,16 +2411,6 @@
 "hint": "check"
 },
 {
-"url": "https://www.pelicancamera.com/product/라이카-leica-elmarit-90mm-f28/59/category/42/display/1/",
-"entity": "leica:lens:elmarit-m:90:unspecified",
-"ratio": 0.31,
-"category": "Lens",
-"title": "Leica leica Elmarit 90mm f2.8",
-"price": "350,000원",
-"source": "펠리칸카메라",
-"hint": "check"
-},
-{
 "url": "https://leica-store-heidelberg.de/products/leitz-wetzlar-elmarit-f2-8-90mm",
 "entity": "leica:lens:elmarit-m:90:unspecified",
 "ratio": 0.32,
@@ -2418,6 +2418,16 @@
 "title": "Leitz Wetzlar Elmarit-M 90mm f2.8",
 "price": "€250",
 "source": "Leica Store Heidelberg (독일)",
+"hint": "check"
+},
+{
+"url": "https://www.pelicancamera.com/product/라이카-leica-elmarit-90mm-f28/59/category/42/display/1/",
+"entity": "leica:lens:elmarit-m:90:unspecified",
+"ratio": 0.32,
+"category": "Lens",
+"title": "Leica leica Elmarit 90mm f2.8",
+"price": "350,000원",
+"source": "펠리칸카메라",
 "hint": "check"
 },
 {
@@ -2433,7 +2443,7 @@
 {
 "url": "https://www.camera31.com/leitz-elmarit-2-8-90mm/",
 "entity": "leica:lens:elmarit-m:90:unspecified",
-"ratio": 0.34,
+"ratio": 0.35,
 "category": "Lens",
 "title": "Leitz Elmarit 90mm f2.8",
 "price": "EUR 270",
@@ -2453,7 +2463,7 @@
 {
 "url": "https://schouten-select.com/products/leica-90mm-f2-8-elmarit-m-titanium-3",
 "entity": "leica:lens:elmarit-m:90:unspecified",
-"ratio": 2.74,
+"ratio": 2.77,
 "category": "Lens",
 "title": "Leica 90mm f2.8 Elmarit-M Titanium",
 "price": "€2,150",
@@ -2463,7 +2473,7 @@
 {
 "url": "https://schouten-select.com/products/leica-90mm-f2-8-elmarit-m-titanium",
 "entity": "leica:lens:elmarit-m:90:unspecified",
-"ratio": 2.74,
+"ratio": 2.77,
 "category": "Lens",
 "title": "Leica 90mm f2.8 Elmarit-M Titanium",
 "price": "€2,150",
@@ -2473,7 +2483,7 @@
 {
 "url": "https://www.panajou.fr/objectifs-photo-d-occasion/leica-elmarit-m-90mm-f-2-8-silver-occasion_p42382",
 "entity": "leica:lens:elmarit-m:90:unspecified",
-"ratio": 4.47,
+"ratio": 4.51,
 "category": "Lens",
 "title": "Leica Elmarit-M 90mm f/2.8 Silver",
 "price": "€3,500",
@@ -2513,7 +2523,7 @@
 {
 "url": "https://victorycamera.com/products/leitz-leica-elmarit-r-135mm-f2-8-rom-slr-lens-mint",
 "entity": "leica:lens:elmarit-r:135",
-"ratio": 4.6,
+"ratio": 4.61,
 "category": "Lens",
 "title": "Leitz Leica Elmarit-R 135mm f2.8 ROM SLR Lens",
 "price": "$1,295",
@@ -2523,7 +2533,7 @@
 {
 "url": "https://leica-storebando.co.kr/product/위탁-r-18028-elmarit-black/20322/category/442/display/1/",
 "entity": "leica:lens:elmarit-r:180",
-"ratio": 4.39,
+"ratio": 4.4,
 "category": "Lens",
 "title": "[위탁] R 180/2.8 Elmarit (Black)",
 "price": "2,200,000원",
@@ -2621,9 +2631,19 @@
 "hint": "check"
 },
 {
-"url": "https://mkkcamera.com/products/leica-elmarit-r-28mm-f2-8-e55-ver-ii-v-2-rom-boxed-11333-23022",
+"url": "https://schouten-select.com/products/leica-28mm-f2-8-elmarit-r-rom-box-1",
 "entity": "leica:lens:elmarit-r:28",
 "ratio": 3.08,
+"category": "Lens",
+"title": "Leica 28mm f2.8 Elmarit-R ROM",
+"price": "€2,000",
+"source": "Schouten Select (네덜란드)",
+"hint": "check"
+},
+{
+"url": "https://mkkcamera.com/products/leica-elmarit-r-28mm-f2-8-e55-ver-ii-v-2-rom-boxed-11333-23022",
+"entity": "leica:lens:elmarit-r:28",
+"ratio": 3.09,
 "category": "Lens",
 "title": "Leica Elmarit-R 28mm/F2.8 E55 Ver.II V.2 ROM Boxed 11333",
 "price": "HK$16,800",
@@ -2633,21 +2653,11 @@
 {
 "url": "https://mkkcamera.com/products/leica-elmarit-r-28mm-f2-8-e55-ver-ii-v-2-lens-yr-1993-germany-11333-87946",
 "entity": "leica:lens:elmarit-r:28",
-"ratio": 3.08,
+"ratio": 3.09,
 "category": "Lens",
 "title": "Leica Elmarit-R 28mm/F2.8 E55 Ver.II V.2 Lens Yr.1993 Germany 11333",
 "price": "HK$16,800",
 "source": "M & K Kamera (홍콩)",
-"hint": "check"
-},
-{
-"url": "https://schouten-select.com/products/leica-28mm-f2-8-elmarit-r-rom-box-1",
-"entity": "leica:lens:elmarit-r:28",
-"ratio": 3.08,
-"category": "Lens",
-"title": "Leica 28mm f2.8 Elmarit-R ROM",
-"price": "€2,000",
-"source": "Schouten Select (네덜란드)",
 "hint": "check"
 },
 {
@@ -2673,7 +2683,7 @@
 {
 "url": "https://www.fujikoshi-camera.com/shopdetail/000000018754/006/X/page2/order/",
 "entity": "leica:lens:elmarit-r:35",
-"ratio": 2.8,
+"ratio": 2.81,
 "category": "Lens",
 "title": "Leica ELMARIT-R 35mm f2.8 (1-CAM) Silver",
 "price": "¥242,000",
@@ -2683,7 +2693,7 @@
 {
 "url": "https://cameranonaniwa.jp/shop/g/g2111012431572/",
 "entity": "leica:lens:elmarit-r:90",
-"ratio": 2.89,
+"ratio": 2.9,
 "category": "Lens",
 "title": "Leica Elmarit-R 90/2.8(3CAM)",
 "price": "¥177,000",
@@ -2693,7 +2703,7 @@
 {
 "url": "https://mkkcamera.com/products/leitz-leica-eliarit-r-90mm-f2-8-ser-vii-rare-lens-yr-1969-germany-21270",
 "entity": "leica:lens:elmarit-r:90",
-"ratio": 5.67,
+"ratio": 5.68,
 "category": "Lens",
 "title": "LEITZ Leica Elmarit-R 90mm/F2.8 Misprint Eliarit Rare Lens Yr.1969 Germany",
 "price": "HK$16,800",
@@ -2741,6 +2751,16 @@
 "hint": "check"
 },
 {
+"url": "https://cameranonaniwa.jp/shop/g/g2221070473589/",
+"entity": "leica:lens:hektor:135",
+"ratio": 0.36,
+"category": "Lens",
+"title": "Leica Hektor 13.5cm/4.5 M",
+"price": "¥8,800",
+"source": "카메라노나니와 (일본)",
+"hint": "check"
+},
+{
 "url": "https://jbvfoto.de/leica-leitz-wetzlar-hektor-45-135mm-m39-fungus-nottested",
 "entity": "leica:lens:hektor:135",
 "ratio": 0.36,
@@ -2748,16 +2768,6 @@
 "title": "Leitz Hektor 135mm f4.5 (L39)",
 "price": "€50",
 "source": "JBV Foto (독일)",
-"hint": "check"
-},
-{
-"url": "https://cameranonaniwa.jp/shop/g/g2221070473589/",
-"entity": "leica:lens:hektor:135",
-"ratio": 0.37,
-"category": "Lens",
-"title": "Leica Hektor 13.5cm/4.5 M",
-"price": "¥8,800",
-"source": "카메라노나니와 (일본)",
 "hint": "check"
 },
 {
@@ -2781,6 +2791,16 @@
 "hint": "check"
 },
 {
+"url": "https://www.used.cl/leica-hektor-135mm-f45-usado-copiar",
+"entity": "leica:lens:hektor:135",
+"ratio": 2.51,
+"category": "Lens",
+"title": "Leica Hektor 135mm f4.5",
+"price": "CLP 380,000",
+"source": "Used.cl (칠레)",
+"hint": "check"
+},
+{
 "url": "https://www.ilcontattostore.it/usato-obiettivi-manuali/obiettivo-leica-m-13545-hektor/",
 "entity": "leica:lens:hektor:135",
 "ratio": 2.51,
@@ -2798,16 +2818,6 @@
 "title": "Leica Leica Hektor 135mm f4.5 L마운트",
 "price": "500,000원",
 "source": "펠리칸카메라",
-"hint": "check"
-},
-{
-"url": "https://www.used.cl/leica-hektor-135mm-f45-usado-copiar",
-"entity": "leica:lens:hektor:135",
-"ratio": 2.54,
-"category": "Lens",
-"title": "Leica Hektor 135mm f4.5",
-"price": "CLP 380,000",
-"source": "Used.cl (칠레)",
 "hint": "check"
 },
 {
@@ -2833,7 +2843,7 @@
 {
 "url": "https://mediajoycamera.com/item-detail/1366915",
 "entity": "leica:lens:hektor:135",
-"ratio": 4.57,
+"ratio": 4.56,
 "category": "Lens",
 "title": "Leica Hektor 135mm f4.5 M",
 "price": "¥110,000",
@@ -2843,7 +2853,7 @@
 {
 "url": "https://fotopro24.de/Winkelsucher/72835-Leitz_Winkel_Repro_Sucher_mit_Hektor_4_5_135_Objektiv.html",
 "entity": "leica:lens:hektor:135",
-"ratio": 5.02,
+"ratio": 5.01,
 "category": "Lens",
 "title": "Leitz Winkel Repro Sucher mit Hektor 135mm f4.5 Objektiv",
 "price": "€699",
@@ -2853,7 +2863,7 @@
 {
 "url": "https://www.ilcontattostore.it/usato-obiettivi-manuali/leica-hektor-13-5cm4-5-stapo-karlsruhe-39x1-ghestapo-xx-guerra-mondiale/",
 "entity": "leica:lens:hektor:135",
-"ratio": 10.56,
+"ratio": 10.53,
 "category": "Lens",
 "title": "Leica Hektor 13.5cm f/4.5 Stapo Karlsruhe (L39) Gestapo II Guerra Mondiale",
 "price": "€1,470",
@@ -2983,7 +2993,7 @@
 {
 "url": "https://schouten-select.com/products/leica-50mm-f0-95-noctilux-m-asph-titan-box-1",
 "entity": "leica:lens:noctilux-m:50:f0.95",
-"ratio": 6.44,
+"ratio": 6.43,
 "category": "Lens",
 "title": "Leica 50mm f0.95 Noctilux-M ASPH Titan",
 "price": "€49,500",
@@ -2993,7 +3003,7 @@
 {
 "url": "https://www.cameraobscuraelburg.nl/product/leica-noctilux-0-95-50mm-asph-11612-edition-titan/",
 "entity": "leica:lens:noctilux-m:50:f0.95",
-"ratio": 6.51,
+"ratio": 6.49,
 "category": "Lens",
 "title": "Leica Noctilux 0.95/50mm ASPH. 11612 Edition ‘Titan’",
 "price": "€49,999",
@@ -3013,7 +3023,7 @@
 {
 "url": "https://kamerahaus.com/products/pre-owned-leica-50mm-f1-2-noctilux-m-asph-2254739",
 "entity": "leica:lens:noctilux-m:50:f1.2-asph",
-"ratio": 4.26,
+"ratio": 4.27,
 "category": "Lens",
 "title": "Leica 50mm f1.2 Noctilux-M ASPH.",
 "price": "$24,995",
@@ -3023,7 +3033,7 @@
 {
 "url": "https://www.fotopia.com.hk/#!product/showAjax/4322/Leica%20Noctilux-M%2050mm%20F1.2%20ASPH%20-%20Silver%20/%2011702?stock=32439",
 "entity": "leica:lens:noctilux-m:50:f1.2-asph",
-"ratio": 10.84,
+"ratio": 10.86,
 "category": "Lens",
 "title": "Leica Noctilux-M 50mm F1.2 ASPH - Silver / 11702",
 "price": "HK$498,000",
@@ -3103,7 +3113,7 @@
 {
 "url": "https://www.fujikoshi-camera.com/shopdetail/000000022429/006/X/page1/order/",
 "entity": "leica:lens:summar:50",
-"ratio": 10.43,
+"ratio": 10.42,
 "category": "Lens",
 "title": "Leica Summar-L 50mm f2.0 (ヒョットコ)",
 "price": "¥693,000",
@@ -3113,7 +3123,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Summar-rigid-Nickel-2-5cm/35981-1",
 "entity": "leica:lens:summar:50",
-"ratio": 10.93,
+"ratio": 10.91,
 "category": "Lens",
 "title": "Leica Summar rigid Nickel 5cm f2.0",
 "price": "€4,200",
@@ -3211,6 +3221,16 @@
 "hint": "check"
 },
 {
+"url": "https://www.apertureuk.com/leica-28mm-f56-summaron-m-black-alc176601.html",
+"entity": "leica:lens:summaron-m:28:f5.6:reissue",
+"ratio": 2.91,
+"category": "Lens",
+"title": "Leica 28mm f5.6 Summaron-M Black",
+"price": "£5,490",
+"source": "Aperture (영국)",
+"hint": "check"
+},
+{
 "url": "https://www.mfcamera.com/products/leica-summaron-m-28mm-f5-6-matte-black-lens-11928-like-new-minus",
 "entity": "leica:lens:summaron-m:28:f5.6:reissue",
 "ratio": 2.91,
@@ -3218,16 +3238,6 @@
 "title": "Leica Summaron-M 28mm f5.6 Matte Black",
 "price": "$7,000",
 "source": "MF Camera (미국)",
-"hint": "check"
-},
-{
-"url": "https://www.apertureuk.com/leica-28mm-f56-summaron-m-black-alc176601.html",
-"entity": "leica:lens:summaron-m:28:f5.6:reissue",
-"ratio": 2.92,
-"category": "Lens",
-"title": "Leica 28mm f5.6 Summaron-M Black",
-"price": "£5,490",
-"source": "Aperture (영국)",
 "hint": "check"
 },
 {
@@ -3243,7 +3253,7 @@
 {
 "url": "https://leicastore.pl/obiektywy-3/leica-28-f-5-6-summaron-m-matt-black",
 "entity": "leica:lens:summaron-m:28:f5.6:reissue",
-"ratio": 3.5,
+"ratio": 3.51,
 "category": "Lens",
 "title": "Leica Summaron-M 28mm f5.6 Matt Black",
 "price": "35,000 zł",
@@ -3293,7 +3303,7 @@
 {
 "url": "https://www.panajou.fr/objectifs-photo-d-occasion/leica-summicron-m-28mm-f-2-asph-occasion_p48434",
 "entity": "leica:lens:summicron-m:28:asph:unspecified",
-"ratio": 0.44,
+"ratio": 0.45,
 "category": "Lens",
 "title": "Leica Summicron-M 28mm f/2 ASPH.",
 "price": "€3,570",
@@ -3303,7 +3313,7 @@
 {
 "url": "https://www.saito-camera.com/det.php?id=37887",
 "entity": "leica:lens:summicron-m:35:asph:unspecified",
-"ratio": 3.76,
+"ratio": 3.75,
 "category": "Lens",
 "title": "Leica M-P (Typ240) サファリ Summicron-M 35mm f2 ASPH.Set",
 "price": "¥1,498,000",
@@ -3333,7 +3343,7 @@
 {
 "url": "https://www.japancamerahunter.com/product/leica-summicron-35-2-8-element-germany-clad/",
 "entity": "leica:lens:summicron-m:35:unspecified",
-"ratio": 3.03,
+"ratio": 3.04,
 "category": "Lens",
 "title": "Leica Summicron 35mm f2.0 8-Element Germany CLA'd",
 "price": "$6,000",
@@ -3353,7 +3363,7 @@
 {
 "url": "https://www.camerawest.com/products/leica-35mm-f2-summicron-8-element-black-1744530",
 "entity": "leica:lens:summicron-m:35:unspecified",
-"ratio": 10.11,
+"ratio": 10.13,
 "category": "Lens",
 "title": "Leica 35mm f2 Summicron 8-Element Black",
 "price": "$19,995",
@@ -3363,7 +3373,7 @@
 {
 "url": "https://leica-store.my/products/pre-owned-11308-leica-summicron-35mm-f-2",
 "entity": "leica:lens:summicron-m:35:v1-8element",
-"ratio": 2.82,
+"ratio": 2.83,
 "category": "Lens",
 "title": "LEICA SUMMICRON 35MM F/2 11308",
 "price": "MYR 47,350",
@@ -3373,7 +3383,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Summicron-M-35mm-f-2-V1-8-Element-Black/11308SH-2312870",
 "entity": "leica:lens:summicron-m:35:v1-8element",
-"ratio": 3.66,
+"ratio": 3.65,
 "category": "Lens",
 "title": "Leica Summicron-M 35mm f2 V1 8 Element Black (11308)",
 "price": "£11,500",
@@ -3403,7 +3413,7 @@
 {
 "url": "https://lskamera.com/leica-summicron-m-35mm-f2-ver1-8-element-black-yellow-scale",
 "entity": "leica:lens:summicron-m:35:v1-8element",
-"ratio": 5.33,
+"ratio": 5.34,
 "category": "Lens",
 "title": "Leica Summicron-M 35mm f/2 Ver.1 8-Element Black Yellow Scale",
 "price": "HK$168,000",
@@ -3413,7 +3423,7 @@
 {
 "url": "https://lskamera.com/leica-summicron-m-35mm-f2-ver1-red-scale-black-8-element-canada",
 "entity": "leica:lens:summicron-m:35:v1-8element",
-"ratio": 6.92,
+"ratio": 6.93,
 "category": "Lens",
 "title": "Leica Summicron-M 35mm f/2 Ver.1 Red Scale Black 8-element Canada",
 "price": "HK$218,000",
@@ -3433,7 +3443,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340822048",
 "entity": "leica:lens:summicron-m:35:v1-eyes",
-"ratio": 7.71,
+"ratio": 7.98,
 "category": "Lens",
 "title": "Leica Summicron-M 35mm F2.0 眼鏡付 Black",
 "price": "¥3,376,000",
@@ -3443,7 +3453,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340399205",
 "entity": "leica:lens:summicron-m:35:v1-eyes",
-"ratio": 8.8,
+"ratio": 9.1,
 "category": "Lens",
 "title": "Leica Summicron-M 35mm F2.0 眼鏡付 Black",
 "price": "¥3,849,700",
@@ -3453,7 +3463,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340814203",
 "entity": "leica:lens:summicron-m:35:v1-eyes",
-"ratio": 10.8,
+"ratio": 11.17,
 "category": "Lens",
 "title": "Leica Summicron-M 35mm F2.0 眼鏡付 Black",
 "price": "¥4,725,500",
@@ -3463,7 +3473,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340593184",
 "entity": "leica:lens:summicron-m:35:v1-eyes",
-"ratio": 13.57,
+"ratio": 14.04,
 "category": "Lens",
 "title": "Leica Summicron-M 35mm F2.0 眼鏡付 Black",
 "price": "¥5,940,000",
@@ -3476,7 +3486,7 @@
 "ratio": 0.01,
 "category": "Lens",
 "title": "Leica SUMMICRON-M 35mm F2 Silver E39 4th Germany 1993年",
-"price": "¥5,548",
+"price": "¥5,549",
 "source": "Film Camera Tokyo (일본)",
 "hint": "check"
 },
@@ -3486,7 +3496,7 @@
 "ratio": 0.01,
 "category": "Lens",
 "title": "Leica SUMMICRON-M 35mm F2 4th 7 element CANADA 1979年",
-"price": "¥3,329",
+"price": "¥3,330",
 "source": "Film Camera Tokyo (일본)",
 "hint": "check"
 },
@@ -3573,7 +3583,7 @@
 {
 "url": "https://victorycamera.com/products/leica-summicron-m-50mm-f2-v4-rare-chrome-11825-lens-exc",
 "entity": "leica:lens:summicron-m:50:current",
-"ratio": 3.08,
+"ratio": 3.09,
 "category": "Lens",
 "title": "Leica Summicron-M 50mm f2 V4 Rare Chrome 11825 Lens",
 "price": "$4,945",
@@ -3583,7 +3593,7 @@
 {
 "url": "https://victorycamera.com/products/leica-summicron-m-50mm-f2-v4-rare-chrome-11825-lens-mint",
 "entity": "leica:lens:summicron-m:50:current",
-"ratio": 3.11,
+"ratio": 3.12,
 "category": "Lens",
 "title": "Leica Summicron-M 50mm f2 v4 Rare Chrome 11825 Lens",
 "price": "$4,995",
@@ -3593,7 +3603,7 @@
 {
 "url": "https://www.ekangsan.com/product/detail.html?product_no=4440&cate_no=163&display_group=1",
 "entity": "leica:lens:summicron-m:50:current",
-"ratio": 19.55,
+"ratio": 19.58,
 "category": "Lens",
 "title": "Leica Summicron 50mm F2 블렉페인트 시리얼 No, 1885... (5NO161002)",
 "price": "41,975,000원",
@@ -3606,7 +3616,7 @@
 "ratio": 0.01,
 "category": "Lens",
 "title": "LEICA SUMMICRON 90mm F2 2nd CANADA",
-"price": "¥1,179",
+"price": "¥1,180",
 "source": "Film Camera Tokyo (일본)",
 "hint": "check"
 },
@@ -3653,7 +3663,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Summicron-90mm-f-2-Silver-Chrome-11137/11137SH-3616246",
 "entity": "leica:lens:summicron-m:90",
-"ratio": 3.13,
+"ratio": 3.12,
 "category": "Lens",
 "title": "Leica Summicron 90mm f2 Silver Chrome 11137",
 "price": "£2,200",
@@ -3673,7 +3683,7 @@
 {
 "url": "https://kamerastore.com/products/leica-90mm-f2-summicron-type-ii-preset-black-invoo-00001-leica-m-t116833",
 "entity": "leica:lens:summicron-m:90",
-"ratio": 5.94,
+"ratio": 5.93,
 "category": "Lens",
 "title": "Leica 90mm f2 Summicron (Type II, Preset) (Black, INVOO / 00001)",
 "price": "€4,999",
@@ -3693,7 +3703,7 @@
 {
 "url": "https://www.photografica.com/products/brugt-leica-r-35-2-0-summicron-rom",
 "entity": "leica:lens:summicron-r:35",
-"ratio": 3.05,
+"ratio": 3.04,
 "category": "Lens",
 "title": "Leica Summicron-R 35mm f2.0 ROM",
 "price": "DKK 24,999",
@@ -3713,7 +3723,7 @@
 {
 "url": "https://leica-store.my/products/pre-owned-leica-elmarit-m-21mm-f2-8-black-copy-1",
 "entity": "leica:lens:summicron-r:90",
-"ratio": 3.26,
+"ratio": 3.27,
 "category": "Lens",
 "title": "Leica Summicron-R 90mm f/2, Black",
 "price": "MYR 8,280",
@@ -3736,7 +3746,7 @@
 "ratio": 0.01,
 "category": "Lens",
 "title": "LEICA SUMMICRON 50mm F2 Radioactive L39",
-"price": "¥1,734",
+"price": "¥1,735",
 "source": "Film Camera Tokyo (일본)",
 "hint": "check"
 },
@@ -3813,7 +3823,7 @@
 {
 "url": "https://m-camera.com/c-item-detail?ic=A000000980-6C",
 "entity": "leica:lens:summicron:50:collapsible",
-"ratio": 2.59,
+"ratio": 2.58,
 "category": "Lens",
 "title": "Leica 50mm f2 Summicron Collapsible L39",
 "price": "¥375,000",
@@ -3823,7 +3833,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Summicron-M39-11619-2-50mm/35799-12",
 "entity": "leica:lens:summicron:50:collapsible",
-"ratio": 2.72,
+"ratio": 2.71,
 "category": "Lens",
 "title": "Leica Summicron M39 11619 50mm f2.0",
 "price": "€2,280",
@@ -3883,7 +3893,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Summicron-M39-11619-2-50mm/33896-10",
 "entity": "leica:lens:summicron:50:collapsible",
-"ratio": 3.44,
+"ratio": 3.43,
 "category": "Lens",
 "title": "Leica Summicron M39 11619 50mm f2.0",
 "price": "€2,880",
@@ -3903,7 +3913,7 @@
 {
 "url": "https://schouten-select.com/products/leica-50mm-f2-summicron-m-m39-box-1",
 "entity": "leica:lens:summicron:50:collapsible",
-"ratio": 3.52,
+"ratio": 3.51,
 "category": "Lens",
 "title": "Leica 50mm f2 Summicron M39",
 "price": "€2,950",
@@ -3936,7 +3946,7 @@
 "ratio": 0.0,
 "category": "Lens",
 "title": "Leica Summicron 50mm F2 2nd",
-"price": "¥971",
+"price": "¥972",
 "source": "Film Camera Tokyo (일본)",
 "hint": "check"
 },
@@ -3993,7 +4003,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Summicron-M-2-50mmTransitional-V2-V3/11817SH-2269625",
 "entity": "leica:lens:summicron:50:v3",
-"ratio": 5.04,
+"ratio": 5.03,
 "category": "Lens",
 "title": "Leica Summicron-M 2/50mmTransitional V2/V3 (11817)",
 "price": "€5,890",
@@ -4003,7 +4013,7 @@
 {
 "url": "https://www.roter-punkt-kamera.de/product/leica-objektiv-summicron-50-mm-11817-mit-geraendeltem-fokussierring/",
 "entity": "leica:lens:summicron:50:v3",
-"ratio": 5.97,
+"ratio": 5.96,
 "category": "Lens",
 "title": "Leica Summicron 50mm #11817 3rd with gerändeltem Fokussierring",
 "price": "€6,975",
@@ -4023,7 +4033,7 @@
 {
 "url": "https://schouten-select.com/products/leica-35mm-f1-4-summilux-m-asph-fle-silver-70th-anniversary-republic-of-korea-box",
 "entity": "leica:lens:summilux-m:35:asph-fle",
-"ratio": 4.18,
+"ratio": 4.19,
 "category": "Lens",
 "title": "Leica 35mm f1.4 Summilux-M ASPH FLE Silver \"70th Anniversary Republic of Korea\"",
 "price": "€14,500",
@@ -4033,7 +4043,7 @@
 {
 "url": "https://schouten-select.com/products/leica-35mm-f1-4-summilux-m-asph-fle-black-paint-70th-anniversary-republic-of-korea-box",
 "entity": "leica:lens:summilux-m:35:asph-fle",
-"ratio": 8.8,
+"ratio": 8.81,
 "category": "Lens",
 "title": "Leica 35mm f1.4 Summilux-M ASPH FLE Black Paint \"70th Anniversary Republic of Korea\"",
 "price": "€30,500",
@@ -4043,7 +4053,7 @@
 {
 "url": "https://classic.leica-camera.com/en/Leica-Summilux-M-1.4-35mm-black/11300SH-4879863",
 "entity": "leica:lens:summilux-m:35:pre-asph-unspecified",
-"ratio": 7.74,
+"ratio": 7.75,
 "category": "Lens",
 "title": "Leica Summilux-M 35mm f1.4 black (11300)",
 "price": "CHF 22,650",
@@ -4053,7 +4063,7 @@
 {
 "url": "https://www.sazinzibb.com/product/신품-leica-m-35mm-f14-summilux-black-스틸림-복각/15499/category/28/display/1/",
 "entity": "leica:lens:summilux-m:35:steel-rim-reissue",
-"ratio": 5.39,
+"ratio": 5.4,
 "category": "Lens",
 "title": "신품 Leica M 35mm f1.4 Summilux Black 스틸림 복각",
 "price": "27,000,000원",
@@ -4073,7 +4083,7 @@
 {
 "url": "https://schouten-select.com/products/leica-35mm-f1-4-summilux-m-asph-fle-50mm-f0-95-noctilux-m-silver-set-70th-anniversary-republic-of-korea-box",
 "entity": "leica:lens:summilux-m:50:asph:silver-chrome",
-"ratio": 13.15,
+"ratio": 13.16,
 "category": "Lens",
 "title": "Leica 35mm f1.4 Summilux-M ASPH FLE + 50mm f0.95 Noctilux-M Silver Set \"70th Anniversary Republic of",
 "price": "€39,500",
@@ -4121,19 +4131,9 @@
 "hint": "check"
 },
 {
-"url": "https://www.used-photo.de/product/leica-summilux-m-50mm-f14-11855-traveller-edition/",
-"entity": "leica:lens:summilux-m:50:unspecified",
-"ratio": 2.5,
-"category": "Lens",
-"title": "Leica Summilux-M 50mm f1.4 11855 Traveller Edition",
-"price": "€5,499",
-"source": "used-photo.de (독일)",
-"hint": "edition"
-},
-{
 "url": "https://shop.kitamura.jp/ec/used/2119340850843",
 "entity": "leica:lens:summilux-m:50:unspecified",
-"ratio": 3.14,
+"ratio": 3.13,
 "category": "Lens",
 "title": "Leica Summilux M 50mm F1.4 E43で距離指標環直接Paint",
 "price": "¥1,191,400",
@@ -4153,7 +4153,7 @@
 {
 "url": "https://lskamera.com/leica-summilux-m-50mm-f14-ver1-silver-reverse-scallop-3",
 "entity": "leica:lens:summilux-m:50:v1",
-"ratio": 2.72,
+"ratio": 2.73,
 "category": "Lens",
 "title": "Leica Summilux-M 50mm f/1.4 Ver.1 Silver Reverse Scallop",
 "price": "HK$59,800",
@@ -4183,7 +4183,7 @@
 {
 "url": "https://leica-storebando.co.kr/product/위탁-m6m-5014-summilux-4세대-150주년-edition/21630/category/442/display/1/",
 "entity": "leica:lens:summilux-m:50:v4",
-"ratio": 5.32,
+"ratio": 5.38,
 "category": "Lens",
 "title": "[위탁] M6+M 50/1.4 Summilux 4세대 150주년 Edition",
 "price": "19,800,000원",
@@ -4303,7 +4303,7 @@
 {
 "url": "https://occasion.fototrade.lu/boutique/objectifs-materiel-occasion/leica-objectifs-materiel-occasion-materiel-occasion/leica-m-90-2-8-tele-elmarit/",
 "entity": "leica:lens:tele-elmarit-m:90:unspecified",
-"ratio": 0.41,
+"ratio": 0.4,
 "category": "Lens",
 "title": "Leica M 90mm f2.8 Tele Elmarit",
 "price": "EUR 249",
@@ -4323,7 +4323,7 @@
 {
 "url": "https://www.ekangsan.com/product/detail.html?product_no=5888&cate_no=163&display_group=1",
 "entity": "leica:lens:telyt-r:long:350",
-"ratio": 2.99,
+"ratio": 3.0,
 "category": "Lens",
 "title": "LEICA LEITZ TELYT-R 350mm F/4.8(32527xx)-e",
 "price": "2,750,000원",
@@ -4351,14 +4351,14 @@
 "hint": "check"
 },
 {
-"url": "https://fotopro24.de/Leica_R/39909-Telyt-R_5_6_560_+_5_6_400_+_Televit-R_Mount.html",
+"url": "https://www.saito-camera.com/det.php?id=40300",
 "entity": "leica:lens:telyt-r:long:560",
-"ratio": 2.67,
+"ratio": 0.44,
 "category": "Lens",
-"title": "Leica Telyt-R 560mm f5.6 + 400mm f5.6 + Televit-R Mount",
-"price": "€1,599",
-"source": "fotopro24 (독일)",
-"hint": "set"
+"title": "Leica Telyt R 560mm F6.8",
+"price": "¥49,800",
+"source": "斎藤カメラ (일본)",
+"hint": "check"
 },
 {
 "url": "https://shop.kitamura.jp/ec/used/2119341221529",
@@ -4483,7 +4483,7 @@
 {
 "url": "https://acephoto.net/cameras/pre-owned-leica-telyt-560mm-f-5-6-w-extension-tube-14137-leica-televit-pistol-grip-14136-for-m-mount/",
 "entity": "leica:lens:telyt:visoflex:560",
-"ratio": 2.55,
+"ratio": 2.56,
 "category": "Lens",
 "title": "Leica Telyt 560mm F/5.6 w/ Extension Tube (#14137), Leica Televit Pistol Grip (#14136), and Visoflex",
 "price": "$1,350.89",
@@ -4573,7 +4573,7 @@
 {
 "url": "https://www.lojaportssar.com.br/objetiva-leica-vario-elmar-r-75-200mm-f-45-usada/p",
 "entity": "leica:lens:vario-elmar-r:75-200",
-"ratio": 4.07,
+"ratio": 4.08,
 "category": "Lens",
 "title": "Leica Vario-Elmar-R 75-200mm F/4.5",
 "price": "BRL 4,995",
