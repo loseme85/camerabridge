@@ -9,37 +9,37 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1013,
+   "count": 1014,
    "example": "Leica M6 Silver 0.72x"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 879,
+   "count": 882,
    "example": "Leica M6 Silver 0.72x"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 830,
+   "count": 831,
    "example": "Leica M6 Silver 0.72x"
   },
   {
    "a": "leica:feature:meter",
    "b": "leica:feature:ttl-flash",
-   "count": 341,
+   "count": 343,
    "example": "Leica M6 TTL Silver 0.85x"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:ttl-flash",
-   "count": 297,
+   "count": 299,
    "example": "Leica M7 Black 0.72x [Japan Version]"
   },
   {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:mechanical",
-   "count": 281,
+   "count": 282,
    "example": "Leica M2 BlackPaint"
   },
   {
@@ -75,7 +75,7 @@
   {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:frameline-28",
-   "count": 229,
+   "count": 230,
    "example": "신품 Leica M11 Glossy Black City Edition \"BUSAN\""
   },
   {
@@ -93,8 +93,8 @@
   {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:meter",
-   "count": 158,
-   "example": "[중고] M6 TTL 0.72 Millennium (Black paint)"
+   "count": 159,
+   "example": "[위탁] MP 0.72 (Black paint)"
   },
   {
    "a": "leica:body:m10:standard",
@@ -117,19 +117,19 @@
   {
    "a": "leica:body:m11:standard",
    "b": "leica:feature:frameline-28",
-   "count": 133,
+   "count": 132,
    "example": "[중고] M11 (Silver)"
   },
   {
    "a": "leica:body:m7:standard",
    "b": "leica:feature:ttl-flash",
-   "count": 125,
+   "count": 127,
    "example": "Leica M7 Black 0.72x [Japan Version]"
   },
   {
    "a": "leica:body:m7:standard",
    "b": "leica:feature:meter",
-   "count": 125,
+   "count": 127,
    "example": "Leica M7 Black 0.72x [Japan Version]"
   },
   {
@@ -141,7 +141,7 @@
   {
    "a": "leica:body:m7:standard",
    "b": "leica:feature:frameline-28",
-   "count": 118,
+   "count": 120,
    "example": "Leica M7 Black 0.72x [Japan Version]"
   },
   {
@@ -189,26 +189,26 @@
   {
    "a": "leica:body:mp-film:black-paint",
    "b": "leica:feature:meter",
-   "count": 103,
-   "example": "[중고] MP 0.72 (Black paint)"
+   "count": 104,
+   "example": "[위탁] MP 0.72 (Black paint)"
   },
   {
    "a": "leica:body:mp-film:black-paint",
    "b": "leica:feature:mechanical",
-   "count": 103,
-   "example": "[중고] MP 0.72 (Black paint)"
+   "count": 104,
+   "example": "[위탁] MP 0.72 (Black paint)"
   },
   {
    "a": "leica:body:mp-film:black-paint",
    "b": "leica:feature:black-paint",
-   "count": 103,
-   "example": "[중고] MP 0.72 (Black paint)"
+   "count": 104,
+   "example": "[위탁] MP 0.72 (Black paint)"
   },
   {
    "a": "leica:body:mp-film:black-paint",
    "b": "leica:feature:frameline-28",
-   "count": 100,
-   "example": "[중고] MP 0.72 (Black paint)"
+   "count": 101,
+   "example": "[위탁] MP 0.72 (Black paint)"
   },
   {
    "a": "leica:body:m240:standard",
@@ -219,7 +219,7 @@
   {
    "a": "leica:feature:eyes",
    "b": "leica:lens:elmarit-m:135",
-   "count": 87,
+   "count": 86,
    "example": "[위탁] M135/2.8 Elmarit (Black)"
   },
   {
@@ -381,7 +381,7 @@
   {
    "a": "leica:feature:eyes",
    "b": "leica:lens:summicron-m:35:v1-eyes",
-   "count": 51,
+   "count": 52,
    "example": "Leica M 35mm f2 Summicron 1st 8elements EYE Silver"
   },
   {
@@ -597,7 +597,7 @@
   {
    "a": "leica:feature:eyes",
    "b": "leica:lens:summilux-m:35:v1-steel-rim",
-   "count": 30,
+   "count": 31,
    "example": "Leica M 35mm f1.4 Summilux 1st Silver [Steel Rim]"
   },
   {
@@ -1171,12 +1171,6 @@
    "example": "Leica M 90mm f2 APO-Summicron ASPH BlackPaint"
   },
   {
-   "a": "leica:body:r3:safari",
-   "b": "leica:feature:safari",
-   "count": 9,
-   "example": "Leica R3 + R 50mm f2 Summicron Safari SET"
-  },
-  {
    "a": "leica:body:m-e",
    "b": "leica:feature:frameline-28",
    "count": 9,
@@ -1199,6 +1193,12 @@
    "b": "leica:feature:frameline-28",
    "count": 9,
    "example": "LEICA M-P sn.4913"
+  },
+  {
+   "a": "leica:body:r3:safari",
+   "b": "leica:feature:safari",
+   "count": 8,
+   "example": "Leica R3 + R 50mm f2 Summicron Safari SET"
   },
   {
    "a": "leica:feature:black-paint",
@@ -1343,6 +1343,12 @@
    "b": "leica:acc:hood:12585",
    "count": 5,
    "example": "Leica 12575-12585Hood for HoodCap 「LEITZ」表記 14033"
+  },
+  {
+   "a": "leica:lens:telyt-r:long:400",
+   "b": "leica:lens:telyt-r:long:560",
+   "count": 4,
+   "example": "[위탁] R Telyt 560, Telyt 400 SET"
   },
   {
    "a": "leica:body:m7:repaint",
@@ -1499,12 +1505,6 @@
    "b": "leica:lens:summicron-m:90",
    "count": 4,
    "example": "Leica Summicron L 90mm f2"
-  },
-  {
-   "a": "leica:lens:telyt-r:long:400",
-   "b": "leica:lens:telyt-r:long:560",
-   "count": 4,
-   "example": "Leica Unità di messa a fuoco Leica R + 560mm f5.6 Telyt + 400mm f5.6 Telyt"
   },
   {
    "a": "leica:body:m6:last-999",
@@ -1781,14 +1781,14 @@
   {
    "entity": "leica:feature:mechanical",
    "word": "black paint",
-   "count": 285,
+   "count": 286,
    "example": "Leica M2 BlackPaint"
   },
   {
    "entity": "leica:feature:frameline-28",
    "word": "black paint",
-   "count": 242,
-   "example": "[중고] M11 (Glossy Black Paint)"
+   "count": 243,
+   "example": "[위탁] MP 0.72 (Black paint)"
   },
   {
    "entity": "leica:feature:frameline-28",
@@ -1799,8 +1799,8 @@
   {
    "entity": "leica:feature:meter",
    "word": "black paint",
-   "count": 173,
-   "example": "[중고] M6 TTL 0.72 Millennium (Black paint)"
+   "count": 174,
+   "example": "[위탁] MP 0.72 (Black paint)"
   },
   {
    "entity": "leica:feature:no-meter",
@@ -2029,12 +2029,6 @@
    "word": "gold",
    "count": 3,
    "example": "Leica M2 -S Gold 4Frames Vit장착가능"
-  },
-  {
-   "entity": "leica:body:q3-43",
-   "word": "black paint",
-   "count": 3,
-   "example": "Leica Q3 43 - Black Paint Digital (19084) Summicron 43/f2"
   },
   {
    "entity": "leica:body:q3-43",
