@@ -9,19 +9,19 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1019,
+   "count": 1018,
    "example": "Leica M6 Silver 0.72x"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:meter",
-   "count": 888,
+   "count": 887,
    "example": "Leica M6 Silver 0.72x"
   },
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:mechanical",
-   "count": 836,
+   "count": 835,
    "example": "Leica M6 Silver 0.72x"
   },
   {
@@ -45,19 +45,19 @@
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:meter",
-   "count": 276,
+   "count": 275,
    "example": "Leica M6 Silver 0.72x"
   },
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:mechanical",
-   "count": 276,
+   "count": 275,
    "example": "Leica M6 Silver 0.72x"
   },
   {
    "a": "leica:body:m6:classic",
    "b": "leica:feature:frameline-28",
-   "count": 264,
+   "count": 263,
    "example": "Leica M6 Silver 0.72x"
   },
   {
@@ -81,7 +81,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:monochrom",
-   "count": 207,
+   "count": 206,
    "example": "Leica M-Monochrom CCD Black [신형센서 교체]"
   },
   {
@@ -183,7 +183,7 @@
   {
    "a": "leica:body:m11-p:standard",
    "b": "leica:feature:frameline-28",
-   "count": 107,
+   "count": 106,
    "example": "Leica M11-P Silver"
   },
   {
@@ -213,7 +213,7 @@
   {
    "a": "leica:body:m240:standard",
    "b": "leica:feature:frameline-28",
-   "count": 99,
+   "count": 98,
    "example": "[위탁] M240 (Black)"
   },
   {
@@ -409,18 +409,6 @@
    "example": "[위탁] M Monochrom TYP 246 (Black)"
   },
   {
-   "a": "leica:body:m11-monochrom",
-   "b": "leica:feature:frameline-28",
-   "count": 47,
-   "example": "[위탁] M11 Monochrom"
-  },
-  {
-   "a": "leica:body:m11-monochrom",
-   "b": "leica:feature:monochrom",
-   "count": 47,
-   "example": "[위탁] M11 Monochrom"
-  },
-  {
    "a": "leica:body:m-a:standard",
    "b": "leica:feature:frameline-28",
    "count": 46,
@@ -437,6 +425,18 @@
    "b": "leica:feature:mechanical",
    "count": 46,
    "example": "Leica M-A Black Chrome x0.72"
+  },
+  {
+   "a": "leica:body:m11-monochrom",
+   "b": "leica:feature:frameline-28",
+   "count": 46,
+   "example": "[위탁] M11 Monochrom"
+  },
+  {
+   "a": "leica:body:m11-monochrom",
+   "b": "leica:feature:monochrom",
+   "count": 46,
+   "example": "[위탁] M11 Monochrom"
   },
   {
    "a": "leica:body:m-monochrom-ccd:standard",
@@ -1678,7 +1678,7 @@
    "a": "leica:body:q2-monochrom:reporter",
    "b": "leica:feature:monochrom",
    "count": 3,
-   "example": "Leica Q2 Monochrom Reporter (19071) Body"
+   "example": "Leica Q2 Monochrom Reporter Limited Edition"
   },
   {
    "a": "leica:acc:ball-head:14110",
@@ -1793,7 +1793,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "monochrom",
-   "count": 208,
+   "count": 207,
    "example": "Leica M-Monochrom CCD Black [신형센서 교체]"
   },
   {
@@ -2022,7 +2022,7 @@
    "entity": "leica:feature:monochrom",
    "word": "reporter",
    "count": 3,
-   "example": "Leica Q2 Monochrom Reporter (19071) Body"
+   "example": "Leica Q2 Monochrom Reporter Limited Edition"
   },
   {
    "entity": "leica:body:m2:rare",
