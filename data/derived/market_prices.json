@@ -1,46 +1,4 @@
 {
-  "50mm Summilux ASPH": {
-    "weighted_median": 4180000,
-    "sample_count": 192,
-    "min": 2567684,
-    "max": 24322260,
-    "avg": 4697390
-  },
-  "Telyt": {
-    "weighted_median": 211436,
-    "sample_count": 5,
-    "min": 163764,
-    "max": 600000,
-    "avg": 355056
-  },
-  "Elmar": {
-    "weighted_median": 463609,
-    "sample_count": 60,
-    "min": 40500,
-    "max": 13900000,
-    "avg": 1219678
-  },
-  "28mm APO-Summicron": {
-    "weighted_median": 5580000,
-    "sample_count": 5,
-    "min": 4400000,
-    "max": 5580000,
-    "avg": 5243650
-  },
-  "35mm Summilux ASPH": {
-    "weighted_median": 4980000,
-    "sample_count": 97,
-    "min": 1391250,
-    "max": 7980000,
-    "avg": 4965944
-  },
-  "50mm Summilux 4세대": {
-    "weighted_median": 3750000,
-    "sample_count": 12,
-    "min": 2600000,
-    "max": 4500000,
-    "avg": 3754166
-  },
   "100mm R Lens": {
     "weighted_median": 2380000,
     "sample_count": 5,
@@ -125,6 +83,13 @@
     "max": 3180000,
     "avg": 2247595
   },
+  "50mm Summilux ASPH": {
+    "weighted_median": 4180000,
+    "sample_count": 191,
+    "min": 2567684,
+    "max": 24322260,
+    "avg": 4699470
+  },
   "Leica M11": {
     "weighted_median": 10480000,
     "sample_count": 164,
@@ -160,6 +125,13 @@
     "max": 11984783,
     "avg": 5181718
   },
+  "35mm Summilux ASPH": {
+    "weighted_median": 4740584,
+    "sample_count": 96,
+    "min": 1391250,
+    "max": 7980000,
+    "avg": 4941630
+  },
   "50mm Summilux (올드)": {
     "weighted_median": 3647825,
     "sample_count": 54,
@@ -175,11 +147,18 @@
     "avg": 986318
   },
   "Leica M3": {
-    "weighted_median": 2580000,
-    "sample_count": 117,
+    "weighted_median": 2558250,
+    "sample_count": 118,
     "min": 191272,
     "max": 22513400,
-    "avg": 2680020
+    "avg": 2677351
+  },
+  "Elmar": {
+    "weighted_median": 484757,
+    "sample_count": 59,
+    "min": 40500,
+    "max": 13900000,
+    "avg": 1237299
   },
   "Leica M5": {
     "weighted_median": 1794783,
@@ -336,11 +315,11 @@
     "avg": 8488653
   },
   "Leica M4": {
-    "weighted_median": 2975929,
-    "sample_count": 76,
+    "weighted_median": 2951577,
+    "sample_count": 77,
     "min": 2004426,
     "max": 21207461,
-    "avg": 4141005
+    "avg": 4122314
   },
   "Leica SL3": {
     "weighted_median": 7229801,
@@ -400,10 +379,10 @@
   },
   "Summicron": {
     "weighted_median": 2300957,
-    "sample_count": 28,
+    "sample_count": 29,
     "min": 93732,
     "max": 6554727,
-    "avg": 2417787
+    "avg": 2540376
   },
   "135mm APO-Telyt": {
     "weighted_median": 3570750,
@@ -806,10 +785,10 @@
   },
   "50mm Noctilux f0.95": {
     "weighted_median": 10071714,
-    "sample_count": 45,
+    "sample_count": 46,
     "min": 7585559,
     "max": 14800000,
-    "avg": 10444259
+    "avg": 10420847
   },
   "Leica M240": {
     "weighted_median": 4208799,
@@ -889,11 +868,11 @@
     "avg": 281131
   },
   "200mm Telyt": {
-    "weighted_median": 257218,
-    "sample_count": 7,
+    "weighted_median": 314697,
+    "sample_count": 8,
     "min": 135568,
     "max": 425788,
-    "avg": 268092
+    "avg": 275516
   },
   "90mm Elmarit": {
     "weighted_median": 1147140,
@@ -908,6 +887,13 @@
     "min": 3503250,
     "max": 7688250,
     "avg": 5620591
+  },
+  "Telyt": {
+    "weighted_median": 211436,
+    "sample_count": 4,
+    "min": 163764,
+    "max": 600000,
+    "avg": 293821
   },
   "18mm Elmarit": {
     "weighted_median": 1348650,
@@ -1084,6 +1070,20 @@
     "max": 8480000,
     "avg": 5551708
   },
+  "28mm APO-Summicron": {
+    "weighted_median": 5400000,
+    "sample_count": 4,
+    "min": 4400000,
+    "max": 5580000,
+    "avg": 5159562
+  },
+  "50mm Summilux 4세대": {
+    "weighted_median": 3680000,
+    "sample_count": 11,
+    "min": 2600000,
+    "max": 4500000,
+    "avg": 3686363
+  },
   "Leica M-P": {
     "weighted_median": 4300000,
     "sample_count": 16,
@@ -1120,11 +1120,11 @@
     "avg": 765697
   },
   "21mm Elmarit": {
-    "weighted_median": 1480000,
-    "sample_count": 10,
+    "weighted_median": 1580000,
+    "sample_count": 11,
     "min": 1148143,
     "max": 2149454,
-    "avg": 1537278
+    "avg": 1552110
   },
   "Leica TL2": {
     "weighted_median": 1582701,
