@@ -1,13 +1,54 @@
 {
-"total": 466,
+"total": 469,
 "by_hint": {
-"accessory": 60,
+"accessory": 63,
 "set": 65,
 "check": 301,
 "edition": 36,
 "defect": 4
 },
-"new": [],
+"new": [
+{
+"url": "https://www.fujikoshi-camera.com/shopdetail/000000021107/006/X/page5/order/",
+"entity": "leica:acc:strap:14253",
+"ratio": 0.32,
+"category": "Accessory",
+"title": "Leica キャ Ring-Strap(標準) 14253 「L E I C A」表記",
+"price": "¥3,300",
+"source": "富士越カメラ (일본)",
+"hint": "accessory"
+},
+{
+"url": "https://www.foto-mundus.de/p/leica-14253-tragegurt-trageriemen-neu-x41683-1058656",
+"entity": "leica:acc:strap:14253",
+"ratio": 0.37,
+"category": "Accessory",
+"title": "Leica 14253 Tragegurt, Trageriemen neu",
+"price": "€22",
+"source": "Foto Mundus (독일)",
+"hint": "accessory"
+},
+{
+"url": "https://cameranonaniwa.jp/shop/g/g2221000155745/",
+"entity": "leica:acc:strap:14253",
+"ratio": 0.39,
+"category": "Accessory",
+"title": "Leica 14253 キャ RingStrap",
+"price": "¥4,000",
+"source": "카메라노나니와 (일본)",
+"hint": "accessory"
+},
+{
+"url": "https://classic.leica-camera.com/en/Leica-I-Mod.-A-Hektor/SH001-41401",
+"entity": "leica:body:i:review",
+"ratio": 7.77,
+"category": "Body",
+"title": "Leica I Mod. A Hektor Body",
+"price": "£3,450",
+"source": "Leica Classic (영국)",
+"hint": "check"
+}
+],
 "items": [
 {
 "url": "https://www.pacificrimcamera.com/catalog/th_bh11.htm#179990",
@@ -62,7 +103,7 @@
 {
 "url": "https://www.fotopia.com.hk/#!product/showAjax/636/Leica%20E39%20UVa%20Filter%20-%20Black%20/%2013131?stock=30119",
 "entity": "leica:acc:filter:13131",
-"ratio": 3.38,
+"ratio": 3.34,
 "category": "Accessory",
 "title": "Leica E39 UVa Filter - Black / 13131",
 "price": "HK$1,800",
@@ -560,6 +601,36 @@
 "hint": "accessory"
 },
 {
+"url": "https://www.fujikoshi-camera.com/shopdetail/000000021107/006/X/page5/order/",
+"entity": "leica:acc:strap:14253",
+"ratio": 0.32,
+"category": "Accessory",
+"title": "Leica キャ Ring-Strap(標準) 14253 「L E I C A」表記",
+"price": "¥3,300",
+"source": "富士越カメラ (일본)",
+"hint": "accessory"
+},
+{
+"url": "https://www.foto-mundus.de/p/leica-14253-tragegurt-trageriemen-neu-x41683-1058656",
+"entity": "leica:acc:strap:14253",
+"ratio": 0.37,
+"category": "Accessory",
+"title": "Leica 14253 Tragegurt, Trageriemen neu",
+"price": "€22",
+"source": "Foto Mundus (독일)",
+"hint": "accessory"
+},
+{
+"url": "https://cameranonaniwa.jp/shop/g/g2221000155745/",
+"entity": "leica:acc:strap:14253",
+"ratio": 0.39,
+"category": "Accessory",
+"title": "Leica 14253 キャ RingStrap",
+"price": "¥4,000",
+"source": "카메라노나니와 (일본)",
+"hint": "accessory"
+},
+{
 "url": "https://cameranonaniwa.jp/shop/g/g2111020403523/",
 "entity": "leica:acc:tripod:14100",
 "ratio": 0.31,
@@ -830,9 +901,19 @@
 "hint": "defect"
 },
 {
+"url": "https://classic.leica-camera.com/en/Leica-I-Mod.-A-Hektor/SH001-41401",
+"entity": "leica:body:i:review",
+"ratio": 7.77,
+"category": "Body",
+"title": "Leica I Mod. A Hektor Body",
+"price": "£3,450",
+"source": "Leica Classic (영국)",
+"hint": "check"
+},
+{
 "url": "https://www.leica-store-konstanz.de/leicastore_sh/leica-i-52671-mit-elmar-35mm-3-5/",
 "entity": "leica:body:i:standard",
-"ratio": 0.43,
+"ratio": 0.44,
 "category": "Body",
 "title": "Leica I mit Elmar 35mm f3.5 L39",
 "price": "€730",
@@ -1382,7 +1463,7 @@
 {
 "url": "https://leicastore.pl/aparaty-6/leica-m3-wunderbares-set",
 "entity": "leica:body:m3:standard",
-"ratio": 4.35,
+"ratio": 4.36,
 "category": "Body",
 "title": "Leica M3 - wunderbares Set",
 "price": "33,000 zł",
@@ -1412,7 +1493,7 @@
 {
 "url": "https://five-star-camera.com/products/f0032540",
 "entity": "leica:body:m4:black-paint",
-"ratio": 3.17,
+"ratio": 3.1,
 "category": "Body",
 "title": "Leica M4 Black Paint Seriai# 1181xxxx 1967 Years Model Rangefinder Film Camera",
 "price": "$27,747",
@@ -1422,7 +1503,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340488336",
 "entity": "leica:body:m4:black-paint",
-"ratio": 3.61,
+"ratio": 3.53,
 "category": "Body",
 "title": "Leica M4 Body BlackPaint (シリアルナンバー1181501-1182000)",
 "price": "¥5,110,000",
@@ -1432,7 +1513,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340572967",
 "entity": "leica:body:m4:black-paint",
-"ratio": 3.69,
+"ratio": 3.61,
 "category": "Body",
 "title": "Leica M4 Body BlackPaint (シリアルナンバー1181501-1182000)",
 "price": "¥5,225,000",
@@ -1442,7 +1523,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340449931",
 "entity": "leica:body:m4:black-paint",
-"ratio": 4.64,
+"ratio": 4.54,
 "category": "Body",
 "title": "Leica M4 Body BlackPaint (シリアルナンバー1181501-1182000)",
 "price": "¥6,570,000",
@@ -1452,7 +1533,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340524218",
 "entity": "leica:body:m4:black-paint",
-"ratio": 4.64,
+"ratio": 4.54,
 "category": "Body",
 "title": "Leica M4 Body BlackPaint (シリアルナンバー1181501-1182000)",
 "price": "¥6,570,000",
@@ -1462,7 +1543,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340504951",
 "entity": "leica:body:m4:black-paint",
-"ratio": 5.15,
+"ratio": 5.04,
 "category": "Body",
 "title": "Leica M4 Body BlackPaint (シリアルナンバー1181501-1182000)",
 "price": "¥7,300,000",
@@ -1972,7 +2053,7 @@
 {
 "url": "https://www.fujikoshi-camera.com/shopdetail/000000022594/006/X/page2/order/",
 "entity": "leica:lens:elmar:50:f3.5:unspecified",
-"ratio": 3.64,
+"ratio": 3.67,
 "category": "Lens",
 "title": "Leica Elmar-L 50mm f3.5 (Old Elmar)",
 "price": "¥220,000",
@@ -3162,7 +3243,7 @@
 {
 "url": "https://fotohandeldelfshaven.nl/product/leica-leitz-summaron-5-6-2-8cm-ltm-no-focus-knob/",
 "entity": "leica:lens:summaron-m:28:f5.6:original",
-"ratio": 0.45,
+"ratio": 0.44,
 "category": "Lens",
 "title": "Leica Leitz Summaron 5.6 / 28mm LTM, no focus knob",
 "price": "€850",
@@ -3172,7 +3253,7 @@
 {
 "url": "https://www.kasancamera.co.kr/goods/goods_view.php?goodsNo=83543",
 "entity": "leica:lens:summaron-m:28:f5.6:original",
-"ratio": 15.6,
+"ratio": 15.45,
 "category": "Lens",
 "title": "Leica Summaron-L 28mm f5.6",
 "price": "42,500,000원",
@@ -4152,7 +4233,7 @@
 {
 "url": "https://cameranonaniwa.jp/shop/g/g2221140344252/",
 "entity": "leica:lens:summitar:50",
-"ratio": 0.44,
+"ratio": 0.45,
 "category": "Lens",
 "title": "Leica Summitar L 50/F2.0 コーティングナシ(Early)",
 "price": "¥35,800",
@@ -4160,19 +4241,9 @@
 "hint": "check"
 },
 {
-"url": "https://www.peterloy.com/?p=23193",
-"entity": "leica:lens:summitar:50",
-"ratio": 0.45,
-"category": "Lens",
-"title": "Leitz 5cm f2 Summitar, coated",
-"price": "£175",
-"source": "Peter Loy (영국)",
-"hint": "check"
-},
-{
 "url": "https://www.foto.no/leica/174104/leica-leitz-summitar-5cm-f-2-tilstand-3--leica-skrufatning",
 "entity": "leica:lens:summitar:50",
-"ratio": 2.51,
+"ratio": 2.54,
 "category": "Lens",
 "title": "Leica Leitz Summitar 5cm f/2 LTM",
 "price": "NOK 12,500",
@@ -4182,7 +4253,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340132048",
 "entity": "leica:lens:summitar:50",
-"ratio": 16.8,
+"ratio": 16.97,
 "category": "Lens",
 "title": "Leica Summitar50mm F2.0 Property of u.s army",
 "price": "¥1,360,000",
@@ -4362,7 +4433,7 @@
 {
 "url": "https://m-camera.com/c-item-detail?ic=A000001012-8",
 "entity": "leica:lens:telyt:visoflex:280",
-"ratio": 2.62,
+"ratio": 2.66,
 "category": "Lens",
 "title": "Leica 280mm f4.8 Telyt.V L39",
 "price": "¥125,000",
@@ -4372,7 +4443,7 @@
 {
 "url": "https://classicconnection.com/products/leica-280-4-8-telyt-mint",
 "entity": "leica:lens:telyt:visoflex:280",
-"ratio": 2.7,
+"ratio": 2.74,
 "category": "Lens",
 "title": "Leica 280mm f4.8 Telyt",
 "price": "$795",
