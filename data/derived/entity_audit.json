@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1153,
+   "count": 1152,
    "example": "Leica M3 Silver"
   },
   {
@@ -147,13 +147,13 @@
   {
    "a": "leica:body:m4:standard",
    "b": "leica:feature:no-meter",
-   "count": 117,
+   "count": 116,
    "example": "[중고] M4 (Silver)"
   },
   {
    "a": "leica:body:m4:standard",
    "b": "leica:feature:mechanical",
-   "count": 117,
+   "count": 116,
    "example": "[중고] M4 (Silver)"
   },
   {
@@ -1267,12 +1267,6 @@
    "example": "LEICA M6 TTL 0.85 NSH black paint finish SH124/400 sn.2680"
   },
   {
-   "a": "leica:acc:hood-cap:14033",
-   "b": "leica:acc:hood:12585",
-   "count": 7,
-   "example": "Leica hood 12585H 35-50MM + cap 14033"
-  },
-  {
    "a": "leica:body:cl-film-50-jahre",
    "b": "leica:feature:meter",
    "count": 6,
@@ -1327,6 +1321,12 @@
    "example": "Leica M6 TTL (0.85) サファリ"
   },
   {
+   "a": "leica:acc:hood-cap:14033",
+   "b": "leica:acc:hood:12585",
+   "count": 6,
+   "example": "Leica hood 12585H 35-50MM + cap 14033"
+  },
+  {
    "a": "leica:body:m4-2:gold",
    "b": "leica:feature:no-meter",
    "count": 6,
@@ -1337,12 +1337,6 @@
    "b": "leica:feature:mechanical",
    "count": 6,
    "example": "Leica M4-2 Gold Painted Body"
-  },
-  {
-   "a": "leica:acc:hood:12575",
-   "b": "leica:acc:hood:12585",
-   "count": 5,
-   "example": "Leica 12575-12585Hood for HoodCap 「LEITZ」表記 14033"
   },
   {
    "a": "leica:body:m7:repaint",
@@ -1435,12 +1429,6 @@
    "example": "Leica Summicron-M 50mm F2.0 Rigid Early BlackPaint(Rマーク)"
   },
   {
-   "a": "leica:acc:hood-cap:14033",
-   "b": "leica:acc:hood:12575",
-   "count": 4,
-   "example": "Leica 12575 Hood with 14033 cap for M90, M135"
-  },
-  {
    "a": "leica:body:m11-p:hammertone",
    "b": "leica:feature:frameline-28",
    "count": 4,
@@ -1499,6 +1487,12 @@
    "b": "leica:lens:summicron-m:90",
    "count": 4,
    "example": "Leica Summicron L 90mm f2"
+  },
+  {
+   "a": "leica:acc:hood:12575",
+   "b": "leica:acc:hood:12585",
+   "count": 4,
+   "example": "Leica 12575-12585Hood for HoodCap 「LEITZ」表記 14033"
   },
   {
    "a": "leica:body:m6:last-999",
@@ -1595,6 +1589,12 @@
    "b": "leica:feature:mechanical",
    "count": 3,
    "example": "Leica M3 シリアルナンバー700001~701000 Body Chrome"
+  },
+  {
+   "a": "leica:acc:hood-cap:14033",
+   "b": "leica:acc:hood:12575",
+   "count": 3,
+   "example": "Leica 12575 Hood with 14033 cap for M90, M135"
   },
   {
    "a": "leica:body:m-a:titan",
