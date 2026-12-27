@@ -3,13 +3,13 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1164,
+   "count": 1162,
    "example": "Leica M3 Silver"
   },
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1044,
+   "count": 1043,
    "example": "Leica M6 Silver 0.72x"
   },
   {
@@ -63,13 +63,13 @@
   {
    "a": "leica:body:m3:standard",
    "b": "leica:feature:no-meter",
-   "count": 260,
+   "count": 259,
    "example": "Leica M3 Silver"
   },
   {
    "a": "leica:body:m3:standard",
    "b": "leica:feature:mechanical",
-   "count": 260,
+   "count": 259,
    "example": "Leica M3 Silver"
   },
   {
@@ -81,7 +81,7 @@
   {
    "a": "leica:feature:frameline-28",
    "b": "leica:feature:monochrom",
-   "count": 206,
+   "count": 204,
    "example": "Leica M-Monochrom CCD Black [신형센서 교체]"
   },
   {
@@ -225,13 +225,13 @@
   {
    "a": "leica:body:m3:double-stroke",
    "b": "leica:feature:no-meter",
-   "count": 86,
+   "count": 85,
    "example": "LEICA M3 Double Stroke Year 1955 sn.7364"
   },
   {
    "a": "leica:body:m3:double-stroke",
    "b": "leica:feature:mechanical",
-   "count": 86,
+   "count": 85,
    "example": "LEICA M3 Double Stroke Year 1955 sn.7364"
   },
   {
@@ -351,13 +351,13 @@
   {
    "a": "leica:body:m10-monochrom:standard",
    "b": "leica:feature:frameline-28",
-   "count": 60,
+   "count": 59,
    "example": "[중고] M10 Monochrom (Black)"
   },
   {
    "a": "leica:body:m10-monochrom:standard",
    "b": "leica:feature:monochrom",
-   "count": 60,
+   "count": 59,
    "example": "[중고] M10 Monochrom (Black)"
   },
   {
@@ -451,22 +451,22 @@
    "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
   },
   {
+   "a": "leica:feature:black-paint",
+   "b": "leica:feature:ttl-flash",
+   "count": 45,
+   "example": "[중고] M6 TTL 0.72 Millennium (Black paint)"
+  },
+  {
    "a": "leica:body:m11-monochrom",
    "b": "leica:feature:frameline-28",
-   "count": 46,
+   "count": 45,
    "example": "[위탁] M11 Monochrom"
   },
   {
    "a": "leica:body:m11-monochrom",
    "b": "leica:feature:monochrom",
-   "count": 46,
-   "example": "[위탁] M11 Monochrom"
-  },
-  {
-   "a": "leica:feature:black-paint",
-   "b": "leica:feature:ttl-flash",
    "count": 45,
-   "example": "[중고] M6 TTL 0.72 Millennium (Black paint)"
+   "example": "[위탁] M11 Monochrom"
   },
   {
    "a": "leica:body:m-monochrom-ccd:standard",
@@ -657,13 +657,13 @@
   {
    "a": "leica:body:cl-film",
    "b": "leica:feature:meter",
-   "count": 27,
+   "count": 26,
    "example": "Leica CL Body"
   },
   {
    "a": "leica:body:cl-film",
    "b": "leica:feature:mechanical",
-   "count": 27,
+   "count": 26,
    "example": "Leica CL Body"
   },
   {
@@ -1793,7 +1793,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "monochrom",
-   "count": 208,
+   "count": 206,
    "example": "Leica M-Monochrom CCD Black [신형센서 교체]"
   },
   {
