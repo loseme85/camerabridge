@@ -9,7 +9,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1042,
+   "count": 1041,
    "example": "Leica M6 Silver 0.72x"
   },
   {
@@ -361,16 +361,16 @@
    "example": "[중고] M10 Monochrom (Black)"
   },
   {
-   "a": "leica:body:m9:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 59,
-   "example": "[중고] M9"
-  },
-  {
    "a": "leica:body:m-p240:standard",
    "b": "leica:feature:frameline-28",
    "count": 58,
    "example": "Leica M-P Black"
+  },
+  {
+   "a": "leica:body:m9:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 58,
+   "example": "[중고] M9"
   },
   {
    "a": "leica:feature:frameline-28",
@@ -1201,18 +1201,6 @@
    "example": "LEICA M-P sn.4913"
   },
   {
-   "a": "leica:body:m6:leitz-wetzlar",
-   "b": "leica:feature:meter",
-   "count": 9,
-   "example": "LEICA M6 Classic LEITZ WETZLAR sn.1712"
-  },
-  {
-   "a": "leica:body:m6:leitz-wetzlar",
-   "b": "leica:feature:mechanical",
-   "count": 9,
-   "example": "LEICA M6 Classic LEITZ WETZLAR sn.1712"
-  },
-  {
    "a": "leica:body:r3:safari",
    "b": "leica:feature:safari",
    "count": 8,
@@ -1241,6 +1229,18 @@
    "b": "leica:feature:mechanical",
    "count": 8,
    "example": "[중고] M5 50주년 (Black)"
+  },
+  {
+   "a": "leica:body:m6:leitz-wetzlar",
+   "b": "leica:feature:meter",
+   "count": 8,
+   "example": "LEICA M6 Classic LEITZ WETZLAR sn.1712"
+  },
+  {
+   "a": "leica:body:m6:leitz-wetzlar",
+   "b": "leica:feature:mechanical",
+   "count": 8,
+   "example": "LEICA M6 Classic LEITZ WETZLAR sn.1712"
   },
   {
    "a": "leica:body:m6:ttl-nsh",
@@ -1699,6 +1699,12 @@
    "example": "Leica M5 3 lug black"
   },
   {
+   "a": "leica:body:m9:review",
+   "b": "leica:feature:frameline-28",
+   "count": 3,
+   "example": "Leica M9 Black"
+  },
+  {
    "a": "leica:body:m3:review",
    "b": "leica:feature:no-meter",
    "count": 3,
@@ -2049,5 +2055,12 @@
    "example": "Leica 35mm f1.4 Summilux-M ASPH FLE + 50mm f0.95 Noctilux-M Silver Set \"70th Ann"
   }
  ],
- "new": []
+ "new": [
+  {
+   "a": "leica:body:m9:review",
+   "b": "leica:feature:frameline-28",
+   "count": 3,
+   "example": "Leica M9 Black"
+  }
+ ]
 }
