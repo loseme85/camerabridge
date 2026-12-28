@@ -9,7 +9,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:meter",
-   "count": 1040,
+   "count": 1039,
    "example": "Leica M6 Silver 0.72x"
   },
   {
@@ -241,12 +241,6 @@
    "example": "Leica M8 Silver"
   },
   {
-   "a": "leica:body:m10-p:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 77,
-   "example": "Leica M10-P Silver"
-  },
-  {
    "a": "leica:body:m6:ttl",
    "b": "leica:feature:frameline-28",
    "count": 77,
@@ -257,6 +251,12 @@
    "b": "leica:feature:titanium",
    "count": 76,
    "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
+  },
+  {
+   "a": "leica:body:m10-p:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 75,
+   "example": "Leica M10-P Silver"
   },
   {
    "a": "leica:body:m10-r:standard",
@@ -619,12 +619,6 @@
    "example": "[중고] M 35/2 Summicron ASPH (Black paint)"
   },
   {
-   "a": "leica:body:q3-monochrom",
-   "b": "leica:feature:monochrom",
-   "count": 30,
-   "example": "[중고] Q3 Monochrom"
-  },
-  {
    "a": "leica:body:m7:a-la-carte",
    "b": "leica:feature:frameline-28",
    "count": 30,
@@ -635,6 +629,12 @@
    "b": "leica:feature:frameline-28",
    "count": 29,
    "example": "Leica M11-D Black"
+  },
+  {
+   "a": "leica:body:q3-monochrom",
+   "b": "leica:feature:monochrom",
+   "count": 29,
+   "example": "[중고] Q3 Monochrom"
   },
   {
    "a": "leica:body:m6:reissue",
@@ -775,22 +775,22 @@
    "example": "Leica M2 Round Button Rewind Silver Film Rangefinder Camera Boxed"
   },
   {
+   "a": "leica:body:m8-2:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 17,
+   "example": "Leica M8.2 Silver"
+  },
+  {
    "a": "leica:body:m6:lhsa",
    "b": "leica:feature:meter",
-   "count": 18,
+   "count": 17,
    "example": "LEICA M6 LHSA black paint sn.2721"
   },
   {
    "a": "leica:body:m6:lhsa",
    "b": "leica:feature:mechanical",
-   "count": 18,
-   "example": "LEICA M6 LHSA black paint sn.2721"
-  },
-  {
-   "a": "leica:body:m8-2:standard",
-   "b": "leica:feature:frameline-28",
    "count": 17,
-   "example": "Leica M8.2 Silver"
+   "example": "LEICA M6 LHSA black paint sn.2721"
   },
   {
    "a": "leica:body:m3:black-paint",
@@ -1781,7 +1781,7 @@
   {
    "entity": "leica:feature:mechanical",
    "word": "black paint",
-   "count": 286,
+   "count": 285,
    "example": "Leica M2 BlackPaint"
   },
   {
@@ -1799,7 +1799,7 @@
   {
    "entity": "leica:feature:meter",
    "word": "black paint",
-   "count": 176,
+   "count": 175,
    "example": "[위탁] MP 0.72 (Black paint)"
   },
   {
@@ -1847,13 +1847,13 @@
   {
    "entity": "leica:feature:meter",
    "word": "LHSA",
-   "count": 43,
+   "count": 42,
    "example": "LEICA M6 LHSA black paint sn.2721"
   },
   {
    "entity": "leica:feature:mechanical",
    "word": "LHSA",
-   "count": 43,
+   "count": 42,
    "example": "LEICA M6 LHSA black paint sn.2721"
   },
   {
