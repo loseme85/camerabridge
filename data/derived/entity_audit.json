@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1137,
+   "count": 1135,
    "example": "Leica M3 Silver"
   },
   {
@@ -39,7 +39,7 @@
   {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:mechanical",
-   "count": 280,
+   "count": 278,
    "example": "Leica M2 BlackPaint"
   },
   {
@@ -141,7 +141,7 @@
   {
    "a": "leica:feature:black-paint",
    "b": "leica:feature:no-meter",
-   "count": 120,
+   "count": 118,
    "example": "Leica M2 BlackPaint"
   },
   {
@@ -277,24 +277,6 @@
    "example": "[위탁] M10-R (Silver)"
   },
   {
-   "a": "leica:body:m4:black-paint",
-   "b": "leica:feature:no-meter",
-   "count": 70,
-   "example": "LEICA M4 Black paint sn.1266"
-  },
-  {
-   "a": "leica:body:m4:black-paint",
-   "b": "leica:feature:mechanical",
-   "count": 70,
-   "example": "LEICA M4 Black paint sn.1266"
-  },
-  {
-   "a": "leica:body:m4:black-paint",
-   "b": "leica:feature:black-paint",
-   "count": 70,
-   "example": "LEICA M4 Black paint sn.1266"
-  },
-  {
    "a": "leica:body:m5:standard",
    "b": "leica:feature:meter",
    "count": 69,
@@ -305,6 +287,24 @@
    "b": "leica:feature:mechanical",
    "count": 69,
    "example": "[위탁] M5 (Black)"
+  },
+  {
+   "a": "leica:body:m4:black-paint",
+   "b": "leica:feature:no-meter",
+   "count": 69,
+   "example": "LEICA M4 Black paint sn.1266"
+  },
+  {
+   "a": "leica:body:m4:black-paint",
+   "b": "leica:feature:mechanical",
+   "count": 69,
+   "example": "LEICA M4 Black paint sn.1266"
+  },
+  {
+   "a": "leica:body:m4:black-paint",
+   "b": "leica:feature:black-paint",
+   "count": 69,
+   "example": "LEICA M4 Black paint sn.1266"
   },
   {
    "a": "leica:feature:meter",
@@ -559,28 +559,28 @@
    "example": "[위탁] Leica M4-2 (Black)"
   },
   {
+   "a": "leica:body:m9-p:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 32,
+   "example": "Leica M9-P Silver 신형센서교체"
+  },
+  {
    "a": "leica:body:m2:black-paint",
    "b": "leica:feature:no-meter",
-   "count": 33,
+   "count": 32,
    "example": "Leica M2 BlackPaint"
   },
   {
    "a": "leica:body:m2:black-paint",
    "b": "leica:feature:mechanical",
-   "count": 33,
+   "count": 32,
    "example": "Leica M2 BlackPaint"
   },
   {
    "a": "leica:body:m2:black-paint",
    "b": "leica:feature:black-paint",
-   "count": 33,
-   "example": "Leica M2 BlackPaint"
-  },
-  {
-   "a": "leica:body:m9-p:standard",
-   "b": "leica:feature:frameline-28",
    "count": 32,
-   "example": "Leica M9-P Silver 신형센서교체"
+   "example": "Leica M2 BlackPaint"
   },
   {
    "a": "leica:body:md",
@@ -1757,7 +1757,7 @@
   {
    "entity": "leica:feature:mechanical",
    "word": "black paint",
-   "count": 281,
+   "count": 279,
    "example": "Leica M2 BlackPaint"
   },
   {
@@ -1781,7 +1781,7 @@
   {
    "entity": "leica:feature:no-meter",
    "word": "black paint",
-   "count": 115,
+   "count": 113,
    "example": "Leica M2 BlackPaint"
   },
   {
