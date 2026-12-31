@@ -1,31 +1,31 @@
 {
-"total": 468,
+"total": 470,
 "by_hint": {
-"accessory": 60,
+"accessory": 61,
 "set": 66,
-"check": 300,
+"check": 301,
 "edition": 38,
 "defect": 4
 },
 "new": [
 {
-"url": "https://www.leica-store-konstanz.de/leicastore_sh/leica-i-schwarz-65585-mit-elmar-50-35/",
-"entity": "leica:body:i:standard",
-"ratio": 0.45,
-"category": "Body",
-"title": "Leica I black mit Elmar 50mm f3.5 L39",
-"price": "€760",
-"source": "Leica Store Konstanz (독일)",
-"hint": "set"
+"url": "https://cameranonaniwa.jp/shop/g/g2111080035016/",
+"entity": "leica:acc:hood:12575",
+"ratio": 0.44,
+"category": "Accessory",
+"title": "Leica 12575 Lens Hood",
+"price": "¥5,800",
+"source": "카메라노나니와 (일본)",
+"hint": "accessory"
 },
 {
-"url": "https://komehyo.jp/product/260-007-532-2076/",
-"entity": "leica:lens:elmar-m:50:f2.8:elmar-m",
-"ratio": 0.45,
-"category": "Lens",
-"title": "Leica ELMAR-M 50mm F2.8 Ver.1",
-"price": "¥69,000",
-"source": "KOMEHYO (일본)",
+"url": "https://schouten-select.com/products/leica-sl-typ-601-box-1",
+"entity": "leica:body:sl601",
+"ratio": 2.52,
+"category": "Body",
+"title": "Leica SL (Typ 601)",
+"price": "€3,650",
+"source": "Schouten Select (네덜란드)",
 "hint": "check"
 }
 ],
@@ -431,6 +431,16 @@
 "hint": "accessory"
 },
 {
+"url": "https://cameranonaniwa.jp/shop/g/g2111080035016/",
+"entity": "leica:acc:hood:12575",
+"ratio": 0.44,
+"category": "Accessory",
+"title": "Leica 12575 Lens Hood",
+"price": "¥5,800",
+"source": "카메라노나니와 (일본)",
+"hint": "accessory"
+},
+{
 "url": "https://oneofmanycameras.com/products/leica-leitz-iufoo-itooy-itdoo-lens-hood-fit-reversed-front-cap-42mm",
 "entity": "leica:acc:hood:12575",
 "ratio": 0.44,
@@ -826,7 +836,7 @@
 "ratio": 0.01,
 "category": "Body",
 "title": "Leica C1 Black",
-"price": "¥967",
+"price": "¥968",
 "source": "Film Camera Tokyo (일본)",
 "hint": "check"
 },
@@ -923,10 +933,10 @@
 {
 "url": "https://cameranonaniwa.jp/shop/g/g2221130311141/",
 "entity": "leica:body:if:standard",
-"ratio": 3.31,
+"ratio": 3.22,
 "category": "Body",
 "title": "Leica IF Elmar 3.5/3.5 Leicavit",
-"price": "¥255,000",
+"price": "¥248,000",
 "source": "카메라노나니와 (일본)",
 "hint": "set"
 },
@@ -1583,7 +1593,7 @@
 {
 "url": "https://lskamera.com/leica-mp-classic-black-paint-body-only",
 "entity": "leica:body:mp-film:black-paint",
-"ratio": 2.84,
+"ratio": 2.77,
 "category": "Body",
 "title": "Leica MP Classic Black Paint Body Only",
 "price": "HK$128,000",
@@ -1593,7 +1603,7 @@
 {
 "url": "https://shop.kitamura.jp/ec/used/2119340898371",
 "entity": "leica:body:mp-film:black-paint",
-"ratio": 3.19,
+"ratio": 3.1,
 "category": "Body",
 "title": "Leica MP (0.85) BlackPaint",
 "price": "¥2,970,000",
@@ -1603,7 +1613,7 @@
 {
 "url": "https://mkkcamera.com/products/leica-mp-classic-black-paint-film-rangefinder-camera-10317-10317-22551",
 "entity": "leica:body:mp-film:black-paint",
-"ratio": 5.96,
+"ratio": 5.8,
 "category": "Body",
 "title": "Leica MP Classic Black Paint Film Rangefinder Camera 10317 10317",
 "price": "HK$268,000",
@@ -1643,7 +1653,7 @@
 {
 "url": "https://www.cameraoccasion.com/leica-r3-electronic-leica-elmarit-r-28mm-28-11-204.html",
 "entity": "leica:body:r3:standard",
-"ratio": 2.56,
+"ratio": 2.55,
 "category": "Body",
 "title": "Leica R3 Electronic + Leica Elmarit - R 28mm 2.8 11204 - 3 cam nr. 0713 set",
 "price": "€485.00",
@@ -1721,9 +1731,19 @@
 "hint": "check"
 },
 {
+"url": "https://schouten-select.com/products/leica-sl-typ-601-box-1",
+"entity": "leica:body:sl601",
+"ratio": 2.52,
+"category": "Body",
+"title": "Leica SL (Typ 601)",
+"price": "€3,650",
+"source": "Schouten Select (네덜란드)",
+"hint": "check"
+},
+{
 "url": "https://dc-club.co.kr/product/라이카-sl/1441/category/4/display/1/",
 "entity": "leica:body:sl601",
-"ratio": 2.65,
+"ratio": 2.68,
 "category": "Body",
 "title": "라이카 SL",
 "price": "5,500,000원",
@@ -2483,10 +2503,10 @@
 {
 "url": "https://cameranonaniwa.jp/shop/g/g2111020439249/",
 "entity": "leica:lens:elmarit-m:90:unspecified",
-"ratio": 0.4,
+"ratio": 0.38,
 "category": "Lens",
 "title": "Leica ELMARIT M 90/2.8 Silver",
-"price": "¥55,000",
+"price": "¥51,800",
 "source": "카메라노나니와 (일본)",
 "hint": "check"
 },
@@ -2943,7 +2963,7 @@
 {
 "url": "https://www.kameraklinikum.de/gebrauchte-teile/artno-0310-leica-macro-elmarit-r-60mm-f-2-8-defekt",
 "entity": "leica:lens:macro-elmarit-r:60",
-"ratio": 0.35,
+"ratio": 0.36,
 "category": "Lens",
 "title": "Leica Macro-Elmarit-R 60mm f/2.8 (defekt, for parts)",
 "price": "€143",
@@ -2953,7 +2973,7 @@
 {
 "url": "https://www.vintagecameragear.com/produkt/leica-macro-elmarit-r-60mm-f2-8-objektiv-lens-leitz-98438/",
 "entity": "leica:lens:macro-elmarit-r:60",
-"ratio": 0.44,
+"ratio": 0.45,
 "category": "Lens",
 "title": "Leica Macro-Elmarit-R 60mm f/2.8 lens",
 "price": "€180",
@@ -3476,7 +3496,7 @@
 "ratio": 0.01,
 "category": "Lens",
 "title": "Leica SUMMICRON-M 35mm F2 Silver E39 4th Germany 1993年",
-"price": "¥5,526",
+"price": "¥5,528",
 "source": "Film Camera Tokyo (일본)",
 "hint": "check"
 },
@@ -3486,7 +3506,7 @@
 "ratio": 0.01,
 "category": "Lens",
 "title": "Leica SUMMICRON-M 35mm F2 4th 7 element CANADA 1979年",
-"price": "¥3,316",
+"price": "¥3,317",
 "source": "Film Camera Tokyo (일본)",
 "hint": "check"
 },
@@ -3736,7 +3756,7 @@
 "ratio": 0.01,
 "category": "Lens",
 "title": "Leica Summicron 35mm F2 ASPH LIMITED L39",
-"price": "¥2,418",
+"price": "¥2,419",
 "source": "Film Camera Tokyo (일본)",
 "hint": "edition"
 },
@@ -3746,7 +3766,7 @@
 "ratio": 0.01,
 "category": "Lens",
 "title": "LEICA SUMMICRON 50mm F2 Radioactive L39",
-"price": "¥1,727",
+"price": "¥1,728",
 "source": "Film Camera Tokyo (일본)",
 "hint": "check"
 },
@@ -3956,7 +3976,7 @@
 "ratio": 0.0,
 "category": "Lens",
 "title": "Leica Summicron 50mm F2 2nd",
-"price": "¥967",
+"price": "¥968",
 "source": "Film Camera Tokyo (일본)",
 "hint": "check"
 },
@@ -4073,7 +4093,7 @@
 {
 "url": "https://schouten-select.com/products/leica-35mm-f1-4-summilux-m-asph-fle-50mm-f0-95-noctilux-m-silver-set-70th-anniversary-republic-of-korea-box",
 "entity": "leica:lens:summilux-m:50:asph:silver-chrome",
-"ratio": 13.1,
+"ratio": 13.05,
 "category": "Lens",
 "title": "Leica 35mm f1.4 Summilux-M ASPH FLE + 50mm f0.95 Noctilux-M Silver Set \"70th Anniversary Republic of",
 "price": "€39,500",
