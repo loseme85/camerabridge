@@ -3,7 +3,7 @@
   {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:no-meter",
-   "count": 1133,
+   "count": 1132,
    "example": "Leica M3 Silver"
   },
   {
@@ -99,8 +99,8 @@
   {
    "a": "leica:body:m10:standard",
    "b": "leica:feature:frameline-28",
-   "count": 144,
-   "example": "[위탁] Leica M10, Black"
+   "count": 145,
+   "example": "[위탁] M10 (Silver)"
   },
   {
    "a": "leica:body:m11:standard",
@@ -231,13 +231,13 @@
   {
    "a": "leica:body:m3:double-stroke",
    "b": "leica:feature:no-meter",
-   "count": 81,
+   "count": 80,
    "example": "LEICA M3 Double stroke sn.8008"
   },
   {
    "a": "leica:body:m3:double-stroke",
    "b": "leica:feature:mechanical",
-   "count": 81,
+   "count": 80,
    "example": "LEICA M3 Double stroke sn.8008"
   },
   {
@@ -361,16 +361,16 @@
    "example": "[중고] M10 Monochrom (Black)"
   },
   {
+   "a": "leica:feature:frameline-28",
+   "b": "leica:feature:safari",
+   "count": 56,
+   "example": "Leica M11-P Safari"
+  },
+  {
    "a": "leica:body:m-p240:standard",
    "b": "leica:feature:frameline-28",
    "count": 56,
    "example": "Leica M-P Black"
-  },
-  {
-   "a": "leica:feature:frameline-28",
-   "b": "leica:feature:safari",
-   "count": 55,
-   "example": "[위탁] M10-P Safari Edition"
   },
   {
    "a": "leica:body:m9:standard",
@@ -667,6 +667,12 @@
    "example": "Leica CL (10700)"
   },
   {
+   "a": "leica:body:m11-p:safari",
+   "b": "leica:feature:frameline-28",
+   "count": 25,
+   "example": "Leica M11-P Safari"
+  },
+  {
    "a": "leica:body:m2-r",
    "b": "leica:feature:no-meter",
    "count": 25,
@@ -680,27 +686,21 @@
   },
   {
    "a": "leica:body:m11-p:safari",
-   "b": "leica:feature:frameline-28",
+   "b": "leica:feature:safari",
    "count": 24,
-   "example": "[중고] M11-P (Safari)"
+   "example": "Leica M11-P Safari"
   },
   {
    "a": "leica:feature:black-paint",
    "b": "leica:lens:noctilux-m:50:f1.2-asph:glossy-black-paint",
-   "count": 23,
-   "example": "신품 Leica M 50mm F1.2 Noctilux ASPH 6bit Glossy Black Paint Finish"
+   "count": 24,
+   "example": "Leica M 50mm F1.2 Noctilux ASPH 6bit Glossy Black Paint Finish"
   },
   {
    "a": "leica:feature:titanium",
    "b": "leica:feature:ttl-flash",
    "count": 23,
    "example": "Leica M7 + M 50mm f1.4 ASPH Titan Edition M-System 50 Jahre Set"
-  },
-  {
-   "a": "leica:body:m11-p:safari",
-   "b": "leica:feature:safari",
-   "count": 23,
-   "example": "[중고] M11-P (Safari)"
   },
   {
    "a": "leica:feature:eyes",
@@ -1135,6 +1135,12 @@
    "example": "[중고] M50/1.4 Safari"
   },
   {
+   "a": "leica:body:m10-d",
+   "b": "leica:feature:frameline-28",
+   "count": 9,
+   "example": "[위탁] M10-D"
+  },
+  {
    "a": "leica:body:m-e",
    "b": "leica:feature:frameline-28",
    "count": 9,
@@ -1193,12 +1199,6 @@
    "b": "leica:lens:summicron-m:35:black-paint",
    "count": 8,
    "example": "[중고] M 35/2 Summicron (Black Paint)"
-  },
-  {
-   "a": "leica:body:m10-d",
-   "b": "leica:feature:frameline-28",
-   "count": 8,
-   "example": "[위탁] M10-D"
   },
   {
    "a": "leica:body:m5:50-jahre",
@@ -1811,8 +1811,8 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "safari",
-   "count": 46,
-   "example": "[위탁] M10-P Safari Edition"
+   "count": 47,
+   "example": "Leica M11-P Safari"
   },
   {
    "entity": "leica:feature:meter",
@@ -1893,6 +1893,12 @@
    "example": "LEICA M7 HERMES EDITION ETOUPE SET 185/200"
   },
   {
+   "entity": "leica:lens:summicron-m:28:asph:unspecified",
+   "word": "black paint",
+   "count": 8,
+   "example": "Leica M 28mm f2 Summicron ASPH 6bit Matt Black Paint"
+  },
+  {
    "entity": "leica:feature:mechanical",
    "word": "hermes",
    "count": 8,
@@ -1915,12 +1921,6 @@
    "word": "anniversary",
    "count": 7,
    "example": "Leica M7 + M 50mm f1.4 ASPH Titan Edition M-System 50 Jahre Set"
-  },
-  {
-   "entity": "leica:lens:summicron-m:28:asph:unspecified",
-   "word": "black paint",
-   "count": 7,
-   "example": "LEICA 28mm F2 ASPH SUMMICRON-M MATT BLACK PAINT FINISH sn.4792"
   },
   {
    "entity": "leica:lens:hektor:73",
