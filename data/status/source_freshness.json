@@ -2,136 +2,136 @@
  "2nd BASE (일본)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 0.8,
+  "seconds": 0.9,
   "rows": 7,
   "active": 7,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "ABC카메라": {
   "status": "failed",
   "coverage": "full",
   "pages": 1,
-  "seconds": 20.4,
+  "seconds": 20.5,
   "rows": 5,
   "active": 5,
   "last_success": "2026-12-15 05:02:55",
   "last_full": "2026-12-15 05:02:55",
-  "last_attempt": "2027-01-02 03:02:21",
+  "last_attempt": "2027-01-02 06:02:25",
   "reason": "0건"
  },
  "AGF Camera (홍콩)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 75.9,
-  "rows": 289,
+  "seconds": 51.5,
+  "rows": 290,
   "active": 214,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "AGF leica-m 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Ace Photo (미국)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 79.0,
+  "seconds": 75.8,
   "rows": 474,
   "active": 474,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "AdoPhoto (그리스)": {
-  "status": "ok",
+  "status": "failed",
   "coverage": "full",
-  "seconds": 21.8,
+  "seconds": 65.8,
   "rows": 6,
   "active": 6,
   "last_success": "2027-01-02 03:02:21",
   "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_attempt": "2027-01-02 06:02:25",
+  "reason": "HTTPSConnectionPool(host='www.adophoto.gr', port=443): Read timed out. (read timeout=30)"
  },
  "Akasaka Camera (일본)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 18.5,
-  "last_attempt": "2027-01-02 03:02:21",
+  "seconds": 18.8,
+  "last_attempt": "2027-01-02 06:02:25",
   "rows": 56,
   "active": 56,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25"
  },
  "Allen's Camera (미국)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 34.6,
+  "seconds": 34.2,
   "rows": 14,
   "active": 14,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Andreella (이탈리아)": {
+  "status": "ok",
+  "coverage": "full",
+  "seconds": 1.2,
+  "rows": 2,
+  "active": 2,
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
+ },
+ "Aperture (영국)": {
+  "status": "ok",
+  "coverage": "full",
+  "seconds": 14.2,
+  "rows": 80,
+  "active": 80,
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
+ },
+ "Artra Lab (홍콩)": {
   "status": "ok",
   "coverage": "full",
   "seconds": 4.0,
   "rows": 2,
   "active": 2,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
- },
- "Aperture (영국)": {
-  "status": "ok",
-  "coverage": "full",
-  "seconds": 14.6,
-  "rows": 80,
-  "active": 80,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
- },
- "Artra Lab (홍콩)": {
-  "status": "failed",
-  "coverage": "full",
-  "seconds": 46.0,
-  "rows": 2,
-  "active": 2,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Artra Lab 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Au Vieux Format (프랑스)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 2.2,
+  "seconds": 1.7,
   "rows": 4,
   "active": 4,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Bermingham Cameras (아일랜드)": {
-  "status": "ok",
+  "status": "failed",
   "coverage": "full",
-  "seconds": 23.9,
+  "seconds": 89.5,
   "rows": 7,
   "active": 7,
   "last_success": "2027-01-02 03:02:21",
   "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_attempt": "2027-01-02 06:02:25",
+  "reason": "HTTPSConnectionPool(host='berminghamcameras.ie', port=443): Read timed out. (read timeout=40)"
  },
  "Blackdove Cameras (이탈리아)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 11.3,
+  "seconds": 10.7,
   "rows": 8,
   "active": 8,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Calumet (독일)": {
   "status": "ok",
@@ -149,251 +149,243 @@
   "seconds": 71.4,
   "rows": 8,
   "active": 8,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Camera Boutique Graz (오스트리아)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.5,
-  "rows": 65,
-  "active": 65,
-  "last_success": "2027-01-02 00:02:36",
-  "last_full": "2027-01-02 00:02:36",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Camera Boutique Graz 1페이지 못 읽음"
+  "seconds": 7.1,
+  "rows": 63,
+  "active": 63,
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Camera Electronic (호주)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.4,
+  "seconds": 0.4,
   "rows": 76,
   "active": 76,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Camera Electronic 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Camera Lux HK (홍콩)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 12.2,
+  "seconds": 11.8,
   "rows": 9,
   "active": 6,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Camera Obscura Elburg (네덜란드)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 72.1,
+  "seconds": 69.7,
   "rows": 68,
   "active": 68,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Camera Tweedehands (네덜란드)": {
   "status": "failed",
   "coverage": "full",
-  "seconds": 8.4,
+  "seconds": 7.3,
   "rows": 116,
   "active": 116,
   "last_success": "2026-11-08 15:00:23",
   "last_full": "2026-11-08 15:00:23",
-  "last_attempt": "2027-01-02 03:02:21",
+  "last_attempt": "2027-01-02 06:02:25",
   "reason": "Camera Tweedehands 1페이지 못 읽음: Expecting value: line 1 column 1 (char 0)"
  },
  "Camera West (미국)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.4,
-  "rows": 589,
-  "active": 291,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Camera West 1페이지 못 읽음"
+  "seconds": 54.3,
+  "rows": 591,
+  "active": 293,
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "CameraMall (미국)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.8,
+  "seconds": 34.4,
   "rows": 9,
-  "active": 9,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "CameraMall 1페이지 못 읽음"
+  "active": 8,
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "CameraOccasion (네덜란드)": {
   "status": "failed",
   "coverage": "full",
-  "seconds": 10.8,
+  "seconds": 10.6,
   "rows": 23,
   "active": 23,
   "last_success": "2026-12-30 19:02:34",
   "last_full": "2026-12-30 19:02:34",
-  "last_attempt": "2027-01-02 03:02:21",
+  "last_attempt": "2027-01-02 06:02:25",
   "reason": "404 Client Error: NOT FOUND for url: https://www.cameraoccasion.com/leica"
  },
  "Camistry (이탈리아)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 46.0,
+  "seconds": 4.1,
   "rows": 7,
   "active": 3,
-  "last_success": "2027-01-01 09:02:41",
-  "last_full": "2027-01-01 09:02:41",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Camistry 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Camtec Photo (캐나다)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 198.7,
+  "seconds": 198.1,
   "rows": 15,
   "active": 15,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Cardinal Camera Used (미국)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.5,
+  "seconds": 63.9,
   "rows": 277,
   "active": 277,
-  "last_success": "2027-01-01 09:02:41",
-  "last_full": "2027-01-01 09:02:41",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Cardinal Camera Used 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Carmarthen Cameras (영국)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.6,
+  "seconds": 96.6,
   "rows": 5,
   "active": 4,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Carmarthen Cameras 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Chiswick Camera Centre (영국)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 3.3,
+  "seconds": 3.5,
   "rows": 1,
   "active": 1,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Classic Connection (미국)": {
-  "status": "failed",
-  "coverage": "full",
-  "seconds": 0.1,
-  "rows": 188,
-  "active": 188,
-  "last_success": "2027-01-01 09:02:41",
-  "last_full": "2027-01-01 09:02:41",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Classic Connection 분류 못 읽음: 403 Client Error: Forbidden for url: https://classicconnection.com/collections.json?limit=250"
- },
- "DC클럽": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 24.7,
-  "last_attempt": "2027-01-02 03:02:21",
+  "seconds": 24.5,
+  "rows": 187,
+  "active": 187,
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
+ },
+ "DC클럽": {
+  "status": "failed",
+  "coverage": "full",
+  "seconds": 19.9,
+  "last_attempt": "2027-01-02 06:02:25",
   "rows": 15,
   "active": 15,
   "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21"
+  "last_full": "2027-01-02 03:02:21",
+  "reason": "0건"
  },
  "Digital Camera Graz (오스트리아)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 31.7,
+  "seconds": 31.2,
   "rows": 69,
   "active": 69,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Digital Camera Warehouse (호주)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 10.8,
+  "seconds": 4.0,
   "rows": 26,
   "active": 6,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Digitalstore (오스트리아)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 43.9,
+  "seconds": 40.7,
   "rows": 7,
   "active": 7,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "District Camera (미국)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.7,
+  "seconds": 3.7,
   "rows": 40,
   "active": 39,
-  "last_success": "2027-01-01 09:02:41",
-  "last_full": "2027-01-01 09:02:41",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "District Camera 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "F64 (루마니아)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 14.8,
+  "seconds": 13.0,
   "rows": 2,
   "active": 2,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "FCF (이탈리아)": {
   "status": "failed",
   "coverage": "full",
-  "seconds": 85.6,
+  "seconds": 85.5,
   "rows": 13,
   "active": 13,
   "last_success": "2026-12-31 09:02:54",
   "last_full": "2026-12-31 09:02:54",
-  "last_attempt": "2027-01-02 03:02:21",
+  "last_attempt": "2027-01-02 06:02:25",
   "reason": "FCF 분류 못 읽음 776-macchine-fotografiche-usate: HTTPSConnectionPool(host='www.fcf.it', port=443): Max retries exceeded with url: /776-macchine-fotografiche-usate?resultsPerPage=200 (Caused by ConnectTime"
  },
  "FK Second Hand (오스트리아)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 91.2,
+  "seconds": 91.0,
   "rows": 230,
   "active": 230,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "FOTO/C (덴마크)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 53.9,
+  "seconds": 52.5,
   "rows": 21,
   "active": 21,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Ffordes (영국)": {
   "status": "ok",
@@ -406,21 +398,20 @@
   "last_attempt": "2027-01-02 03:02:21"
  },
  "Film Camera Tokyo (일본)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 46.6,
+  "seconds": 12.8,
   "rows": 24,
   "active": 24,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Film Camera Tokyo 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Film Lab (라트비아)": {
   "status": "failed",
   "coverage": "full",
-  "seconds": 9.0,
-  "last_attempt": "2027-01-02 03:02:21",
+  "seconds": 8.6,
+  "last_attempt": "2027-01-02 06:02:25",
   "rows": 1,
   "active": 1,
   "last_success": "2026-12-21 00:02:23",
@@ -428,75 +419,74 @@
   "reason": "0건"
  },
  "Five Star Camera (일본)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 46.8,
+  "seconds": 7.9,
   "rows": 47,
   "active": 47,
-  "last_success": "2027-01-01 09:02:41",
-  "last_full": "2027-01-01 09:02:41",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Five Star Camera 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Focus Filme (브라질)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 23.4,
+  "seconds": 22.7,
   "rows": 7,
   "active": 7,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Foto Curatolo (이탈리아)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 18.3,
+  "seconds": 16.0,
   "rows": 7,
   "active": 7,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Foto Dotti (이탈리아)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 120.8,
+  "seconds": 119.3,
   "rows": 697,
   "active": 697,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Foto Erhardt (독일)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 43.2,
+  "seconds": 44.3,
   "rows": 11,
   "active": 10,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Foto Görlitz (독일)": {
   "status": "ok",
   "coverage": "full",
   "seconds": 1.2,
-  "last_attempt": "2027-01-02 03:02:21",
+  "last_attempt": "2027-01-02 06:02:25",
   "rows": 16,
   "active": 16,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25"
  },
  "Foto Hebenstreit (오스트리아)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 46.0,
+  "seconds": 43.9,
   "rows": 25,
   "active": 25,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Foto K (스페인)": {
   "status": "ok",
@@ -504,9 +494,9 @@
   "seconds": 15.7,
   "rows": 8,
   "active": 8,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Foto Köster (독일)": {
   "status": "failed",
@@ -522,134 +512,133 @@
  "Foto Meyer (독일)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 5.6,
+  "seconds": 5.7,
   "rows": 31,
   "active": 31,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Foto Mundus (독일)": {
-  "status": "ok",
+  "status": "failed",
   "coverage": "full",
-  "seconds": 96.3,
+  "seconds": 7.0,
   "rows": 20,
   "active": 20,
   "last_success": "2027-01-02 03:02:21",
   "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_attempt": "2027-01-02 06:02:25",
+  "reason": "503 Server Error: Service Temporarily Unavailable for url: https://www.foto-mundus.de/angebote/gebrauchtware/?p=1"
  },
  "Foto Ottica Cavour (이탈리아)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.5,
+  "seconds": 19.0,
   "rows": 181,
   "active": 181,
-  "last_success": "2027-01-01 09:02:41",
-  "last_full": "2027-01-01 09:02:41",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Foto Ottica Cavour 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Foto Pazdera (체코)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 45.9,
+  "seconds": 47.0,
   "rows": 16,
   "active": 16,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Foto Prisma (이탈리아)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 1.4,
+  "seconds": 0.9,
   "rows": 38,
   "active": 38,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Foto Schneider (오스트리아)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 3.3,
+  "seconds": 3.2,
   "rows": 5,
   "active": 5,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Foto Sipkes (네덜란드)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 13.7,
+  "seconds": 13.6,
   "rows": 20,
   "active": 20,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Foto Trade Occasion (룩셈부르크)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 3.3,
+  "seconds": 2.1,
   "rows": 70,
   "active": 70,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Foto Wolf Dresden (독일)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 1.0,
+  "seconds": 2.1,
   "rows": 2,
   "active": 2,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Foto-Jørgen (노르웨이)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 13.9,
+  "seconds": 13.8,
   "rows": 5,
   "active": 5,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Foto.no (노르웨이)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 19.2,
+  "seconds": 19.3,
   "rows": 8,
   "active": 8,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "FotoHobby (홍콩)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 17.8,
+  "seconds": 19.0,
   "rows": 16,
   "active": 16,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Fotododici (이탈리아)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.6,
+  "seconds": 43.3,
   "rows": 19,
   "active": 19,
-  "last_success": "2027-01-02 00:02:36",
-  "last_full": "2027-01-02 00:02:36",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Fotododici 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Fotohandel Delfshaven (네덜란드)": {
   "status": "ok",
@@ -664,96 +653,92 @@
  "Fotoman (핀란드)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 11.1,
+  "seconds": 11.2,
   "rows": 17,
   "active": 17,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Fotopia (홍콩)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 1.2,
+  "seconds": 1.1,
   "rows": 531,
   "active": 497,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Glazers Camera (미국)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.8,
-  "last_attempt": "2027-01-02 03:02:21",
+  "seconds": 9.2,
+  "last_attempt": "2027-01-02 06:02:25",
   "rows": 98,
   "active": 98,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "reason": "Glazer's 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25"
  },
  "Goecker (덴마크)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 1.0,
+  "seconds": 0.9,
   "rows": 20,
   "active": 20,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Golden Time Camera (홍콩)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 35.9,
+  "seconds": 34.7,
   "rows": 27,
   "active": 27,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Grain Over Pixel (독일)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 46.4,
+  "seconds": 3.6,
   "rows": 76,
   "active": 16,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Grain Over Pixel 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Grainlab (독일)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 1.0,
+  "seconds": 0.8,
   "rows": 5,
   "active": 5,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Grande Marvin (이탈리아)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.8,
+  "seconds": 35.1,
   "rows": 8,
   "active": 8,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Grande Marvin 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Harrison Cameras (영국)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.6,
-  "last_attempt": "2027-01-02 03:02:21",
+  "seconds": 36.4,
+  "last_attempt": "2027-01-02 06:02:25",
   "rows": 46,
   "active": 45,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "reason": "Harrison 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25"
  },
  "Howard Parker (영국)": {
   "status": "ok",
@@ -768,23 +753,22 @@
  "Il Contatto Store (이탈리아)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 7.0,
+  "seconds": 7.1,
   "rows": 129,
   "active": 129,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Image Foto (덴마크)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.6,
+  "seconds": 3.7,
   "rows": 10,
   "active": 10,
-  "last_success": "2027-01-01 09:02:41",
-  "last_full": "2027-01-01 09:02:41",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Image Foto 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "J-カメラ (일본)": {
   "status": "failed",
@@ -800,43 +784,42 @@
  "JBV Foto (독일)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 14.9,
+  "seconds": 14.8,
   "rows": 111,
   "active": 111,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Japan Camera Hunter (일본)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 0.2,
+  "seconds": 0.3,
   "rows": 68,
   "active": 68,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "K&M Camera (미국)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.6,
+  "seconds": 137.3,
   "rows": 60,
   "active": 22,
-  "last_success": "2027-01-02 00:02:36",
-  "last_full": "2027-01-02 00:02:36",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "K&M Camera 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "K-Camera": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 28.2,
+  "seconds": 29.6,
   "rows": 176,
   "active": 165,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "KOMEHYO (일본)": {
   "status": "ok",
@@ -844,145 +827,139 @@
   "seconds": 6.1,
   "rows": 39,
   "active": 39,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Kamera Express (룩셈부르크)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.5,
+  "seconds": 140.9,
   "rows": 137,
   "active": 85,
-  "last_success": "2027-01-02 00:02:36",
-  "last_full": "2027-01-02 00:02:36",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Kamera Express LU 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Kamera Klinikum (독일)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 13.7,
+  "seconds": 15.5,
   "rows": 3,
   "active": 3,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Kamera Stockholm (스웨덴)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 47.3,
+  "seconds": 3.5,
   "rows": 25,
   "active": 13,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Kamera Stockholm 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "KameraHaus (미국)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.4,
+  "seconds": 16.9,
   "rows": 335,
   "active": 73,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "KameraHaus 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Kameradoktorn (스웨덴)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 23.2,
+  "seconds": 22.5,
   "rows": 11,
   "active": 11,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Kamerashop Ruser (독일)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 42.0,
+  "seconds": 41.2,
   "rows": 7,
   "active": 7,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Kamerastore (핀란드)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 5.2,
+  "seconds": 8.9,
   "rows": 608,
   "active": 608,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "0건"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Kenmore Camera (미국)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 6.7,
+  "seconds": 6.2,
   "rows": 25,
   "active": 25,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Khrome (독일)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 46.0,
+  "seconds": 12.1,
   "rows": 22,
   "active": 22,
-  "last_success": "2027-01-02 00:02:36",
-  "last_full": "2027-01-02 00:02:36",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Khrome 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Kücher (오스트리아)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 55.4,
+  "seconds": 55.8,
   "rows": 24,
   "active": 24,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "LBPN (프랑스)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 35.1,
+  "seconds": 33.3,
   "rows": 7,
   "active": 7,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "LS Kamera (홍콩)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 105.8,
+  "seconds": 382.6,
   "rows": 607,
   "active": 205,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Lampersky (헝가리)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 277.5,
+  "seconds": 1.3,
   "rows": 6,
   "active": 6,
-  "last_success": "2027-01-02 00:02:36",
-  "last_full": "2027-01-02 00:02:36",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "HTTPSConnectionPool(host='lampersky.com', port=443): Max retries exceeded with url: /wp-json/wc/store/v1/products?search=leica&per_page=100&page=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host="
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Lecuit (룩셈부르크)": {
   "status": "ok",
@@ -1145,15 +1122,14 @@
   "last_attempt": "2027-01-01 15:02:32"
  },
  "Leica Store Brasil (브라질)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.8,
+  "seconds": 3.8,
   "rows": 6,
   "active": 3,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Leica Store Brasil 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Leica Store France (프랑스)": {
   "status": "failed",
@@ -1167,58 +1143,54 @@
   "reason": "0건"
  },
  "Leica Store Heidelberg (독일)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 0.2,
+  "seconds": 2.6,
   "rows": 87,
   "active": 87,
-  "last_success": "2027-01-01 09:02:41",
-  "last_full": "2027-01-01 09:02:41",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Leica Store Heidelberg 1페이지 못 읽음: 403 Client Error: Forbidden for url: https://leica-store-heidelberg.de/collections/pre-owned/products.json?limit=250&page=1"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Leica Store Konstanz (독일)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 27.6,
+  "seconds": 28.9,
   "rows": 301,
   "active": 301,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Leica Store Malaysia (말레이시아)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.6,
+  "seconds": 3.4,
   "rows": 16,
   "active": 16,
-  "last_success": "2027-01-01 09:02:41",
-  "last_full": "2027-01-01 09:02:41",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Leica Store Malaysia 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Leica Store Manchester (영국)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.5,
+  "seconds": 15.0,
   "rows": 343,
   "active": 88,
-  "last_success": "2027-01-02 00:02:36",
-  "last_full": "2027-01-02 00:02:36",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Leica Store Manchester 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Leica Store Miami": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 5.2,
+  "seconds": 0.4,
   "rows": 58,
   "active": 58,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "0건"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Leica Store Poland (폴란드)": {
   "status": "ok",
@@ -1231,35 +1203,34 @@
   "last_attempt": "2027-01-02 03:02:21"
  },
  "Leica Store Singapore (싱가포르)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 5.7,
+  "seconds": 2.4,
   "rows": 16,
   "active": 16,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "0건"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Lensrentals (미국)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 93.4,
+  "seconds": 92.3,
   "rows": 55,
   "active": 55,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Loja Portssar (브라질)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 2.2,
+  "seconds": 2.1,
   "rows": 16,
   "active": 16,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Lucky Camera (일본)": {
   "status": "ok",
@@ -1272,47 +1243,44 @@
   "last_attempt": "2027-01-01 21:02:43"
  },
  "M & K Kamera (홍콩)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 5.3,
+  "seconds": 9.2,
   "rows": 709,
   "active": 709,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "0건"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "M&S Materiale Fotografico (이탈리아)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 13.4,
+  "seconds": 12.4,
   "rows": 218,
   "active": 208,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "MF Camera (미국)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 0.1,
+  "seconds": 4.3,
   "rows": 76,
   "active": 76,
-  "last_success": "2027-01-01 09:02:41",
-  "last_full": "2027-01-01 09:02:41",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "MF Camera 1페이지 못 읽음: 403 Client Error: Forbidden for url: https://www.mfcamera.com/products.json?limit=250&page=1"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Meteor (홍콩)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 46.0,
+  "seconds": 13.8,
   "rows": 217,
   "active": 55,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Meteor leica-m 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Midwest Photo (미국)": {
   "status": "ok",
@@ -1327,42 +1295,42 @@
  "NEBO (네덜란드)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 8.7,
+  "seconds": 8.3,
   "rows": 3,
   "active": 3,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Newoldcamera (이탈리아)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 46.6,
+  "seconds": 47.3,
   "rows": 466,
   "active": 466,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Nivo Schweitzer (네덜란드)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 7.6,
+  "seconds": 6.6,
   "rows": 33,
   "active": 31,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "OC Camera (미국)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 16.0,
+  "seconds": 15.7,
   "rows": 129,
   "active": 129,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "One Of Many Cameras (덴마크)": {
   "status": "failed",
@@ -1378,12 +1346,12 @@
  "Ottica Bongi (이탈리아)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 13.1,
+  "seconds": 12.1,
   "rows": 18,
   "active": 18,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "PCH Pro Shop (벨기에)": {
   "status": "failed",
@@ -1406,43 +1374,42 @@
  "Pacific Rim Camera (미국)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 17.2,
+  "seconds": 17.0,
   "rows": 136,
   "active": 136,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Panajou (프랑스)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 2.5,
+  "seconds": 2.3,
   "rows": 16,
   "active": 15,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Peter Loy (영국)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 1.4,
+  "seconds": 1.1,
   "rows": 226,
   "active": 226,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Photo Suffren (프랑스)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.6,
+  "seconds": 7.2,
   "rows": 67,
   "active": 67,
-  "last_success": "2027-01-01 09:02:41",
-  "last_full": "2027-01-01 09:02:41",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Photo Suffren 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Photo Warehouse (뉴질랜드)": {
   "status": "failed",
@@ -1458,22 +1425,22 @@
  "Photo19 (이탈리아)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 43.0,
+  "seconds": 42.7,
   "rows": 3,
   "active": 3,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Photo40 (이탈리아)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 9.2,
+  "seconds": 8.6,
   "rows": 26,
   "active": 24,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "PhotoCo (호주)": {
   "status": "failed",
@@ -1485,107 +1452,102 @@
  "PhotoQueen (그리스)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 21.8,
+  "seconds": 21.5,
   "rows": 13,
   "active": 13,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Photografica (덴마크)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 0.3,
+  "seconds": 5.1,
   "rows": 100,
   "active": 100,
-  "last_success": "2027-01-01 09:02:41",
-  "last_full": "2027-01-01 09:02:41",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Photografica photografica-vintage-leica-kamera 1페이지 못 읽음: 403 Client Error: Forbidden for url: https://www.photografica.com/collections/photografica-vintage-leica-kamera/products.json?limit=250&page=1"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Photohaus Clickpic (독일)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 1.3,
+  "seconds": 1.2,
   "rows": 6,
   "active": 6,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Pro Photo DC (미국)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 5.6,
+  "seconds": 5.0,
   "rows": 26,
   "active": 26,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Pro Photo Supply (미국)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.7,
+  "seconds": 6.7,
   "rows": 10,
   "active": 10,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Pro Photo Supply 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Profotica (네덜란드)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.5,
+  "seconds": 7.4,
   "rows": 45,
   "active": 26,
-  "last_success": "2027-01-02 00:02:36",
-  "last_full": "2027-01-02 00:02:36",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Profotica 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Rangefinder (홍콩)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 2.0,
+  "seconds": 2.2,
   "rows": 38,
   "active": 38,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Recycled Photo (미국)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 46.0,
+  "seconds": 88.2,
   "rows": 124,
   "active": 119,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Recycled Photo 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Robert White (영국)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.5,
+  "seconds": 3.4,
   "rows": 3,
   "active": 3,
-  "last_success": "2027-01-02 00:02:36",
-  "last_full": "2027-01-02 00:02:36",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Robert White 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Romana Photo (이탈리아)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 1.6,
+  "seconds": 1.7,
   "rows": 13,
   "active": 13,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Roter Punkt (독일)": {
   "status": "ok",
@@ -1593,19 +1555,19 @@
   "seconds": 7.2,
   "rows": 84,
   "active": 84,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "SHphoto (독일)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 43.2,
+  "seconds": 45.0,
   "rows": 352,
   "active": 352,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Sabatini Fotografia (이탈리아)": {
   "status": "failed",
@@ -1620,30 +1582,29 @@
   "seconds": 0.5,
   "rows": 7,
   "active": 7,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Schouten Select (네덜란드)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 46.3,
-  "rows": 300,
-  "active": 283,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Schouten Select 1페이지 못 읽음"
+  "seconds": 8.1,
+  "rows": 304,
+  "active": 286,
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Soper Photographic (영국)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 81.2,
+  "seconds": 81.5,
   "rows": 37,
   "active": 37,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "THE CAMERA": {
   "status": "ok",
@@ -1652,9 +1613,9 @@
   "seconds": 7.5,
   "rows": 116,
   "active": 114,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Tamarkin Camera (미국)": {
   "status": "ok",
@@ -1669,95 +1630,94 @@
  "Ted's Camera (호주)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 14.7,
+  "seconds": 15.7,
   "rows": 6,
   "active": 6,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "The Camera Store (캐나다)": {
-  "status": "failed",
+  "status": "suspect",
   "coverage": "full",
-  "seconds": 45.5,
+  "seconds": 107.0,
   "rows": 18,
   "active": 4,
   "last_success": "2026-12-23 08:03:36",
   "last_full": "2026-12-23 08:03:36",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "The Camera Store 1페이지 못 읽음"
+  "last_attempt": "2027-01-02 06:02:25",
+  "reason": "전체 17 → 9"
  },
  "The Classic Camera (영국)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 22.7,
+  "seconds": 23.7,
   "rows": 76,
   "active": 76,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "The Rangefinder (캐나다)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 1.5,
+  "seconds": 1.2,
   "rows": 9,
   "active": 9,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "The Real Camera Company (영국)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 17.2,
-  "rows": 35,
-  "active": 35,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "seconds": 18.7,
+  "rows": 34,
+  "active": 34,
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Tim's Photo (캐나다)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.5,
+  "seconds": 7.2,
   "rows": 328,
   "active": 144,
-  "last_success": "2027-01-02 00:02:36",
-  "last_full": "2027-01-02 00:02:36",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Tim's Photo 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "UA카메라": {
   "status": "ok",
   "coverage": "full",
   "pages": 1,
-  "seconds": 2.1,
+  "seconds": 2.5,
   "rows": 34,
   "active": 20,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "UNIT Camera Shop (태국)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 98.3,
+  "seconds": 100.2,
   "rows": 22,
   "active": 22,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Used.cl (칠레)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 5.2,
+  "seconds": 4.8,
   "rows": 23,
   "active": 22,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Vibe.pl (폴란드)": {
   "status": "failed",
@@ -1767,94 +1727,92 @@
   "last_attempt": "2026-10-19 00:05:38"
  },
  "Victory Camera (미국)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.7,
+  "seconds": 131.7,
   "rows": 543,
   "active": 183,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "Victory Camera 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "Vintage Camera Gear (독일)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 106.3,
-  "last_attempt": "2027-01-02 03:02:21",
+  "seconds": 104.5,
+  "last_attempt": "2027-01-02 06:02:25",
   "rows": 367,
   "active": 367,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25"
  },
  "Wex Photo Video (영국)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 0.7,
-  "rows": 69,
-  "active": 69,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "seconds": 0.5,
+  "rows": 68,
+  "active": 68,
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "audiophil-foto (독일)": {
   "status": "failed",
   "coverage": "full",
-  "seconds": 0.1,
+  "seconds": 0.2,
   "reason": "403 Client Error: Forbidden for url: https://www.audiophil-foto.de/sitemap.xml",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "camera31 (오스트리아)": {
   "status": "failed",
   "coverage": "full",
-  "seconds": 9.1,
+  "seconds": 8.8,
   "rows": 23,
   "active": 23,
   "last_success": "2026-12-12 03:03:18",
   "last_full": "2026-12-12 03:03:18",
-  "last_attempt": "2027-01-02 03:02:21",
+  "last_attempt": "2027-01-02 06:02:25",
   "reason": "camera31 목록 0개 — 구조 확인 필요"
  },
  "click & surr (독일)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 47.6,
+  "seconds": 11.0,
   "rows": 13,
   "active": 10,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "click & surr 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "e-darkroom (그리스)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 5.3,
+  "seconds": 5.6,
   "rows": 1,
   "active": 1,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "fotohandel.de (독일)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 19.3,
-  "rows": 37,
-  "active": 37,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "seconds": 20.6,
+  "rows": 36,
+  "active": 36,
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "fotopro24 (독일)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 12.6,
+  "seconds": 12.3,
   "rows": 291,
   "active": 291,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "gebrauchtkameras.de (독일)": {
   "status": "ok",
@@ -1867,15 +1825,14 @@
   "last_attempt": "2027-01-01 21:02:43"
  },
  "used-photo.de (독일)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 65.2,
+  "seconds": 7.9,
   "rows": 59,
   "active": 59,
-  "last_success": "2027-01-02 00:02:36",
-  "last_full": "2027-01-02 00:02:36",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "used-photo.de leica 1페이지 못 읽음: HTTPSConnectionPool(host='www.used-photo.de', port=443): Max retries exceeded with url: /wp-json/wc/store/v1/products?search=leica&per_page=100&page=1 (Caused by NewConn"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "カメラの大林 (일본)": {
   "status": "ok",
@@ -1888,147 +1845,144 @@
   "last_attempt": "2027-01-02 03:02:21"
  },
  "カメラの大貫 (일본)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 0.2,
+  "seconds": 21.1,
   "rows": 364,
   "active": 364,
-  "last_success": "2027-01-01 09:02:41",
-  "last_full": "2027-01-01 09:02:41",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "大貫 used-leica 1쪽 못 읽음: 403 Client Error: Forbidden for url: https://www.camera-ohnuki.com/collections/used-leica/products.json?limit=250&page=1"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "カメラコレクション (일본)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 4.1,
+  "seconds": 4.3,
   "rows": 48,
   "active": 48,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "サンライズカメラ (일본)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 15.8,
+  "seconds": 14.9,
   "rows": 19,
   "active": 19,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "トキワカメラ (일본)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.6,
+  "seconds": 56.7,
   "rows": 9,
   "active": 9,
-  "last_success": "2027-01-02 00:02:36",
-  "last_full": "2027-01-02 00:02:36",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "トキワカメラ 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "トップカメラ (일본)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 3.7,
+  "seconds": 3.9,
   "rows": 79,
   "active": 79,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "マツバラ光機 (일본)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 34.7,
+  "seconds": 34.6,
   "rows": 167,
   "active": 167,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "メディアジョイカメラ (일본)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 26.2,
+  "seconds": 26.4,
   "rows": 11,
   "active": 11,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "モリッツ (일본)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 2.3,
+  "seconds": 2.0,
   "rows": 10,
   "active": 10,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "三宝カメラ (일본)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 7.8,
+  "seconds": 8.0,
   "rows": 29,
   "active": 29,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "三葉堂寫眞機店 (일본)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 11.4,
+  "seconds": 11.1,
   "rows": 2,
   "active": 2,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "伊藤カメラ (일본)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 0.7,
+  "seconds": 0.9,
   "rows": 12,
   "active": 12,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "八百富写真機店 (일본)": {
-  "status": "failed",
+  "status": "ok",
   "coverage": "full",
-  "seconds": 45.5,
+  "seconds": 7.9,
   "rows": 24,
   "active": 21,
-  "last_success": "2027-01-01 12:02:42",
-  "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
-  "reason": "八百富 1페이지 못 읽음"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "喜久屋カメラ (일본)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 1.5,
+  "seconds": 1.8,
   "rows": 34,
   "active": 34,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "大塚商会 (일본)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 8.3,
+  "seconds": 7.8,
   "rows": 24,
   "active": 24,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "富士越カメラ (일본)": {
   "status": "ok",
@@ -2043,22 +1997,22 @@
  "斎藤カメラ (일본)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 1.1,
+  "seconds": 1.2,
   "rows": 98,
   "active": 98,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "藤井商店 (일본)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 83.4,
+  "seconds": 83.8,
   "rows": 54,
   "active": 54,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "銀座カツミ堂 (일본)": {
   "status": "ok",
@@ -2066,41 +2020,41 @@
   "seconds": 2.6,
   "rows": 17,
   "active": 17,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "가산카메라": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 40.7,
+  "seconds": 41.7,
   "rows": 204,
   "active": 165,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "강산 중고샵": {
   "status": "ok",
   "coverage": "full",
   "pages": 13,
-  "seconds": 6.2,
+  "seconds": 6.7,
   "rows": 141,
   "active": 52,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "거성카메라": {
   "status": "ok",
   "coverage": "full",
   "pages": 1,
-  "seconds": 2.0,
+  "seconds": 2.3,
   "rows": 2,
   "active": 2,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "국민카메라": {
   "status": "ok",
@@ -2109,166 +2063,166 @@
   "seconds": 6.4,
   "rows": 273,
   "active": 243,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "기타무라 (일본)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 8.9,
-  "last_attempt": "2027-01-02 03:02:21",
+  "seconds": 9.2,
+  "last_attempt": "2027-01-02 06:02:25",
   "rows": 891,
   "active": 891,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25"
  },
  "대명카메라": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 8.1,
+  "seconds": 9.8,
   "rows": 6,
   "active": 6,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "디지탈창신": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 2.1,
+  "seconds": 2.3,
   "rows": 14,
   "active": 14,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "디카친구": {
   "status": "ok",
   "coverage": "full",
   "pages": 5,
-  "seconds": 4.1,
+  "seconds": 3.2,
   "rows": 22,
   "active": 22,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "라이카나라컴": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 44.7,
+  "seconds": 46.4,
   "rows": 204,
   "active": 201,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "라이카스토어 충무로": {
   "status": "ok",
   "coverage": "full",
-  "pages": 176,
-  "seconds": 65.0,
+  "pages": 175,
+  "seconds": 70.0,
   "rows": 3038,
   "active": 574,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "럭키카메라": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 34.6,
-  "last_attempt": "2027-01-02 03:02:21",
+  "seconds": 31.8,
+  "last_attempt": "2027-01-02 06:02:25",
   "rows": 16,
   "active": 16,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25"
  },
  "루트카메라": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 2.0,
+  "seconds": 2.7,
   "rows": 11,
   "active": 9,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "무한카메라": {
   "status": "ok",
   "coverage": "full",
   "pages": 57,
-  "seconds": 21.1,
+  "seconds": 25.1,
   "rows": 615,
   "active": 130,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "사진집": {
   "status": "ok",
   "coverage": "active_zone",
   "pages": 12,
-  "seconds": 6.8,
+  "seconds": 7.0,
   "rows": 373,
   "active": 334,
-  "last_success": "2027-01-02 03:02:21",
+  "last_success": "2027-01-02 06:02:25",
   "last_full": "2027-01-01 15:02:32",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "신성카메라": {
   "status": "suspect",
   "coverage": "full",
   "pages": 3,
-  "seconds": 3.5,
+  "seconds": 3.7,
   "rows": 23,
   "active": 12,
   "last_success": "2026-12-12 11:19:35",
   "last_full": "2026-12-12 11:19:35",
-  "last_attempt": "2027-01-02 03:02:21",
+  "last_attempt": "2027-01-02 06:02:25",
   "reason": "전체 23 → 11"
  },
  "아트카메라": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 3.2,
+  "seconds": 2.1,
   "rows": 8,
   "active": 7,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "엘리카메라": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 9.3,
+  "seconds": 9.0,
   "rows": 44,
   "active": 1,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "일광카메라": {
   "status": "ok",
   "coverage": "full",
   "pages": 34,
-  "seconds": 16.1,
+  "seconds": 17.2,
   "rows": 359,
   "active": 32,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "잇츠카메라": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 4.7,
+  "seconds": 4.5,
   "rows": 36,
   "active": 28,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "장씨카메라": {
   "status": "ok",
@@ -2277,63 +2231,63 @@
   "seconds": 3.7,
   "rows": 3759,
   "active": 50,
-  "last_success": "2027-01-02 03:02:21",
+  "last_success": "2027-01-02 06:02:25",
   "last_full": "2027-01-01 18:02:33",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "준카메라": {
   "status": "ok",
   "coverage": "full",
   "pages": 25,
-  "seconds": 11.2,
+  "seconds": 10.9,
   "rows": 186,
   "active": 186,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "즐거운카메라": {
   "status": "failed",
   "coverage": "full",
   "pages": 1,
-  "seconds": 19.3,
+  "seconds": 19.8,
   "rows": 1,
   "active": 1,
   "last_success": "2027-01-01 12:02:42",
   "last_full": "2027-01-01 12:02:42",
-  "last_attempt": "2027-01-02 03:02:21",
+  "last_attempt": "2027-01-02 06:02:25",
   "reason": "0건"
  },
  "카메라노나니와 (일본)": {
   "status": "ok",
   "coverage": "full",
-  "seconds": 42.8,
+  "seconds": 48.1,
   "rows": 955,
   "active": 955,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "펠리칸카메라": {
   "status": "ok",
   "coverage": "full",
   "pages": 8,
-  "seconds": 4.5,
+  "seconds": 5.1,
   "rows": 149,
   "active": 139,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  },
  "효성카메라": {
   "status": "ok",
   "coverage": "full",
   "pages": 3,
-  "seconds": 4.2,
+  "seconds": 4.7,
   "rows": 41,
   "active": 39,
-  "last_success": "2027-01-02 03:02:21",
-  "last_full": "2027-01-02 03:02:21",
-  "last_attempt": "2027-01-02 03:02:21"
+  "last_success": "2027-01-02 06:02:25",
+  "last_full": "2027-01-02 06:02:25",
+  "last_attempt": "2027-01-02 06:02:25"
  }
 }
