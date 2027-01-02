@@ -99,7 +99,7 @@
   {
    "a": "leica:body:m10:standard",
    "b": "leica:feature:frameline-28",
-   "count": 145,
+   "count": 144,
    "example": "[위탁] M10 (Silver)"
   },
   {
@@ -181,12 +181,6 @@
    "example": "[중고] M4 (Silver)"
   },
   {
-   "a": "leica:body:m11-p:standard",
-   "b": "leica:feature:frameline-28",
-   "count": 108,
-   "example": "Leica M11-P Silver"
-  },
-  {
    "a": "leica:body:mp-film:black-paint",
    "b": "leica:feature:meter",
    "count": 108,
@@ -203,6 +197,12 @@
    "b": "leica:feature:black-paint",
    "count": 108,
    "example": "[위탁] MP 0.72 (Black paint)"
+  },
+  {
+   "a": "leica:body:m11-p:standard",
+   "b": "leica:feature:frameline-28",
+   "count": 107,
+   "example": "Leica M11-P Silver"
   },
   {
    "a": "leica:body:m240:standard",
@@ -237,7 +237,7 @@
   {
    "a": "leica:body:m8:standard",
    "b": "leica:feature:frameline-28",
-   "count": 81,
+   "count": 82,
    "example": "Leica M8 Silver"
   },
   {
@@ -313,16 +313,16 @@
    "example": "LEICA M4 Black paint sn.1266"
   },
   {
-   "a": "leica:feature:titanium",
-   "b": "leica:lens:summilux-m:35:titan",
-   "count": 64,
-   "example": "Leica M 35mm f1.4 Summilux ASPH 4th Titan"
-  },
-  {
    "a": "leica:feature:mechanical",
    "b": "leica:feature:titanium",
    "count": 63,
    "example": "Leica M6 + M 35mm f2 Summicron ASPH Titan SET"
+  },
+  {
+   "a": "leica:feature:titanium",
+   "b": "leica:lens:summilux-m:35:titan",
+   "count": 63,
+   "example": "Leica M 35mm f1.4 Summilux ASPH 4th Titan"
   },
   {
    "a": "leica:body:q2-monochrom:standard",
@@ -1105,12 +1105,6 @@
    "example": "[중고] M-E (CCD)"
   },
   {
-   "a": "leica:feature:eyes",
-   "b": "leica:lens:summaron:35:f3.5-eyes",
-   "count": 10,
-   "example": "LEICA 35mm F3.5 eye SUMMARON sn.1552"
-  },
-  {
    "a": "leica:body:m262:standard",
    "b": "leica:feature:frameline-28",
    "count": 10,
@@ -1175,6 +1169,12 @@
    "b": "leica:feature:frameline-28",
    "count": 9,
    "example": "LEICA M-P sn.4913"
+  },
+  {
+   "a": "leica:feature:eyes",
+   "b": "leica:lens:summaron:35:f3.5-eyes",
+   "count": 9,
+   "example": "LEICA 35mm F3.5 eye SUMMARON sn.1552"
   },
   {
    "a": "leica:body:mp-film:hermes",
@@ -1763,7 +1763,7 @@
   {
    "entity": "leica:feature:frameline-28",
    "word": "black paint",
-   "count": 246,
+   "count": 245,
    "example": "[위탁] MP 0.72 (Black paint)"
   },
   {
